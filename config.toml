@@ -1,0 +1,38 @@
+# Kinesis Runtime Configuration
+
+[server]
+host = "127.0.0.1"
+port = 8790
+control_hz = 25
+
+[llm]
+# Mode: "local" (zero-key built-in planner) or "openai_compatible"
+mode = "local"
+base_url = "https://api.openai.com/v1"
+model = "gpt-4o-mini"
+api_key_env = "RUA_API_KEY"
+timeout_sec = 8.0
+
+[omni]
+full_duplex = true
+act_before_finish = true
+barge_in_enabled = true
+tts_enabled = true
+vad_sensitivity = 0.65
+
+[jepa]
+latent_dim = 32
+cem_samples = 64
+cem_elites = 12
+cem_iterations = 3
+horizon = 8
+surprise_threshold = 0.22
+online_learning_rate = 0.015
+obstacle_weight = 4.5
+smoothness_weight = 0.08
+
+[agent]
+# Mode: "fast" or "planning"
+execution_mode = "planning"
+reflection_enabled = true
+memory_max_keyframes = 400

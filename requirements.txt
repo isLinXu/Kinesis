@@ -1,0 +1,22 @@
+# Core runtime & kinematics
+numpy>=1.26.0
+Pillow>=10.0.0
+
+# Local foundation models (DINOv2, Kinesis-JEPA v2, Grounding-DINO, Earlybird-29M, Faster-Whisper)
+torch>=2.2.0
+transformers>=4.45.0
+faster-whisper>=1.1.0
+huggingface-hub>=0.24.0
+safetensors>=0.4.0
+soundfile>=0.12.1
+
+# Optional real camera & hardware drivers
+opencv-python>=4.9.0
+pyserial>=3.5
+
+# Optional official MuJoCo benchmark suite (recommended in a dedicated .venv-bench)
+# mujoco>=3.2.0
+# gymnasium>=1.0.0
+# gymnasium-robotics>=1.3.0
+# metaworld>=3.0.0
+# robosuite>=1.4.1
