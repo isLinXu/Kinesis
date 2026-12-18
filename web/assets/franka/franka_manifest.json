@@ -1,0 +1,227 @@
+{
+  "bodies": {
+    "link0": [
+      {
+        "material": "off_white",
+        "vertex_count": 17835,
+        "pos_offset": 0,
+        "pos_bytes": 214020,
+        "norm_offset": 214020,
+        "norm_bytes": 214020
+      },
+      {
+        "material": "black",
+        "vertex_count": 3303,
+        "pos_offset": 428040,
+        "pos_bytes": 39636,
+        "norm_offset": 467676,
+        "norm_bytes": 39636
+      },
+      {
+        "material": "white",
+        "vertex_count": 40203,
+        "pos_offset": 507312,
+        "pos_bytes": 482436,
+        "norm_offset": 989748,
+        "norm_bytes": 482436
+      }
+    ],
+    "link1": [
+      {
+        "material": "white",
+        "vertex_count": 37548,
+        "pos_offset": 1472184,
+        "pos_bytes": 450576,
+        "norm_offset": 1922760,
+        "norm_bytes": 450576
+      }
+    ],
+    "link2": [
+      {
+        "material": "white",
+        "vertex_count": 38148,
+        "pos_offset": 2373336,
+        "pos_bytes": 457776,
+        "norm_offset": 2831112,
+        "norm_bytes": 457776
+      }
+    ],
+    "link3": [
+      {
+        "material": "white",
+        "vertex_count": 37278,
+        "pos_offset": 3288888,
+        "pos_bytes": 447336,
+        "norm_offset": 3736224,
+        "norm_bytes": 447336
+      },
+      {
+        "material": "black",
+        "vertex_count": 5421,
+        "pos_offset": 4183560,
+        "pos_bytes": 65052,
+        "norm_offset": 4248612,
+        "norm_bytes": 65052
+      }
+    ],
+    "link4": [
+      {
+        "material": "white",
+        "vertex_count": 38481,
+        "pos_offset": 4313664,
+        "pos_bytes": 461772,
+        "norm_offset": 4775436,
+        "norm_bytes": 461772
+      },
+      {
+        "material": "black",
+        "vertex_count": 5382,
+        "pos_offset": 5237208,
+        "pos_bytes": 64584,
+        "norm_offset": 5301792,
+        "norm_bytes": 64584
+      }
+    ],
+    "link5": [
+      {
+        "material": "black",
+        "vertex_count": 9759,
+        "pos_offset": 5366376,
+        "pos_bytes": 117108,
+        "norm_offset": 5483484,
+        "norm_bytes": 117108
+      },
+      {
+        "material": "white",
+        "vertex_count": 45222,
+        "pos_offset": 5600592,
+        "pos_bytes": 542664,
+        "norm_offset": 6143256,
+        "norm_bytes": 542664
+      }
+    ],
+    "link6": [
+      {
+        "material": "off_white",
+        "vertex_count": 2238,
+        "pos_offset": 6685920,
+        "pos_bytes": 26856,
+        "norm_offset": 6712776,
+        "norm_bytes": 26856
+      },
+      {
+        "material": "white",
+        "vertex_count": 44397,
+        "pos_offset": 6739632,
+        "pos_bytes": 532764,
+        "norm_offset": 7272396,
+        "norm_bytes": 532764
+      },
+      {
+        "material": "black",
+        "vertex_count": 18009,
+        "pos_offset": 7805160,
+        "pos_bytes": 216108,
+        "norm_offset": 8021268,
+        "norm_bytes": 216108
+      },
+      {
+        "material": "light_blue",
+        "vertex_count": 168,
+        "pos_offset": 8237376,
+        "pos_bytes": 2016,
+        "norm_offset": 8239392,
+        "norm_bytes": 2016
+      },
+      {
+        "material": "green",
+        "vertex_count": 48,
+        "pos_offset": 8241408,
+        "pos_bytes": 576,
+        "norm_offset": 8241984,
+        "norm_bytes": 576
+      }
+    ],
+    "link7": [
+      {
+        "material": "white",
+        "vertex_count": 25854,
+        "pos_offset": 8242560,
+        "pos_bytes": 310248,
+        "norm_offset": 8552808,
+        "norm_bytes": 310248
+      },
+      {
+        "material": "black",
+        "vertex_count": 10392,
+        "pos_offset": 8863056,
+        "pos_bytes": 124704,
+        "norm_offset": 8987760,
+        "norm_bytes": 124704
+      }
+    ],
+    "hand": [
+      {
+        "material": "off_white",
+        "vertex_count": 2196,
+        "pos_offset": 9112464,
+        "pos_bytes": 26352,
+        "norm_offset": 9138816,
+        "norm_bytes": 26352
+      },
+      {
+        "material": "black",
+        "vertex_count": 8394,
+        "pos_offset": 9165168,
+        "pos_bytes": 100728,
+        "norm_offset": 9265896,
+        "norm_bytes": 100728
+      },
+      {
+        "material": "white",
+        "vertex_count": 10644,
+        "pos_offset": 9366624,
+        "pos_bytes": 127728,
+        "norm_offset": 9494352,
+        "norm_bytes": 127728
+      }
+    ],
+    "left_finger": [
+      {
+        "material": "off_white",
+        "vertex_count": 1086,
+        "pos_offset": 9622080,
+        "pos_bytes": 13032,
+        "norm_offset": 9635112,
+        "norm_bytes": 13032
+      },
+      {
+        "material": "black",
+        "vertex_count": 786,
+        "pos_offset": 9648144,
+        "pos_bytes": 9432,
+        "norm_offset": 9657576,
+        "norm_bytes": 9432
+      }
+    ],
+    "right_finger": [
+      {
+        "material": "off_white",
+        "vertex_count": 1086,
+        "pos_offset": 9667008,
+        "pos_bytes": 13032,
+        "norm_offset": 9680040,
+        "norm_bytes": 13032
+      },
+      {
+        "material": "black",
+        "vertex_count": 786,
+        "pos_offset": 9693072,
+        "pos_bytes": 9432,
+        "norm_offset": 9702504,
+        "norm_bytes": 9432
+      }
+    ]
+  },
+  "total_triangles": 134888
+}

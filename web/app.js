@@ -1,0 +1,1339 @@
+/**
+ * Kinesis Frontend Controller (ES Module):
+ * - Photoreal WebGL2 Franka Emika Panda 7-DOF + Sim2Real Dual-View (Exo ZED 2i + Wrist D435i)
+ * - Bidirectional WebSocket telemetry (25Hz)
+ * - Omni Full-Duplex Browser Voice (Web Speech API streaming ASR + interruptible Web Speech TTS)
+ * - Live JEPA 2D Latent Manifold & Surprise Waveform charts
+ * - Dual-Loop Fast/Slow trace, Embodied Memory Ledger, and /v1/config Hot-Swap Modal
+ */
+
+import { PhotorealEmbodiedRenderer } from '/renderer3d.js';
+import { BenchmarkLabController } from '/benchmark_lab.js';
+
+const $ = (id) => document.getElementById(id);
+
+let ws = null;
+let latestState = null;
+let currentConfig = null;
+let lastDialogueSig = '';
+let lastTraceSig = '';
+let lastMemorySig = '';
+let lastModelsSig = '';
+let obstacleActive = false;
+let visionStreamTimer = null;
+const webcamStreams = { exo: null, wrist: null };
+const webcamVideos = { exo: null, wrist: null };
+const cvPollTimers = { exo: null, wrist: null };
+
+// Voice / Local Streaming ASR state (Earlybird-29M 16kHz PCM + Faster-Whisper + Web Speech fallback)
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+let micRunning = false;
+let localMicCtx = null;
+let localMicStream = null;
+let localMicSource = null;
+let localMicProcessor = null;
+let localMicGain = null;
+let localMicEngine = 'earlybird_29m';
+let localMicUtteranceOpen = false;
+let localMicSpeechHeard = false;
+let localMicSilenceMs = 0;
+let localMicPcmQueue = [];
+let localMicPcmSamples = 0;
+let pendingAsrUploadEngine = 'earlybird_29m';
+
+function sendWS(payload) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(payload));
+  }
+}
+
+const benchLab = new BenchmarkLabController(sendWS);
+
+// Initialize Photoreal WebGL2 PBR Franka Panda + Sim2Real Dual-View Renderer
+const renderer = new PhotorealEmbodiedRenderer(
+  $('canvas-3d'),
+  $('canvas-exo'),
+  $('canvas-wrist'),
+  (objId, x, y) => {
+    sendWS({ type: 'disturbance', kind: 'move_object', payload: { obj_id: objId, x, y } });
+  }
+);
+
+function renderLoop() {
+  renderer.render();
+  requestAnimationFrame(renderLoop);
+}
+requestAnimationFrame(renderLoop);
+
+// ------------------------------------------------------------------
+// WebSocket Connection & Real-Time Frame Dispatch
+// ------------------------------------------------------------------
+function connectWS() {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  ws = new WebSocket(`${proto}//${location.host}/ws`);
+
+  ws.onopen = () => {
+    $('pill-conn').textContent = 'WS LIVE';
+    $('pill-conn').className = 'pill pill-ok';
+  };
+
+  ws.onclose = () => {
+    $('pill-conn').textContent = 'WS 重连中...';
+    $('pill-conn').className = 'pill pill-warn';
+    setTimeout(connectWS, 1200);
+  };
+
+  ws.onmessage = (ev) => {
+    const msg = JSON.parse(ev.data);
+    if (msg.type && msg.type.startsWith('bench_')) {
+      benchLab.handleWSMessage(msg);
+      return;
+    }
+    if (msg.type === 'hello') {
+      currentConfig = msg.config;
+      populateConfigForm(currentConfig);
+      renderSkills(msg.skills || []);
+      return;
+    }
+    if (msg.type === 'config') {
+      currentConfig = msg.config;
+      populateConfigForm(currentConfig);
+      $('cfg-save-msg').textContent = '✓ 已实时热更新（无需重启）';
+      return;
+    }
+    if (msg.type === 'state') {
+      latestState = msg;
+      renderer.setState(msg);
+      if (msg.models) renderer.setRealVisionOutputs(msg.models);
+      handleAudioOut(msg.audio_out);
+      updateHUD(msg);
+      drawJEPACharts(msg.jepa);
+    }
+    if (msg.type === 'asr_stream_update') {
+      renderEarlybirdStrip(msg);
+      return;
+    }
+    if (msg.type === 'asr_stream_status') {
+      if (msg.error) {
+        const strip = $('earlybird-live-strip');
+        if (strip) {
+          strip.classList.remove('hidden');
+          $('eb-engine-badge').textContent = `⚠ ${msg.engine}`;
+          $('eb-tokens').innerHTML = `<span class="eb-word conf-mid">${escapeHtml(msg.error)}</span>`;
+        }
+      }
+      return;
+    }
+    if (msg.type === 'grounding_result') {
+      const r = msg.result || {};
+      if (r.ok) {
+        const summary = (r.detections || []).slice(0, 5).map((d) => `${d.label}(${Math.round(d.score * 100)}%)`).join(', ') || '未检测到匹配目标';
+        $('gd-result-line').textContent = `✓ Grounding-DINO (${r.inference_ms}ms): ${summary}`;
+      } else {
+        $('gd-result-line').textContent = `⚠ ${r.error || '检测未就绪'}`;
+      }
+    }
+    if (msg.type === 'hardware_event') {
+      const r = msg.result || {};
+      if (msg.channel === 'dexhand') {
+        if ($('dexhand-hw-status')) {
+          $('dexhand-hw-status').textContent = r.ok
+            ? `✓ 灵巧手就绪: ${r.mode || r.gesture || 'OK'} ${r.driver?.last_rtt_ms ? `(${r.driver.last_rtt_ms}ms)` : ''}`
+            : `⚠ 灵巧手: ${r.error || '操作失败'}`;
+        }
+      } else if (msg.channel === 'desktop_robot') {
+        if ($('desktop-hw-status')) {
+          $('desktop-hw-status').textContent = r.ok
+            ? `✓ ${r.note || r.mode || '桌面机器人指令已下发'} ${r.driver?.last_rtt_ms ? `(${r.driver.last_rtt_ms}ms)` : ''}`
+            : `⚠ 桌面机器人: ${r.error || '连接失败'}`;
+        }
+      } else if (r.mode || r.driver) {
+        $('robot-hw-status').textContent = r.ok
+          ? `✓ 已连接真机驱动: ${r.mode} (${r.driver?.last_rtt_ms ?? 0} ms)`
+          : `⚠ ${r.error || '连接失败'}`;
+      } else if (r.slot) {
+        $('cam-hw-status').textContent = `摄像头状态: ${r.slot.mode} (${r.slot.status})`;
+      }
+    }
+  };
+}
+
+// ------------------------------------------------------------------
+// Full-Duplex Interruptible TTS Output
+// ------------------------------------------------------------------
+function handleAudioOut(audioOut) {
+  if (!audioOut || !('speechSynthesis' in window)) return;
+  if (audioOut.cancel_tts) {
+    window.speechSynthesis.cancel();
+  }
+  const items = audioOut.tts_items || [];
+  for (const item of items) {
+    if (!item.speak || !item.text) continue;
+    if (item.priority === 'high') {
+      window.speechSynthesis.cancel();
+    }
+    const utter = new SpeechSynthesisUtterance(item.text);
+    utter.lang = 'zh-CN';
+    utter.rate = 1.15;
+    utter.onend = () => sendWS({ type: 'tts_finished' });
+    utter.onerror = () => sendWS({ type: 'tts_finished' });
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+// ------------------------------------------------------------------
+// Real Full-Duplex Microphone: Earlybird-29M 16kHz PCM / Faster-Whisper / Web Speech
+// ------------------------------------------------------------------
+function getSelectedAsrEngine() {
+  return $('sel-asr-engine')?.value || 'earlybird_29m';
+}
+
+function renderEarlybirdStrip(upd) {
+  const strip = $('earlybird-live-strip');
+  if (!strip) return;
+  const eng = upd.engine || 'earlybird_29m';
+  const badge = $('eb-engine-badge');
+  const tokEl = $('eb-tokens');
+  const trigEl = $('eb-trigger-badge');
+
+  const hasContent = Boolean((upd.text && upd.text.trim()) || (upd.guess && upd.guess.length) || upd.error);
+  if (!hasContent && !micRunning) {
+    strip.classList.add('hidden');
+    return;
+  }
+  strip.classList.remove('hidden');
+
+  const engLabel = eng === 'earlybird_29m' ? '⚡ Earlybird-29M' : '🎙 Faster-Whisper';
+  const stepMs = Number(upd.step_ms || 0).toFixed(1);
+  const audioS = Number(upd.audio_s || 0).toFixed(2);
+  badge.textContent = upd.final
+    ? `${engLabel} · FINAL (${stepMs}ms · ${audioS}s)`
+    : `${engLabel} · ${stepMs}ms/80ms · ${audioS}s`;
+
+  if (upd.error) {
+    tokEl.innerHTML = `<span class="eb-word conf-mid">${escapeHtml(upd.error)}</span>`;
+  } else if (Array.isArray(upd.words) && upd.words.length > 0) {
+    const wordHtml = upd.words
+      .map((item) => {
+        const p = Number(item.conf || 0);
+        const cls = p >= 0.78 ? 'conf-hi' : p >= 0.48 ? 'conf-mid' : 'conf-lo';
+        return `<span class="eb-word ${cls}">${escapeHtml(item.word)}<sub class="eb-conf">${Math.round(p * 100)}%</sub></span>`;
+      })
+      .join(' ');
+    const guessHtml = (upd.guess || [])
+      .map((g) => `<span class="eb-guess" title="Earlybird 预测下一词 (${Math.round((g.conf || 0) * 100)}%)">${escapeHtml(g.word)}</span>`)
+      .join(' ');
+    tokEl.innerHTML = wordHtml + (guessHtml ? ` <span class="mono-dim">→</span> ${guessHtml}` : '');
+  } else if (upd.text) {
+    tokEl.innerHTML = `<span class="eb-word conf-hi">${escapeHtml(upd.text)}</span>`;
+  } else {
+    tokEl.innerHTML = `<span class="mono-dim">正在实时监听 16 kHz PCM 音频流...</span>`;
+  }
+
+  if (upd.trigger) {
+    trigEl.classList.remove('hidden');
+    const isStop = String(upd.trigger).includes('STOP');
+    trigEl.className = isStop ? 'eb-trig stop' : 'eb-trig';
+    trigEl.textContent = isStop ? `⛔ ${upd.trigger}` : `⚡ ${upd.trigger}`;
+  } else if (upd.final && upd.omni && upd.omni.intent) {
+    trigEl.classList.remove('hidden');
+    trigEl.className = 'eb-trig';
+    trigEl.textContent = `✓ ${upd.omni.intent}`;
+  } else {
+    trigEl.classList.add('hidden');
+  }
+}
+
+function downsampleToInt16(floatSamples, inRate, outRate = 16000) {
+  if (!floatSamples || floatSamples.length === 0) return new Int16Array(0);
+  if (inRate === outRate) {
+    const out = new Int16Array(floatSamples.length);
+    for (let i = 0; i < floatSamples.length; i++) {
+      const s = Math.max(-1, Math.min(1, floatSamples[i]));
+      out[i] = s < 0 ? s * 32768 : s * 32767;
+    }
+    return out;
+  }
+  const ratio = inRate / outRate;
+  const newLen = Math.max(1, Math.floor(floatSamples.length / ratio));
+  const out = new Int16Array(newLen);
+  let offset = 0;
+  for (let i = 0; i < newLen; i++) {
+    const nextOffset = Math.min(floatSamples.length, Math.round((i + 1) * ratio));
+    let sum = 0;
+    let count = 0;
+    for (let j = offset; j < nextOffset; j++) {
+      sum += floatSamples[j];
+      count++;
+    }
+    const s = Math.max(-1, Math.min(1, count > 0 ? sum / count : floatSamples[Math.min(offset, floatSamples.length - 1)]));
+    out[i] = s < 0 ? s * 32768 : s * 32767;
+    offset = nextOffset;
+  }
+  return out;
+}
+
+function int16ToBase64(int16Arr) {
+  const bytes = new Uint8Array(int16Arr.buffer, int16Arr.byteOffset, int16Arr.byteLength);
+  let bin = '';
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  }
+  return btoa(bin);
+}
+
+function flushLocalPcmQueue(force = false) {
+  // Send in ~1600-sample (100 ms) chunks so Earlybird emits smooth 80 ms streaming updates
+  if (!force && localMicPcmSamples < 1280) return;
+  if (localMicPcmSamples === 0) return;
+  const merged = new Int16Array(localMicPcmSamples);
+  let pos = 0;
+  for (const chunk of localMicPcmQueue) {
+    merged.set(chunk, pos);
+    pos += chunk.length;
+  }
+  localMicPcmQueue = [];
+  localMicPcmSamples = 0;
+  sendWS({
+    type: 'asr_stream_chunk',
+    pcm16_b64: int16ToBase64(merged),
+    sample_rate: 16000,
+  });
+}
+
+function stopLocalPcmMic(dispatchPending = true) {
+  if (localMicUtteranceOpen) {
+    flushLocalPcmQueue(true);
+    sendWS({ type: 'asr_stream_end', dispatch: dispatchPending && localMicSpeechHeard });
+    localMicUtteranceOpen = false;
+  }
+  localMicSpeechHeard = false;
+  localMicSilenceMs = 0;
+  localMicPcmQueue = [];
+  localMicPcmSamples = 0;
+
+  try { if (localMicProcessor) localMicProcessor.disconnect(); } catch (_) {}
+  try { if (localMicSource) localMicSource.disconnect(); } catch (_) {}
+  try { if (localMicGain) localMicGain.disconnect(); } catch (_) {}
+  try { if (localMicCtx) localMicCtx.close(); } catch (_) {}
+  if (localMicStream) {
+    localMicStream.getTracks().forEach((t) => t.stop());
+  }
+  localMicProcessor = null;
+  localMicSource = null;
+  localMicGain = null;
+  localMicCtx = null;
+  localMicStream = null;
+}
+
+async function startLocalPcmMic(engine) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('当前浏览器不支持麦克风音频采集（getUserMedia）。请使用 localhost 或 HTTPS 访问，或使用下方音频文件测试。');
+    return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
+    });
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    if (ctx.state === 'suspended') await ctx.resume();
+    const source = ctx.createMediaStreamSource(stream);
+    const processor = ctx.createScriptProcessor(2048, 1, 1);
+    const silentGain = ctx.createGain();
+    silentGain.gain.value = 0.0;
+
+    localMicEngine = engine;
+    localMicStream = stream;
+    localMicCtx = ctx;
+    localMicSource = source;
+    localMicProcessor = processor;
+    localMicGain = silentGain;
+    localMicUtteranceOpen = false;
+    localMicSpeechHeard = false;
+    localMicSilenceMs = 0;
+    localMicPcmQueue = [];
+    localMicPcmSamples = 0;
+    micRunning = true;
+
+    $('btn-mic').classList.add('listening');
+    $('mic-label').textContent = engine === 'earlybird_29m' ? 'Earlybird 聆听中...' : 'Whisper 聆听中...';
+    sendWS({ type: 'mic_state', active: true });
+    renderEarlybirdStrip({ engine, text: '', words: [], guess: [], step_ms: 0, audio_s: 0, final: false });
+
+    const chunkMs = (2048 / ctx.sampleRate) * 1000.0;
+    processor.onaudioprocess = (ev) => {
+      if (!micRunning) return;
+      const input = ev.inputBuffer.getChannelData(0);
+      let sumSq = 0;
+      for (let i = 0; i < input.length; i++) sumSq += input[i] * input[i];
+      const rms = Math.sqrt(sumSq / input.length);
+
+      const speechActive = rms > 0.014;
+      if (speechActive) {
+        if (!localMicUtteranceOpen) {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          localMicUtteranceOpen = true;
+          localMicSpeechHeard = true;
+          localMicSilenceMs = 0;
+          sendWS({ type: 'asr_stream_start', engine: localMicEngine, sample_rate: 16000, guess: 2 });
+        } else {
+          localMicSpeechHeard = true;
+          localMicSilenceMs = 0;
+        }
+      } else if (localMicUtteranceOpen) {
+        localMicSilenceMs += chunkMs;
+      }
+
+      if (localMicUtteranceOpen) {
+        const pcm16 = downsampleToInt16(input, ctx.sampleRate, 16000);
+        if (pcm16.length > 0) {
+          localMicPcmQueue.push(pcm16);
+          localMicPcmSamples += pcm16.length;
+          flushLocalPcmQueue(false);
+        }
+        // Auto-endpoint utterance after ~1.15s of trailing silence for hands-free continuous commands
+        if (localMicSpeechHeard && localMicSilenceMs >= 1150) {
+          flushLocalPcmQueue(true);
+          sendWS({ type: 'asr_stream_end', dispatch: true });
+          localMicUtteranceOpen = false;
+          localMicSpeechHeard = false;
+          localMicSilenceMs = 0;
+        }
+      }
+    };
+
+    source.connect(processor);
+    processor.connect(silentGain);
+    silentGain.connect(ctx.destination);
+  } catch (err) {
+    micRunning = false;
+    stopLocalPcmMic(false);
+    $('btn-mic').classList.remove('listening');
+    $('mic-label').textContent = '本地流式语音';
+    alert(`无法打开麦克风：${err.message || err}`);
+  }
+}
+
+function toggleMic() {
+  const engine = getSelectedAsrEngine();
+  if (micRunning) {
+    micRunning = false;
+    stopLocalPcmMic(true);
+    try { if (recognition) recognition.stop(); } catch (_) {}
+    $('btn-mic').classList.remove('listening');
+    $('mic-label').textContent = '本地流式语音';
+    sendWS({ type: 'mic_state', active: false });
+    return;
+  }
+
+  if (engine === 'earlybird_29m' || engine === 'faster_whisper') {
+    startLocalPcmMic(engine);
+    return;
+  }
+
+  // Fallback: Browser Web Speech API
+  if (!SpeechRecognition) {
+    alert('当前浏览器不支持 Web Speech API，请切换至 Earlybird-29M 或 Faster-Whisper 本地引擎！');
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = 'zh-CN';
+  recognition.continuous = true;
+  recognition.interimResults = true;
+
+  recognition.onstart = () => {
+    micRunning = true;
+    $('btn-mic').classList.add('listening');
+    $('mic-label').textContent = '正在聆听...';
+    sendWS({ type: 'mic_state', active: true });
+  };
+
+  recognition.onspeechstart = () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    sendWS({ type: 'vad_start' });
+  };
+
+  recognition.onspeechend = () => {
+    sendWS({ type: 'vad_end' });
+  };
+
+  recognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        sendWS({ type: 'final_transcript', text: txt, source: 'mic' });
+      } else {
+        interim += txt;
+      }
+    }
+    if (interim) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      sendWS({ type: 'partial_transcript', text: interim });
+    }
+  };
+
+  recognition.onerror = () => {
+    micRunning = false;
+    $('btn-mic').classList.remove('listening');
+    $('mic-label').textContent = '本地流式语音';
+    sendWS({ type: 'mic_state', active: false });
+  };
+
+  recognition.onend = () => {
+    if (micRunning) {
+      try { recognition.start(); } catch (_) {}
+    }
+  };
+
+  recognition.start();
+}
+
+// ------------------------------------------------------------------
+// HUD, Dialogue, Memory & Telemetry Updates
+// ------------------------------------------------------------------
+function updateHUD(st) {
+  const emb = st.embodiment;
+  const jepa = st.jepa;
+  const agent = st.agent;
+  const omni = st.omni;
+  const mem = st.memory;
+
+  $('pill-hz').textContent = `${st.control_hz.toFixed(1)} Hz`;
+  $('pill-jepa').textContent = `JEPA 分: ${jepa.trajectory_score.toFixed(0)}`;
+
+  // Real local PyTorch MPS Models Pill + Hardware Pill
+  if (st.models && st.models.models) {
+    const ms = st.models.models;
+    const totalCount = Object.keys(ms).length;
+    const readyCount = Object.values(ms).filter((m) => m.status === 'ready').length;
+    const dino = ms.dinov2_jepa;
+    const pMod = $('pill-models');
+    if (readyCount > 0) {
+      pMod.textContent = `真实模型 ${readyCount}/${totalCount} (${dino.device.toUpperCase()} ${dino.inference_ms || 0}ms)`;
+      pMod.className = 'pill pill-ok';
+    } else if (Object.values(ms).some((m) => m.status === 'loading')) {
+      pMod.textContent = `真实模型加载中 (${st.models.device.toUpperCase()})...`;
+      pMod.className = 'pill pill-purple';
+    } else {
+      pMod.textContent = `模型: ${st.models.torch_available ? '待加载' : '轻量模式'}`;
+      pMod.className = 'pill pill-neutral';
+    }
+    renderRealModelsPanel(st.models);
+  }
+
+  if (st.hardware && st.hardware.robot) {
+    const hw = st.hardware.robot;
+    const pHw = $('pill-robot-hw');
+    if (hw.active_mode === 'sim_franka') {
+      pHw.textContent = 'HW: SIM-Franka';
+      pHw.className = 'pill pill-neutral';
+    } else {
+      pHw.textContent = `HW: ${hw.active_mode} (${hw.driver?.last_rtt_ms ?? 0}ms)`;
+      pHw.className = hw.connected ? 'pill pill-ok' : 'pill pill-warn';
+    }
+    if (hw.active_mode !== 'sim_franka' && hw.driver) {
+      $('robot-hw-status').textContent = `✓ 真机在线: ${hw.active_mode} | RTT ${hw.driver.last_rtt_ms}ms | 已发包 ${hw.driver.commands_sent} | 限速 ${hw.safety_max_speed_mps} m/s`;
+    }
+  }
+
+  // Update Dexterous Hand live telemetry & mount button state
+  if (emb.dexhand) {
+    const dh = emb.dexhand;
+    const btnMount = $('btn-toggle-dexhand-mount');
+    if (btnMount) {
+      btnMount.classList.toggle('active', Boolean(dh.mounted_on_arm));
+      btnMount.textContent = dh.mounted_on_arm ? '🖐 灵巧手已挂载 (切回夹爪)' : '🖐 挂载灵巧手到法兰';
+    }
+    const dhEl = $('dexhand-hw-status');
+    if (dhEl) {
+      const dhHw = st.hardware?.dexhand;
+      const rtt = dhHw?.driver?.last_rtt_ms ? ` · RTT ${dhHw.driver.last_rtt_ms}ms` : '';
+      dhEl.textContent = `${dh.driver} | ${dh.mounted_on_arm ? '已挂载法兰' : '待机'} | 手势: ${dh.gesture_zh} | 总握力: ${dh.total_force_n}N${rtt}`;
+    }
+  }
+
+  // Update NVIDIA Microduck / Desktop Robot live telemetry
+  if (emb.desktop_robot) {
+    const dr = emb.desktop_robot;
+    const drEl = $('desktop-hw-status');
+    if (drEl) {
+      const drHw = st.hardware?.desktop_robot;
+      const rtt = drHw?.driver?.last_rtt_ms ? ` · RTT ${drHw.driver.last_rtt_ms}ms` : '';
+      const fc = `${dr.foot_contacts?.left ? 'L✓' : 'L↑'}/${dr.foot_contacts?.right ? 'R✓' : 'R↑'}`;
+      drEl.textContent = `${dr.driver} | ${dr.gait_state}/${dr.emotion} | 电量 ${dr.battery_pct}% | ToF ${dr.tof_front_m}m | 足触 ${fc} | IMU R${dr.imu?.roll_deg ?? 0}° P${dr.imu?.pitch_deg ?? 0}°${rtt}`;
+    }
+  }
+
+  const dup = omni.duplex_state || 'IDLE';
+  const pDup = $('pill-duplex');
+  pDup.textContent = `DUPLEX: ${dup}`;
+  if (dup === 'SAFETY_HALT') pDup.className = 'pill pill-danger';
+  else if (dup.includes('SPEAKING') || dup.includes('LISTEN_ACT')) pDup.className = 'pill pill-purple';
+  else if (dup === 'ACTING') pDup.className = 'pill pill-ok';
+  else if (dup === 'BARGE_IN_HOLD') pDup.className = 'pill pill-warn';
+  else pDup.className = 'pill pill-idle';
+
+  const demoBadge = $('active-demo-badge');
+  if (st.active_demo) {
+    demoBadge.textContent = `▶ 演示运行中: ${st.active_demo}`;
+    demoBadge.classList.remove('hidden');
+  } else {
+    demoBadge.classList.add('hidden');
+  }
+  document.querySelectorAll('.btn-demo').forEach((b) => {
+    b.classList.toggle('active', b.dataset.demo === st.active_demo);
+  });
+
+  if (agent.active_task) {
+    $('hud-task').textContent = `${agent.active_task.description} [${agent.active_task.phase}]`;
+  } else if (agent.suspended_task) {
+    $('hud-task').textContent = `⏸ 已挂起：${agent.suspended_task.description}（可点「断点继续」）`;
+  } else {
+    $('hud-task').textContent = '待命中（支持全双工语音、打字流式指令或鼠标直接拖拽桌面物体）';
+  }
+
+  // 7-DOF Franka Joint Telemetry
+  const q = emb.robot.joint_angles || [];
+  const widthMm = Math.round((emb.robot.finger_slide || 0.04) * 2000);
+  if (q.length >= 7) {
+    $('hud-joints').textContent = `q=[${q.slice(0, 7).map((v) => v.toFixed(2)).join(', ')}] · W=${widthMm}mm`;
+  }
+
+  const preEl = $('hud-preattend');
+  if (agent.pre_attend) {
+    preEl.textContent = `⚡ Act-Before-Finish 预瞄中：「${agent.pre_attend}」`;
+    preEl.classList.remove('hidden');
+  } else {
+    preEl.classList.add('hidden');
+  }
+
+  $('hud-surprise-alert').classList.toggle('hidden', !jepa.surprise_spike);
+  $('pip-grip').textContent = emb.robot.held_object
+    ? `HOLD: ${emb.objects[emb.robot.held_object]?.name_zh || ''} (${widthMm}mm)`
+    : `GRIP ${widthMm}mm`;
+
+  obstacleActive = Boolean(emb.obstacle && emb.obstacle.active);
+  $('btn-toggle-obstacle').textContent = obstacleActive ? '移除人手障碍' : '注入人手障碍';
+
+  // Omni flags
+  const fMic = $('flag-mic');
+  fMic.textContent = omni.mic_active ? 'MIC LIVE' : 'MIC OFF';
+  fMic.className = 'mini-badge' + (omni.mic_active ? ' on' : '');
+
+  const fVad = $('flag-vad');
+  fVad.textContent = omni.vad_speaking ? 'VAD SPEAKING' : 'VAD IDLE';
+  fVad.className = 'mini-badge' + (omni.vad_speaking ? ' hot' : '');
+
+  const fTts = $('flag-tts');
+  fTts.textContent = omni.tts_speaking ? 'TTS SPEAKING' : (omni.tts_enabled ? 'TTS READY' : 'TTS MUTE');
+  fTts.className = 'mini-badge' + (omni.tts_speaking ? ' blue' : '');
+
+  $('flag-barge').textContent = `BARGE-IN: ${omni.barge_in_count}`;
+  $('flag-qa').textContent = `并发QA: ${omni.concurrent_qa_count}`;
+
+  const partEl = $('partial-preview');
+  if (omni.partial_transcript) {
+    partEl.textContent = `流式识别: ${omni.partial_transcript}`;
+    partEl.classList.remove('hidden');
+  } else {
+    partEl.classList.add('hidden');
+  }
+
+  // JEPA numerical telemetry
+  $('jepa-ms').textContent = `MPC ${jepa.planning_ms.toFixed(1)}ms | ‖z‖=${jepa.latent_norm.toFixed(2)}`;
+  const mSur = $('m-surprise');
+  mSur.textContent = jepa.surprise.toFixed(3);
+  mSur.className = 'm-val ' + (jepa.surprise_spike ? 'val-red' : jepa.surprise > 0.12 ? 'val-amber' : 'val-green');
+
+  const mScore = $('m-score');
+  mScore.textContent = jepa.trajectory_score.toFixed(1);
+  mScore.className = 'm-val ' + (jepa.trajectory_score >= 75 ? 'val-green' : jepa.trajectory_score >= 50 ? 'val-amber' : 'val-red');
+
+  const mColl = $('m-coll');
+  mColl.textContent = `${Math.round(jepa.collision_risk * 100)}%`;
+  mColl.className = 'm-val ' + (jepa.collision_risk > 0.25 ? 'val-red' : 'val-green');
+
+  $('m-steps').textContent = String(jepa.update_steps);
+
+  // Dialogue list
+  const dSig = JSON.stringify(omni.dialogue);
+  if (dSig !== lastDialogueSig) {
+    lastDialogueSig = dSig;
+    const box = $('dialogue-list');
+    box.innerHTML = omni.dialogue.length
+      ? omni.dialogue
+          .map((m) => {
+            const tagClass = m.tag.includes('BARGE') ? 'barge' : m.tag.includes('QA') ? 'qa' : '';
+            const lat = m.latency_ms > 0 ? ` · ${m.latency_ms}ms` : '';
+            return `<div class="msg ${m.role}">
+              <div class="msg-meta"><span class="msg-tag ${tagClass}">${m.tag}</span><span>t=${m.sim_time}s${lat}</span></div>
+              <div>${escapeHtml(m.text)}</div>
+            </div>`;
+          })
+          .join('')
+      : '<div class="mono-dim" style="padding:8px">点击上方「一键演示闭环」或输入/语音下达指令，同步观察 Franka Panda 7-DOF 与 Sim2Real 双视角反馈。</div>';
+    box.scrollTop = box.scrollHeight;
+  }
+
+  // Fast / Slow Traces
+  const tSig = JSON.stringify([agent.fast_traces, agent.slow_traces]);
+  if (tSig !== lastTraceSig) {
+    lastTraceSig = tSig;
+    $('fast-traces').innerHTML = (agent.fast_traces || [])
+      .slice()
+      .reverse()
+      .map(
+        (t) =>
+          `<div class="trace-item warn"><span class="t-tag">[${t.tag}${t.latency_ms ? ' ' + t.latency_ms + 'ms' : ''}]</span>${escapeHtml(t.msg)}</div>`
+      )
+      .join('') || '<div class="mono-dim">暂无快通道反射记录</div>';
+
+    $('slow-traces').innerHTML = (agent.slow_traces || [])
+      .slice()
+      .reverse()
+      .map(
+        (t) =>
+          `<div class="trace-item ${t.tag.includes('REFLECT') ? 'danger' : ''}"><span class="t-tag">[${t.tag}]</span>${escapeHtml(t.msg)}</div>`
+      )
+      .join('') || '<div class="mono-dim">暂无慢通道规划/反思记录</div>';
+  }
+
+  // Embodied Memory tab
+  const mSig = `${mem.keyframe_count}|${mem.event_count}|${mem.peak_surprise}`;
+  if (mSig !== lastMemorySig) {
+    lastMemorySig = mSig;
+    $('mem-kf').textContent = String(mem.keyframe_count);
+    $('mem-ev').textContent = String(mem.event_count);
+    $('mem-peak').textContent = mem.peak_surprise.toFixed(3);
+
+    $('mem-ledger').innerHTML = (mem.object_ledger || [])
+      .map((o) => {
+        const p = o.current_pos || [0, 0, 0];
+        return `<div class="ledger-item">
+          <strong>${escapeHtml(o.name_zh)}</strong> <span class="mono-dim">移${o.move_count}次</span><br/>
+          <span class="mono-dim">(${p[0].toFixed(2)}, ${p[1].toFixed(2)}, ${p[2].toFixed(2)}) · ${o.current_zone || '桌面'}</span>
+        </div>`;
+      })
+      .join('');
+
+    $('mem-events').innerHTML = (mem.events || [])
+      .slice()
+      .reverse()
+      .map(
+        (e) =>
+          `<div class="trace-item ${e.kind === 'jepa_surprise' ? 'danger' : e.kind === 'barge_in' ? 'warn' : ''}">
+            <span class="t-tag">[t=${e.sim_time}s · ${e.kind}]</span>${escapeHtml(e.summary)}
+          </div>`
+      )
+      .join('');
+  }
+}
+
+// ------------------------------------------------------------------
+// JEPA Latent Manifold 2D Plot + Surprise Sparkline
+// ------------------------------------------------------------------
+function drawJEPACharts(jepa) {
+  const lc = $('canvas-latent');
+  const lctx = lc.getContext('2d');
+  const w = lc.width, h = lc.height;
+  lctx.fillStyle = '#060b16';
+  lctx.fillRect(0, 0, w, h);
+
+  lctx.strokeStyle = 'rgba(56,189,248,0.14)';
+  lctx.lineWidth = 1;
+  lctx.beginPath();
+  lctx.moveTo(w / 2, 4); lctx.lineTo(w / 2, h - 4);
+  lctx.moveTo(4, h / 2); lctx.lineTo(w - 4, h / 2);
+  lctx.stroke();
+
+  const l2d = jepa.latent_2d || { current: [0, 0], goal: [0, 0], rollout: [] };
+  const mapPt = (pt) => [
+    Math.max(10, Math.min(w - 10, w * 0.5 + pt[0] * 48)),
+    Math.max(10, Math.min(h - 10, h * 0.5 - pt[1] * 42)),
+  ];
+
+  if (l2d.rollout && l2d.rollout.length > 1) {
+    lctx.strokeStyle = '#10b981';
+    lctx.lineWidth = 2;
+    lctx.beginPath();
+    l2d.rollout.forEach((pt, idx) => {
+      const [px, py] = mapPt(pt);
+      if (idx === 0) lctx.moveTo(px, py);
+      else lctx.lineTo(px, py);
+    });
+    lctx.stroke();
+  }
+
+  const [gx, gy] = mapPt(l2d.goal || [0, 0]);
+  lctx.strokeStyle = '#38bdf8';
+  lctx.lineWidth = 1.6;
+  lctx.beginPath();
+  lctx.arc(gx, gy, 6.5, 0, Math.PI * 2);
+  lctx.stroke();
+  lctx.fillStyle = '#7dd3fc';
+  lctx.font = '10px monospace';
+  lctx.fillText('z*', gx + 8, gy + 3);
+
+  const [cx, cy] = mapPt(l2d.current || [0, 0]);
+  lctx.fillStyle = jepa.surprise_spike ? '#ef4444' : '#f59e0b';
+  lctx.beginPath();
+  lctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+  lctx.fill();
+  lctx.fillStyle = '#fde68a';
+  lctx.fillText('z_t', cx + 7, cy - 4);
+
+  const sc = $('canvas-surprise');
+  const sctx = sc.getContext('2d');
+  const sw = sc.width, sh = sc.height;
+  sctx.fillStyle = '#060b16';
+  sctx.fillRect(0, 0, sw, sh);
+
+  const hist = jepa.surprise_history || [];
+  const tau = (currentConfig && currentConfig.jepa && currentConfig.jepa.surprise_threshold) || 0.22;
+  const maxY = Math.max(0.55, tau * 2.2, ...hist);
+
+  const ty = sh - 10 - (tau / maxY) * (sh - 20);
+  sctx.strokeStyle = 'rgba(239,68,68,0.65)';
+  sctx.setLineDash([4, 3]);
+  sctx.beginPath(); sctx.moveTo(4, ty); sctx.lineTo(sw - 4, ty); sctx.stroke();
+  sctx.setLineDash([]);
+  sctx.fillStyle = '#fca5a5';
+  sctx.font = '9.5px monospace';
+  sctx.fillText(`τ=${tau.toFixed(2)}`, sw - 44, Math.max(11, ty - 3));
+
+  if (hist.length > 1) {
+    sctx.strokeStyle = jepa.surprise_spike ? '#ef4444' : '#38bdf8';
+    sctx.lineWidth = 1.8;
+    sctx.beginPath();
+    hist.forEach((v, idx) => {
+      const px = 4 + (idx / Math.max(1, hist.length - 1)) * (sw - 8);
+      const py = sh - 10 - (Math.min(maxY, v) / maxY) * (sh - 20);
+      if (idx === 0) sctx.moveTo(px, py);
+      else sctx.lineTo(px, py);
+    });
+    sctx.stroke();
+  }
+}
+
+function renderRealModelsPanel(modelsSnap) {
+  const sig = JSON.stringify(modelsSnap.models);
+  if (sig === lastModelsSig) return;
+  lastModelsSig = sig;
+  const el = $('real-models-list');
+  if (!el) return;
+  el.innerHTML = Object.entries(modelsSnap.models)
+    .map(([key, m]) => {
+      const badgeCls = m.status === 'ready' ? 'badge-ok' : m.status === 'loading' ? 'val-amber' : 'badge-stub';
+      const metricStr =
+        key === 'dinov2_jepa'
+          ? `推演 ${m.inference_ms}ms · 已编码 ${m.frames_encoded} 帧`
+          : key === 'kinesis_jepa_v2'
+            ? `推演 ${m.inference_ms}ms · Rollout ${m.rollouts || 0}次 · 16步cos ${m.rollout_cos16 || 0} · AUC ${m.surprise_auc || 0}`
+            : key === 'grounding_dino'
+              ? `检测 ${m.inference_ms}ms · 运行 ${m.runs} 次`
+              : key === 'earlybird_29m'
+                ? `80ms步 ${m.inference_ms}ms · ${m.steps || 0} 步 · ${m.utterances || 0} 句`
+                : `识别 ${m.inference_ms}ms · ${m.utterances} 句`;
+      return `<div class="model-card">
+        <div>
+          <div class="m-name">${escapeHtml(m.model_id)} <span class="mono-dim">(${m.params} · ${m.device})</span></div>
+          <div class="m-sub">${escapeHtml(m.role)} · ${metricStr}${m.error ? ' · ' + escapeHtml(m.error) : ''}</div>
+        </div>
+        <span class="${badgeCls}">${m.status.toUpperCase()}</span>
+      </div>`;
+    })
+    .join('');
+}
+
+function renderSkills(skills) {
+  $('skills-list').innerHTML = skills
+    .map(
+      (s) => `<div class="skill-item">
+        <div class="skill-name">${escapeHtml(s.name)}(${Object.keys(s.args || {}).join(', ')}) <span class="mono-dim">[${s.loop}]</span></div>
+        <div class="skill-desc">${escapeHtml(s.description)}</div>
+      </div>`
+    )
+    .join('');
+}
+
+function populateConfigForm(cfg) {
+  if (!cfg) return;
+  $('cfg-llm-mode').value = cfg.llm.mode;
+  $('cfg-llm-url').value = cfg.llm.base_url;
+  $('cfg-llm-model').value = cfg.llm.model;
+  $('cfg-llm-key').value = '';
+  $('cfg-jepa-k').value = cfg.jepa.cem_samples;
+  $('cfg-jepa-h').value = cfg.jepa.horizon;
+  $('cfg-jepa-tau').value = cfg.jepa.surprise_threshold;
+  $('cfg-jepa-obs').value = cfg.jepa.obstacle_weight;
+  $('cfg-omni-abf').checked = Boolean(cfg.omni.act_before_finish);
+  $('cfg-omni-barge').checked = Boolean(cfg.omni.barge_in_enabled);
+  $('cfg-omni-tts').checked = Boolean(cfg.omni.tts_enabled);
+  $('cfg-agent-reflect').checked = Boolean(cfg.agent.reflection_enabled);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+// ------------------------------------------------------------------
+// UI & Sim2Real Event Bindings
+// ------------------------------------------------------------------
+function submitCommand() {
+  const input = $('input-command');
+  const txt = input.value.trim();
+  if (!txt) return;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  sendWS({ type: 'final_transcript', text: txt, source: 'text' });
+  input.value = '';
+}
+
+$('btn-send').addEventListener('click', submitCommand);
+$('input-command').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') submitCommand();
+});
+$('input-command').addEventListener('input', (e) => {
+  if ($('chk-stream-type').checked) {
+    sendWS({ type: 'partial_transcript', text: e.target.value });
+  }
+});
+
+$('btn-mic').addEventListener('click', toggleMic);
+$('sel-asr-engine')?.addEventListener('change', () => {
+  if (micRunning) {
+    // Restart mic with newly chosen ASR engine
+    toggleMic();
+    setTimeout(() => toggleMic(), 120);
+  }
+});
+
+// Upload WAV/PCM audio file to test local Earlybird-29M / Faster-Whisper via POST /v1/asr
+$('btn-asr-upload-eb')?.addEventListener('click', () => {
+  pendingAsrUploadEngine = 'earlybird_29m';
+  $('input-asr-file')?.click();
+});
+$('btn-asr-upload-fw')?.addEventListener('click', () => {
+  pendingAsrUploadEngine = 'faster_whisper';
+  $('input-asr-file')?.click();
+});
+$('input-asr-file')?.addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  e.target.value = '';
+  if (!file) return;
+  $('asr-test-line').textContent = `⏳ 正在使用 ${pendingAsrUploadEngine} 转写 ${file.name}...`;
+  try {
+    const buf = await file.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    const step = 0x8000;
+    for (let i = 0; i < bytes.length; i += step) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+    }
+    const resp = await fetch('/v1/asr', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        engine: pendingAsrUploadEngine,
+        audio_b64: btoa(bin),
+        dispatch: true,
+      }),
+    });
+    const res = await resp.json();
+    if (res.ok) {
+      $('asr-test-line').textContent = `✓ ${res.engine} (${res.inference_ms}ms): "${res.text}" -> ${res.omni?.intent || 'OK'}`;
+      renderEarlybirdStrip({
+        engine: res.engine,
+        text: res.text,
+        words: res.words || [],
+        guess: res.guess || [],
+        audio_s: res.audio_s || 0,
+        step_ms: res.inference_ms || 0,
+        final: true,
+        omni: res.omni,
+      });
+    } else {
+      $('asr-test-line').textContent = `⚠ ${res.error || '转写失败'}`;
+    }
+  } catch (err) {
+    $('asr-test-line').textContent = `⚠ 请求失败: ${err.message || err}`;
+  }
+});
+
+// Sim2Real Domain & Dual-View Controls
+document.querySelectorAll('[data-domain]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-domain]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderer.setDomainProfile(btn.dataset.domain);
+  });
+});
+
+document.querySelectorAll('[data-s2rmode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-s2rmode]').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderer.setSim2RealMode(btn.dataset.s2rmode);
+  });
+});
+
+$('btn-rand-light').addEventListener('click', () => renderer.randomizeDomainLighting());
+$('chk-sensor-noise').addEventListener('change', (e) => renderer.setSensorNoise(e.target.checked));
+$('chk-frustum').addEventListener('change', (e) => renderer.setShowFrustum(e.target.checked));
+
+$('btn-toggle-dual-focus').addEventListener('click', (e) => {
+  const col = $('stage-col');
+  const on = col.classList.toggle('dual-focus');
+  e.target.classList.toggle('active', on);
+  e.target.textContent = on ? '⊟ 恢复标准布局' : '⊞ 双视角放大';
+  setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
+});
+
+document.querySelectorAll('.qpill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    sendWS({ type: 'final_transcript', text: btn.dataset.cmd, source: 'quick' });
+  });
+});
+
+document.querySelectorAll('.btn-demo').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    sendWS({ type: 'demo', scenario: btn.dataset.demo });
+  });
+});
+
+$('btn-disturb-mug').addEventListener('click', () => {
+  const rx = -0.34 + Math.random() * 0.42;
+  const ry = -0.14 + Math.random() * 0.34;
+  sendWS({ type: 'disturbance', kind: 'move_object', payload: { obj_id: 'red_mug', x: rx, y: ry } });
+});
+
+$('btn-toggle-obstacle').addEventListener('click', () => {
+  sendWS({
+    type: 'disturbance',
+    kind: obstacleActive ? 'clear_obstacle' : 'spawn_obstacle',
+    payload: { active: !obstacleActive, x: 0.06, y: 0.08, z: 0.18, oscillate: true },
+  });
+});
+
+$('btn-force-slip').addEventListener('click', () => {
+  sendWS({ type: 'disturbance', kind: 'force_slip', payload: {} });
+});
+
+$('btn-estop').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  sendWS({ type: 'estop' });
+});
+$('btn-resume').addEventListener('click', () => sendWS({ type: 'resume' }));
+$('btn-reset').addEventListener('click', () => {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  sendWS({ type: 'reset' });
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach((p) => p.classList.remove('active'));
+    btn.classList.add('active');
+    $(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Config Modal
+$('btn-open-config').addEventListener('click', () => {
+  $('cfg-save-msg').textContent = '';
+  $('config-modal').classList.remove('hidden');
+});
+$('btn-close-config').addEventListener('click', () => $('config-modal').classList.add('hidden'));
+$('modal-close-bg').addEventListener('click', () => $('config-modal').classList.add('hidden'));
+
+$('btn-save-config').addEventListener('click', () => {
+  const patch = {
+    llm: {
+      mode: $('cfg-llm-mode').value,
+      base_url: $('cfg-llm-url').value.trim(),
+      model: $('cfg-llm-model').value.trim(),
+    },
+    jepa: {
+      cem_samples: parseInt($('cfg-jepa-k').value, 10) || 64,
+      horizon: parseInt($('cfg-jepa-h').value, 10) || 8,
+      surprise_threshold: parseFloat($('cfg-jepa-tau').value) || 0.22,
+      obstacle_weight: parseFloat($('cfg-jepa-obs').value) || 4.5,
+    },
+    omni: {
+      act_before_finish: $('cfg-omni-abf').checked,
+      barge_in_enabled: $('cfg-omni-barge').checked,
+      tts_enabled: $('cfg-omni-tts').checked,
+    },
+    agent: {
+      reflection_enabled: $('cfg-agent-reflect').checked,
+    },
+  };
+  const keyVal = $('cfg-llm-key').value.trim();
+  if (keyVal) patch.llm.api_key = keyVal;
+  sendWS({ type: 'update_config', patch });
+});
+
+// Periodic live vision frame streaming -> REAL facebook/dinov2-small on M3 Max MPS!
+let streamToggleCam = 0;
+function startVisionStreamLoop() {
+  if (visionStreamTimer) clearInterval(visionStreamTimer);
+  visionStreamTimer = setInterval(() => {
+    if (activeWorkspaceMode === 'benchmarks') return;
+    if (!ws || ws.readyState !== WebSocket.OPEN || !latestState) return;
+    const dinoStatus = latestState.models?.models?.dinov2_jepa?.status;
+    if (dinoStatus !== 'ready') return;
+    const camId = streamToggleCam % 2 === 0 ? 'exo' : 'wrist';
+    streamToggleCam += 1;
+    const jpeg = renderer.captureCameraJpeg(camId, 0.72);
+    if (jpeg) {
+      sendWS({ type: 'vision_frame', cam_id: camId, jpeg_b64: jpeg });
+    }
+  }, 420);
+}
+
+// Trigger REAL IDEA-Research/grounding-dino-tiny detection on Exo camera
+function triggerGroundingDetect() {
+  const prompt = ($('input-gd-prompt')?.value || 'red mug. blue cube. green bottle. yellow glass. orange apple. hand.').trim();
+  const jpeg = renderer.captureCameraJpeg('exo', 0.85);
+  if (jpeg) {
+    sendWS({ type: 'vision_frame', cam_id: 'exo', jpeg_b64: jpeg });
+  }
+  $('gd-result-line').textContent = '⏳ 正在运行真实 Grounding-DINO-tiny 推理...';
+  setTimeout(() => {
+    sendWS({ type: 'run_grounding', cam_id: 'exo', prompt });
+  }, 120);
+}
+
+// Real Physical Webcam / OpenCV / RealSense switching
+function stopRealCam(camId) {
+  if (webcamStreams[camId]) {
+    webcamStreams[camId].getTracks().forEach((t) => t.stop());
+    webcamStreams[camId] = null;
+  }
+  if (cvPollTimers[camId]) {
+    clearInterval(cvPollTimers[camId]);
+    cvPollTimers[camId] = null;
+  }
+  renderer.setExternalMedia(camId, null);
+}
+
+async function enableBrowserWebcam(camId) {
+  stopRealCam(camId);
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    $('cam-hw-status').textContent = '⚠ 当前浏览器不支持 getUserMedia 真实摄像头访问';
+    return;
+  }
+  try {
+    const devices = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'videoinput');
+    const chosen = camId === 'wrist' && devices.length > 1 ? devices[1] : devices[0];
+    const constraints = chosen?.deviceId
+      ? { video: { deviceId: { exact: chosen.deviceId }, width: 640, height: 480 } }
+      : { video: { width: 640, height: 480 } };
+    const stream = await navigator.mediaDevices.getUserMedia(constraints);
+    const video = document.createElement('video');
+    video.srcObject = stream;
+    video.muted = true;
+    video.playsInline = true;
+    await video.play();
+    webcamStreams[camId] = stream;
+    webcamVideos[camId] = video;
+    renderer.setExternalMedia(camId, video);
+    sendWS({ type: 'configure_camera', cam_id: camId, mode: 'browser_webcam', source: chosen?.label || 'webcam' });
+    $('cam-hw-status').textContent = `✓ ${camId.toUpperCase()} 已接入真实摄像头：${chosen?.label || '默认摄像头'}（实时送入 DINOv2-MPS）`;
+  } catch (err) {
+    $('cam-hw-status').textContent = `⚠ 真实摄像头打开失败：${err.message || err}`;
+  }
+}
+
+function enableBackendHardwareCam(camId, mode) {
+  stopRealCam(camId);
+  const src = $('input-cam-src')?.value?.trim() || '0';
+  sendWS({ type: 'configure_camera', cam_id: camId, mode, source: src });
+  const img = new Image();
+  cvPollTimers[camId] = setInterval(() => {
+    img.onload = () => renderer.setExternalMedia(camId, img);
+    img.src = `/v1/camera/${camId}.jpg?t=${Date.now()}`;
+  }, 100);
+  $('cam-hw-status').textContent = `⏳ 正在连接后端 ${mode} (${src})...`;
+}
+
+$('btn-quick-detect')?.addEventListener('click', triggerGroundingDetect);
+$('btn-run-gd')?.addEventListener('click', triggerGroundingDetect);
+
+$('btn-cam-exo-sim')?.addEventListener('click', () => {
+  stopRealCam('exo');
+  sendWS({ type: 'configure_camera', cam_id: 'exo', mode: 'sim_webgl' });
+  $('cam-hw-status').textContent = 'CAM-0 已切回 Sim2Real ZED 2i PBR';
+});
+$('btn-cam-exo-web')?.addEventListener('click', () => enableBrowserWebcam('exo'));
+$('btn-cam-exo-cv')?.addEventListener('click', () => enableBackendHardwareCam('exo', 'opencv'));
+
+$('btn-cam-wrist-sim')?.addEventListener('click', () => {
+  stopRealCam('wrist');
+  sendWS({ type: 'configure_camera', cam_id: 'wrist', mode: 'sim_webgl' });
+  $('cam-hw-status').textContent = 'CAM-1 已切回 Sim2Real D435i PBR';
+});
+$('btn-cam-wrist-web')?.addEventListener('click', () => enableBrowserWebcam('wrist'));
+$('btn-cam-wrist-rs')?.addEventListener('click', () => enableBackendHardwareCam('wrist', 'realsense'));
+
+$('input-robot-speed')?.addEventListener('input', (e) => {
+  $('lbl-robot-speed').textContent = `${parseFloat(e.target.value).toFixed(2)} m/s`;
+});
+
+$('sel-robot-driver')?.addEventListener('change', (e) => {
+  const v = e.target.value;
+  if (v === 'franka_udp_bridge') $('input-robot-endpoint').value = '127.0.0.1:9100';
+  else if (v === 'lerobot_so100') $('input-robot-endpoint').value = '/dev/cu.usbmodem0001';
+  else if (v === 'ur5e_rtde') $('input-robot-endpoint').value = '192.168.1.102:30002';
+});
+
+$('btn-scan-hw')?.addEventListener('click', async () => {
+  try {
+    const data = await (await fetch('/v1/hardware')).json();
+    const ports = data.scan_robot?.serial_ports || [];
+    const cams = data.scan_cameras?.opencv_camera_indices || [];
+    $('robot-hw-status').textContent = `扫描完成：USB串口 [${ports.join(', ') || '无'}] | OpenCV 相机 [${cams.join(', ') || '无'}] | ROS2=${data.scan_robot?.ros2_rclpy_available}`;
+    if (ports.length > 0 && $('sel-robot-driver').value === 'lerobot_so100') {
+      $('input-robot-endpoint').value = ports[0];
+    }
+  } catch (err) {
+    $('robot-hw-status').textContent = `扫描失败: ${err}`;
+  }
+});
+
+$('btn-connect-robot')?.addEventListener('click', () => {
+  const driver = $('sel-robot-driver').value;
+  const endpoint = $('input-robot-endpoint').value.trim();
+  const maxSpeed = parseFloat($('input-robot-speed').value) || 0.18;
+  const params = { max_speed_mps: maxSpeed };
+  if (driver === 'lerobot_so100') {
+    params.port = endpoint;
+  } else if (endpoint.includes(':')) {
+    const [h, p] = endpoint.split(':');
+    params.host = h;
+    params.port = parseInt(p, 10) || 9100;
+  } else {
+    params.host = endpoint;
+  }
+  $('robot-hw-status').textContent = `⏳ 正在连接 ${driver}...`;
+  sendWS({ type: 'connect_robot', driver, params });
+});
+
+// Dexterous Hand UI bindings (Inspire RH56 / LEAP Hand / Unitree Dex3 / Sim)
+$('sel-dexhand-driver')?.addEventListener('change', (e) => {
+  const v = e.target.value;
+  if (v === 'inspire_rh56') $('input-dexhand-endpoint').value = '127.0.0.1:9205';
+  else if (v === 'leap_hand_dxl') $('input-dexhand-endpoint').value = '127.0.0.1:9205';
+  else if (v === 'unitree_dex3_udp') $('input-dexhand-endpoint').value = '127.0.0.1:9205';
+});
+
+$('btn-toggle-dexhand-mount')?.addEventListener('click', () => {
+  const currentlyMounted = Boolean(latestState?.embodiment?.dexhand?.mounted_on_arm);
+  sendWS({ type: 'dexhand_command', command: { mounted_on_arm: !currentlyMounted } });
+});
+
+$('btn-connect-dexhand')?.addEventListener('click', () => {
+  const driver = $('sel-dexhand-driver').value;
+  const endpoint = $('input-dexhand-endpoint').value.trim();
+  const params = {};
+  if (endpoint.startsWith('/dev/')) {
+    params.transport = 'serial';
+    params.serial_port = endpoint;
+  } else if (endpoint.includes(':')) {
+    const [h, p] = endpoint.split(':');
+    params.transport = 'udp';
+    params.host = h;
+    params.port = parseInt(p, 10) || 9205;
+  } else if (endpoint) {
+    params.transport = 'udp';
+    params.host = endpoint;
+  }
+  $('dexhand-hw-status').textContent = `⏳ 正在连接灵巧手 ${driver}...`;
+  sendWS({ type: 'connect_dexhand', driver, params });
+});
+
+document.querySelectorAll('.dex-gesture-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    sendWS({ type: 'dexhand_command', command: { mounted_on_arm: true, gesture: btn.dataset.gesture } });
+  });
+});
+
+// NVIDIA Microduck & Desktop Robot UI bindings
+$('sel-desktop-driver')?.addEventListener('change', (e) => {
+  const v = e.target.value;
+  if (v === 'microduck_udp' || v === 'desktop_pet_udp') $('input-desktop-endpoint').value = '127.0.0.1:9200';
+  else if (v === 'reachy_mini_udp') $('input-desktop-endpoint').value = '127.0.0.1:9210';
+  else if (v === 'microduck_sts_serial') $('input-desktop-endpoint').value = '/dev/cu.usbmodem0002';
+});
+
+$('btn-connect-desktop')?.addEventListener('click', () => {
+  const driver = $('sel-desktop-driver').value;
+  const endpoint = $('input-desktop-endpoint').value.trim();
+  const params = {};
+  if (driver === 'microduck_sts_serial' || endpoint.startsWith('/dev/')) {
+    params.port = endpoint;
+  } else if (endpoint.includes(':')) {
+    const [h, p] = endpoint.split(':');
+    params.host = h;
+    params.port = parseInt(p, 10) || 9200;
+  } else if (endpoint) {
+    params.host = endpoint;
+  }
+  $('desktop-hw-status').textContent = `⏳ 正在连接桌面机器人 ${driver}...`;
+  sendWS({ type: 'connect_desktop_robot', driver, params });
+});
+
+document.querySelectorAll('.duck-act-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const command = { action: btn.dataset.action };
+    if (btn.dataset.target) command.target = btn.dataset.target;
+    sendWS({ type: 'desktop_robot_command', command });
+  });
+});
+
+// ------------------------------------------------------------------
+// Top Workspace Mode Switcher (3D Studio <-> Online Benchmark Lab)
+// ------------------------------------------------------------------
+let activeWorkspaceMode = 'studio';
+
+function setWorkspaceMode(mode) {
+  activeWorkspaceMode = mode === 'benchmarks' ? 'benchmarks' : 'studio';
+  const isBench = activeWorkspaceMode === 'benchmarks';
+  $('btn-mode-studio')?.classList.toggle('active', !isBench);
+  $('btn-mode-bench')?.classList.toggle('active', isBench);
+  $('studio-workspace')?.classList.toggle('hidden', isBench);
+  $('studio-demo-bar')?.classList.toggle('hidden', isBench);
+  $('bench-workspace')?.classList.toggle('hidden', !isBench);
+  if (isBench) {
+    benchLab.init();
+    setTimeout(() => {
+      benchLab.draw3DTrajectory();
+      benchLab.drawWaveforms();
+    }, 60);
+  }
+  if (location.hash !== (isBench ? '#benchmarks' : '#studio')) {
+    history.replaceState(null, '', isBench ? '#benchmarks' : '#studio');
+  }
+}
+
+$('btn-mode-studio')?.addEventListener('click', () => setWorkspaceMode('studio'));
+$('btn-mode-bench')?.addEventListener('click', () => setWorkspaceMode('benchmarks'));
+
+connectWS();
+startVisionStreamLoop();
+if (location.hash === '#benchmarks') {
+  setWorkspaceMode('benchmarks');
+} else {
+  // Preload catalog in background so counts are fresh
+  benchLab.init();
+}

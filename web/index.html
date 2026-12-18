@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinesis · Franka Panda 7-DOF × Sim2Real 双视角 × JEPA 具身工作室</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">KN</div>
+        <div>
+          <div class="brand-title">Kinesis <span class="brand-sub">Franka Emika Panda 7-DOF · Sim2Real Dual-View RUA</span></div>
+          <div class="brand-desc">Omni 全双工流式交互 × 双速具身智能体与时空记忆 × Action-Conditioned JEPA 潜在世界模型</div>
+        </div>
+      </div>
+
+      <!-- Workspace Mode Switcher -->
+      <div class="mode-switch">
+        <button id="btn-mode-studio" class="mode-btn active" data-mode="studio">🦾 3D 具身交互台</button>
+        <button id="btn-mode-bench" class="mode-btn" data-mode="benchmarks">📊 Benchmark 在线评测台 <span class="mode-count">99</span></button>
+      </div>
+
+      <div class="status-pills">
+        <span id="pill-conn" class="pill pill-warn">WS 连接中</span>
+        <span id="pill-models" class="pill pill-purple" title="本地真实部署的 PyTorch MPS 模型状态">模型加载中...</span>
+        <span id="pill-robot-hw" class="pill pill-neutral">HW: SIM-Franka</span>
+        <span id="pill-duplex" class="pill pill-idle">DUPLEX: IDLE</span>
+        <span id="pill-hz" class="pill pill-neutral">25.0 Hz</span>
+        <span id="pill-jepa" class="pill pill-accent">JEPA 分: 100</span>
+        <button id="btn-open-config" class="btn btn-ghost btn-sm" title="运行时 /v1/config 热更新">⚙ /v1/config</button>
+      </div>
+    </header>
+
+    <!-- One-Click Demo Scenarios Bar -->
+    <section class="demo-bar" id="studio-demo-bar">
+      <span class="demo-label">一键演示闭环：</span>
+      <button class="btn-demo" data-demo="sort_multi_step">① 边说边做 · 多步整理</button>
+      <button class="btn-demo" data-demo="barge_in_redirect">② 半途打断 · 语音改目标</button>
+      <button class="btn-demo" data-demo="mid_task_qa">③ 任务不停机 · 只读问答</button>
+      <button class="btn-demo" data-demo="jepa_disturbance">④ 物理扰动 · JEPA 绕障重规划</button>
+      <button class="btn-demo" data-demo="pour_and_estop">⑤ 倾倒技能 · 急停防跌落续做</button>
+      <div class="demo-spacer"></div>
+      <span id="active-demo-badge" class="demo-running hidden">演示运行中</span>
+    </section>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace" id="studio-workspace">
+      <!-- Left: Photoreal Franka 3D Stage + Sim2Real Dual-View Strip + Controls -->
+      <section class="stage-col" id="stage-col">
+        <!-- Sim2Real Visual Domain & Camera Controls Strip -->
+        <div class="sim2real-bar">
+          <div class="s2r-group">
+            <span class="s2r-label">Sim2Real 场景域：</span>
+            <button class="s2r-pill active" data-domain="optical_lab">光学实验台</button>
+            <button class="s2r-pill" data-domain="oak_kitchen">橡木厨房台</button>
+            <button class="s2r-pill" data-domain="industrial_cell">工业钢台</button>
+            <button id="btn-rand-light" class="s2r-pill" title="随机化环境光照与曝光（Sim2Real Domain Randomization）">🎲 随机光照</button>
+          </div>
+          <div class="s2r-group">
+            <span class="s2r-label">双视角模态：</span>
+            <button class="s2r-pill active" data-s2rmode="rgb">RGB 真彩</button>
+            <button class="s2r-pill" data-s2rmode="depth">RGB-D 深度</button>
+            <button class="s2r-pill" data-s2rmode="jepa_attn">DINOv2 注意力</button>
+            <button id="btn-quick-detect" class="s2r-pill s2r-accent" title="调用真实 IDEA-Research/grounding-dino-tiny 对当前画面做开放词目标检测">🔍 DINO 检测</button>
+          </div>
+          <div class="s2r-group">
+            <label class="s2r-check"><input type="checkbox" id="chk-sensor-noise" /><span>传感器噪声</span></label>
+            <label class="s2r-check"><input type="checkbox" id="chk-frustum" /><span>相机视锥</span></label>
+            <button id="btn-toggle-dual-focus" class="s2r-pill">⊞ 双视角放大</button>
+          </div>
+        </div>
+
+        <!-- Primary Photoreal WebGL2 3D Lab Viewport -->
+        <div class="viewport-card" id="main-viewport-card">
+          <canvas id="canvas-3d"></canvas>
+
+          <!-- Top-Left HUD Overlay -->
+          <div class="hud-tl">
+            <div class="hud-chip">
+              <span class="dot dot-cyan"></span>
+              <span>Franka Panda 7-DOF：</span>
+              <strong id="hud-task">待命中（可直接语音/文字下令，或鼠标拖拽桌面物体制造扰动）</strong>
+            </div>
+            <div id="hud-preattend" class="hud-chip hud-amber hidden"></div>
+            <div id="hud-surprise-alert" class="hud-chip hud-danger hidden">⚡ JEPA 潜在空间惊奇度飙升 · 正在重规划！</div>
+          </div>
+
+          <!-- Top-Right 7-DOF Joint State Telemetry -->
+          <div class="hud-tr">
+            <div class="joint-readout" id="hud-joints">q=[0.00, -0.32, 0.00, -2.22, 0.00, 1.90, 0.79] · W=80mm</div>
+          </div>
+
+          <!-- Bottom Legend -->
+          <div class="hud-bl">
+            <span><i class="swatch swatch-elite"></i>JEPA 最优轨迹</span>
+            <span><i class="swatch swatch-cand"></i>CEM 候选</span>
+            <span><i class="swatch swatch-coll"></i>碰撞淘汰</span>
+            <span class="hint-text">左键拖空白旋转 · 右键平移 · 滚轮缩放 · 左键直拖物体扰动</span>
+          </div>
+        </div>
+
+        <!-- Synchronized Sim2Real Dual-View Cameras Strip (Exo ZED 2i + Wrist RealSense D435i) -->
+        <div class="dual-view-strip" id="dual-view-strip">
+          <div class="cam-feed-card">
+            <div class="cam-feed-head">
+              <span class="cam-dot cam-dot-blue"></span>
+              <span class="cam-name">SIM2REAL CAM-0 · EXO THIRD-PERSON (ZED 2i · DROID AgentView)</span>
+              <span class="cam-meta" id="exo-meta">FOV 42°</span>
+            </div>
+            <canvas id="canvas-exo" width="480" height="220"></canvas>
+          </div>
+          <div class="cam-feed-card">
+            <div class="cam-feed-head">
+              <span class="cam-dot cam-dot-green"></span>
+              <span class="cam-name">SIM2REAL CAM-1 · WRIST EYE-IN-HAND (RealSense D435i · Hand Flange)</span>
+              <span class="cam-meta" id="pip-grip">GRIP 80mm</span>
+            </div>
+            <canvas id="canvas-wrist" width="480" height="220"></canvas>
+          </div>
+        </div>
+
+        <!-- Physical Disturbance & Safety Action Toolbar -->
+        <div class="action-toolbar">
+          <div class="tool-group">
+            <span class="group-title">物理扰动测试</span>
+            <button id="btn-disturb-mug" class="btn btn-amber btn-sm">随机移走红杯</button>
+            <button id="btn-toggle-obstacle" class="btn btn-amber btn-sm">注入人手障碍</button>
+            <button id="btn-force-slip" class="btn btn-amber btn-sm">模拟夹爪滑脱</button>
+          </div>
+          <div class="tool-group">
+            <span class="group-title">实时安全控制</span>
+            <button id="btn-estop" class="btn btn-danger btn-sm">⛔ 急停 E-STOP</button>
+            <button id="btn-resume" class="btn btn-success btn-sm">▶ 断点继续</button>
+            <button id="btn-reset" class="btn btn-ghost btn-sm">↺ 重置场景</button>
+          </div>
+        </div>
+
+        <!-- Omni Full-Duplex Voice & Streaming Input Bar -->
+        <div class="omni-console">
+          <div class="omni-top">
+            <div class="omni-flags">
+              <span id="flag-mic" class="mini-badge">MIC OFF</span>
+              <span id="flag-vad" class="mini-badge">VAD IDLE</span>
+              <span id="flag-tts" class="mini-badge">TTS ON</span>
+              <span id="flag-barge" class="mini-badge">BARGE-IN: 0</span>
+              <span id="flag-qa" class="mini-badge">并发QA: 0</span>
+            </div>
+            <div class="omni-controls-right">
+              <select id="sel-asr-engine" class="asr-select" title="选择本地实时语音转文本引擎">
+                <option value="earlybird_29m" selected>⚡ Earlybird-29M 本地预测流式 (EN · 16.8MB)</option>
+                <option value="faster_whisper">🎙 Faster-Whisper 本地 (中/英)</option>
+                <option value="web_speech">🌐 浏览器语音 (中/英)</option>
+              </select>
+              <label class="toggle-inline" title="输入时自动流式发送半句，实时触发 Act-Before-Finish 预瞄与半句急停">
+                <input type="checkbox" id="chk-stream-type" checked />
+                <span>打字流式预触发</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="omni-input-row">
+            <button id="btn-mic" class="btn-mic" title="开启本地实时语音流式识别（支持 Earlybird-29M 80ms 预测流式与语音急停打断）">
+              <span class="mic-icon">🎙</span>
+              <span id="mic-label">本地流式语音</span>
+            </button>
+            <div class="input-wrap">
+              <input
+                id="input-command"
+                type="text"
+                placeholder="输入或说出指令，例如：Pick up the red mug and put it on coaster B / 把红色杯子放到B区杯垫 / Stop!"
+                autocomplete="off"
+              />
+              <div id="partial-preview" class="partial-preview hidden"></div>
+            </div>
+            <button id="btn-send" class="btn btn-primary">发送</button>
+          </div>
+
+          <div id="earlybird-live-strip" class="earlybird-strip hidden">
+            <span id="eb-engine-badge" class="eb-meta">⚡ Earlybird-29M · 0ms</span>
+            <div id="eb-tokens" class="eb-tokens"></div>
+            <span id="eb-trigger-badge" class="eb-trig hidden"></span>
+          </div>
+
+          <div class="quick-pills">
+            <button class="qpill" data-cmd="把红色马克杯放到B区杯垫">红杯→B区杯垫</button>
+            <button class="qpill" data-cmd="整理桌面">一键整理桌面</button>
+            <button class="qpill" data-cmd="把蓝色方块叠到红色马克杯上面">蓝块叠红杯</button>
+            <button class="qpill" data-cmd="把绿色饮料瓶倒进黄色玻璃杯">绿瓶倒黄杯</button>
+            <button class="qpill qpill-warn" data-cmd="等等！改把绿色饮料瓶放到C区回收盒">⚡ 打断改绿瓶→C区</button>
+            <button class="qpill qpill-qa" data-cmd="你现在抓的是什么？JEPA评分多少？">❓ 任务中并发QA</button>
+            <button class="qpill qpill-qa" data-cmd="红色杯子刚才在哪？">🕒 记忆回溯</button>
+            <button class="qpill" data-cmd="往左一点">快通道: 往左</button>
+            <button class="qpill qpill-duck" data-cmd="小黄鸭打招呼">🦆 小黄鸭打招呼</button>
+            <button class="qpill qpill-duck" data-cmd="小黄鸭往前走">🦆 小黄鸭巡桌</button>
+            <button class="qpill qpill-duck" data-cmd="小黄鸭看看红色杯子">👀 小黄鸭盯红杯</button>
+            <button class="qpill qpill-hand" data-cmd="灵巧手比个OK">🖐 灵巧手 OK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: JEPA World Model + Dual-Speed Agent + Embodied Memory -->
+      <aside class="inspector-col">
+        <!-- Always-Visible Live JEPA Telemetry Card -->
+        <div class="panel-card jepa-card">
+          <div class="panel-header">
+            <span class="panel-title">🧠 Action-Conditioned JEPA 世界模型</span>
+            <span id="jepa-ms" class="mono-dim">MPC 0.0ms</span>
+          </div>
+          <div class="jepa-metrics-grid">
+            <div class="metric-box">
+              <div class="m-label">潜空间惊奇度 E_t</div>
+              <div id="m-surprise" class="m-val">0.000</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">轨迹安全评分</div>
+              <div id="m-score" class="m-val val-green">100.0</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">碰撞风险</div>
+              <div id="m-coll" class="m-val">0%</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">自监督更新步</div>
+              <div id="m-steps" class="m-val">0</div>
+            </div>
+          </div>
+
+          <div class="jepa-charts">
+            <div class="chart-box">
+              <div class="chart-title">JEPA 32D→2D 潜空间流形 (z_t → ẑ → z_goal)</div>
+              <canvas id="canvas-latent" width="220" height="122"></canvas>
+            </div>
+            <div class="chart-box">
+              <div class="chart-title">实时惊奇度 E_t 波形 (红线=重规划阈值)</div>
+              <canvas id="canvas-surprise" width="220" height="122"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabbed Inspector: Dialogue/Dual-Loop | Memory | Skills/Config -->
+        <div class="panel-card tabs-card">
+          <div class="tab-bar">
+            <button class="tab-btn active" data-tab="tab-duplex">全双工 &amp; 双速环</button>
+            <button class="tab-btn" data-tab="tab-deploy">真实模型 &amp; 硬件</button>
+            <button class="tab-btn" data-tab="tab-memory">具身记忆</button>
+            <button class="tab-btn" data-tab="tab-skills">技能 &amp; DAL</button>
+          </div>
+
+          <!-- Tab 1: Full-Duplex Dialogue + Fast/Slow Loop Traces -->
+          <div id="tab-duplex" class="tab-pane active">
+            <div id="dialogue-list" class="dialogue-list"></div>
+            <div class="dual-loop-split">
+              <div class="loop-box">
+                <div class="loop-head fast-head">⚡ Fast Loop (System 1 · &lt;50ms)</div>
+                <div id="fast-traces" class="trace-list"></div>
+              </div>
+              <div class="loop-box">
+                <div class="loop-head slow-head">🧩 Slow Loop (System 2 · 规划/反思)</div>
+                <div id="slow-traces" class="trace-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Real Local Model Deployment + Real Camera & Physical Arm Bridge -->
+          <div id="tab-deploy" class="tab-pane">
+            <div class="deploy-scroll">
+              <div class="sub-head">🧠 本地真实基础模型部署 (Apple Silicon MPS / CPU)</div>
+              <div id="real-models-list" class="deploy-card-list"></div>
+
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <input id="input-gd-prompt" type="text" value="red mug. blue cube. green bottle. yellow glass. orange apple. hand." placeholder="开放词检测提示，如: cup. phone. bottle. hand." />
+                  <button id="btn-run-gd" class="btn btn-primary btn-sm">🔍 运行 Grounding-DINO</button>
+                </div>
+                <div id="gd-result-line" class="mono-dim">点击检测将真实运行 IDEA-Research/grounding-dino-tiny 并在画面绘制 2D 检测框</div>
+              </div>
+
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <span class="mono-dim">⚡ 本地 ASR 音频文件实测:</span>
+                  <input id="input-asr-file" type="file" accept="audio/*,.wav,.pcm" style="display:none" />
+                  <button id="btn-asr-upload-eb" class="s2r-pill s2r-accent">📁 Earlybird-29M 转写 (EN)</button>
+                  <button id="btn-asr-upload-fw" class="s2r-pill">📁 Faster-Whisper 转写 (中/英)</button>
+                </div>
+                <div id="asr-test-line" class="mono-dim">支持直接上传 16kHz WAV 音频测试本地转写并派发机械臂执行</div>
+              </div>
+
+              <div class="sub-head">📷 真实双视角摄像头接入 (WebRTC / OpenCV / RealSense)</div>
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <span class="mono-dim" style="min-width:68px">CAM-0 Exo:</span>
+                  <button id="btn-cam-exo-sim" class="s2r-pill active">Sim ZED2i</button>
+                  <button id="btn-cam-exo-web" class="s2r-pill">📷 本机/USB真机摄像头</button>
+                  <button id="btn-cam-exo-cv" class="s2r-pill">OpenCV/RTSP</button>
+                </div>
+                <div class="deploy-row">
+                  <span class="mono-dim" style="min-width:68px">CAM-1 Wrist:</span>
+                  <button id="btn-cam-wrist-sim" class="s2r-pill active">Sim D435i</button>
+                  <button id="btn-cam-wrist-web" class="s2r-pill">📷 第二路真实摄像头</button>
+                  <button id="btn-cam-wrist-rs" class="s2r-pill">RealSense D435i</button>
+                </div>
+                <div class="deploy-row">
+                  <input id="input-cam-src" type="text" value="0" placeholder="OpenCV 设备索引(0/1) 或 rtsp://..." />
+                  <span id="cam-hw-status" class="mono-dim">当前: Sim2Real PBR 双视角</span>
+                </div>
+              </div>
+
+              <div class="sub-head">🦾 真实物理机械臂接入 (安全限速 + 硬件同步急停)</div>
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <select id="sel-robot-driver">
+                    <option value="sim_franka">Sim 7-DOF Franka Panda（数字孪生仿真）</option>
+                    <option value="franka_udp_bridge">Franka Panda / FR3 实时 UDP 网桥（ROS2 / Polymetis / HIL）</option>
+                    <option value="lerobot_so100">LeRobot SO-100 / Feetech STS3215 USB 串口真机</option>
+                    <option value="ur5e_rtde">Universal Robots UR3e/UR5e TCP URScript (30002)</option>
+                  </select>
+                </div>
+                <div class="deploy-row">
+                  <input id="input-robot-endpoint" type="text" value="127.0.0.1:9100" placeholder="host:port 或 /dev/cu.usbmodem..." />
+                  <button id="btn-scan-hw" class="btn btn-ghost btn-sm">扫描串口</button>
+                  <button id="btn-connect-robot" class="btn btn-success btn-sm">连接真机</button>
+                </div>
+                <div class="deploy-row">
+                  <span class="mono-dim">安全限速:</span>
+                  <input id="input-robot-speed" type="range" min="0.05" max="0.35" step="0.02" value="0.18" style="flex:1" />
+                  <span id="lbl-robot-speed" class="mono-dim">0.18 m/s</span>
+                </div>
+                <div id="robot-hw-status" class="mono-dim">未接入真机（可运行 python3 tools/hil_robot_bridge.py 实测 Franka UDP 协议）</div>
+              </div>
+
+              <div class="sub-head">🖐 灵巧手接入与力控手势 (Inspire RH56 / LEAP / Unitree Dex3)</div>
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <select id="sel-dexhand-driver">
+                    <option value="sim_dexhand">内置 5指 12关节灵巧手（3D 法兰联动仿真）</option>
+                    <option value="inspire_rh56">因时 Inspire RH56DFX/BFX（RS485 Modbus / UDP 网桥）</option>
+                    <option value="leap_hand_dxl">LEAP Hand 16-DOF（Dynamixel 2.0 / UDP 网桥）</option>
+                    <option value="unitree_dex3_udp">宇树 Unitree Dex3-1 / ROS2 UDP 网桥</option>
+                  </select>
+                </div>
+                <div class="deploy-row">
+                  <input id="input-dexhand-endpoint" type="text" value="127.0.0.1:9205" placeholder="host:port 或 /dev/cu.usbserial..." />
+                  <button id="btn-toggle-dexhand-mount" class="s2r-pill">🖐 挂载灵巧手到法兰</button>
+                  <button id="btn-connect-dexhand" class="btn btn-success btn-sm">连接灵巧手</button>
+                </div>
+                <div class="deploy-row">
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="open">张开</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="power_grasp">包络抓</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="pinch">精密捏</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="tripod">三指稳抓</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="point">指向</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="ok">OK</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="peace">比耶</button>
+                  <button class="s2r-pill dex-gesture-btn" data-gesture="wave">挥手</button>
+                </div>
+                <div id="dexhand-hw-status" class="mono-dim">状态: 仿真待机 | 手势: 五指张开 | 总握力: 0.0N（可运行 python3 tools/hil_dexhand_bridge.py）</div>
+              </div>
+
+              <div class="sub-head">🦆 英伟达 Microduck 小黄鸭 &amp; 桌面机器人接入 (15-DOF / Isaac Lab)</div>
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <select id="sel-desktop-driver">
+                    <option value="microduck_sim">英伟达 Microduck / Open Duck Mini 小黄鸭（15-DOF 3D 仿真）</option>
+                    <option value="microduck_udp">Microduck 小黄鸭 UDP 网桥（Isaac Lab ONNX / RK3566 / Pi）</option>
+                    <option value="microduck_sts_serial">Open Duck Mini v2 Feetech STS3215 14舵机串口直驱</option>
+                    <option value="reachy_mini_udp">Pollen / Hugging Face Reachy Mini 桌面伴随机器人 UDP</option>
+                    <option value="desktop_pet_udp">通用桌面伴随/四足机器人（Mini Pupper / DeskPet）UDP</option>
+                  </select>
+                </div>
+                <div class="deploy-row">
+                  <input id="input-desktop-endpoint" type="text" value="127.0.0.1:9200" placeholder="host:port 或 /dev/cu.usbmodem..." />
+                  <button id="btn-connect-desktop" class="btn btn-success btn-sm">连接桌面机器人</button>
+                </div>
+                <div class="deploy-row">
+                  <button class="s2r-pill duck-act-btn" data-action="walk_forward">⬆ 前进</button>
+                  <button class="s2r-pill duck-act-btn" data-action="walk_backward">⬇ 后退</button>
+                  <button class="s2r-pill duck-act-btn" data-action="turn_left">↺ 左转</button>
+                  <button class="s2r-pill duck-act-btn" data-action="turn_right">↻ 右转</button>
+                  <button class="s2r-pill duck-act-btn" data-action="home">🏠 回原点</button>
+                  <button class="s2r-pill duck-act-btn" data-action="stop">⏹ 立正</button>
+                </div>
+                <div class="deploy-row">
+                  <button class="s2r-pill s2r-accent duck-act-btn" data-action="greet">👋 打招呼</button>
+                  <button class="s2r-pill s2r-accent duck-act-btn" data-action="dance">🎵 跳舞</button>
+                  <button class="s2r-pill duck-act-btn" data-action="look_at" data-target="red_mug">👀 盯红杯</button>
+                  <button class="s2r-pill duck-act-btn" data-action="look_at" data-target="arm_ee">👁 追机械臂</button>
+                  <button class="s2r-pill duck-act-btn" data-action="quack">🗣️ 嘎嘎</button>
+                  <button class="s2r-pill duck-act-btn" data-action="crouch">🙇 蹲下</button>
+                </div>
+                <div id="desktop-hw-status" class="mono-dim">Microduck 15-DOF 在线 | 电量 96% | ToF 0.42m | IMU Roll 0° Pitch 0°（HIL: tools/hil_microduck_bridge.py）</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Embodied Episodic & Spatial Memory -->
+          <div id="tab-memory" class="tab-pane">
+            <div class="mem-stats">
+              <span>关键帧: <strong id="mem-kf">0</strong></span>
+              <span>事件: <strong id="mem-ev">0</strong></span>
+              <span>峰值惊奇度: <strong id="mem-peak">0.000</strong></span>
+            </div>
+            <div class="sub-head">物体时空账本 (Object Spatial Ledger)</div>
+            <div id="mem-ledger" class="ledger-grid"></div>
+            <div class="sub-head">具身事件时间线 (Temporal Timeline)</div>
+            <div id="mem-events" class="trace-list tall-list"></div>
+          </div>
+
+          <!-- Tab 3: Skills Schema & DAL Info -->
+          <div id="tab-skills" class="tab-pane">
+            <div class="sub-head">已注册具身技能协议 (/v1/skills)</div>
+            <div id="skills-list" class="skills-list"></div>
+            <div class="sub-head">统一设备抽象层（DAL）硬件/仿真迁移接口</div>
+            <div class="dal-box">
+              <div><code>FrankaPandaSimAdapter</code> · <span class="badge-ok">ACTIVE (7-DOF panda.xml + Sim2Real Dual-Cam)</span></div>
+              <div><code>LiberoAdapterStub</code> · <span class="badge-stub">READY (LIBERO / MuJoCo)</span></div>
+              <div><code>ROS2BridgeStub</code> · <span class="badge-stub">READY (franka_ros2 /delta_twist_cmds)</span></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ====================================================================== -->
+    <!-- ONLINE BENCHMARK VERIFICATION WORKBENCH (ALL 99 OFFICIAL MUJOCO TASKS) -->
+    <!-- ====================================================================== -->
+    <main class="bench-workspace hidden" id="bench-workspace">
+      <!-- Left Column: All 99 Official Benchmarks Explorer -->
+      <aside class="bench-sidebar">
+        <div class="bench-sidebar-head">
+          <div class="bench-side-title">🧪 官方 MuJoCo 基准库</div>
+          <span id="bench-kpi-total" class="mono-dim">加载中...</span>
+        </div>
+
+        <!-- Ecosystem Filter Chips -->
+        <div class="bench-suite-grid">
+          <button class="bench-suite-pill active" data-suite="all"><span>全部生态</span><strong id="cnt-all">99</strong></button>
+          <button class="bench-suite-pill" data-suite="libero"><span>LIBERO</span><strong id="cnt-libero">40</strong></button>
+          <button class="bench-suite-pill" data-suite="robosuite"><span>robosuite</span><strong id="cnt-robosuite">4</strong></button>
+          <button class="bench-suite-pill" data-suite="metaworld"><span>Meta-World</span><strong id="cnt-metaworld">50</strong></button>
+          <button class="bench-suite-pill" data-suite="gymnasium_robotics"><span>Gym-Robotics</span><strong id="cnt-gym">5</strong></button>
+        </div>
+
+        <!-- Search + Status Filter -->
+        <div class="bench-filter-box">
+          <input id="bench-search" type="text" placeholder="搜索任务名 / 自然语言目标 / 套件 (如 bowl, Door, Fetch)..." autocomplete="off" />
+          <div class="bench-status-row">
+            <button class="bench-status-pill active" data-status="all">全部</button>
+            <button class="bench-status-pill" data-status="pass">✓ PASS</button>
+            <button class="bench-status-pill" data-status="fail">✗ FAIL</button>
+            <button class="bench-status-pill" data-status="cached">🎬 已有轨迹</button>
+          </div>
+        </div>
+
+        <!-- Episode Seed & Batch Queue Controls -->
+        <div class="bench-batch-bar">
+          <label class="bench-ep-select">
+            <span>Seed</span>
+            <select id="sel-bench-episode">
+              <option value="0">Ep #0</option>
+              <option value="1">Ep #1</option>
+              <option value="2">Ep #2</option>
+              <option value="3">Ep #3</option>
+              <option value="4">Ep #4</option>
+            </select>
+          </label>
+          <button id="btn-bench-run-batch" class="btn btn-primary btn-sm" title="按当前筛选列表顺序连续启动真 MuJoCo 实测并逐个可视化">▶ 连续实测筛选</button>
+          <button id="btn-bench-stop" class="btn btn-danger btn-sm" disabled>⏹ 停止</button>
+        </div>
+
+        <div class="bench-list-meta">
+          <span id="bench-filtered-count" class="mono-dim">显示 0 个任务</span>
+          <span id="bench-queue-info" class="bench-queue-pill hidden">● LIVE</span>
+        </div>
+
+        <!-- Scrollable 99-Task Card List -->
+        <div id="bench-task-list" class="bench-task-list"></div>
+      </aside>
+
+      <!-- Center Stage: Live MuJoCo Dual-View + Interactive 3D Trajectory + Timeline Scrubber -->
+      <section class="bench-stage">
+        <!-- Active Task Banner -->
+        <div class="bench-stage-header">
+          <div class="bench-active-info">
+            <div class="bench-active-title-row">
+              <h2 id="bench-active-title">请选择左侧任意官方 Benchmark 任务</h2>
+              <span id="bench-active-robot" class="pill pill-neutral">MuJoCo Physics</span>
+            </div>
+            <div id="bench-active-lang" class="bench-active-lang">点击「▶ 实测」调用真 MuJoCo 引擎实时执行与渲染，或点击带「🎬 轨迹」的任务即刻回放与拖动时间轴。</div>
+          </div>
+          <div class="bench-stage-actions">
+            <span id="bench-stage-status" class="bench-verdict verdict-idle">待选择任务</span>
+            <button id="btn-bench-rerun" class="btn btn-primary btn-sm">▶ 真机引擎实测</button>
+            <button id="btn-bench-stop-top" class="btn btn-danger btn-sm hidden">⏹ 中止</button>
+          </div>
+        </div>
+
+        <!-- Real MuJoCo Synchronized Dual-View Camera Panels -->
+        <div class="bench-dual-cams">
+          <div class="bench-cam-card" id="bench-cam-exo-card">
+            <div class="bench-cam-head">
+              <span class="cam-dot cam-dot-blue"></span>
+              <span id="bench-exo-label" class="cam-name">MUJOCO EXO · agentview</span>
+              <span class="cam-meta">256×256 Real MuJoCo</span>
+            </div>
+            <div class="bench-cam-frame">
+              <img id="bench-img-exo" alt="MuJoCo Exo Camera" />
+              <div id="bench-exo-empty" class="bench-cam-empty">
+                <span id="bench-exo-empty-txt">正在加载轨迹...</span>
+              </div>
+              <div id="bench-exo-hud" class="bench-cam-hud">Step 0/0</div>
+            </div>
+          </div>
+
+          <div class="bench-cam-card" id="bench-cam-wrist-card">
+            <div class="bench-cam-head">
+              <span class="cam-dot cam-dot-green"></span>
+              <span id="bench-wrist-label" class="cam-name">MUJOCO WRIST · eye_in_hand</span>
+              <span id="bench-wrist-hud" class="cam-meta">Grip: --</span>
+            </div>
+            <div class="bench-cam-frame">
+              <img id="bench-img-wrist" alt="MuJoCo Wrist Camera" />
+              <div id="bench-wrist-empty" class="bench-cam-empty">
+                <span>Wrist / 第二视角相机待渲染</span>
+              </div>
+              <div class="wrist-reticle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Execution Trajectory Inspector -->
+        <div class="bench-traj-card">
+          <div class="bench-traj-head">
+            <div class="traj-head-left">
+              <span class="panel-title">📐 3D 执行轨迹与 JEPA 预测路径检视（左键 360° 旋转 · 滚轮缩放）</span>
+            </div>
+            <div class="traj-head-right">
+              <div class="traj-legend">
+                <span><i class="swatch" style="background:#38bdf8"></i>EEF 轨迹</span>
+                <span><i class="swatch" style="background:#f59e0b"></i>物体路径</span>
+                <span><i class="swatch" style="background:#10b981"></i>目标点</span>
+                <span><i class="swatch" style="background:#e879f9"></i>JEPA 预测</span>
+              </div>
+              <button class="s2r-pill traj-view-btn active" data-view="3d">3D 透视</button>
+              <button class="s2r-pill traj-view-btn" data-view="top">俯视 XY</button>
+              <button class="s2r-pill traj-view-btn" data-view="side">侧视 XZ</button>
+              <button class="s2r-pill traj-view-btn" data-view="front">正视 YZ</button>
+            </div>
+          </div>
+          <div class="bench-traj-canvas-wrap">
+            <canvas id="bench-traj-3d"></canvas>
+          </div>
+        </div>
+
+        <!-- Interactive Timeline Scrubber & Playback Deck -->
+        <div class="bench-playback-bar">
+          <div class="pb-controls">
+            <button id="btn-pb-first" class="pb-btn" title="首帧">⏮</button>
+            <button id="btn-pb-prev" class="pb-btn" title="上一帧">◀</button>
+            <button id="btn-pb-toggle" class="pb-btn pb-btn-primary">▶ 播放</button>
+            <button id="btn-pb-next" class="pb-btn" title="下一帧">▶</button>
+            <button id="btn-pb-last" class="pb-btn" title="末帧">⏭</button>
+            <select id="sel-pb-speed" class="pb-speed">
+              <option value="0.5">0.5x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="2">2.0x</option>
+            </select>
+            <label class="pb-loop"><input type="checkbox" id="chk-pb-loop" checked /><span>循环</span></label>
+          </div>
+          <div class="pb-scrubber-col">
+            <input id="bench-scrubber" type="range" min="0" max="0" value="0" />
+            <div id="bench-phase-strip" class="bench-phase-strip"></div>
+          </div>
+          <div id="bench-pb-readout" class="pb-readout">Step 0 / 0</div>
+        </div>
+      </section>
+
+      <!-- Right Column: Quantitative Telemetry, Waveforms & Failure Diagnostics -->
+      <aside class="bench-inspector">
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">📈 当前帧定量指标</span>
+            <span class="mono-dim">实时同步时间轴</span>
+          </div>
+          <div class="jepa-metrics-grid">
+            <div class="metric-box">
+              <div class="m-label">目标距离 Dist</div>
+              <div id="bm-dist" class="m-val val-green">-- mm</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">JEPA MPC 耗时</div>
+              <div id="bm-jepa-ms" class="m-val">-- ms</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">JEPA 惊奇度</div>
+              <div id="bm-surprise" class="m-val">0.000</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">环境 Reward</div>
+              <div id="bm-reward" class="m-val">0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card bench-charts-card">
+          <div class="bench-chart-block">
+            <div class="chart-title">目标距离 (绿) &amp; 路点误差 (蓝) 随步数曲线</div>
+            <canvas id="bench-chart-dist"></canvas>
+          </div>
+          <div class="bench-chart-block">
+            <div class="chart-title">JEPA 潜在惊奇度 E_t (红) &amp; MPC 耗时 (紫)</div>
+            <canvas id="bench-chart-jepa"></canvas>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">🧭 技能阶段切分（点击跳转帧）</span>
+          </div>
+          <div id="bench-phase-list" class="bench-phase-list"></div>
+        </div>
+
+        <div class="panel-card bench-state-card">
+          <div class="panel-header">
+            <span class="panel-title">🔍 当前帧 3D 状态与关节诊断</span>
+          </div>
+          <div id="bench-step-state" class="bench-step-state">
+            <div class="mono-dim">选择并运行任意任务后查看逐帧 3D 坐标与 7-DOF 关节状态。</div>
+          </div>
+        </div>
+
+        <div class="panel-card jepa-ablation-card">
+          <div class="panel-header">
+            <span class="panel-title">🧠 JEPA 世界模型四路消融对比 (M0–M3)</span>
+            <span id="jepa-ablation-meta" class="mono-dim">MPS 实测</span>
+          </div>
+          <div id="jepa-ablation-table" class="jepa-ablation-table">
+            <div class="mono-dim">正在加载 Roll-JEPA / ZT-CTA / Kinesis-JEPA v2 消融评测结果...</div>
+          </div>
+          <div class="jepa-ztcta-probe">
+            <div class="deploy-row">
+              <input id="input-jepa-verb-a" type="text" value="push the arm toward the left side" placeholder="正向动词指令" />
+              <input id="input-jepa-verb-b" type="text" value="pull the arm toward the right side" placeholder="反向动词指令" />
+              <button id="btn-test-jepa-v2" class="btn btn-primary btn-sm">⚡ 实测 ZT-CTA</button>
+            </div>
+            <div id="jepa-v2-probe-out" class="mono-dim">点击可实时调用已热插拔的 Kinesis-JEPA v2 检验零样本正反向切空间余弦与 16 步动作块推演</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Live Hot-Swap Config Modal (/v1/config) -->
+  <div id="config-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-close-bg"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚙ 运行时热更新配置 (POST /v1/config)</h3>
+        <button id="btn-close-config" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-section">
+          <div class="form-title">大模型推理端点 (LLM / VLM Bridge)</div>
+          <label>规划模式
+            <select id="cfg-llm-mode">
+              <option value="local">local（零密钥内置语义规划，开箱即用）</option>
+              <option value="openai_compatible">openai_compatible（接入外部 OpenAI 兼容 VLM/LLM）</option>
+            </select>
+          </label>
+          <label>API Base URL
+            <input id="cfg-llm-url" type="text" placeholder="https://api.openai.com/v1" />
+          </label>
+          <label>Model ID
+            <input id="cfg-llm-model" type="text" placeholder="gpt-4o-mini / qwen-vl-max" />
+          </label>
+          <label>API Key（留空保持不变，仅保存在内存运行时）
+            <input id="cfg-llm-key" type="password" placeholder="sk-..." />
+          </label>
+        </div>
+
+        <div class="form-section">
+          <div class="form-title">JEPA 潜在世界模型与 CEM MPC</div>
+          <div class="form-row">
+            <label>CEM 采样轨迹数 K
+              <input id="cfg-jepa-k" type="number" min="16" max="128" step="8" />
+            </label>
+            <label>推演步长 Horizon H
+              <input id="cfg-jepa-h" type="number" min="4" max="14" step="1" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>惊奇度触发阈值 τ
+              <input id="cfg-jepa-tau" type="number" min="0.08" max="0.8" step="0.02" />
+            </label>
+            <label>避障权重 λ_obs
+              <input id="cfg-jepa-obs" type="number" min="0.5" max="12.0" step="0.5" />
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-title">Omni 全双工 &amp; Agent 策略</div>
+          <div class="check-grid">
+            <label><input type="checkbox" id="cfg-omni-abf" /> Act-Before-Finish 边说边做</label>
+            <label><input type="checkbox" id="cfg-omni-barge" /> 语音全双工打断 (Barge-In)</label>
+            <label><input type="checkbox" id="cfg-omni-tts" /> 启用机器人语音播报 (TTS)</label>
+            <label><input type="checkbox" id="cfg-agent-reflect" /> JEPA 惊奇度闭环反思</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span id="cfg-save-msg" class="mono-dim"></span>
+        <button id="btn-save-config" class="btn btn-primary">应用热更新</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

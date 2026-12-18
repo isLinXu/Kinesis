@@ -1,0 +1,2080 @@
+/**
+ * Kinesis Photorealistic WebGL2 PBR Renderer
+ * - Loads official 7-DOF Franka Emika Panda CAD meshes (134,888 triangles) from mujoco_menagerie
+ * - Exact panda.xml kinematic hierarchy synchronized with backend 7-DOF IK
+ * - True Sim2Real Synchronized Dual-View Cameras:
+ *     CAM-0: Exo / Third-Person ZED 2i (DROID / LIBERO AgentView)
+ *     CAM-1: Wrist / Eye-in-Hand RealSense D435i bolted directly to Franka Hand flange
+ * - Live Sim2Real Visual Modality switcher: RGB / GPU Depth Map / JEPA Attention + Sensor Noise
+ * - Live Sim2Real Domain Randomization: Optical Breadboard Lab / Warm Oak Kitchen / Industrial Steel
+ * - Interactive 3D Raycast object dragging (live physical disturbance) + Volumetric JEPA CEM Rollouts
+ */
+
+import * as THREE from '/vendor/three.module.min.js';
+import { OrbitControls } from '/vendor/OrbitControls.js';
+import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
+import { RGBELoader } from '/vendor/RGBELoader.js';
+
+// Exact panda.xml static joint chain transforms (pos, quat [w, x, y, z])
+const FRANKA_CHAIN = [
+  { name: 'link1', pos: [0, 0, 0.333], quat: [1, 0, 0, 0] },
+  { name: 'link2', pos: [0, 0, 0], quat: [1, -1, 0, 0] },
+  { name: 'link3', pos: [0, -0.316, 0], quat: [1, 1, 0, 0] },
+  { name: 'link4', pos: [0.0825, 0, 0], quat: [1, 1, 0, 0] },
+  { name: 'link5', pos: [-0.0825, 0.384, 0], quat: [1, -1, 0, 0] },
+  { name: 'link6', pos: [0, 0, 0], quat: [1, 1, 0, 0] },
+  { name: 'link7', pos: [0.088, 0, 0], quat: [1, 1, 0, 0] },
+];
+
+function setQuatWXYZ(obj, w, x, y, z) {
+  obj.quaternion.set(x, y, z, w).normalize();
+}
+
+// ------------------------------------------------------------------
+// Procedural High-Res PBR Textures (zero external image files!)
+// ------------------------------------------------------------------
+function createOpticalBreadboardTextures() {
+  const size = 1024;
+  const colCanvas = document.createElement('canvas');
+  colCanvas.width = size;
+  colCanvas.height = size;
+  const cctx = colCanvas.getContext('2d');
+
+  // Dark anodized brushed aluminum base
+  cctx.fillStyle = '#232830';
+  cctx.fillRect(0, 0, size, size);
+
+  // Subtle horizontal metallic brushing lines
+  for (let y = 0; y < size; y += 2) {
+    const v = 33 + Math.floor(Math.random() * 7);
+    cctx.fillStyle = `rgb(${v},${v + 4},${v + 10})`;
+    cctx.fillRect(0, y, size, 1);
+  }
+
+  // Roughness map canvas
+  const rghCanvas = document.createElement('canvas');
+  rghCanvas.width = size;
+  rghCanvas.height = size;
+  const rctx = rghCanvas.getContext('2d');
+  rctx.fillStyle = '#666666';
+  rctx.fillRect(0, 0, size, size);
+
+  // Thorlabs M6 25mm tapped hole grid
+  const step = 32;
+  for (let gx = step / 2; gx < size; gx += step) {
+    for (let gy = step / 2; gy < size; gy += step) {
+      // Chamfered steel ring
+      cctx.fillStyle = '#3d4552';
+      cctx.beginPath();
+      cctx.arc(gx, gy, 4.3, 0, Math.PI * 2);
+      cctx.fill();
+      // Dark tapped inner bore
+      cctx.fillStyle = '#0d1015';
+      cctx.beginPath();
+      cctx.arc(gx, gy, 2.8, 0, Math.PI * 2);
+      cctx.fill();
+
+      rctx.fillStyle = '#e0e0e0';
+      rctx.beginPath();
+      rctx.arc(gx, gy, 3.0, 0, Math.PI * 2);
+      rctx.fill();
+    }
+  }
+
+  // Fine metric calibration lines every 4 holes (10cm)
+  cctx.strokeStyle = 'rgba(148, 163, 184, 0.14)';
+  cctx.lineWidth = 1.5;
+  for (let g = 0; g <= size; g += step * 4) {
+    cctx.beginPath(); cctx.moveTo(g, 0); cctx.lineTo(g, size); cctx.stroke();
+    cctx.beginPath(); cctx.moveTo(0, g); cctx.lineTo(size, g); cctx.stroke();
+  }
+
+  const map = new THREE.CanvasTexture(colCanvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2, 1.4);
+  map.anisotropy = 8;
+
+  const roughnessMap = new THREE.CanvasTexture(rghCanvas);
+  roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+  roughnessMap.repeat.set(2, 1.4);
+  return { map, roughnessMap };
+}
+
+function createOakWoodTexture() {
+  const size = 1024;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+
+  ctx.fillStyle = '#b98d5e';
+  ctx.fillRect(0, 0, size, size);
+
+  // Butcher-block oak planks with realistic grain streaks
+  const planks = 8;
+  const ph = size / planks;
+  for (let p = 0; p < planks; p++) {
+    const y0 = p * ph;
+    const toneShift = (p % 3 - 1) * 10;
+    ctx.fillStyle = `rgb(${178 + toneShift}, ${134 + toneShift}, ${92 + Math.floor(toneShift * 0.7)})`;
+    ctx.fillRect(0, y0, size, ph);
+
+    for (let i = 0; i < 65; i++) {
+      const gy = y0 + Math.random() * ph;
+      const alpha = 0.05 + Math.random() * 0.11;
+      ctx.strokeStyle = Math.random() > 0.4 ? `rgba(92,56,28,${alpha})` : `rgba(232,200,158,${alpha * 0.7})`;
+      ctx.lineWidth = 1 + Math.random() * 2.4;
+      ctx.beginPath();
+      ctx.moveTo(0, gy);
+      for (let x = 0; x <= size; x += 64) {
+        ctx.lineTo(x, gy + Math.sin(x * 0.012 + i) * 3.5);
+      }
+      ctx.stroke();
+    }
+    // Plank seam
+    ctx.fillStyle = 'rgba(72,44,20,0.35)';
+    ctx.fillRect(0, y0, size, 1.5);
+  }
+
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.anisotropy = 8;
+  return map;
+}
+
+function createBrushedSteelTexture() {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#8b949e';
+  ctx.fillRect(0, 0, size, size);
+  for (let y = 0; y < size; y++) {
+    const v = 132 + Math.floor(Math.random() * 22);
+    ctx.fillStyle = `rgb(${v},${v + 3},${v + 7})`;
+    ctx.fillRect(0, y, size, 1);
+  }
+  // Caution border markings
+  const map = new THREE.CanvasTexture(c);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.repeat.set(2, 1.5);
+  return map;
+}
+
+function createAprilTagTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#1e40af';
+  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(14, 14, 100, 100);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(22, 22, 84, 84);
+  // 4x4 fiducial tag pattern (Tag36h11 style)
+  const pat = [
+    [1, 0, 1, 1],
+    [0, 1, 0, 1],
+    [1, 1, 0, 0],
+    [0, 1, 1, 0],
+  ];
+  ctx.fillStyle = '#f8fafc';
+  for (let r = 0; r < 4; r++) {
+    for (let col = 0; col < 4; col++) {
+      if (pat[r][col]) ctx.fillRect(30 + col * 17, 30 + r * 17, 17, 17);
+    }
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createAppleSkinTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 256;
+  const ctx = c.getContext('2d');
+  const grad = ctx.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, '#c2410c');
+  grad.addColorStop(0.35, '#ea580c');
+  grad.addColorStop(0.75, '#dc2626');
+  grad.addColorStop(1, '#991b1b');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 420; i++) {
+    ctx.fillStyle = Math.random() > 0.45 ? 'rgba(254,215,170,0.22)' : 'rgba(124,45,18,0.18)';
+    ctx.beginPath();
+    ctx.arc(Math.random() * 256, Math.random() * 256, 1 + Math.random() * 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createZoneLabelTexture(title, subtitle, accentHex) {
+  const c = document.createElement('canvas');
+  c.width = 320;
+  c.height = 96;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 320, 96);
+  ctx.fillStyle = 'rgba(10, 15, 28, 0.78)';
+  ctx.fillRect(6, 6, 308, 84);
+  ctx.strokeStyle = accentHex;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(6, 6, 308, 84);
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = '700 32px -apple-system, PingFang SC, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(title, 160, 48);
+  ctx.fillStyle = accentHex;
+  ctx.font = '600 18px ui-monospace, Menlo, monospace';
+  ctx.fillText(subtitle, 160, 76);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+// ------------------------------------------------------------------
+// Main Photorealistic 3D WebGL2 + Sim2Real Dual-View Engine
+// ------------------------------------------------------------------
+export class PhotorealEmbodiedRenderer {
+  constructor(mainCanvas, exoCanvas, wristCanvas, onObjectDrag) {
+    this.mainCanvas = mainCanvas;
+    this.exoCanvas = exoCanvas;
+    this.wristCanvas = wristCanvas;
+    this.onObjectDrag = onObjectDrag;
+
+    this.state = null;
+    this.domainProfile = 'optical_lab'; // 'optical_lab' | 'oak_kitchen' | 'industrial_cell'
+    this.sim2realMode = 'rgb';          // 'rgb' | 'depth' | 'jepa_attn'
+    this.sensorNoise = false;
+    this.showFrustum = false;
+    this.frankaLoaded = false;
+
+    // Real physical video elements (Browser WebRTC webcam or backend OpenCV/RealSense MJPEG)
+    this.externalMedia = { exo: null, wrist: null };
+    this.realHeatmaps = { exo: null, wrist: null };
+    this.realDetections = { exo: [], wrist: [] };
+
+    this._initRendererAndScene();
+    this._loadStudioHDRIs();
+    this._buildLabEnvironment();
+    this._buildZones();
+    this._buildProps();
+    this._buildObstacleHand();
+    this._buildJEPARolloutGroup();
+    this._buildCameras();
+    this._initFrankaHierarchy();
+    this._buildDexterousHand();
+    this._buildMicroduck();
+    this._loadFrankaMeshes();
+    this._bindInteractions();
+
+    window.addEventListener('resize', () => this._resize());
+    this._resize();
+  }
+
+  _initRendererAndScene() {
+    this.renderer = new THREE.WebGLRenderer({
+      canvas: this.mainCanvas,
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+      powerPreference: 'high-performance',
+    });
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color('#131924');
+    this.scene.fog = new THREE.Fog('#131924', 3.6, 9.0);
+
+    // Studio IBL fallback via RoomEnvironment, upgraded asynchronously by real CC0 HDRI maps!
+    this.pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.pmrem.compileEquirectangularShader();
+    this.envTexMain = this.pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    this.hdrEnvs = { lab: null, warm: null };
+    this.scene.environment = this.envTexMain;
+    this.scene.environmentIntensity = 0.85;
+    this.scene.backgroundBlurriness = 0.42;
+    this.scene.backgroundIntensity = 0.48;
+
+    // Depth material override for Sim2Real RGB-D mode
+    this.depthMaterial = new THREE.MeshDepthMaterial();
+
+    // Z-up world container so ALL physics/panda.xml coords plug in 1:1 verbatim!
+    // world(x, y, z) -> Three.js(x, z, -y)
+    this.world = new THREE.Group();
+    this.world.rotation.x = -Math.PI / 2;
+    this.scene.add(this.world);
+
+    // Lighting rig (calibrated physical lab softbox lighting)
+    this.hemiLight = new THREE.HemisphereLight(0xeef6ff, 0x26211d, 0.48);
+    this.scene.add(this.hemiLight);
+
+    this.keyLight = new THREE.DirectionalLight(0xfff7ec, 2.35);
+    this.keyLight.position.set(1.2, 2.35, -1.45);
+    this.keyLight.castShadow = true;
+    this.keyLight.shadow.mapSize.set(2048, 2048);
+    this.keyLight.shadow.camera.near = 0.4;
+    this.keyLight.shadow.camera.far = 6.0;
+    this.keyLight.shadow.camera.left = -1.1;
+    this.keyLight.shadow.camera.right = 1.1;
+    this.keyLight.shadow.camera.top = 1.1;
+    this.keyLight.shadow.camera.bottom = -1.1;
+    this.keyLight.shadow.bias = -0.00035;
+    this.keyLight.shadow.normalBias = 0.012;
+    this.keyLight.shadow.radius = 3.2;
+    this.scene.add(this.keyLight);
+
+    this.fillLight = new THREE.DirectionalLight(0xc8deff, 0.75);
+    this.fillLight.position.set(-1.5, 1.5, -0.9);
+    this.scene.add(this.fillLight);
+
+    this.rimLight = new THREE.DirectionalLight(0x93c5fd, 0.65);
+    this.rimLight.position.set(0.0, 1.5, 1.6);
+    this.scene.add(this.rimLight);
+  }
+
+  _loadStudioHDRIs() {
+    const loader = new RGBELoader();
+    loader.load('/assets/env/lab_studio.hdr', (hdrTex) => {
+      hdrTex.mapping = THREE.EquirectangularReflectionMapping;
+      const rt = this.pmrem.fromEquirectangular(hdrTex);
+      hdrTex.dispose();
+      this.hdrEnvs.lab = rt.texture;
+      if (this.domainProfile !== 'oak_kitchen') {
+        this.scene.environment = this.hdrEnvs.lab;
+        this.scene.background = this.hdrEnvs.lab;
+        this.scene.backgroundBlurriness = 0.36;
+        this.scene.backgroundIntensity = 0.32;
+        this.scene.environmentIntensity = 0.92;
+      }
+    });
+    loader.load('/assets/env/warm_room.hdr', (hdrTex) => {
+      hdrTex.mapping = THREE.EquirectangularReflectionMapping;
+      const rt = this.pmrem.fromEquirectangular(hdrTex);
+      hdrTex.dispose();
+      this.hdrEnvs.warm = rt.texture;
+      if (this.domainProfile === 'oak_kitchen') {
+        this.scene.environment = this.hdrEnvs.warm;
+        this.scene.background = this.hdrEnvs.warm;
+      }
+    });
+  }
+
+  _buildLabEnvironment() {
+    this.texOptical = createOpticalBreadboardTextures();
+    this.texOak = createOakWoodTexture();
+    this.texSteel = createBrushedSteelTexture();
+
+    // Main Workbench Top (1.28m x 1.04m x 0.055m), top face exactly at z = 0
+    this.tableTopMat = new THREE.MeshStandardMaterial({
+      map: this.texOptical.map,
+      roughnessMap: this.texOptical.roughnessMap,
+      roughness: 0.68,
+      metalness: 0.28,
+    });
+    const tableGeo = new THREE.BoxGeometry(1.30, 1.06, 0.056);
+    this.tableMesh = new THREE.Mesh(tableGeo, this.tableTopMat);
+    this.tableMesh.position.set(0, -0.06, -0.028);
+    this.tableMesh.receiveShadow = true;
+    this.tableMesh.castShadow = true;
+    this.world.add(this.tableMesh);
+
+    // Extruded Aluminum Frame Trim around Workbench (80/20 T-slot profile feel)
+    const frameMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.78 });
+    const trimFront = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.018, 0.064), frameMat);
+    trimFront.position.set(0, 0.475, -0.028);
+    const trimBack = trimFront.clone();
+    trimBack.position.set(0, -0.595, -0.028);
+    const trimLeft = new THREE.Mesh(new THREE.BoxGeometry(0.018, 1.09, 0.064), frameMat);
+    trimLeft.position.set(-0.655, -0.06, -0.028);
+    const trimRight = trimLeft.clone();
+    trimRight.position.set(0.655, -0.06, -0.028);
+    this.world.add(trimFront, trimBack, trimLeft, trimRight);
+
+    // Heavy Workbench Legs
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.65 });
+    for (const lx of [-0.58, 0.58]) {
+      for (const ly of [-0.52, 0.40]) {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.74), legMat);
+        leg.position.set(lx, ly, -0.42);
+        this.world.add(leg);
+      }
+    }
+
+    // Steel Franka Mounting Pedestal Plate with 4 M8 bolts at (0, -0.44, 0)
+    const plateMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.32, metalness: 0.85 });
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.125, 0.014, 36), plateMat);
+    plate.rotation.x = Math.PI / 2;
+    plate.position.set(0, -0.44, 0.005);
+    plate.receiveShadow = true;
+    plate.castShadow = true;
+    this.world.add(plate);
+
+    // Lab Studio Floor & Architectural Robotics Lab Backdrop Wall
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x161c26, roughness: 0.86, metalness: 0.06 });
+    this.floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), floorMat);
+    this.floorMesh.position.set(0, 0, -0.78);
+    this.floorMesh.receiveShadow = true;
+    this.world.add(this.floorMesh);
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.90, metalness: 0.04 });
+    this.backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 5), wallMat);
+    this.backWall.rotation.x = -Math.PI / 2;
+    this.backWall.position.set(0, -1.55, 1.3);
+    this.backWall.receiveShadow = true;
+    this.world.add(this.backWall);
+
+    // Subtle 80/20 Aluminum Lab Safety Gantry Frame + Realistic Industrial E-Stop & Umbilical Cable!
+    const gantryMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.38, metalness: 0.78 });
+    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, 1.85), gantryMat);
+    postL.position.set(-0.74, -0.64, 0.14);
+    const postR = postL.clone();
+    postR.position.x = 0.74;
+    const crossBar = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.045, 0.045), gantryMat);
+    crossBar.position.set(0, -0.64, 1.04);
+    this.world.add(postL, postR, crossBar);
+
+    // Physical Franka Control Box & Industrial Yellow/Red Mushroom E-Stop Switch on Rear-Left Bench
+    const ctrlBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.18, 0.14, 0.072),
+      new THREE.MeshStandardMaterial({ color: 0x1e242d, roughness: 0.45, metalness: 0.55 })
+    );
+    ctrlBox.position.set(-0.46, -0.45, 0.036);
+    ctrlBox.castShadow = true;
+    ctrlBox.receiveShadow = true;
+    this.world.add(ctrlBox);
+
+    const estopBox = new THREE.Mesh(
+      new THREE.BoxGeometry(0.068, 0.068, 0.050),
+      new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.15 })
+    );
+    estopBox.position.set(-0.54, -0.28, 0.025);
+    estopBox.castShadow = true;
+    const estopStem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.011, 0.011, 0.018, 16),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.6 })
+    );
+    estopStem.rotation.x = Math.PI / 2;
+    estopStem.position.set(-0.54, -0.28, 0.056);
+    this.estopMushroom = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.022, 0.019, 0.016, 24),
+      new THREE.MeshPhysicalMaterial({ color: 0xdc2626, roughness: 0.22, clearcoat: 0.7 })
+    );
+    this.estopMushroom.rotation.x = Math.PI / 2;
+    this.estopMushroom.position.set(-0.54, -0.28, 0.068);
+    this.estopMushroom.castShadow = true;
+    this.world.add(estopBox, estopStem, this.estopMushroom);
+
+    // Smooth Curved Black Umbilical Power/Ethernet Cable from Franka Base -> Control Box
+    const cableCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.08, -0.46, 0.055),
+      new THREE.Vector3(-0.18, -0.53, 0.032),
+      new THREE.Vector3(-0.29, -0.51, 0.016),
+      new THREE.Vector3(-0.37, -0.46, 0.034),
+    ]);
+    const cableMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(cableCurve, 24, 0.011, 12, false),
+      new THREE.MeshStandardMaterial({ color: 0x16191f, roughness: 0.62, metalness: 0.12 })
+    );
+    cableMesh.castShadow = true;
+    this.world.add(cableMesh);
+
+    // Hide solid backWall when real Studio HDRI background is active so natural studio reflections shine
+    this.backWall.visible = false;
+
+    // Physical Exo-Cam ZED 2i on Lab Tripod Mount (visible in Main view!)
+    this.exoRigGroup = new THREE.Group();
+    const tripodMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.7 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.68, 16), tripodMat);
+    pole.rotation.x = Math.PI / 2;
+    pole.position.set(-0.72, 0.68, 0.28);
+    this.exoRigGroup.add(pole);
+
+    this.zedBody = new THREE.Group();
+    this.zedBody.position.set(-0.72, 0.68, 0.64);
+    const zedHousing = new THREE.Mesh(
+      new THREE.BoxGeometry(0.145, 0.034, 0.032),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.55 })
+    );
+    const zedFace = new THREE.Mesh(
+      new THREE.BoxGeometry(0.136, 0.026, 0.004),
+      new THREE.MeshStandardMaterial({ color: 0x090d14, roughness: 0.12, metalness: 0.2 })
+    );
+    zedFace.position.set(0, 0, 0.017);
+    const lensMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.05, metalness: 0.9, emissive: 0x0369a1, emissiveIntensity: 0.45 });
+    const lensL = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.006, 16), lensMat);
+    lensL.rotation.x = Math.PI / 2;
+    lensL.position.set(-0.045, 0, 0.019);
+    const lensR = lensL.clone();
+    lensR.position.set(0.045, 0, 0.019);
+    this.zedBody.add(zedHousing, zedFace, lensL, lensR);
+    this.exoRigGroup.add(this.zedBody);
+    this.world.add(this.exoRigGroup);
+  }
+
+  _buildZones() {
+    this.zoneGroup = new THREE.Group();
+    this.world.add(this.zoneGroup);
+
+    // 1. Tray A (0.33, 0.14) — Machined aluminum recessed tray with sky-blue trim
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0.33, 0.14, 0);
+    const trayBase = new THREE.Mesh(
+      new THREE.BoxGeometry(0.21, 0.18, 0.006),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.45 })
+    );
+    trayBase.position.z = 0.003;
+    trayBase.receiveShadow = true;
+    const trayRimMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.3, metalness: 0.5 });
+    const rimN = new THREE.Mesh(new THREE.BoxGeometry(0.214, 0.008, 0.016), trayRimMat);
+    rimN.position.set(0, 0.09, 0.008);
+    const rimS = rimN.clone(); rimS.position.y = -0.09;
+    const rimE = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.184, 0.016), trayRimMat);
+    rimE.position.set(0.105, 0, 0.008);
+    const rimW = rimE.clone(); rimW.position.x = -0.105;
+    const traySign = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.11, 0.033),
+      new THREE.MeshBasicMaterial({ map: createZoneLabelTexture('A区托盘', 'TRAY-A', '#38bdf8'), transparent: true })
+    );
+    traySign.position.set(0, 0.115, 0.003);
+    traySign.rotation.z = Math.PI;
+    trayGroup.add(trayBase, rimN, rimS, rimE, rimW, traySign);
+    this.zoneGroup.add(trayGroup);
+
+    // 2. Coaster B (0.33, -0.11) — Cork & brushed violet silicone beverage coaster
+    const coasterGroup = new THREE.Group();
+    coasterGroup.position.set(0.33, -0.11, 0);
+    const cork = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.088, 0.092, 0.007, 48),
+      new THREE.MeshStandardMaterial({ color: 0x9c7a54, roughness: 0.86, metalness: 0.04 })
+    );
+    cork.rotation.x = Math.PI / 2;
+    cork.position.z = 0.0035;
+    cork.receiveShadow = true;
+    const coasterRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.089, 0.0055, 16, 48),
+      new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.32, metalness: 0.35 })
+    );
+    coasterRing.position.z = 0.008;
+    const coasterSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.11, 0.033),
+      new THREE.MeshBasicMaterial({ map: createZoneLabelTexture('B区杯垫', 'COASTER-B', '#a855f7'), transparent: true })
+    );
+    coasterSign.position.set(0, -0.115, 0.003);
+    coasterSign.rotation.z = Math.PI;
+    coasterGroup.add(cork, coasterRing, coasterSign);
+    this.zoneGroup.add(coasterGroup);
+
+    // 3. Recycle Bin C (-0.35, -0.14) — Open-top green-rimmed receptacle
+    const binGroup = new THREE.Group();
+    binGroup.position.set(-0.35, -0.14, 0);
+    const binWallMat = new THREE.MeshStandardMaterial({ color: 0x1b2b27, roughness: 0.5, metalness: 0.3 });
+    const binRimMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.32, metalness: 0.4 });
+    const binBase = new THREE.Mesh(new THREE.BoxGeometry(0.185, 0.165, 0.007), binWallMat);
+    binBase.position.z = 0.0035;
+    binBase.receiveShadow = true;
+    const bw1 = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.008, 0.038), binWallMat);
+    bw1.position.set(0, 0.082, 0.019);
+    const bw2 = bw1.clone(); bw2.position.y = -0.082;
+    const bw3 = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.17, 0.038), binWallMat);
+    bw3.position.set(0.092, 0, 0.019);
+    const bw4 = bw3.clone(); bw4.position.x = -0.092;
+    const br1 = new THREE.Mesh(new THREE.BoxGeometry(0.194, 0.01, 0.006), binRimMat);
+    br1.position.set(0, 0.082, 0.04);
+    const br2 = br1.clone(); br2.position.y = -0.082;
+    const br3 = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.174, 0.006), binRimMat);
+    br3.position.set(0.092, 0, 0.04);
+    const br4 = br3.clone(); br4.position.x = -0.092;
+    const binSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.115, 0.034),
+      new THREE.MeshBasicMaterial({ map: createZoneLabelTexture('C区回收盒', 'RECYCLE-C', '#10b981'), transparent: true })
+    );
+    binSign.position.set(0, -0.115, 0.003);
+    binSign.rotation.z = Math.PI;
+    binGroup.add(binBase, bw1, bw2, bw3, bw4, br1, br2, br3, br4, binSign);
+    this.zoneGroup.add(binGroup);
+  }
+
+  _buildProps() {
+    this.objectMeshes = {};
+    this.pickableMeshes = [];
+
+    const registerProp = (oid, group) => {
+      group.userData.objId = oid;
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.castShadow = true;
+          child.receiveShadow = true;
+          child.userData.objId = oid;
+          this.pickableMeshes.push(child);
+        }
+      });
+      this.world.add(group);
+      this.objectMeshes[oid] = group;
+    };
+
+    // 1. Red Glazed Ceramic Mug (hollow interior + dark coffee + C-handle)
+    const mugGroup = new THREE.Group();
+    const mugPts = [
+      new THREE.Vector2(0.001, -0.044),
+      new THREE.Vector2(0.036, -0.044),
+      new THREE.Vector2(0.039, -0.038),
+      new THREE.Vector2(0.040, 0.041),
+      new THREE.Vector2(0.038, 0.044),
+      new THREE.Vector2(0.034, 0.044),
+      new THREE.Vector2(0.033, -0.034),
+      new THREE.Vector2(0.001, -0.034),
+    ];
+    const mugMat = new THREE.MeshPhysicalMaterial({
+      color: 0xdc2626,
+      roughness: 0.16,
+      metalness: 0.04,
+      clearcoat: 0.92,
+      clearcoatRoughness: 0.08,
+    });
+    const mugBody = new THREE.Mesh(new THREE.LatheGeometry(mugPts, 36), mugMat);
+    mugBody.rotation.x = Math.PI / 2;
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.0052, 14, 28, Math.PI * 1.15), mugMat);
+    handle.position.set(0.038, 0, 0.002);
+    handle.rotation.x = Math.PI / 2;
+    handle.rotation.z = -Math.PI * 0.57;
+    const coffee = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0335, 0.0335, 0.004, 28),
+      new THREE.MeshPhysicalMaterial({ color: 0x2b170b, roughness: 0.06, clearcoat: 1.0 })
+    );
+    coffee.rotation.x = Math.PI / 2;
+    coffee.position.z = 0.026;
+    mugGroup.add(mugBody, handle, coffee);
+    registerProp('red_mug', mugGroup);
+
+    // 2. Anodized Blue Aluminum Calibration Cube with AprilTag on Top
+    const cubeGroup = new THREE.Group();
+    const sideMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.28, metalness: 0.55 });
+    const topMat = new THREE.MeshStandardMaterial({ map: createAprilTagTexture(), roughness: 0.35, metalness: 0.2 });
+    const cubeMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.064, 0.064, 0.064),
+      [sideMat, sideMat, sideMat, sideMat, topMat, sideMat]
+    );
+    cubeGroup.add(cubeMesh);
+    registerProp('blue_cube', cubeGroup);
+
+    // 3. Green Translucent Beverage Bottle (Lathe profile + liquid + label + ribbed cap)
+    const bottleGroup = new THREE.Group();
+    const bPts = [
+      new THREE.Vector2(0.001, -0.058),
+      new THREE.Vector2(0.029, -0.058),
+      new THREE.Vector2(0.032, -0.052),
+      new THREE.Vector2(0.032, 0.012),
+      new THREE.Vector2(0.025, 0.028),
+      new THREE.Vector2(0.012, 0.044),
+      new THREE.Vector2(0.012, 0.056),
+      new THREE.Vector2(0.001, 0.056),
+    ];
+    const bottleMat = new THREE.MeshPhysicalMaterial({
+      color: 0x16a34a,
+      roughness: 0.12,
+      metalness: 0.02,
+      transmission: 0.55,
+      transparent: true,
+      opacity: 0.86,
+      ior: 1.48,
+      clearcoat: 1.0,
+      thickness: 0.01,
+    });
+    const bottleMesh = new THREE.Mesh(new THREE.LatheGeometry(bPts, 36), bottleMat);
+    bottleMesh.rotation.x = Math.PI / 2;
+    const liquid = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.027, 0.027, 0.062, 24),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.2, transparent: true, opacity: 0.65 })
+    );
+    liquid.rotation.x = Math.PI / 2;
+    liquid.position.z = -0.02;
+    const labelBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0326, 0.0326, 0.028, 32, 1, true),
+      new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 })
+    );
+    labelBand.rotation.x = Math.PI / 2;
+    labelBand.position.z = -0.014;
+    const cap = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0138, 0.0138, 0.013, 24),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 })
+    );
+    cap.rotation.x = Math.PI / 2;
+    cap.position.z = 0.058;
+    bottleGroup.add(bottleMesh, liquid, labelBand, cap);
+    registerProp('green_bottle', bottleGroup);
+
+    // 4. Amber Translucent Drinking Glass
+    const glassGroup = new THREE.Group();
+    const gPts = [
+      new THREE.Vector2(0.001, -0.046),
+      new THREE.Vector2(0.028, -0.046),
+      new THREE.Vector2(0.035, 0.045),
+      new THREE.Vector2(0.032, 0.046),
+      new THREE.Vector2(0.025, -0.035),
+      new THREE.Vector2(0.001, -0.035),
+    ];
+    const glassMat = new THREE.MeshPhysicalMaterial({
+      color: 0xf59e0b,
+      roughness: 0.08,
+      metalness: 0.0,
+      transmission: 0.68,
+      transparent: true,
+      opacity: 0.80,
+      ior: 1.52,
+      clearcoat: 1.0,
+    });
+    const glassBody = new THREE.Mesh(new THREE.LatheGeometry(gPts, 36), glassMat);
+    glassBody.rotation.x = Math.PI / 2;
+    glassGroup.add(glassBody);
+    registerProp('yellow_glass', glassGroup);
+
+    // 5. Realistic Sculpted Orange-Red Apple with Stem & Leaf
+    const appleGroup = new THREE.Group();
+    const appleGeo = new THREE.SphereGeometry(0.034, 28, 22);
+    const posAttr = appleGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      let vx = posAttr.getX(i), vy = posAttr.getY(i), vz = posAttr.getZ(i);
+      const r = Math.hypot(vx, vz);
+      // Indent top & bottom around stem axis (Y in SphereGeo before rotating to Z-up)
+      if (vy > 0.018) vy -= 0.007 * Math.exp(-(r * r) / 0.00025);
+      if (vy < -0.018) vy += 0.005 * Math.exp(-(r * r) / 0.00025);
+      posAttr.setXYZ(i, vx * 1.03, vy * 0.94, vz * 1.03);
+    }
+    appleGeo.computeVertexNormals();
+    const appleMesh = new THREE.Mesh(
+      appleGeo,
+      new THREE.MeshPhysicalMaterial({
+        map: createAppleSkinTexture(),
+        roughness: 0.34,
+        clearcoat: 0.42,
+        clearcoatRoughness: 0.25,
+      })
+    );
+    appleMesh.rotation.x = Math.PI / 2;
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.002, 0.003, 0.016, 8),
+      new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.9 })
+    );
+    stem.rotation.x = Math.PI / 2 + 0.2;
+    stem.position.set(0.002, 0, 0.032);
+    const leaf = new THREE.Mesh(
+      new THREE.SphereGeometry(0.011, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 })
+    );
+    leaf.scale.set(1.4, 0.55, 0.2);
+    leaf.position.set(0.013, 0.003, 0.035);
+    leaf.rotation.y = -0.35;
+    appleGroup.add(appleMesh, stem, leaf);
+    registerProp('orange_apple', appleGroup);
+
+    // Subtle pouring liquid stream (hidden unless wrist_tilt > 0.35)
+    this.pourStream = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.004, 0.006, 0.15, 12),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8,
+        roughness: 0.05,
+        transmission: 0.7,
+        transparent: true,
+        opacity: 0.85,
+      })
+    );
+    this.pourStream.rotation.x = Math.PI / 2;
+    this.pourStream.visible = false;
+    this.world.add(this.pourStream);
+
+    // Hover ring highlight for interactive dragging
+    this.hoverRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.044, 0.052, 36),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+    );
+    this.hoverRing.visible = false;
+    this.world.add(this.hoverRing);
+  }
+
+  _buildObstacleHand() {
+    // Articulated 3D Human Hand Intruder + LiDAR Red Safety Dome!
+    this.obstacleGroup = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xdcb49a, roughness: 0.62, metalness: 0.04 });
+
+    // Palm
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.075, 0.024), skinMat);
+    palm.castShadow = true;
+    this.obstacleGroup.add(palm);
+
+    // Wrist sleeve
+    const sleeve = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.026, 0.030, 0.09, 16),
+      new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.75 })
+    );
+    sleeve.position.set(0, 0.082, 0.006);
+    sleeve.rotation.x = 0.15;
+    sleeve.castShadow = true;
+    this.obstacleGroup.add(sleeve);
+
+    // 4 Fingers + Thumb
+    for (let i = 0; i < 4; i++) {
+      const fx = -0.024 + i * 0.016;
+      const flen = i === 1 || i === 2 ? 0.058 : 0.048;
+      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.0065, flen, 6, 10), skinMat);
+      finger.position.set(fx, -0.055, -0.008);
+      finger.rotation.x = 0.25;
+      finger.castShadow = true;
+      this.obstacleGroup.add(finger);
+    }
+    const thumb = new THREE.Mesh(new THREE.CapsuleGeometry(0.0075, 0.038, 6, 10), skinMat);
+    thumb.position.set(0.042, -0.018, -0.006);
+    thumb.rotation.z = -0.6;
+    thumb.castShadow = true;
+    this.obstacleGroup.add(thumb);
+
+    // Translucent Red Safety Hazard Bubble + Wireframe
+    this.safetyBubble = new THREE.Mesh(
+      new THREE.SphereGeometry(0.095, 24, 18),
+      new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.14, depthWrite: false })
+    );
+    this.safetyWire = new THREE.Mesh(
+      new THREE.SphereGeometry(0.098, 16, 12),
+      new THREE.MeshBasicMaterial({ color: 0xf87171, wireframe: true, transparent: true, opacity: 0.35 })
+    );
+    this.obstacleGroup.add(this.safetyBubble, this.safetyWire);
+    this.obstacleGroup.visible = false;
+    this.world.add(this.obstacleGroup);
+  }
+
+  _buildJEPARolloutGroup() {
+    this.jepaGroup = new THREE.Group();
+    this.world.add(this.jepaGroup);
+
+    // Goal holographic reticle
+    this.goalReticle = new THREE.Mesh(
+      new THREE.TorusGeometry(0.024, 0.0028, 12, 32),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 })
+    );
+    this.goalReticle.visible = false;
+    this.world.add(this.goalReticle);
+  }
+
+  _buildCameras() {
+    this.world.updateMatrixWorld(true);
+
+    // 1. Main Interactive Orbit Camera (hero robotics lab framing with full Franka headroom!)
+    // Remember: world Z-up (x, y, z) -> Three.js Y-up (x, z, -y)
+    this.mainCamera = new THREE.PerspectiveCamera(40, 1.5, 0.04, 25);
+    this.mainCamera.position.set(0.84, 0.78, -0.98);
+    this.controls = new OrbitControls(this.mainCamera, this.mainCanvas);
+    this.controls.target.set(0.0, 0.22, -0.02);
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.08;
+    this.controls.minDistance = 0.45;
+    this.controls.maxDistance = 2.6;
+    this.controls.maxPolarAngle = Math.PI * 0.48;
+    this.controls.update();
+
+    // 2. Sim2Real CAM-0: Calibrated Exo / Third-Person ZED 2i Camera (DROID AgentView framing!)
+    const exoWorldPos = this.world.localToWorld(new THREE.Vector3(-0.72, 0.68, 0.64));
+    const exoWorldTarget = this.world.localToWorld(new THREE.Vector3(0.0, -0.08, 0.16));
+    this.exoCamera = new THREE.PerspectiveCamera(45, 480 / 220, 0.05, 8.0);
+    this.exoCamera.position.copy(exoWorldPos);
+    this.exoCamera.lookAt(exoWorldTarget);
+    this.scene.add(this.exoCamera);
+
+    // Aim visible ZED camera housing toward workspace center
+    this.zedBody.lookAt(exoWorldTarget);
+
+    // Subtle visual camera frustum lines for Exo-Cam (Sim2Real spatial calibration visual)
+    this.exoHelper = new THREE.CameraHelper(this.exoCamera);
+    this.exoHelper.visible = false;
+    this.scene.add(this.exoHelper);
+
+    // 3. Sim2Real CAM-1: Wrist Eye-in-Hand RealSense D435i (parented to Franka Hand in _initFrankaHierarchy!)
+    this.wristCamera = new THREE.PerspectiveCamera(68, 480 / 220, 0.025, 4.0);
+  }
+
+  _initFrankaHierarchy() {
+    // Build exact panda.xml body transform tree inside Z-up world
+    this.frankaBase = new THREE.Group();
+    this.frankaBase.position.set(0, -0.44, 0);
+    this.frankaBase.rotation.z = Math.PI * 0.5;
+    this.world.add(this.frankaBase);
+
+    this.linkMeshContainers = { link0: new THREE.Group() };
+    this.frankaBase.add(this.linkMeshContainers.link0);
+
+    this.jointNodes = [];
+    let parent = this.frankaBase;
+
+    for (const def of FRANKA_CHAIN) {
+      const mount = new THREE.Group();
+      mount.position.set(...def.pos);
+      setQuatWXYZ(mount, ...def.quat);
+      parent.add(mount);
+
+      const jNode = new THREE.Group();
+      mount.add(jNode);
+      this.jointNodes.push(jNode);
+      this.linkMeshContainers[def.name] = jNode;
+      parent = jNode;
+    }
+
+    // Franka Hand attached to link7
+    this.handMount = new THREE.Group();
+    this.handMount.position.set(0, 0, 0.107);
+    setQuatWXYZ(this.handMount, 0.9238795, 0, 0, -0.3826834);
+    parent.add(this.handMount);
+
+    // Dedicated container for the Franka parallel-jaw housing so it hides cleanly when Dexterous Hand is mounted!
+    this.frankaHandHousing = new THREE.Group();
+    this.handMount.add(this.frankaHandHousing);
+    this.linkMeshContainers.hand = this.frankaHandHousing;
+
+    // Left & Right sliding fingers
+    this.leftFingerBase = new THREE.Group();
+    this.leftFingerBase.position.set(0, 0, 0.0584);
+    this.handMount.add(this.leftFingerBase);
+    this.leftFingerSlide = new THREE.Group();
+    this.leftFingerBase.add(this.leftFingerSlide);
+    this.linkMeshContainers.left_finger = this.leftFingerSlide;
+
+    this.rightFingerBase = new THREE.Group();
+    this.rightFingerBase.position.set(0, 0, 0.0584);
+    setQuatWXYZ(this.rightFingerBase, 0, 0, 0, 1); // 180 deg about Z matching panda.xml
+    this.handMount.add(this.rightFingerBase);
+    this.rightFingerSlide = new THREE.Group();
+    this.rightFingerBase.add(this.rightFingerSlide);
+    this.linkMeshContainers.right_finger = this.rightFingerSlide;
+
+    // Physically model Intel RealSense D435i Wrist Camera bolted onto Franka Hand!
+    const rsGroup = new THREE.Group();
+    rsGroup.position.set(0.052, 0, 0.032);
+    const rsBracket = new THREE.Mesh(
+      new THREE.BoxGeometry(0.036, 0.034, 0.012),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4, metalness: 0.7 })
+    );
+    rsBracket.position.set(-0.014, 0, -0.008);
+    const rsBody = new THREE.Mesh(
+      new THREE.BoxGeometry(0.025, 0.088, 0.025),
+      new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.72 })
+    );
+    const rsGlass = new THREE.Mesh(
+      new THREE.BoxGeometry(0.020, 0.082, 0.003),
+      new THREE.MeshStandardMaterial({ color: 0x05080f, roughness: 0.08, metalness: 0.3 })
+    );
+    rsGlass.position.set(0, 0, 0.013);
+    const rsLed = new THREE.Mesh(
+      new THREE.SphereGeometry(0.0026, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0x22c55e })
+    );
+    rsLed.position.set(0, 0.034, 0.014);
+    rsGroup.add(rsBracket, rsBody, rsGlass, rsLed);
+    this.rsGroup = rsGroup;
+    this.rsBracket = rsBracket;
+    this.handMount.add(rsGroup);
+
+    // Mount live WebGL Wrist Camera right inside the RealSense D435i looking down (+Z of hand)
+    // with Franka left & right fingers symmetrically framing the left & right edges!
+    this.wristCamera.position.set(0.056, 0, 0.030);
+    this._wristCamBaseQuat = new THREE.Quaternion().setFromRotationMatrix(
+      new THREE.Matrix4().makeBasis(
+        new THREE.Vector3(0, 1, 0),   // cam +X = hand +Y (finger opening axis)
+        new THREE.Vector3(1, 0, 0),   // cam +Y = hand +X
+        new THREE.Vector3(0, 0, -1)   // cam -Z (look dir) = hand +Z (toward fingertips!)
+      )
+    );
+    this.wristCamera.quaternion.copy(this._wristCamBaseQuat);
+    this.wristCamera.rotateX(-0.34); // Aim center straight at fingertip TCP
+    this.handMount.add(this.wristCamera);
+  }
+
+  _buildDexterousHand() {
+    // Precision non-intersecting 5-finger 3-phalanx bionic dexterous hand (Inspire RH56 / LEAP / Dex3)
+    // Mounted flush on Franka link7 ISO-9409 flange (z = 0.0) when frankaHandHousing is hidden!
+    // Total reach matches Franka TCP (~0.103-0.120 m) so fingers NEVER clip the tabletop or palm.
+    this.dexHandGroup = new THREE.Group();
+    this.dexHandGroup.position.set(0, 0, 0.0);
+    this.dexHandGroup.visible = false;
+
+    const palmMat = new THREE.MeshPhysicalMaterial({
+      color: 0xe6ebf2,
+      roughness: 0.22,
+      metalness: 0.50,
+      clearcoat: 0.42,
+      clearcoatRoughness: 0.16,
+    });
+    const darkMetal = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.36,
+      metalness: 0.74,
+    });
+    const jointRingMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.28,
+      metalness: 0.55,
+    });
+    const gripPadMat = new THREE.MeshStandardMaterial({
+      color: 0x334155,
+      roughness: 0.82,
+      metalness: 0.08,
+    });
+
+    // 1. ISO-9409-1-50-4-M6 Wrist Flange Adapter (z = 0.000 .. 0.020)
+    // Smoothly bridges coaxial Franka link7 flange (x=0) to ergonomic offset palm (x=-0.022)
+    // so the curled grasp pocket centers directly on Franka TCP (0, 0, 0.103)!
+    const palmX = -0.022;
+    const flange = new THREE.Mesh(new THREE.CylinderGeometry(0.031, 0.033, 0.010, 28), darkMetal);
+    flange.rotation.x = Math.PI / 2;
+    flange.position.set(0, 0, 0.005);
+    const wristBridge = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.044, 0.012), darkMetal);
+    wristBridge.position.set(-0.010, 0, 0.014);
+    const wristNeck = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.052, 0.010), palmMat);
+    wristNeck.position.set(palmX, 0, 0.021);
+
+    // 2. Sculpted Bionic Palm (z = 0.022 .. 0.064, x in [palmX-0.010, palmX+0.010], y in [-0.031, +0.031])
+    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.062, 0.044), palmMat);
+    palm.position.set(palmX, 0, 0.042);
+    palm.castShadow = true;
+    palm.receiveShadow = true;
+
+    // Front tactile silicone palm pad (+X face, proud by 1.5mm -> zero Z-fighting)
+    const palmPad = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.048, 0.030), gripPadMat);
+    palmPad.position.set(palmX + 0.011, 0, 0.044);
+
+    // Dorsal LED status strip (-X back of hand, proud by 1.5mm -> zero Z-fighting)
+    this.dexPalmLed = new THREE.Mesh(
+      new THREE.BoxGeometry(0.003, 0.030, 0.005),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+    );
+    this.dexPalmLed.position.set(palmX - 0.011, 0, 0.042);
+
+    // Knuckle bridge bar across top of palm (z = 0.064)
+    const knuckleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.060, 16), darkMetal);
+    knuckleBar.position.set(palmX, 0, 0.064);
+
+    // Flush thumb thenar bolster seamlessly joined to radial edge of palm (zero floating gap!)
+    const thenar = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.016, 0.020), darkMetal);
+    thenar.position.set(palmX + 0.005, 0.029, 0.045);
+
+    this.dexHandGroup.add(flange, wristBridge, wristNeck, palm, palmPad, this.dexPalmLed, knuckleBar, thenar);
+
+    // 3. Four 3-Phalanx Articulated Fingers: pinky (0), ring (1), middle (2), index (3)
+    // Using exact non-overlapping cylinder lengths between spherical joints (zero interpenetration!)
+    this.dexFingers = [];
+    const yOffsets = [-0.023, -0.008, 0.008, 0.023];
+    const pLens = [0.020, 0.024, 0.026, 0.024]; // MCP -> PIP
+    const mLens = [0.014, 0.017, 0.018, 0.017]; // PIP -> DIP
+    const dLens = [0.011, 0.013, 0.014, 0.013]; // DIP -> Tip
+
+    for (let i = 0; i < 4; i++) {
+      const mcp = new THREE.Group();
+      mcp.position.set(palmX, yOffsets[i], 0.066);
+
+      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.0058, 12, 10), darkMetal);
+      const proxBodyLen = Math.max(0.006, pLens[i] - 0.009);
+      const prox = new THREE.Mesh(new THREE.CylinderGeometry(0.0048, 0.0054, proxBodyLen, 12), palmMat);
+      prox.rotation.x = Math.PI / 2;
+      prox.position.set(0, 0, pLens[i] * 0.5);
+      prox.castShadow = true;
+
+      const pip = new THREE.Group();
+      pip.position.set(0, 0, pLens[i]);
+      const pipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.0050, 10, 8), jointRingMat);
+      const midBodyLen = Math.max(0.004, mLens[i] - 0.007);
+      const mid = new THREE.Mesh(new THREE.CylinderGeometry(0.0043, 0.0047, midBodyLen, 12), palmMat);
+      mid.rotation.x = Math.PI / 2;
+      mid.position.set(0, 0, mLens[i] * 0.5);
+      mid.castShadow = true;
+
+      const dip = new THREE.Group();
+      dip.position.set(0, 0, mLens[i]);
+      const dipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.0044, 10, 8), darkMetal);
+      const distBodyLen = Math.max(0.003, dLens[i] - 0.005);
+      const dist = new THREE.Mesh(new THREE.CylinderGeometry(0.0038, 0.0042, distBodyLen, 10), darkMetal);
+      dist.rotation.x = Math.PI / 2;
+      dist.position.set(0, 0, dLens[i] * 0.5);
+      dist.castShadow = true;
+
+      const tipMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        roughness: 0.32,
+        metalness: 0.18,
+        emissive: 0x0ea5e9,
+        emissiveIntensity: 0.18,
+      });
+      const tip = new THREE.Mesh(new THREE.SphereGeometry(0.0044, 10, 8), tipMat);
+      tip.position.set(0, 0, dLens[i]);
+
+      dip.add(dipJoint, dist, tip);
+      pip.add(pipJoint, mid, dip);
+      mcp.add(knuckle, prox, pip);
+      this.dexHandGroup.add(mcp);
+      this.dexFingers.push({ mcp, pip, dip, tipMat });
+    }
+
+    // 4. Anatomically Opposable 2-DOF Thumb mounted flush on radial thenar edge!
+    // Splays wide outward (+Y) when open, and cleanly opposes index tip (+X) for OK/pinch/grasp.
+    this.dexThumbCmc = new THREE.Group();
+    this.dexThumbCmc.position.set(palmX + 0.012, 0.032, 0.046);
+    const thumbBase = new THREE.Mesh(new THREE.SphereGeometry(0.0066, 12, 10), darkMetal);
+
+    this.dexThumbAbd = new THREE.Group();
+    const tProxLen = 0.024;
+    const tProx = new THREE.Mesh(new THREE.CylinderGeometry(0.0052, 0.0058, tProxLen - 0.009, 12), palmMat);
+    tProx.rotation.x = Math.PI / 2;
+    tProx.position.set(0, 0, tProxLen * 0.5);
+    tProx.castShadow = true;
+
+    this.dexThumbIp = new THREE.Group();
+    this.dexThumbIp.position.set(0, 0, tProxLen);
+    const tIpJoint = new THREE.Mesh(new THREE.SphereGeometry(0.0052, 10, 8), jointRingMat);
+    const tDistLen = 0.021;
+    const tDist = new THREE.Mesh(new THREE.CylinderGeometry(0.0044, 0.0050, tDistLen - 0.007, 10), darkMetal);
+    tDist.rotation.x = Math.PI / 2;
+    tDist.position.set(0, 0, tDistLen * 0.5);
+    tDist.castShadow = true;
+
+    const thumbTipMat = new THREE.MeshStandardMaterial({
+      color: 0x38bdf8,
+      roughness: 0.32,
+      emissive: 0x0ea5e9,
+      emissiveIntensity: 0.18,
+    });
+    const tTip = new THREE.Mesh(new THREE.SphereGeometry(0.0048, 10, 8), thumbTipMat);
+    tTip.position.set(0, 0, tDistLen);
+
+    this.dexThumbIp.add(tIpJoint, tDist, tTip);
+    this.dexThumbAbd.add(tProx, this.dexThumbIp);
+    this.dexThumbCmc.add(thumbBase, this.dexThumbAbd);
+    this.dexHandGroup.add(this.dexThumbCmc);
+    this.dexThumbTipMat = thumbTipMat;
+
+    this.handMount.add(this.dexHandGroup);
+  }
+
+  _buildMicroduck() {
+    // Iconic 15-DOF NVIDIA Isaac Lab / Open Duck Mini · Microduck (小黄鸭) in Z-up world!
+    // Local frame: +X forward, +Y left, +Z up
+    this.duckRoot = new THREE.Group();
+    this.duckRoot.position.set(-0.36, 0.14, 0.0);
+    this.duckRoot.rotation.z = -0.35;
+
+    const yellowShell = new THREE.MeshPhysicalMaterial({
+      color: 0xfacc15,
+      roughness: 0.26,
+      metalness: 0.06,
+      clearcoat: 0.45,
+      clearcoatRoughness: 0.2,
+    });
+    const whiteShell = new THREE.MeshPhysicalMaterial({
+      color: 0xf8fafc,
+      roughness: 0.28,
+      metalness: 0.08,
+      clearcoat: 0.35,
+    });
+    const orangeBeak = new THREE.MeshPhysicalMaterial({
+      color: 0xf97316,
+      roughness: 0.30,
+      metalness: 0.05,
+      clearcoat: 0.32,
+    });
+    const servoDark = new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.42,
+      metalness: 0.65,
+    });
+    const visorGlass = new THREE.MeshPhysicalMaterial({
+      color: 0x090d16,
+      roughness: 0.08,
+      metalness: 0.25,
+      clearcoat: 0.9,
+    });
+    const nvGreen = new THREE.MeshStandardMaterial({
+      color: 0x76b900,
+      roughness: 0.25,
+      emissive: 0x76b900,
+      emissiveIntensity: 0.75,
+    });
+
+    this.duckBody = new THREE.Group();
+    this.duckBody.position.set(0, 0, 0.125);
+    this.duckRoot.add(this.duckBody);
+
+    // Compact duck torso shell + belly plate + RK3566/Pi backpack
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.078, 0.078), yellowShell);
+    torso.position.set(0, 0, 0.012);
+    torso.castShadow = true;
+    torso.receiveShadow = true;
+    const belly = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.058, 0.056), whiteShell);
+    belly.position.set(0.034, 0, 0.010);
+    const chestLed = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.026, 0.008), nvGreen);
+    chestLed.position.set(0.041, 0, 0.024);
+    const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.060, 0.058), servoDark);
+    backpack.position.set(-0.044, 0, 0.016);
+    backpack.castShadow = true;
+    // Cute stubby tail fin
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.032, 6), yellowShell);
+    tail.rotation.z = Math.PI / 2;
+    tail.rotation.y = -0.3;
+    tail.position.set(-0.062, 0, 0.005);
+    this.duckBody.add(torso, belly, chestLed, backpack, tail);
+
+    // 2x5-DOF Articulated Bipedal Legs (left y=+0.036, right y=-0.036)
+    this.duckLegs = [];
+    for (let side = 0; side < 2; side++) {
+      const ySign = side === 0 ? 1 : -1;
+      const hip = new THREE.Group();
+      hip.position.set(0.0, ySign * 0.042, -0.022);
+
+      const hipDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.022, 16), servoDark);
+      const thigh = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.016, 0.052), whiteShell);
+      thigh.position.set(-0.006, 0, -0.026);
+      thigh.castShadow = true;
+
+      const knee = new THREE.Group();
+      knee.position.set(-0.010, 0, -0.050);
+      const kneeDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.020, 14), servoDark);
+      const shin = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.015, 0.052), yellowShell);
+      shin.position.set(0.008, 0, -0.025);
+      shin.castShadow = true;
+
+      const ankle = new THREE.Group();
+      ankle.position.set(0.012, 0, -0.050);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.034, 0.010), orangeBeak);
+      foot.position.set(0.012, 0, -0.004);
+      foot.castShadow = true;
+      foot.receiveShadow = true;
+
+      ankle.add(foot);
+      knee.add(kneeDrum, shin, ankle);
+      hip.add(hipDrum, thigh, knee);
+      this.duckBody.add(hip);
+      this.duckLegs.push({ hip, knee, ankle });
+    }
+
+    // 4-DOF Neck & Head + Iconic Visor + Articulated Beak + Twin Antennas
+    this.duckNeck = new THREE.Group();
+    this.duckNeck.position.set(0.010, 0, 0.052);
+    const neckPost = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.036, 16), servoDark);
+    neckPost.rotation.x = Math.PI / 2;
+    neckPost.position.set(0, 0, 0.018);
+    this.duckNeck.add(neckPost);
+
+    this.duckHead = new THREE.Group();
+    this.duckHead.position.set(0.006, 0, 0.038);
+    this.duckNeck.add(this.duckHead);
+    this.duckBody.add(this.duckNeck);
+
+    // Wide stylized BDX/Microduck head shell
+    const headMain = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.092, 0.050), yellowShell);
+    headMain.position.set(0.006, 0, 0.022);
+    headMain.castShadow = true;
+    const headCrown = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.076, 0.012), whiteShell);
+    headCrown.position.set(0.002, 0, 0.050);
+    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.084, 0.024), visorGlass);
+    visor.position.set(0.039, 0, 0.028);
+
+    // Expressive glowing eyes inside visor
+    this.duckEyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+    const eyeL = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.004, 16), this.duckEyeMat);
+    eyeL.rotation.z = Math.PI / 2;
+    eyeL.position.set(0.046, 0.022, 0.029);
+    const eyeR = eyeL.clone();
+    eyeR.position.set(0.046, -0.022, 0.029);
+
+    // Articulated upper + lower orange duck beak
+    this.duckUpperBeak = new THREE.Group();
+    this.duckUpperBeak.position.set(0.042, 0, 0.013);
+    const upperBill = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.046, 0.009), orangeBeak);
+    upperBill.position.set(0.016, 0, 0.002);
+    upperBill.castShadow = true;
+    this.duckUpperBeak.add(upperBill);
+
+    this.duckLowerBeak = new THREE.Group();
+    this.duckLowerBeak.position.set(0.040, 0, 0.005);
+    const lowerBill = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.040, 0.007), orangeBeak);
+    lowerBill.position.set(0.014, 0, -0.002);
+    this.duckLowerBeak.add(lowerBill);
+
+    // Twin expressive antennas perched on head sides
+    this.duckAntennas = [];
+    for (let side = 0; side < 2; side++) {
+      const ySign = side === 0 ? 1 : -1;
+      const ant = new THREE.Group();
+      ant.position.set(-0.006, ySign * 0.046, 0.042);
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.048, 10), servoDark);
+      rod.rotation.x = Math.PI / 2;
+      rod.position.set(0, 0, 0.024);
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 8), this.duckEyeMat);
+      bulb.position.set(0, 0, 0.050);
+      ant.add(rod, bulb);
+      this.duckHead.add(ant);
+      this.duckAntennas.push(ant);
+    }
+
+    this.duckHead.add(headMain, headCrown, visor, eyeL, eyeR, this.duckUpperBeak, this.duckLowerBeak);
+    this.world.add(this.duckRoot);
+
+    // Subtle gaze line when Microduck is tracking a tabletop object
+    const gazeGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0.1, 0, 0),
+    ]);
+    this.duckGazeLine = new THREE.Line(
+      gazeGeo,
+      new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65 })
+    );
+    this.duckGazeLine.visible = false;
+    this.world.add(this.duckGazeLine);
+  }
+
+  async _loadFrankaMeshes() {
+    // Authentic photorealistic Franka Emika Panda PBR materials
+    this.frankaMaterials = {
+      white: new THREE.MeshPhysicalMaterial({
+        color: 0xf4f6f8,
+        roughness: 0.24,
+        metalness: 0.08,
+        clearcoat: 0.42,
+        clearcoatRoughness: 0.18,
+      }),
+      off_white: new THREE.MeshStandardMaterial({
+        color: 0xd9dfe6,
+        roughness: 0.34,
+        metalness: 0.24,
+      }),
+      black: new THREE.MeshStandardMaterial({
+        color: 0x22272f,
+        roughness: 0.44,
+        metalness: 0.36,
+      }),
+      light_blue: new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        roughness: 0.22,
+        metalness: 0.2,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.85,
+      }),
+      green: new THREE.MeshStandardMaterial({
+        color: 0x22c55e,
+        roughness: 0.2,
+        emissive: 0x16a34a,
+        emissiveIntensity: 1.1,
+      }),
+    };
+
+    try {
+      const [manResp, binResp] = await Promise.all([
+        fetch('/assets/franka/franka_manifest.json'),
+        fetch('/assets/franka/franka_panda.bin'),
+      ]);
+      const manifest = await manResp.json();
+      const arrayBuf = await binResp.arrayBuffer();
+
+      for (const [bodyName, parts] of Object.entries(manifest.bodies)) {
+        const container = this.linkMeshContainers[bodyName];
+        if (!container) continue;
+        for (const part of parts) {
+          const pos = new Float32Array(arrayBuf, part.pos_offset, part.vertex_count * 3);
+          const nrm = new Float32Array(arrayBuf, part.norm_offset, part.vertex_count * 3);
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+          const mat = this.frankaMaterials[part.material] || this.frankaMaterials.white;
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          container.add(mesh);
+        }
+      }
+      this.frankaLoaded = true;
+    } catch (err) {
+      console.error('Failed to load Franka Panda binary meshes:', err);
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Sim2Real Domain Randomization & Visual Mode Controls
+  // ------------------------------------------------------------------
+  setDomainProfile(profile) {
+    this.domainProfile = profile;
+    if (profile === 'optical_lab') {
+      this.tableTopMat.map = this.texOptical.map;
+      this.tableTopMat.roughnessMap = this.texOptical.roughnessMap;
+      this.tableTopMat.bumpMap = this.texOptical.roughnessMap;
+      this.tableTopMat.bumpScale = 0.0025;
+      this.tableTopMat.roughness = 0.66;
+      this.tableTopMat.metalness = 0.30;
+      this.tableTopMat.color.setHex(0xffffff);
+      if (this.hdrEnvs.lab) {
+        this.scene.environment = this.hdrEnvs.lab;
+        this.scene.background = this.hdrEnvs.lab;
+        this.scene.backgroundBlurriness = 0.36;
+        this.scene.backgroundIntensity = 0.32;
+        this.scene.environmentIntensity = 0.92;
+      } else {
+        this.scene.background = new THREE.Color('#131924');
+      }
+      this.keyLight.color.setHex(0xfff7ec);
+      this.keyLight.intensity = 2.35;
+      this.hemiLight.color.setHex(0xeef6ff);
+      this.hemiLight.intensity = 0.48;
+    } else if (profile === 'oak_kitchen') {
+      this.tableTopMat.map = this.texOak;
+      this.tableTopMat.roughnessMap = null;
+      this.tableTopMat.bumpMap = this.texOak;
+      this.tableTopMat.bumpScale = 0.0022;
+      this.tableTopMat.roughness = 0.56;
+      this.tableTopMat.metalness = 0.04;
+      this.tableTopMat.color.setHex(0xffffff);
+      if (this.hdrEnvs.warm) {
+        this.scene.environment = this.hdrEnvs.warm;
+        this.scene.background = this.hdrEnvs.warm;
+        this.scene.backgroundBlurriness = 0.28;
+        this.scene.backgroundIntensity = 0.58;
+        this.scene.environmentIntensity = 1.05;
+      } else {
+        this.scene.background = new THREE.Color('#221f1c');
+      }
+      this.keyLight.color.setHex(0xffedd5);
+      this.keyLight.intensity = 2.45;
+      this.hemiLight.color.setHex(0xfef3c7);
+      this.hemiLight.intensity = 0.65;
+    } else if (profile === 'industrial_cell') {
+      this.tableTopMat.map = this.texSteel;
+      this.tableTopMat.roughnessMap = null;
+      this.tableTopMat.bumpMap = this.texSteel;
+      this.tableTopMat.bumpScale = 0.0018;
+      this.tableTopMat.roughness = 0.36;
+      this.tableTopMat.metalness = 0.76;
+      this.tableTopMat.color.setHex(0xdce3ec);
+      if (this.hdrEnvs.lab) {
+        this.scene.environment = this.hdrEnvs.lab;
+        this.scene.background = this.hdrEnvs.lab;
+        this.scene.backgroundBlurriness = 0.45;
+        this.scene.backgroundIntensity = 0.24;
+        this.scene.environmentIntensity = 0.98;
+      } else {
+        this.scene.background = new THREE.Color('#0e141e');
+      }
+      this.keyLight.color.setHex(0xe0f2fe);
+      this.keyLight.intensity = 2.35;
+      this.hemiLight.color.setHex(0xbae6fd);
+      this.hemiLight.intensity = 0.45;
+    }
+    this.tableTopMat.needsUpdate = true;
+  }
+
+  setExternalMedia(camId, mediaElement) {
+    this.externalMedia[camId] = mediaElement || null;
+  }
+
+  setRealVisionOutputs(modelsSnapshot) {
+    if (!modelsSnapshot) return;
+    if (modelsSnapshot.heatmaps) {
+      if (modelsSnapshot.heatmaps.exo) this.realHeatmaps.exo = modelsSnapshot.heatmaps.exo;
+      if (modelsSnapshot.heatmaps.wrist) this.realHeatmaps.wrist = modelsSnapshot.heatmaps.wrist;
+    }
+    if (modelsSnapshot.detections) {
+      if (modelsSnapshot.detections.exo) this.realDetections.exo = modelsSnapshot.detections.exo;
+      if (modelsSnapshot.detections.wrist) this.realDetections.wrist = modelsSnapshot.detections.wrist;
+    }
+  }
+
+  captureCameraJpeg(camId, quality = 0.72) {
+    const src = camId === 'wrist' ? this.wristCanvas : this.exoCanvas;
+    if (!src) return null;
+    if (!this._capCanvas) {
+      this._capCanvas = document.createElement('canvas');
+      this._capCanvas.width = 256;
+      this._capCanvas.height = 176;
+      this._capCtx = this._capCanvas.getContext('2d');
+    }
+    this._capCtx.drawImage(src, 0, 0, this._capCanvas.width, this._capCanvas.height);
+    return this._capCanvas.toDataURL('image/jpeg', quality);
+  }
+
+  setSim2RealMode(mode) {
+    this.sim2realMode = mode; // 'rgb' | 'depth' | 'jepa_attn'
+  }
+
+  setSensorNoise(enabled) {
+    this.sensorNoise = Boolean(enabled);
+  }
+
+  setShowFrustum(show) {
+    this.showFrustum = Boolean(show);
+    if (this.exoHelper) this.exoHelper.visible = this.showFrustum;
+  }
+
+  randomizeDomainLighting() {
+    const hues = [0xfff5e6, 0xe8f4ff, 0xfef3c7, 0xf1f5f9, 0xffe4e6];
+    this.keyLight.color.setHex(hues[Math.floor(Math.random() * hues.length)]);
+    this.keyLight.intensity = 1.65 + Math.random() * 1.1;
+    this.keyLight.position.set(
+      (Math.random() - 0.5) * 2.8,
+      1.7 + Math.random() * 1.1,
+      -0.7 - Math.random() * 1.2
+    );
+    this.renderer.toneMappingExposure = 0.98 + Math.random() * 0.34;
+  }
+
+  // ------------------------------------------------------------------
+  // 3D Raycasting Object Dragging (Direct Physical Disturbance!)
+  // ------------------------------------------------------------------
+  _bindInteractions() {
+    this.raycaster = new THREE.Raycaster();
+    this.mouseNDC = new THREE.Vector2();
+    this.tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.04); // Y=0.04 in Three.js == Z=0.04 in world!
+    this.draggingObjId = null;
+    this.lastDragSendTs = 0;
+
+    const getNDC = (e) => {
+      const rect = this.mainCanvas.getBoundingClientRect();
+      this.mouseNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      this.mouseNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    this.mainCanvas.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      getNDC(e);
+      this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+      const hits = this.raycaster.intersectObjects(this.pickableMeshes, false);
+      if (hits.length > 0) {
+        this.draggingObjId = hits[0].object.userData.objId;
+        this.controls.enabled = false;
+        this.mainCanvas.style.cursor = 'grabbing';
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      getNDC(e);
+      if (this.draggingObjId) {
+        const now = performance.now();
+        if (now - this.lastDragSendTs > 40) {
+          this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+          const pt3 = new THREE.Vector3();
+          if (this.raycaster.ray.intersectPlane(this.tablePlane, pt3)) {
+            // Convert Three.js Y-up (x, y, z) -> World Z-up (x, -z, y)
+            const wx = Math.max(-0.47, Math.min(0.47, pt3.x));
+            const wy = Math.max(-0.27, Math.min(0.27, -pt3.z));
+            if (this.onObjectDrag) this.onObjectDrag(this.draggingObjId, wx, wy);
+          }
+          this.lastDragSendTs = now;
+        }
+        return;
+      }
+
+      const rect = this.mainCanvas.getBoundingClientRect();
+      if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+        const hits = this.raycaster.intersectObjects(this.pickableMeshes, false);
+        if (hits.length > 0) {
+          const oid = hits[0].object.userData.objId;
+          const mesh = this.objectMeshes[oid];
+          if (mesh) {
+            this.hoverRing.position.set(mesh.position.x, mesh.position.y, 0.005);
+            this.hoverRing.visible = true;
+          }
+          this.mainCanvas.style.cursor = 'move';
+        } else {
+          this.hoverRing.visible = false;
+          this.mainCanvas.style.cursor = 'grab';
+        }
+      }
+    });
+
+    window.addEventListener('pointerup', () => {
+      if (this.draggingObjId) {
+        this.draggingObjId = null;
+        this.controls.enabled = true;
+        this.mainCanvas.style.cursor = 'grab';
+      }
+    });
+  }
+
+  _resize() {
+    const rect = this.mainCanvas.getBoundingClientRect();
+    this.mainCssW = Math.max(300, Math.floor(rect.width));
+    this.mainCssH = Math.max(150, Math.floor(rect.height));
+    this.renderer.setSize(this.mainCssW, this.mainCssH, false);
+    this.mainCamera.aspect = this.mainCssW / this.mainCssH;
+    this.mainCamera.updateProjectionMatrix();
+  }
+
+  setState(frame) {
+    this.state = frame;
+    this._syncSceneFromState(frame);
+  }
+
+  _syncSceneFromState(frame) {
+    const emb = frame.embodiment;
+    if (!emb) return;
+    const robot = emb.robot;
+
+    // 1. Update exact 7-DOF Franka Emika Panda joint angles!
+    const q = robot.joint_angles || [];
+    for (let i = 0; i < Math.min(7, q.length); i++) {
+      if (this.jointNodes[i]) this.jointNodes[i].rotation.z = q[i];
+    }
+    const fSlide = robot.finger_slide !== undefined ? robot.finger_slide : 0.036;
+    if (this.leftFingerSlide) this.leftFingerSlide.position.y = fSlide;
+    if (this.rightFingerSlide) this.rightFingerSlide.position.y = fSlide;
+
+    // Update Franka status LED ring color (Blue=normal, Green=grasping, Red=E-Stop)
+    if (this.frankaMaterials && this.frankaMaterials.light_blue) {
+      const led = this.frankaMaterials.light_blue;
+      if (robot.estop) {
+        led.color.setHex(0xef4444);
+        led.emissive.setHex(0xdc2626);
+      } else if (robot.held_object) {
+        led.color.setHex(0x10b981);
+        led.emissive.setHex(0x059669);
+      } else {
+        led.color.setHex(0x0ea5e9);
+        led.emissive.setHex(0x0284c7);
+      }
+    }
+
+    // 2. Sync 3D props positions & pouring tilt
+    for (const [oid, odata] of Object.entries(emb.objects)) {
+      const mesh = this.objectMeshes[oid];
+      if (!mesh) continue;
+      mesh.position.set(odata.pos[0], odata.pos[1], odata.pos[2]);
+      if (odata.grasped && robot.wrist_tilt) {
+        mesh.rotation.y = robot.wrist_tilt;
+      } else {
+        mesh.rotation.y = 0;
+      }
+    }
+
+    // Pouring liquid animation
+    if (robot.wrist_tilt > 0.35 && robot.held_object) {
+      const ee = robot.ee_pos;
+      this.pourStream.visible = true;
+      this.pourStream.position.set(ee[0] + 0.055, ee[1], Math.max(0.08, ee[2] - 0.085));
+      this.pourStream.rotation.y = 0.22;
+    } else {
+      this.pourStream.visible = false;
+    }
+
+    // 3. Sync dynamic human hand obstacle
+    const obs = emb.obstacle;
+    if (obs && obs.active) {
+      this.obstacleGroup.visible = true;
+      this.obstacleGroup.position.set(obs.pos[0], obs.pos[1], obs.pos[2]);
+      const pulse = 1.0 + 0.04 * Math.sin(performance.now() * 0.008);
+      this.safetyWire.scale.setScalar(pulse);
+    } else {
+      this.obstacleGroup.visible = false;
+    }
+
+    // 4. Sync volumetric 3D JEPA CEM Rollout Fan
+    this._rebuildJEPARollouts(frame.jepa);
+
+    // 5. Sync 5-Finger Articulated Dexterous Hand on Franka wrist flange (zero mesh clipping!)
+    const dh = emb.dexhand;
+    if (dh && this.dexHandGroup) {
+      const mounted = Boolean(dh.mounted_on_arm);
+      this.dexHandGroup.visible = mounted;
+      if (this.frankaHandHousing) this.frankaHandHousing.visible = !mounted;
+      if (this.leftFingerBase) this.leftFingerBase.visible = !mounted;
+      if (this.rightFingerBase) this.rightFingerBase.visible = !mounted;
+      // Keep RealSense D435i wrist camera cleanly bolted on dorsal wrist collar when DexHand mounted
+      if (this.rsGroup && this.rsBracket && this._wristCamBaseQuat) {
+        if (mounted) {
+          this.rsGroup.position.set(-0.052, 0, 0.026);
+          this.rsBracket.position.set(0.016, 0, -0.006);
+          this.wristCamera.position.set(-0.058, 0, 0.048);
+          this.wristCamera.quaternion.copy(this._wristCamBaseQuat);
+          this.wristCamera.rotateX(0.22);
+        } else {
+          this.rsGroup.position.set(0.052, 0, 0.032);
+          this.rsBracket.position.set(-0.014, 0, -0.008);
+          this.wristCamera.position.set(0.056, 0, 0.030);
+          this.wristCamera.quaternion.copy(this._wristCamBaseQuat);
+          this.wristCamera.rotateX(-0.34);
+        }
+      }
+      if (mounted) {
+        const j = dh.joints_6dof || [0, 0, 0, 0, 0, 0.25];
+        const forces = dh.finger_forces_n || [0, 0, 0, 0, 0];
+        // When holding a physical tabletop object, stop finger curl right on the object's outer surface!
+        const holdScale = robot.held_object ? 0.62 : 1.0;
+        for (let i = 0; i < 4; i++) {
+          const f = this.dexFingers[i];
+          if (!f) continue;
+          const flex = Math.max(0, Math.min(1, (j[i] || 0) * holdScale));
+          // Smooth non-self-intersecting 3-phalanx C-arch curl toward +X
+          f.mcp.rotation.y = flex * 0.94;
+          f.pip.rotation.y = flex * 0.94;
+          if (f.dip) f.dip.rotation.y = flex * 0.66;
+          const forceGlow = Math.min(1.6, 0.18 + (forces[i] || 0) * 0.25);
+          f.tipMat.emissiveIntensity = forceGlow;
+          f.tipMat.emissive.setHex((forces[i] || 0) > 0.35 ? 0x10b981 : 0x0ea5e9);
+        }
+        if (this.dexThumbCmc && this.dexThumbAbd && this.dexThumbIp) {
+          const tFlex = Math.max(0, Math.min(1, (j[4] || 0) * (robot.held_object ? 0.58 : 1.0)));
+          const tAbd = Math.max(0, Math.min(1, j[5] ?? 0.25));
+          // Wide natural lateral splay when open; clean non-penetrating opposition for OK/pinch/grasp!
+          this.dexThumbCmc.rotation.y = 0.14 + 0.78 * tAbd;
+          this.dexThumbAbd.rotation.x = -0.92 + 0.78 * tAbd + 0.24 * tFlex;
+          this.dexThumbIp.rotation.x = 0.45 * tFlex;
+          const tf = forces[4] || 0;
+          this.dexThumbTipMat.emissiveIntensity = Math.min(1.6, 0.18 + tf * 0.25);
+          this.dexThumbTipMat.emissive.setHex(tf > 0.35 ? 0x10b981 : 0x0ea5e9);
+        }
+        if (this.dexPalmLed) {
+          this.dexPalmLed.material.color.setHex(dh.estop ? 0xef4444 : dh.total_force_n > 0.4 ? 0x10b981 : 0x38bdf8);
+        }
+      }
+    }
+
+    // 6. Sync 15-DOF NVIDIA Microduck (小黄鸭) Desktop Robot!
+    const dr = emb.desktop_robot;
+    if (dr && this.duckRoot) {
+      this.duckRoot.visible = dr.visible !== false;
+      const p = dr.pos || [-0.36, 0.14, 0];
+      this.duckRoot.position.set(p[0], p[1], p[2] || 0);
+      this.duckRoot.rotation.z = dr.yaw || 0;
+
+      if (this.duckBody) {
+        this.duckBody.position.z = dr.body_height || 0.125;
+        this.duckBody.rotation.x = dr.body_roll || 0;
+        this.duckBody.rotation.y = dr.body_pitch || 0;
+      }
+
+      const lj = dr.leg_joints || [];
+      for (let side = 0; side < 2; side++) {
+        const leg = this.duckLegs[side];
+        if (!leg) continue;
+        const off = side * 5;
+        leg.hip.rotation.z = lj[off + 0] || 0;
+        leg.hip.rotation.x = lj[off + 1] || 0;
+        leg.hip.rotation.y = lj[off + 2] || 0;
+        leg.knee.rotation.y = lj[off + 3] || 0;
+        leg.ankle.rotation.y = lj[off + 4] || 0;
+      }
+
+      const hj = dr.head_joints || [0, 0, 0, 0];
+      if (this.duckNeck) this.duckNeck.rotation.y = hj[0] || 0;
+      if (this.duckHead) {
+        this.duckHead.rotation.y = hj[1] || 0;
+        this.duckHead.rotation.z = hj[2] || 0;
+        this.duckHead.rotation.x = hj[3] || 0;
+      }
+
+      const ant = dr.antennas || [0.22, 0.22];
+      if (this.duckAntennas[0]) this.duckAntennas[0].rotation.y = -0.35 + (ant[0] || 0);
+      if (this.duckAntennas[1]) this.duckAntennas[1].rotation.y = -0.35 + (ant[1] || 0);
+
+      const beakOpen = dr.beak || 0;
+      if (this.duckUpperBeak) this.duckUpperBeak.rotation.y = -beakOpen * 0.28;
+      if (this.duckLowerBeak) this.duckLowerBeak.rotation.y = beakOpen * 0.42;
+
+      if (this.duckEyeMat && dr.emotion_color) {
+        this.duckEyeMat.color.set(dr.emotion_color);
+      }
+
+      // Live gaze sightline when tracking a tabletop object
+      if (this.duckGazeLine) {
+        if (dr.active_behavior === 'look_at' && dr.look_at_pos) {
+          const headPos = new THREE.Vector3(p[0], p[1], (dr.body_height || 0.125) + 0.105);
+          const tgtPos = new THREE.Vector3(dr.look_at_pos[0], dr.look_at_pos[1], dr.look_at_pos[2]);
+          this.duckGazeLine.geometry.setFromPoints([headPos, tgtPos]);
+          this.duckGazeLine.visible = true;
+        } else {
+          this.duckGazeLine.visible = false;
+        }
+      }
+    }
+  }
+
+  _rebuildJEPARollouts(jepa) {
+    while (this.jepaGroup.children.length > 0) {
+      const ch = this.jepaGroup.children.pop();
+      if (ch.geometry) ch.geometry.dispose();
+      if (ch.material) ch.material.dispose();
+    }
+    this.goalReticle.visible = false;
+    if (!jepa || !jepa.candidate_3d_paths) return;
+
+    for (const cand of jepa.candidate_3d_paths) {
+      const pts = (cand.path || []).map((p) => new THREE.Vector3(p[0], p[1], p[2]));
+      if (pts.length < 2) continue;
+
+      if (cand.elite) {
+        const curve = new THREE.CatmullRomCurve3(pts);
+        const tubeGeo = new THREE.TubeGeometry(curve, 18, 0.0042, 8, false);
+        const tubeMat = new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.92 });
+        this.jepaGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+
+        const endPt = pts[pts.length - 1];
+        this.goalReticle.position.copy(endPt);
+        this.goalReticle.visible = true;
+      } else {
+        const lineGeo = new THREE.BufferGeometry().setFromPoints(pts);
+        const color = cand.collision ? 0xef4444 : 0xa855f7;
+        const opacity = cand.collision ? 0.65 : 0.28;
+        const lineMat = new THREE.LineBasicMaterial({ color, transparent: true, opacity });
+        this.jepaGroup.add(new THREE.Line(lineGeo, lineMat));
+      }
+    }
+  }
+
+  // Render synchronized Dual-View Sim2Real Cameras using the SAME WebGL2 context
+  // (guarantees 100% shared PBR RoomEnvironment IBL, shadows, and textures with zero overhead!)
+  _renderDualSim2RealViews() {
+    if (!this.exoCanvas || !this.wristCanvas || !this.mainCssW || !this.mainCssH) return;
+
+    const dpr = this.renderer.getPixelRatio();
+    const aspect = this.exoCanvas.width / Math.max(1, this.exoCanvas.height);
+    const subCssW = Math.min(this.mainCssW, 380);
+    const subCssH = Math.min(this.mainCssH, Math.max(100, Math.round(subCssW / aspect)));
+    const subPxW = Math.max(64, Math.floor(subCssW * dpr));
+    const subPxH = Math.max(40, Math.floor(subCssH * dpr));
+    const srcY = Math.max(0, this.mainCanvas.height - subPxH);
+
+    this.exoCamera.aspect = subCssW / subCssH;
+    this.exoCamera.updateProjectionMatrix();
+    this.wristCamera.aspect = subCssW / subCssH;
+    this.wristCamera.updateProjectionMatrix();
+
+    // Hide calibration helper & raw JEPA ribbons unless JEPA-Attention mode is selected
+    const prevJepaVis = this.jepaGroup.visible;
+    const prevReticleVis = this.goalReticle.visible;
+    const prevExoRigVis = this.exoRigGroup.visible;
+    const prevHelperVis = this.exoHelper.visible;
+    const prevBg = this.scene.background;
+
+    this.exoHelper.visible = false;
+    this.exoRigGroup.visible = false;
+    this.jepaGroup.visible = this.sim2realMode === 'jepa_attn';
+    this.goalReticle.visible = this.sim2realMode === 'jepa_attn' && prevReticleVis;
+
+    if (this.sim2realMode === 'depth') {
+      this.scene.overrideMaterial = this.depthMaterial;
+      this.scene.background = new THREE.Color('#020409');
+    }
+
+    this.renderer.setScissorTest(true);
+    this.renderer.setViewport(0, 0, subCssW, subCssH);
+    this.renderer.setScissor(0, 0, subCssW, subCssH);
+
+    // 1. Render Exo-Cam (real physical webcam/OpenCV video if attached, else WebGL2 PBR ZED 2i!)
+    if (this.externalMedia.exo) {
+      this._blitExternalMediaWithPostFX(this.exoCanvas, 'exo', this.externalMedia.exo);
+    } else {
+      this.renderer.render(this.scene, this.exoCamera);
+      this._blitCameraWithPostFX(this.exoCanvas, 'exo', this.exoCamera, 0, srcY, subPxW, subPxH);
+    }
+
+    // 2. Render Wrist-Cam (real physical webcam/RealSense if attached, else WebGL2 PBR D435i!)
+    if (this.externalMedia.wrist) {
+      this._blitExternalMediaWithPostFX(this.wristCanvas, 'wrist', this.externalMedia.wrist);
+    } else {
+      this.renderer.render(this.scene, this.wristCamera);
+      this._blitCameraWithPostFX(this.wristCanvas, 'wrist', this.wristCamera, 0, srcY, subPxW, subPxH);
+    }
+
+    // Restore full viewport & main scene state
+    this.scene.overrideMaterial = null;
+    this.scene.background = prevBg;
+    this.jepaGroup.visible = prevJepaVis;
+    this.goalReticle.visible = prevReticleVis;
+    this.exoRigGroup.visible = prevExoRigVis;
+    this.exoHelper.visible = prevHelperVis;
+    this.renderer.setScissorTest(false);
+    this.renderer.setViewport(0, 0, this.mainCssW, this.mainCssH);
+  }
+
+  _blitExternalMediaWithPostFX(targetCanvas, camTag, mediaEl) {
+    const ctx = targetCanvas.getContext('2d');
+    const w = targetCanvas.width;
+    const h = targetCanvas.height;
+    try {
+      ctx.drawImage(mediaEl, 0, 0, w, h);
+    } catch (_) {
+      ctx.fillStyle = '#090f1d';
+      ctx.fillRect(0, 0, w, h);
+    }
+    this._drawNeuralOverlaysAndHud(ctx, w, h, camTag, null, true);
+  }
+
+  _blitCameraWithPostFX(targetCanvas, camTag, camera, sx, sy, sw, sh) {
+    const ctx = targetCanvas.getContext('2d');
+    const w = targetCanvas.width;
+    const h = targetCanvas.height;
+    ctx.drawImage(this.mainCanvas, sx, sy, sw, sh, 0, 0, w, h);
+
+    // Optional Turbo Depth False-Color tint for RGB-D Depth view
+    if (this.sim2realMode === 'depth') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'color';
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, '#0ea5e9');
+      grad.addColorStop(0.5, '#10b981');
+      grad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    this._drawNeuralOverlaysAndHud(ctx, w, h, camTag, camera, false);
+  }
+
+  _drawNeuralOverlaysAndHud(ctx, w, h, camTag, camera, isRealCam) {
+    // 1. REAL DINOv2-small 16x16 ViT Saliency Heatmap (computed on Apple M3 Max MPS!)
+    if (this.sim2realMode === 'jepa_attn') {
+      const hmap = this.realHeatmaps[camTag];
+      if (hmap && hmap.length === 16) {
+        const cw = w / 16;
+        const ch = h / 16;
+        ctx.save();
+        for (let r = 0; r < 16; r++) {
+          for (let c = 0; c < 16; c++) {
+            const val = hmap[r][c];
+            if (val < 0.35) continue;
+            const alpha = Math.min(0.52, (val - 0.30) * 0.72);
+            const red = Math.round(Math.min(255, val * 300));
+            const green = Math.round(val > 0.65 ? (1.0 - val) * 420 : val * 260);
+            const blue = Math.round(Math.max(0, (0.7 - val) * 280));
+            ctx.fillStyle = `rgba(${red},${green},${blue},${alpha.toFixed(2)})`;
+            ctx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+          }
+        }
+        ctx.restore();
+      } else if (camera && this.state && this.state.embodiment) {
+        this._drawJEPAAttentionOverlay(ctx, w, h, camera);
+      }
+    }
+
+    // 2. REAL Grounding-DINO Open-Vocabulary 2D Detection Bounding Boxes!
+    const dets = this.realDetections[camTag] || [];
+    if (dets.length > 0) {
+      ctx.save();
+      for (const d of dets) {
+        const [x1, y1, x2, y2] = d.box_norm;
+        const bx = x1 * w, by = y1 * h, bw = (x2 - x1) * w, bh = (y2 - y1) * h;
+        ctx.strokeStyle = '#22c55e';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(bx, by, bw, bh);
+        const tag = `${d.label} ${Math.round(d.score * 100)}%`;
+        ctx.font = '700 10px ui-monospace, Menlo, monospace';
+        const tw = ctx.measureText(tag).width + 8;
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.88)';
+        ctx.fillRect(bx, Math.max(0, by - 14), tw, 14);
+        ctx.fillStyle = '#04120c';
+        ctx.fillText(tag, bx + 4, Math.max(10, by - 3));
+      }
+      ctx.restore();
+    }
+
+    // 3. Optional Sim2Real Real-World Camera Sensor Noise & Lens Vignette
+    if (this.sensorNoise) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      for (let i = 0; i < 160; i++) {
+        ctx.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5);
+      }
+      const vig = ctx.createRadialGradient(w / 2, h / 2, w * 0.28, w / 2, h / 2, w * 0.68);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.42)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    // 4. Optical Calibration Reticle & Sim2Real / Real-Cam Frame Telemetry
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56,189,248,0.42)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(w / 2 - 9, h / 2); ctx.lineTo(w / 2 + 9, h / 2);
+    ctx.moveTo(w / 2, h / 2 - 9); ctx.lineTo(w / 2, h / 2 + 9);
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(5, 10, 20, 0.72)';
+    ctx.fillRect(6, h - 20, w - 12, 15);
+    ctx.fillStyle = isRealCam ? '#34d399' : '#94a3b8';
+    ctx.font = '600 9.5px ui-monospace, Menlo, monospace';
+    const tStr = this.state ? `t=${this.state.embodiment.sim_time.toFixed(1)}s` : 't=0.0s';
+    const modeTag = isRealCam ? 'REAL-CAM LIVE' : this.sim2realMode.toUpperCase();
+    const noiseTag = this.sensorNoise ? '+DR' : '';
+    const extra = this.realHeatmaps[camTag] ? 'DINOv2-MPS' : (camTag === 'wrist' ? 'D435i' : 'ZED2i');
+    ctx.fillText(`${modeTag}${noiseTag} | ${extra} | ${tStr}`, 11, h - 9);
+    ctx.restore();
+  }
+
+  _drawJEPAAttentionOverlay(ctx, w, h, camera) {
+    // Draw faint ViT-g 14x10 patch grid + highlight active object & obstacle attention patches
+    ctx.save();
+    ctx.strokeStyle = 'rgba(56,189,248,0.14)';
+    ctx.lineWidth = 0.8;
+    const cols = 12, rows = 8;
+    const pw = w / cols, ph = h / rows;
+    for (let c = 1; c < cols; c++) {
+      ctx.beginPath(); ctx.moveTo(c * pw, 0); ctx.lineTo(c * pw, h); ctx.stroke();
+    }
+    for (let r = 1; r < rows; r++) {
+      ctx.beginPath(); ctx.moveTo(0, r * ph); ctx.lineTo(w, r * ph); ctx.stroke();
+    }
+
+    const projectWorldPt = (arr) => {
+      const v = this.world.localToWorld(new THREE.Vector3(arr[0], arr[1], arr[2]));
+      v.project(camera);
+      if (v.z > 1) return null;
+      return [(v.x * 0.5 + 0.5) * w, (-v.y * 0.5 + 0.5) * h];
+    };
+
+    const emb = this.state.embodiment;
+    for (const [oid, obj] of Object.entries(emb.objects)) {
+      const pt = projectWorldPt(obj.pos);
+      if (!pt) continue;
+      const [sx, sy] = pt;
+      if (sx < 0 || sx > w || sy < 0 || sy > h) continue;
+      const gx = Math.floor(sx / pw) * pw;
+      const gy = Math.floor(sy / ph) * ph;
+      ctx.fillStyle = obj.grasped ? 'rgba(16,185,129,0.28)' : 'rgba(56,189,248,0.22)';
+      ctx.fillRect(gx, gy, pw, ph);
+      ctx.strokeStyle = obj.grasped ? '#10b981' : '#38bdf8';
+      ctx.lineWidth = 1.3;
+      ctx.strokeRect(sx - 16, sy - 16, 32, 32);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 9px monospace';
+      ctx.fillText(oid, sx - 15, sy - 19);
+    }
+
+    if (emb.obstacle && emb.obstacle.active) {
+      const pt = projectWorldPt(emb.obstacle.pos);
+      if (pt) {
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(pt[0] - 24, pt[1] - 24, 48, 48);
+        ctx.fillStyle = 'rgba(239,68,68,0.26)';
+        ctx.fillRect(pt[0] - 24, pt[1] - 24, 48, 48);
+      }
+    }
+    ctx.restore();
+  }
+
+  render() {
+    this.controls.update();
+    this.world.updateMatrixWorld(true);
+    if (this.exoHelper.visible) this.exoHelper.update();
+    // Render Sim2Real Dual-View offscreen passes FIRST, then full Main Viewport on top
+    this._renderDualSim2RealViews();
+    this.renderer.render(this.scene, this.mainCamera);
+  }
+}

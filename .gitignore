@@ -2,10 +2,10 @@
 __pycache__/
 *.py[cod]
 *$py.class
-.venv/
-.venv-bench/
-venv/
-env/
+/.venv/
+/.venv-bench/
+/venv/
+/env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
