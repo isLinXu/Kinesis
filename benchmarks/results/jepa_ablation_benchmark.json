@@ -1,0 +1,382 @@
+{
+  "generated_at": "2026-12-18 18:44:34",
+  "device": "mps",
+  "dataset": {
+    "tasks": [
+      "libero_spatial:0",
+      "libero_spatial:1",
+      "libero_object:0",
+      "libero_object:1",
+      "libero_goal:0",
+      "libero_goal:2",
+      "libero_10:0",
+      "libero_10:1"
+    ],
+    "task_languages": [
+      "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "pick up the black bowl next to the ramekin and place it on the plate",
+      "pick up the alphabet soup and place it in the basket",
+      "pick up the cream cheese and place it in the basket",
+      "open the middle drawer of the cabinet",
+      "put the wine bottle on top of the cabinet",
+      "put both the alphabet soup and the tomato sauce in the basket",
+      "put both the cream cheese box and the butter in the basket"
+    ],
+    "vis_dim": 896,
+    "proprio_dim": 9,
+    "action_dim": 7,
+    "text_dim": 768,
+    "episodes_per_task": 4,
+    "total_frames": 4706,
+    "train_episodes": 24,
+    "val_episodes": 8,
+    "verb_train_clips": 56,
+    "verb_unseen_pairs": 12,
+    "collect_wall_s": 365.2,
+    "train_windows": 3061,
+    "val_windows": 554
+  },
+  "models": {
+    "m0_online_linear": {
+      "key": "m0_online_linear",
+      "name": "M0 · Kinesis Online Linear (现基线)",
+      "checkpoint": "jepa_lab/checkpoints/m0_online_linear.pt",
+      "train_wall_s": 31.93,
+      "final_loss": 0.0896,
+      "loss_curve": [
+        0.554,
+        0.2579,
+        0.1746,
+        0.1402,
+        0.1249,
+        0.1145,
+        0.1083,
+        0.1033,
+        0.1,
+        0.0968,
+        0.0948,
+        0.0929,
+        0.0916,
+        0.0906,
+        0.09
+      ],
+      "params": 362114,
+      "rollout_cos": {
+        "t+1": 0.9503,
+        "t+4": 0.8451,
+        "t+8": 0.7211,
+        "t+16": 0.5625
+      },
+      "rollout_rel_l2": {
+        "t+1": 0.3078,
+        "t+4": 0.6116,
+        "t+8": 0.9767,
+        "t+16": 1.5841
+      },
+      "effective_rank": 24.6,
+      "effective_rank_ood": 161.07,
+      "channel_std": 0.1035,
+      "dead_dims": 0,
+      "val_action_mae": 0.1243,
+      "val_action_mae_step1": 0.127,
+      "surprise_auc": 0.7517,
+      "surprise_auc_teleport": 0.9965,
+      "surprise_auc_slip": 0.5069,
+      "verb_reversal_acc_pct": 0.0,
+      "verb_antisym_rate_pct": 0.0,
+      "verb_unseen_cos": 0.4171,
+      "verb_mutual_cos": 0.9579,
+      "infer_ms": 1.29,
+      "max_hz": 775.2,
+      "closed_loop_libero": {
+        "tasks_tested": 8,
+        "successes": 0,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.414
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.708
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.374
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.864
+          }
+        ],
+        "pure_visual_sr_pct": 0.0
+      },
+      "pure_visual_sr_pct": 0.0
+    },
+    "m1_roll_jepa": {
+      "key": "m1_roll_jepa",
+      "name": "M1 · Roll-JEPA (h=4×4 BPTT · 无EMA)",
+      "checkpoint": "jepa_lab/checkpoints/m1_roll_jepa.pt",
+      "train_wall_s": 55.23,
+      "final_loss": 0.1542,
+      "loss_curve": [
+        0.8795,
+        0.5297,
+        0.405,
+        0.341,
+        0.2771,
+        0.2337,
+        0.2073,
+        0.1931,
+        0.1835,
+        0.1736,
+        0.1681,
+        0.1628,
+        0.1597,
+        0.1566,
+        0.155
+      ],
+      "params": 2843522,
+      "rollout_cos": {
+        "t+1": 0.9909,
+        "t+4": 0.9358,
+        "t+8": 0.9476,
+        "t+16": 0.9561
+      },
+      "rollout_rel_l2": {
+        "t+1": 0.1229,
+        "t+4": 0.2852,
+        "t+8": 0.281,
+        "t+16": 0.2698
+      },
+      "effective_rank": 4.48,
+      "effective_rank_ood": 7.67,
+      "channel_std": 0.1136,
+      "dead_dims": 0,
+      "val_action_mae": 0.0966,
+      "val_action_mae_step1": 0.0986,
+      "surprise_auc": 0.9756,
+      "surprise_auc_teleport": 0.9604,
+      "surprise_auc_slip": 0.9907,
+      "verb_reversal_acc_pct": 0.0,
+      "verb_antisym_rate_pct": 0.0,
+      "verb_unseen_cos": 0.3617,
+      "verb_mutual_cos": 0.9926,
+      "infer_ms": 3.0,
+      "max_hz": 333.3,
+      "closed_loop_libero": {
+        "tasks_tested": 8,
+        "successes": 1,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 1,
+            "episodes": 2,
+            "max_eef_disp_m": 0.423
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 1.103
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.337
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.694
+          }
+        ],
+        "pure_visual_sr_pct": 12.5
+      },
+      "pure_visual_sr_pct": 12.5
+    },
+    "m2_open_solved_ztcta": {
+      "key": "m2_open_solved_ztcta",
+      "name": "M2 · OpenSolved-JEPA (ZT-CTA 切空间)",
+      "checkpoint": "jepa_lab/checkpoints/m2_open_solved_ztcta.pt",
+      "train_wall_s": 95.01,
+      "final_loss": 2.9498,
+      "loss_curve": [
+        7.9455,
+        5.633,
+        5.0091,
+        4.7718,
+        4.6416,
+        3.9761,
+        3.9906,
+        4.017,
+        3.4403,
+        3.2298,
+        3.285,
+        3.2036,
+        3.3302,
+        3.1361,
+        2.9006
+      ],
+      "params": 4526210,
+      "rollout_cos": {
+        "t+1": 0.992,
+        "t+4": 0.9726,
+        "t+8": 0.9396,
+        "t+16": 0.8837
+      },
+      "rollout_rel_l2": {
+        "t+1": 0.0988,
+        "t+4": 0.2021,
+        "t+8": 0.3142,
+        "t+16": 0.4561
+      },
+      "effective_rank": 7.01,
+      "effective_rank_ood": 7.29,
+      "channel_std": 1.0533,
+      "dead_dims": 0,
+      "val_action_mae": 0.105,
+      "val_action_mae_step1": 0.088,
+      "surprise_auc": 0.9601,
+      "surprise_auc_teleport": 0.9988,
+      "surprise_auc_slip": 0.9213,
+      "verb_reversal_acc_pct": 16.7,
+      "verb_antisym_rate_pct": 25.0,
+      "verb_unseen_cos": -0.0067,
+      "verb_mutual_cos": 0.4292,
+      "infer_ms": 7.61,
+      "max_hz": 131.4,
+      "closed_loop_libero": {
+        "tasks_tested": 8,
+        "successes": 0,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.517
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.436
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.529
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.489
+          }
+        ],
+        "pure_visual_sr_pct": 0.0
+      },
+      "pure_visual_sr_pct": 0.0
+    },
+    "m3_kinesis_jepa_v2": {
+      "key": "m3_kinesis_jepa_v2",
+      "name": "M3 · Kinesis-JEPA v2 (EMA+VICReg+Roll-BPTT+ZT-CTA)",
+      "checkpoint": "jepa_lab/checkpoints/m3_kinesis_jepa_v2.pt",
+      "train_wall_s": 152.14,
+      "final_loss": 1.4819,
+      "loss_curve": [
+        12.5278,
+        5.5186,
+        3.4852,
+        3.8743,
+        3.7221,
+        3.3691,
+        3.1596,
+        2.915,
+        2.7295,
+        2.5691,
+        2.372,
+        2.091,
+        1.9299,
+        1.7725,
+        1.6939,
+        1.5534,
+        1.4761,
+        1.4547,
+        1.4819
+      ],
+      "params": 5934594,
+      "rollout_cos": {
+        "t+1": 0.995,
+        "t+4": 0.9897,
+        "t+8": 0.9843,
+        "t+16": 0.9751
+      },
+      "rollout_rel_l2": {
+        "t+1": 0.0855,
+        "t+4": 0.1146,
+        "t+8": 0.1389,
+        "t+16": 0.1692
+      },
+      "effective_rank": 19.87,
+      "effective_rank_ood": 20.52,
+      "channel_std": 1.0253,
+      "dead_dims": 0,
+      "val_action_mae": 0.0994,
+      "val_action_mae_step1": 0.1041,
+      "surprise_auc": 0.9224,
+      "surprise_auc_teleport": 1.0,
+      "surprise_auc_slip": 0.8447,
+      "verb_reversal_acc_pct": 50.0,
+      "verb_antisym_rate_pct": 41.7,
+      "verb_unseen_cos": 0.2777,
+      "verb_mutual_cos": 0.2131,
+      "infer_ms": 4.06,
+      "max_hz": 246.3,
+      "closed_loop_libero": {
+        "tasks_tested": 8,
+        "successes": 2,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 1,
+            "episodes": 2,
+            "max_eef_disp_m": 0.532
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.339
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 1,
+            "episodes": 2,
+            "max_eef_disp_m": 0.34
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2,
+            "max_eef_disp_m": 0.306
+          }
+        ],
+        "pure_visual_sr_pct": 25.0
+      },
+      "pure_visual_sr_pct": 25.0
+    }
+  },
+  "recommended_production": "m3_kinesis_jepa_v2"
+}

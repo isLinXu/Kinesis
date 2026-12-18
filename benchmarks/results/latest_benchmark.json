@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "timestamp": "2026-12-18 12:14:59",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "torch_available": true
+  },
+  "suite1_libero_manipulation": {
+    "overall_success_rate_pct": 100.0,
+    "by_suite_success_rate_pct": {
+      "LIBERO-Spatial": 100.0,
+      "LIBERO-Object": 100.0,
+      "LIBERO-Goal": 100.0,
+      "LIBERO-Long": 100.0
+    },
+    "mean_placement_error_mm": 11.0,
+    "mean_jepa_score": 63.1,
+    "mean_rtf": 6.9,
+    "tasks": [
+      {
+        "suite": "LIBERO-Spatial",
+        "task_id": "S1_red_mug_to_coaster",
+        "success": true,
+        "placement_err_mm": 5.9,
+        "sim_time_s": 7.24,
+        "wall_time_s": 1.369,
+        "rtf": 5.29,
+        "avg_jepa_score": 62.9
+      },
+      {
+        "suite": "LIBERO-Spatial",
+        "task_id": "S2_green_bottle_to_recycle",
+        "success": true,
+        "placement_err_mm": 26.5,
+        "sim_time_s": 10.56,
+        "wall_time_s": 1.667,
+        "rtf": 6.34,
+        "avg_jepa_score": 62.9
+      },
+      {
+        "suite": "LIBERO-Spatial",
+        "task_id": "S3_apple_to_tray",
+        "success": true,
+        "placement_err_mm": 10.4,
+        "sim_time_s": 6.12,
+        "wall_time_s": 0.902,
+        "rtf": 6.79,
+        "avg_jepa_score": 62.5
+      },
+      {
+        "suite": "LIBERO-Object",
+        "task_id": "O1_fragile_glass_to_coaster",
+        "success": true,
+        "placement_err_mm": 3.1,
+        "sim_time_s": 5.96,
+        "wall_time_s": 0.754,
+        "rtf": 7.91,
+        "avg_jepa_score": 62.6
+      },
+      {
+        "suite": "LIBERO-Object",
+        "task_id": "O2_blue_cube_to_tray",
+        "success": true,
+        "placement_err_mm": 6.9,
+        "sim_time_s": 6.08,
+        "wall_time_s": 0.795,
+        "rtf": 7.64,
+        "avg_jepa_score": 62.8
+      },
+      {
+        "suite": "LIBERO-Goal",
+        "task_id": "G1_stack_cube_on_mug",
+        "success": true,
+        "placement_err_mm": 12.7,
+        "sim_time_s": 8.04,
+        "wall_time_s": 0.897,
+        "rtf": 8.97,
+        "avg_jepa_score": 62.6
+      },
+      {
+        "suite": "LIBERO-Goal",
+        "task_id": "G2_pour_bottle_into_glass",
+        "success": true,
+        "placement_err_mm": 6.9,
+        "sim_time_s": 10.96,
+        "wall_time_s": 1.435,
+        "rtf": 7.64,
+        "avg_jepa_score": 64.3
+      },
+      {
+        "suite": "LIBERO-Long",
+        "task_id": "L1_two_step_mug_and_cube",
+        "success": true,
+        "placement_err_mm": 6.6,
+        "sim_time_s": 10.96,
+        "wall_time_s": 2.094,
+        "rtf": 5.23,
+        "avg_jepa_score": 63.3
+      },
+      {
+        "suite": "LIBERO-Long",
+        "task_id": "L2_two_step_apple_and_bottle",
+        "success": true,
+        "placement_err_mm": 14.2,
+        "sim_time_s": 14.68,
+        "wall_time_s": 2.357,
+        "rtf": 6.23,
+        "avg_jepa_score": 63.2
+      },
+      {
+        "suite": "LIBERO-Long",
+        "task_id": "L3_three_step_sort_workspace",
+        "success": true,
+        "placement_err_mm": 16.8,
+        "sim_time_s": 19.24,
+        "wall_time_s": 2.752,
+        "rtf": 6.99,
+        "avg_jepa_score": 63.9
+      }
+    ]
+  },
+  "suite2_vjepa_world_model": {
+    "obstacle_ablation": {
+      "full_jepa_mpc": {
+        "obstacle_weight": 4.5,
+        "task_success_rate_pct": 100.0,
+        "zero_warning_rate_pct": 20.0,
+        "total_collision_warning_ticks": 61,
+        "mean_min_clearance_mm": 36.1,
+        "mean_planning_ms": 3.43
+      },
+      "ablated_no_obs_cost": {
+        "obstacle_weight": 0.0,
+        "task_success_rate_pct": 80.0,
+        "zero_warning_rate_pct": 0.0,
+        "total_collision_warning_ticks": 171,
+        "mean_min_clearance_mm": -11.7,
+        "mean_planning_ms": 4.49
+      }
+    },
+    "surprise_detection": {
+      "tpr_pct": 100.0,
+      "fpr_pct": 0.0,
+      "mean_calm_surprise": 0.0709,
+      "mean_disturbed_surprise": 0.7972,
+      "separation_ratio": 11.24,
+      "closed_loop_recovery_rate_pct": 100.0
+    },
+    "latent_rollout_fidelity": {
+      "step_1_cosine": 0.9997,
+      "step_4_cosine": 0.9958,
+      "step_8_cosine": 0.9843
+    }
+  },
+  "suite3_omni_duplex_memory": {
+    "partial_stop_p50_ms": 0.024,
+    "partial_stop_p95_ms": 0.042,
+    "fragile_drop_rate_pct": 0.0,
+    "barge_in_redirect_success_pct": 100.0,
+    "mid_task_qa_zero_interruption_pct": 100.0,
+    "mid_task_qa_semantic_accuracy_pct": 100.0,
+    "mid_task_qa_p50_ms": 0.137,
+    "post_qa_original_task_completed": true,
+    "memory_temporal_recall_pct": 100.0
+  },
+  "suite4_real_foundation_models": {
+    "dinov2_mps": {
+      "model_id": "facebook/dinov2-small",
+      "device": "mps",
+      "p50_ms": 23.0,
+      "p95_ms": 125.1,
+      "throughput_fps": 43.5,
+      "same_frame_surprise": 0.0,
+      "sensor_noise_surprise": 0.5167,
+      "exposure_shift_surprise": 0.1462,
+      "real_disturbance_surprise": 0.2143,
+      "wrist_frame_ms": 21.6
+    },
+    "grounding_dino": {
+      "model_id": "IDEA-Research/grounding-dino-tiny",
+      "zero_shot_recall_pct": 100.0,
+      "detected_classes": [
+        "red mug",
+        "green bottle",
+        "blue cube",
+        "orange apple",
+        "robot arm"
+      ],
+      "mean_top5_confidence": 0.395,
+      "inference_ms": 4789.4,
+      "calm_detections": [
+        {
+          "label": "blue cube",
+          "score": 0.506,
+          "box_norm": [
+            0.3098,
+            0.548,
+            0.3562,
+            0.6262
+          ]
+        },
+        {
+          "label": "red mug",
+          "score": 0.42,
+          "box_norm": [
+            0.3955,
+            0.4527,
+            0.4295,
+            0.5331
+          ]
+        },
+        {
+          "label": "robot arm",
+          "score": 0.392,
+          "box_norm": [
+            0.2776,
+            0.0542,
+            0.4601,
+            0.4529
+          ]
+        },
+        {
+          "label": "orange apple",
+          "score": 0.33,
+          "box_norm": [
+            0.759,
+            0.6882,
+            0.8243,
+            0.8273
+          ]
+        },
+        {
+          "label": "green bottle",
+          "score": 0.327,
+          "box_norm": [
+            0.3545,
+            0.5899,
+            0.4036,
+            0.7103
+          ]
+        },
+        {
+          "label": "green bottle",
+          "score": 0.326,
+          "box_norm": [
+            0.3533,
+            0.528,
+            0.405,
+            0.7146
+          ]
+        }
+      ],
+      "disturbed_detections": [
+        {
+          "label": "red mug",
+          "score": 0.593,
+          "box_norm": [
+            0.4832,
+            0.8444,
+            0.5575,
+            0.9995
+          ]
+        },
+        {
+          "label": "blue cube",
+          "score": 0.445,
+          "box_norm": [
+            0.31,
+            0.5475,
+            0.3576,
+            0.6268
+          ]
+        },
+        {
+          "label": "robot arm hand",
+          "score": 0.369,
+          "box_norm": [
+            0.2786,
+            0.0586,
+            0.4454,
+            0.4522
+          ]
+        },
+        {
+          "label": "orange apple",
+          "score": 0.319,
+          "box_norm": [
+            0.7594,
+            0.6886,
+            0.8241,
+            0.8273
+          ]
+        },
+        {
+          "label": "robot arm",
+          "score": 0.287,
+          "box_norm": [
+            0.2788,
+            0.0463,
+            0.6572,
+            0.5216
+          ]
+        }
+      ]
+    },
+    "whisper_e2e_audio": {
+      "model_id": "Systran/faster-whisper-tiny",
+      "intent_routing_accuracy_pct": 83.3,
+      "mean_asr_ms": 663.8,
+      "cases": [
+        {
+          "file": "cmd_en_pick.wav",
+          "lang": "en",
+          "transcript": "Put the red mug on coaster Bee.",
+          "asr_ms": 1014.2,
+          "expected_intent": "NEW_TASK",
+          "got_intent": "NEW_TASK",
+          "matched": true
+        },
+        {
+          "file": "cmd_en_stop.wav",
+          "lang": "en",
+          "transcript": "Stop immediately, freeze.",
+          "asr_ms": 494.1,
+          "expected_intent": "HARD_STOP",
+          "got_intent": "HARD_STOP",
+          "matched": true
+        },
+        {
+          "file": "cmd_en_qa.wav",
+          "lang": "en",
+          "transcript": "What are you holding right now?",
+          "asr_ms": 850.9,
+          "expected_intent": "READ_ONLY_QA",
+          "got_intent": "READ_ONLY_QA",
+          "matched": true
+        },
+        {
+          "file": "cmd_zh_pick.wav",
+          "lang": "zh",
+          "transcript": "把紅色馬克飛放到 逼 去飛點",
+          "asr_ms": 636.8,
+          "expected_intent": "NEW_TASK",
+          "got_intent": "NEW_TASK",
+          "matched": true
+        },
+        {
+          "file": "cmd_zh_stop.wav",
+          "lang": "zh",
+          "transcript": "集庭,別動!",
+          "asr_ms": 539.2,
+          "expected_intent": "HARD_STOP",
+          "got_intent": "REDIRECT",
+          "matched": false
+        },
+        {
+          "file": "cmd_zh_qa.wav",
+          "lang": "zh",
+          "transcript": "你現在抓的是什麼?",
+          "asr_ms": 447.4,
+          "expected_intent": "READ_ONLY_QA",
+          "got_intent": "READ_ONLY_QA",
+          "matched": true
+        }
+      ]
+    }
+  },
+  "suite5_franka_ik_and_hil": {
+    "franka_7dof_ik": {
+      "samples": 50,
+      "mean_error_mm": 4.4,
+      "p95_error_mm": 1.52,
+      "max_error_mm": 174.88,
+      "joint_limit_compliance_pct": 100.0,
+      "mean_solve_ms": 2.46
+    },
+    "franka_udp_hil": {
+      "connected": true,
+      "packets_sent": 200,
+      "delivery_rate_pct": 100.0,
+      "rtt_p50_ms": 0.097,
+      "rtt_p95_ms": 0.164,
+      "rtt_p99_ms": 0.189,
+      "safety_clamp_compliance_pct": 100.0,
+      "estop_dispatch_ms": 0.036
+    }
+  },
+  "total_benchmark_wall_s": 81.32
+}
