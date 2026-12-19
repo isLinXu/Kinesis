@@ -209,6 +209,10 @@
             <button class="qpill qpill-duck" data-cmd="切换台阶斜坡地形">🪜 切台阶地形</button>
             <button class="qpill qpill-duck" data-cmd="宇树机器狗爬台阶">🐕 Go2 爬台阶</button>
             <button class="qpill qpill-duck" data-cmd="宇树机器狗打招呼">🐕 Go2 招手</button>
+            <button class="qpill qpill-qa" data-cmd="先切到户外台阶地形，然后让宇树机器狗爬台阶，同时让小黄鸭打招呼">🚀 RUA多体协同</button>
+            <button class="qpill qpill-hand" data-cmd="用灵巧手轻捏黄色玻璃杯放到B区杯垫">🖐 灵巧手轻捏黄杯</button>
+            <button class="qpill" data-cmd="把最靠近红色杯子的物体放到没放东西的空区域">🎯 空间关系+空区</button>
+            <button class="qpill" data-cmd="整理桌面，但别动蓝色方块">🚫 否定约束整理</button>
           </div>
         </div>
       </section>
@@ -261,8 +265,14 @@
             <button class="tab-btn" data-tab="tab-skills">技能 &amp; DAL</button>
           </div>
 
-          <!-- Tab 1: Full-Duplex Dialogue + Fast/Slow Loop Traces -->
+          <!-- Tab 1: Full-Duplex Dialogue + RUA v2 Cognitive Telemetry + Fast/Slow Loop Traces -->
           <div id="tab-duplex" class="tab-pane active">
+            <div class="rua-cog-bar">
+              <span id="cog-gate" class="cog-pill ok">🛡️ 门控: SAFE</span>
+              <span id="cog-verify" class="cog-pill">✅ 校验: 0/0 · 自愈 0</span>
+              <span id="cog-lessons" class="cog-pill">🧠 经验: 0</span>
+              <span id="cog-ground" class="cog-pill mono-dim">🎯 锚定: -</span>
+            </div>
             <div id="dialogue-list" class="dialogue-list"></div>
             <div class="dual-loop-split">
               <div class="loop-box">
@@ -452,8 +462,11 @@
             <div class="mem-stats">
               <span>关键帧: <strong id="mem-kf">0</strong></span>
               <span>事件: <strong id="mem-ev">0</strong></span>
+              <span>经验: <strong id="mem-lessons-cnt">0</strong></span>
               <span>峰值惊奇度: <strong id="mem-peak">0.000</strong></span>
             </div>
+            <div class="sub-head">主动记忆固化经验 (Active Operational Lessons → Planner)</div>
+            <div id="mem-lessons" class="trace-list" style="max-height:84px"></div>
             <div class="sub-head">物体时空账本 (Object Spatial Ledger)</div>
             <div id="mem-ledger" class="ledger-grid"></div>
             <div class="sub-head">具身事件时间线 (Temporal Timeline)</div>

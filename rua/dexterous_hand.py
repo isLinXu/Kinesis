@@ -639,7 +639,10 @@ class DexterousHandManager:
             self.mounted_on_arm = True
             self.gesture = gesture
             self.targets = list(preset["targets"])
-            self.force_limit = min(self.safety.max_force_norm, float(preset["force_limit"]))
+            if "force_limit" in cmd:
+                self.force_limit = min(self.safety.max_force_norm, _clamp01(float(cmd["force_limit"])))
+            else:
+                self.force_limit = min(self.safety.max_force_norm, float(preset["force_limit"]))
             self._manual_override_until = time.time() + (5.0 if gesture == "wave" else 8.0)
             return {
                 "ok": True,

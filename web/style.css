@@ -1944,3 +1944,26 @@ html, body {
   padding-top: 4px;
   border-top: 1px solid #1e2d4a;
 }
+
+/* Kinesis RUA v2 Cognitive Telemetry Bar */
+.rua-cog-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 2px 6px 2px;
+  border-bottom: 1px solid #1b2842;
+  margin-bottom: 5px;
+}
+.cog-pill {
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #0b1426;
+  border: 1px solid #24365a;
+  color: #cbd5e1;
+}
+.cog-pill.ok { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; background: rgba(16, 185, 129, 0.10); }
+.cog-pill.warn { border-color: rgba(245, 158, 11, 0.55); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
+.cog-pill.danger { border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; background: rgba(239, 68, 68, 0.14); }
+.cog-pill.purple { border-color: rgba(168, 85, 247, 0.55); color: #d8b4fe; background: rgba(168, 85, 247, 0.12); }

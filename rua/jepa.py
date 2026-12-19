@@ -48,6 +48,7 @@ class JEPAStepMetrics:
     surprise: float = 0.0
     surprise_ema: float = 0.0
     surprise_spike: bool = False
+    raw_spike: bool = False
     online_loss: float = 0.0
     update_steps: int = 0
     latent_norm: float = 0.0
@@ -314,6 +315,7 @@ class ActionConditionedJEPA:
 
         self.metrics.surprise = surprise
         self.metrics.surprise_ema = 0.82 * self.metrics.surprise_ema + 0.18 * surprise
+        self.metrics.raw_spike = spike
         if spike:
             self._spike_banner_until = time.time() + 1.6
         self.metrics.surprise_spike = spike or (time.time() < self._spike_banner_until)
@@ -465,15 +467,17 @@ class ActionConditionedJEPA:
                     penetration = np.maximum(0.0, obs_safe_r - d_obs)
                     coll_cost += self.cfg.obstacle_weight * (penetration ** 2 * 90.0 + penetration * 10.0)
 
-            # Stage + Terminal JEPA latent distance to z_goal (prevents Zeno slowdown!)
+            # Stage + Terminal JEPA latent distance to z_goal + bias-calibrated latent-probe 3D alignment
             stage_latent_cost = 0.85 * np.mean(np.sum((z_traj[:, 1:, :] - z_goal[None, None, :]) ** 2, axis=2), axis=1)
             terminal_latent_cost = 1.25 * np.sum((z_traj[:, -1, :] - z_goal[None, :]) ** 2, axis=1)
+            probe_stage_cost = 6.0 * np.mean(np.sum((p_traj[:, 1:, :] - ee_goal[None, None, :]) ** 2, axis=2), axis=1)
+            probe_term_cost = 14.0 * np.sum((p_traj[:, -1, :] - ee_goal[None, :]) ** 2, axis=1)
             # Action smoothness & energy regularization (balanced for crisp convergence)
             smooth_cost = self.cfg.smoothness_weight * np.sum(samples[:, :, :3] ** 2, axis=(1, 2)) * 12.0
             jerk = np.diff(samples[:, :, :3], axis=1)
             jerk_cost = 0.01 * np.sum(jerk ** 2, axis=(1, 2)) * 12.0
 
-            total_cost = stage_latent_cost + terminal_latent_cost + coll_cost + bound_cost + smooth_cost + jerk_cost
+            total_cost = stage_latent_cost + terminal_latent_cost + probe_stage_cost + probe_term_cost + coll_cost + bound_cost + smooth_cost + jerk_cost
 
             elite_idx = np.argsort(total_cost)[:elites_n]
             elite_samples = samples[elite_idx]

@@ -40,6 +40,14 @@ class RUARuntime:
         self.desktop_robot = DesktopRobotManager()
         self.desktop_robot.on_environment_changed(self.terrain)
         self.quadruped = UnitreeQuadrupedManager(self.terrain)
+        self.agent.bind_embodiments(
+            dexhand=self.dexhand,
+            desktop_robot=self.desktop_robot,
+            quadruped=self.quadruped,
+            terrain=self.terrain,
+            on_env_change=self.set_environment,
+            models=self.models,
+        )
         self.omni = OmniDuplexEngine(
             self.cfg.omni,
             self.env,
@@ -133,6 +141,41 @@ class RUARuntime:
                 self.env.sim_time,
                 res,
             )
+            # Active Operational Memory: record discourse disturbance focus & distill reusable safety lessons!
+            if kind == "move_object":
+                oid = str(res.get("obj_id") or payload.get("obj_id", ""))
+                if oid:
+                    self.memory.note_reference(disturbed_obj_id=oid)
+                    ledger = self.memory.object_ledger.get(oid, {})
+                    if ledger.get("move_count", 0) >= 1:
+                        self.memory.learn_lesson(
+                            scope=f"obj:{oid}",
+                            rule="high_vigilance",
+                            reason="物体发生人为位移，启用高频位姿复核追踪",
+                            sim_time=self.env.sim_time,
+                            speed_scale=0.88,
+                        )
+            elif kind == "force_slip":
+                dropped = str(res.get("dropped_obj") or "")
+                if dropped:
+                    self.memory.note_reference(disturbed_obj_id=dropped)
+                    self.memory.learn_lesson(
+                        scope=f"obj:{dropped}",
+                        rule="gentle_grasp",
+                        reason="发生夹爪滑脱，自动固化低速柔顺抓取 (0.68×) 与 35% 限力保护",
+                        sim_time=self.env.sim_time,
+                        speed_scale=0.68,
+                        force_limit=0.35,
+                        carry_z_bonus=0.04,
+                    )
+            elif kind == "spawn_obstacle" and payload.get("active", True):
+                self.memory.learn_lesson(
+                    scope="global",
+                    rule="high_arc_transit",
+                    reason="检测到动态障碍物侵入，自动抬高搬运安全弧线 (+0.04m)",
+                    sim_time=self.env.sim_time,
+                    carry_z_bonus=0.04,
+                )
         return res
 
     def step_once(self, dt: float = 0.04) -> Dict[str, Any]:
@@ -187,6 +230,7 @@ class RUARuntime:
                 vs = float(res["visual_surprise"])
                 if vs > self.cfg.jepa.surprise_threshold * 1.15:
                     self.jepa.metrics.surprise = max(self.jepa.metrics.surprise, vs)
+                    self.jepa.metrics.raw_spike = True
                     self.jepa.metrics.surprise_spike = True
             return res
         finally:

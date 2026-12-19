@@ -53,12 +53,19 @@ QUADRUPED_MARKERS = [
     "宇树", "机器狗", "机械狗", "四足", "go2", "unitree", "b2", "quadruped", "robot dog",
 ]
 
-ENVIRONMENT_SWITCH_VERBS = ["切换", "换到", "进入", "打开", "switch to", "change terrain", "load terrain", "load environment"]
+ENVIRONMENT_SWITCH_VERBS = ["切换", "切到", "换到", "进入", "打开", "switch to", "change terrain", "load terrain", "load environment"]
 ENVIRONMENT_KEYWORDS = [
     "地形", "环境", "台阶", "斜坡", "碎石", "沙地", "崎岖", "仓储", "仓库", "车间",
     "草坪", "公园", "厨房", "客厅", "实验台", "stairs", "ramp", "rough", "rocks",
     "warehouse", "park", "grass", "lawn", "kitchen", "optical lab",
 ]
+
+ARM_MANIP_VERBS = [
+    "放到", "放进", "搬到", "移到", "改放", "改拿", "改把", "别拿", "换成",
+    "堆叠", "叠到", "倒进", "倒入", "整理桌面", "分类整理", "抓起", "拿起",
+    "put ", "place ", "move the", "stack ", "pour ", "sort ", "pick ",
+]
+COMPOUND_CONNECTORS = ["然后", "再把", "再让", "同时", "顺便", "并且", "并让", "一边", "and then", "while", "also", ";", "；"]
 
 
 class OmniDuplexEngine:
@@ -242,21 +249,34 @@ class OmniDuplexEngine:
         if any(k == low or (k in low and len(low) <= 14) for k in RESUME_KEYWORDS):
             return "RESUME"
 
-        # Check multi-embodiment direct queries vs commands (Quadruped / Desktop Robot / Dexterous Hand / Terrain)
+        # Check multi-embodiment direct queries vs single-device commands vs compound missions
         is_qa = any(m in low for m in QA_MARKERS)
         has_quad_ref = any(m in low for m in QUADRUPED_MARKERS)
         has_desktop_ref = any(m in low for m in DESKTOP_ROBOT_MARKERS)
         has_dexhand_ref = any(m in low for m in DEXHAND_MARKERS)
         has_env_switch = any(v in low for v in ENVIRONMENT_SWITCH_VERBS) and any(k in low for k in ENVIRONMENT_KEYWORDS)
+        has_arm_action = (
+            any(v in low for v in ARM_MANIP_VERBS)
+            or (self.env.resolve_zone(low) is not None)
+            or (("把" in low) and any(v in low for v in ["抓", "拿", "放", "叠", "倒", "捏"]))
+        )
+        has_compound = any(c in low for c in COMPOUND_CONNECTORS)
+        secondary_hits = int(has_env_switch) + int(has_quad_ref) + int(has_desktop_ref) + int(has_dexhand_ref)
 
-        if has_env_switch and not is_qa:
-            return "ENVIRONMENT_SWITCH"
-        if has_quad_ref and not is_qa:
-            return "QUADRUPED_CMD"
-        if has_desktop_ref and not is_qa:
-            return "DESKTOP_ROBOT_CMD"
-        if has_dexhand_ref and not is_qa:
-            return "DEXHAND_CMD"
+        # Single-channel fast path ONLY when exclusively one secondary device/terrain is addressed
+        if secondary_hits == 1 and not has_arm_action and not has_compound and not is_qa:
+            if has_env_switch:
+                return "ENVIRONMENT_SWITCH"
+            if has_quad_ref:
+                return "QUADRUPED_CMD"
+            if has_desktop_ref:
+                return "DESKTOP_ROBOT_CMD"
+            if has_dexhand_ref:
+                return "DEXHAND_CMD"
+
+        # Compound / cross-embodiment mission -> route directly into unified DualSpeedAgent planner!
+        if (secondary_hits >= 2 or (secondary_hits >= 1 and has_arm_action)) and not is_qa:
+            return "REDIRECT" if self.agent.is_busy() else "NEW_TASK"
 
         # Check pure stop/pause (without a redirect target object/zone)
         has_stop = any(k in low for k in STOP_KEYWORDS)
@@ -408,11 +428,16 @@ class OmniDuplexEngine:
                 )
             else:
                 obs = self.env.get_observation()
+                extra_ctx = {
+                    "environment": self.terrain.snapshot() if self.terrain is not None else {},
+                    "safety_gate": dict(self.agent.safety_gate_stats),
+                }
                 answer = self.memory.answer_query(
                     cleaned,
                     obs,
                     self.jepa.metrics.to_dict(),
                     self.agent.active_task_description(),
+                    extra_ctx=extra_ctx,
                 )
             ms = (time.perf_counter() - t0) * 1000.0
             self.last_latency_ms = ms

@@ -705,6 +705,36 @@ function updateHUD(st) {
     box.scrollTop = box.scrollHeight;
   }
 
+  // RUA v2 Cognitive Bar (Safety Gate + Post-Condition Verifier + Active Lessons + Semantic Grounder)
+  const sg = agent.safety_gate || {};
+  const vf = agent.verification || {};
+  const gr = agent.last_grounding || {};
+  const cogGate = $('cog-gate');
+  if (cogGate) {
+    const verdict = sg.last_verdict || 'SAFE';
+    cogGate.textContent = `🛡️ 门控: ${verdict}${sg.interventions ? ` (拦截${sg.interventions})` : ''}`;
+    cogGate.className = 'cog-pill ' + (verdict === 'BLOCKED' ? 'danger' : verdict === 'CAUTION' ? 'warn' : 'ok');
+    cogGate.title = sg.last_note || '';
+  }
+  const cogVerify = $('cog-verify');
+  if (cogVerify) {
+    cogVerify.textContent = `✅ 校验: ${vf.passed_checks || 0}过/${vf.failed_checks || 0}纠 · 自愈${vf.recoveries || 0}`;
+    cogVerify.className = 'cog-pill ' + (vf.last_status === 'HONEST_FAIL' ? 'danger' : vf.recoveries ? 'warn' : 'ok');
+    cogVerify.title = vf.last_detail || '';
+  }
+  const cogLessons = $('cog-lessons');
+  if (cogLessons) {
+    const lCnt = (mem.lessons || []).length;
+    cogLessons.textContent = `🧠 经验: ${lCnt}`;
+    cogLessons.className = 'cog-pill ' + (lCnt > 0 ? 'purple' : '');
+  }
+  const cogGround = $('cog-ground');
+  if (cogGround) {
+    const gm = gr.method && gr.method !== 'none' ? gr.method : '-';
+    cogGround.textContent = `🎯 ${gm.length > 26 ? gm.slice(0, 26) + '…' : gm}`;
+    cogGround.title = gm;
+  }
+
   // Fast / Slow Traces
   const tSig = JSON.stringify([agent.fast_traces, agent.slow_traces]);
   if (tSig !== lastTraceSig) {
@@ -729,12 +759,26 @@ function updateHUD(st) {
   }
 
   // Embodied Memory tab
-  const mSig = `${mem.keyframe_count}|${mem.event_count}|${mem.peak_surprise}`;
+  const mSig = `${mem.keyframe_count}|${mem.event_count}|${mem.peak_surprise}|${(mem.lessons || []).length}`;
   if (mSig !== lastMemorySig) {
     lastMemorySig = mSig;
     $('mem-kf').textContent = String(mem.keyframe_count);
     $('mem-ev').textContent = String(mem.event_count);
+    const mlCnt = $('mem-lessons-cnt');
+    if (mlCnt) mlCnt.textContent = String((mem.lessons || []).length);
     $('mem-peak').textContent = mem.peak_surprise.toFixed(3);
+
+    const mlBox = $('mem-lessons');
+    if (mlBox) {
+      mlBox.innerHTML = (mem.lessons || []).length
+        ? mem.lessons
+            .map(
+              (l) =>
+                `<div class="trace-item warn"><span class="t-tag">[${escapeHtml(l.scope)} · ${escapeHtml(l.rule)} ×${l.count}]</span>${escapeHtml(l.reason)}</div>`
+            )
+            .join('')
+        : '<div class="mono-dim">尚无异常触发经验（滑脱/位移/障碍将自动沉淀策略并反哺后续规划）</div>';
+    }
 
     $('mem-ledger').innerHTML = (mem.object_ledger || [])
       .map((o) => {

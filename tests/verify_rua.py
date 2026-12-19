@@ -542,6 +542,66 @@ async def test_unitree_go2_and_multi_terrains() -> None:
         q_sock.close()
 
 
+async def test_rua_v2_agentic_capabilities() -> None:
+    print("\n8) Testing Kinesis RUA v2 Agentic Capabilities (Grounding, Multi-Embodiment, Safety Gate, Verify-Recover, Memory Lessons)...")
+    rt = RUARuntime()
+
+    # 1. Cross-embodiment 3-channel compound mission (Terrain + Go2 + Microduck)
+    res_m = await rt.omni.on_final_transcript("先切到户外台阶地形，然后让宇树机器狗爬台阶，同时让小黄鸭打招呼", source="test")
+    assert_true(
+        res_m.get("ok") and rt.terrain.spec.env_id == "outdoor_stairs_ramp"
+        and rt.quadruped.active_behavior == "climb_stairs"
+        and rt.desktop_robot.active_behavior == "greet",
+        "Unified multi-embodiment mission switched terrain + dispatched Go2 climb_stairs + Microduck greet concurrently",
+    )
+
+    # 2. Spatial + unoccupied zone + negation grounding
+    rt.reset_all()
+    rt.env.objects["blue_cube"].pos = [0.33, 0.14, 0.032]   # occupy tray_a
+    rt.env.objects["red_mug"].pos = [0.33, -0.11, 0.044]    # occupy coaster_b
+    rt.env._update_zones()
+    res_empty = await rt.omni.on_final_transcript("把橙色苹果放到没放东西的空区域", source="test")
+    for _ in range(320):
+        rt.step_once(0.04)
+        if not rt.agent.is_busy():
+            break
+    assert_true(
+        res_empty.get("ok") and rt.env.objects["orange_apple"].zone == "recycle_c",
+        "Dynamic unoccupied-zone grounding placed orange_apple into empty recycle_c",
+    )
+
+    # 3. JEPA Pre-Execution Safety Gate blocks unsafe nudge into active obstacle
+    rt.reset_all()
+    rt.inject_disturbance("spawn_obstacle", {"active": True, "x": 0.165, "y": -0.02, "z": 0.30, "oscillate": False})
+    res_nudge = await rt.omni.on_final_transcript("往右移动一点", source="test")
+    for _ in range(25):
+        rt.step_once(0.04)
+    assert_true(
+        rt.agent.safety_gate_stats["interventions"] >= 1 and not rt.env.collision_warning,
+        f"JEPA Safety Gate intercepted unsafe nudge safely (clr={rt.env.min_obstacle_clearance:.3f}m, reply={res_nudge['reply'][:32]})",
+    )
+
+    # 4. Post-condition verification & self-healing after post-release bounce + active memory lesson
+    rt.reset_all()
+    await rt.omni.on_final_transcript("把红色马克杯放到A区托盘", source="test")
+    bounced = False
+    for _ in range(600):
+        rt.step_once(0.04)
+        if not bounced and rt.agent.active_task and rt.agent.active_task.phase == "retreat":
+            bounced = True
+            rt.inject_disturbance("move_object", {"obj_id": "red_mug", "x": 0.12, "y": 0.05})
+        if bounced and not rt.agent.is_busy():
+            break
+    assert_true(
+        bounced and rt.env.objects["red_mug"].zone == "tray_a" and rt.agent.verification_stats["recoveries"] >= 1,
+        f"Post-condition verifier detected bounce-out and self-healed (recoveries={rt.agent.verification_stats['recoveries']}, lessons={len(rt.memory.lessons)})",
+    )
+
+    # 5. Active Memory lesson persists into next task prior
+    assert_true(len(rt.memory.lessons) >= 1, f"EmbodiedMemory persisted {len(rt.memory.lessons)} operational lesson(s)")
+    assert_true(len(rt.get_skills_schema()) >= 15, f"Unified SKILLS_SCHEMA exposes {len(rt.get_skills_schema())} multi-embodiment tools")
+
+
 async def main() -> None:
     print("=== Kinesis End-to-End Verification Suite ===")
     await test_jepa_world_model()
@@ -551,6 +611,7 @@ async def main() -> None:
     await test_real_models_and_hil_hardware()
     await test_dexhand_and_microduck_integration()
     await test_unitree_go2_and_multi_terrains()
+    await test_rua_v2_agentic_capabilities()
     print("\nALL CHECKS PASSED SUCCESSFULLY!")
 
 
