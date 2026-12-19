@@ -1,0 +1,1782 @@
+{
+  "source": "pollen-robotics/microduck-simulator (Apache-2.0)",
+  "total_triangles": 107684,
+  "meshes": {
+    "ankle_left.stl": {
+      "vertex_count": 3732,
+      "pos_offset": 0,
+      "pos_bytes": 44784,
+      "norm_offset": 44784,
+      "norm_bytes": 44784
+    },
+    "ankle_right.stl": {
+      "vertex_count": 3732,
+      "pos_offset": 89568,
+      "pos_bytes": 44784,
+      "norm_offset": 134352,
+      "norm_bytes": 44784
+    },
+    "banana_pcb_locker.stl": {
+      "vertex_count": 1038,
+      "pos_offset": 179136,
+      "pos_bytes": 12456,
+      "norm_offset": 191592,
+      "norm_bytes": 12456
+    },
+    "bearing_roll.stl": {
+      "vertex_count": 1812,
+      "pos_offset": 204048,
+      "pos_bytes": 21744,
+      "norm_offset": 225792,
+      "norm_bytes": 21744
+    },
+    "bottom_head_shell.stl": {
+      "vertex_count": 15720,
+      "pos_offset": 247536,
+      "pos_bytes": 188640,
+      "norm_offset": 436176,
+      "norm_bytes": 188640
+    },
+    "elec_rpi_robot_hat_pcb.stl": {
+      "vertex_count": 14142,
+      "pos_offset": 624816,
+      "pos_bytes": 169704,
+      "norm_offset": 794520,
+      "norm_bytes": 169704
+    },
+    "face_part.stl": {
+      "vertex_count": 8556,
+      "pos_offset": 964224,
+      "pos_bytes": 102672,
+      "norm_offset": 1066896,
+      "norm_bytes": 102672
+    },
+    "foot_left.stl": {
+      "vertex_count": 14937,
+      "pos_offset": 1169568,
+      "pos_bytes": 179244,
+      "norm_offset": 1348812,
+      "norm_bytes": 179244
+    },
+    "foot_right.stl": {
+      "vertex_count": 14934,
+      "pos_offset": 1528056,
+      "pos_bytes": 179208,
+      "norm_offset": 1707264,
+      "norm_bytes": 179208
+    },
+    "hip_l.stl": {
+      "vertex_count": 15702,
+      "pos_offset": 1886472,
+      "pos_bytes": 188424,
+      "norm_offset": 2074896,
+      "norm_bytes": 188424
+    },
+    "jaw.stl": {
+      "vertex_count": 7434,
+      "pos_offset": 2263320,
+      "pos_bytes": 89208,
+      "norm_offset": 2352528,
+      "norm_bytes": 89208
+    },
+    "jaw_soft.stl": {
+      "vertex_count": 5040,
+      "pos_offset": 2441736,
+      "pos_bytes": 60480,
+      "norm_offset": 2502216,
+      "norm_bytes": 60480
+    },
+    "left_shell.stl": {
+      "vertex_count": 15537,
+      "pos_offset": 2562696,
+      "pos_bytes": 186444,
+      "norm_offset": 2749140,
+      "norm_bytes": 186444
+    },
+    "leg.stl": {
+      "vertex_count": 11082,
+      "pos_offset": 2935584,
+      "pos_bytes": 132984,
+      "norm_offset": 3068568,
+      "norm_bytes": 132984
+    },
+    "lens.stl": {
+      "vertex_count": 1404,
+      "pos_offset": 3201552,
+      "pos_bytes": 16848,
+      "norm_offset": 3218400,
+      "norm_bytes": 16848
+    },
+    "m12_lens_holder.stl": {
+      "vertex_count": 8244,
+      "pos_offset": 3235248,
+      "pos_bytes": 98928,
+      "norm_offset": 3334176,
+      "norm_bytes": 98928
+    },
+    "motor_support.stl": {
+      "vertex_count": 2712,
+      "pos_offset": 3433104,
+      "pos_bytes": 32544,
+      "norm_offset": 3465648,
+      "norm_bytes": 32544
+    },
+    "neck.stl": {
+      "vertex_count": 1098,
+      "pos_offset": 3498192,
+      "pos_bytes": 13176,
+      "norm_offset": 3511368,
+      "norm_bytes": 13176
+    },
+    "neck_pitch.stl": {
+      "vertex_count": 5340,
+      "pos_offset": 3524544,
+      "pos_bytes": 64080,
+      "norm_offset": 3588624,
+      "norm_bytes": 64080
+    },
+    "noenoeil.stl": {
+      "vertex_count": 738,
+      "pos_offset": 3652704,
+      "pos_bytes": 8856,
+      "norm_offset": 3661560,
+      "norm_bytes": 8856
+    },
+    "np_f970.stl": {
+      "vertex_count": 15603,
+      "pos_offset": 3670416,
+      "pos_bytes": 187236,
+      "norm_offset": 3857652,
+      "norm_bytes": 187236
+    },
+    "pcb__raspberry_pi_zero_2_w.stl": {
+      "vertex_count": 15726,
+      "pos_offset": 4044888,
+      "pos_bytes": 188712,
+      "norm_offset": 4233600,
+      "norm_bytes": 188712
+    },
+    "power_support.stl": {
+      "vertex_count": 9624,
+      "pos_offset": 4422312,
+      "pos_bytes": 115488,
+      "norm_offset": 4537800,
+      "norm_bytes": 115488
+    },
+    "right_shell.stl": {
+      "vertex_count": 15594,
+      "pos_offset": 4653288,
+      "pos_bytes": 187128,
+      "norm_offset": 4840416,
+      "norm_bytes": 187128
+    },
+    "seeed_bearing__configuration__22x16x4.stl": {
+      "vertex_count": 15603,
+      "pos_offset": 5027544,
+      "pos_bytes": 187236,
+      "norm_offset": 5214780,
+      "norm_bytes": 187236
+    },
+    "seeed_bearing__configuration_default.stl": {
+      "vertex_count": 15600,
+      "pos_offset": 5402016,
+      "pos_bytes": 187200,
+      "norm_offset": 5589216,
+      "norm_bytes": 187200
+    },
+    "soft_mouth_top.stl": {
+      "vertex_count": 5898,
+      "pos_offset": 5776416,
+      "pos_bytes": 70776,
+      "norm_offset": 5847192,
+      "norm_bytes": 70776
+    },
+    "sole_left.stl": {
+      "vertex_count": 11838,
+      "pos_offset": 5917968,
+      "pos_bytes": 142056,
+      "norm_offset": 6060024,
+      "norm_bytes": 142056
+    },
+    "sole_right.stl": {
+      "vertex_count": 11916,
+      "pos_offset": 6202080,
+      "pos_bytes": 142992,
+      "norm_offset": 6345072,
+      "norm_bytes": 142992
+    },
+    "speaker.stl": {
+      "vertex_count": 36,
+      "pos_offset": 6488064,
+      "pos_bytes": 432,
+      "norm_offset": 6488496,
+      "norm_bytes": 432
+    },
+    "top_head_shell.stl": {
+      "vertex_count": 12090,
+      "pos_offset": 6488928,
+      "pos_bytes": 145080,
+      "norm_offset": 6634008,
+      "norm_bytes": 145080
+    },
+    "trunk_base.stl": {
+      "vertex_count": 2772,
+      "pos_offset": 6779088,
+      "pos_bytes": 33264,
+      "norm_offset": 6812352,
+      "norm_bytes": 33264
+    },
+    "upper_leg_left.stl": {
+      "vertex_count": 9186,
+      "pos_offset": 6845616,
+      "pos_bytes": 110232,
+      "norm_offset": 6955848,
+      "norm_bytes": 110232
+    },
+    "upper_leg_right.stl": {
+      "vertex_count": 9186,
+      "pos_offset": 7066080,
+      "pos_bytes": 110232,
+      "norm_offset": 7176312,
+      "norm_bytes": 110232
+    },
+    "upper_leg_rigidity_plate.stl": {
+      "vertex_count": 2700,
+      "pos_offset": 7286544,
+      "pos_bytes": 32400,
+      "norm_offset": 7318944,
+      "norm_bytes": 32400
+    },
+    "xl330.stl": {
+      "vertex_count": 3090,
+      "pos_offset": 7351344,
+      "pos_bytes": 37080,
+      "norm_offset": 7388424,
+      "norm_bytes": 37080
+    },
+    "yaw2roll.stl": {
+      "vertex_count": 9300,
+      "pos_offset": 7425504,
+      "pos_bytes": 111600,
+      "norm_offset": 7537104,
+      "norm_bytes": 111600
+    },
+    "yaw_roll_motion.stl": {
+      "vertex_count": 4356,
+      "pos_offset": 7648704,
+      "pos_bytes": 52272,
+      "norm_offset": 7700976,
+      "norm_bytes": 52272
+    }
+  },
+  "bodies": [
+    {
+      "name": "trunk_base",
+      "parent": null,
+      "pos": [
+        0.0,
+        0.0,
+        0.12
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "geoms": [
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.006,
+            0.0175,
+            -0.005
+          ],
+          "quat": [
+            1.0,
+            -0.0,
+            -0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "right_shell.stl",
+          "pos": [
+            0.004,
+            -0.0005,
+            -0.0175
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "banana_pcb_locker.stl",
+          "pos": [
+            0.0042,
+            -0.0,
+            -0.0175215
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "trunk_base.stl",
+          "pos": [
+            0.004,
+            -0.0,
+            -0.0175
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.006,
+            0.0175,
+            0.0115
+          ],
+          "quat": [
+            0.0,
+            0.707107,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "power_support.stl",
+          "pos": [
+            0.004,
+            -0.0,
+            -0.0175215
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "np_f970.stl",
+          "pos": [
+            -0.0359693,
+            0.0,
+            -0.00385049
+          ],
+          "quat": [
+            0.00617059,
+            0.70708,
+            -0.70708,
+            -0.00617059
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.006,
+            -0.0175,
+            0.0115
+          ],
+          "quat": [
+            0.0,
+            0.707107,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "left_shell.stl",
+          "pos": [
+            0.004,
+            -0.0,
+            -0.0175785
+          ],
+          "quat": [
+            0.707107,
+            0.0,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.006,
+            -0.0175,
+            -0.005
+          ],
+          "quat": [
+            1.0,
+            -0.0,
+            -0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "yaw2roll",
+      "parent": "trunk_base",
+      "pos": [
+        0.006,
+        0.0175,
+        -0.005
+      ],
+      "quat": [
+        0.0,
+        -0.707107,
+        -0.707107,
+        -0.0
+      ],
+      "joint": {
+        "name": "left_hip_yaw",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -0.4363323129985824,
+          0.5235987755982988
+        ],
+        "actuator_index": 0
+      },
+      "geoms": [
+        {
+          "mesh": "yaw2roll.stl",
+          "pos": [
+            -0.0175,
+            -0.002,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            -0.0,
+            0.0,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            -0.707107,
+            0.707107,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            -0.0,
+            0.0165,
+            0.0125
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "bearing_roll.stl",
+          "pos": [
+            -0.0175,
+            -0.002,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hip_l",
+      "parent": "yaw2roll",
+      "pos": [
+        0.0,
+        0.0165,
+        0.0125
+      ],
+      "quat": [
+        0.707107,
+        -0.707107,
+        -0.0,
+        -0.0
+      ],
+      "joint": {
+        "name": "left_hip_roll",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -0.3839724354387525,
+          0.3839724354387525
+        ],
+        "actuator_index": 1
+      },
+      "geoms": [
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.021,
+            0.0,
+            -0.0185
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "hip_l.stl",
+          "pos": [
+            -0.0175,
+            0.0,
+            -0.0185
+          ],
+          "quat": [
+            0.707107,
+            -0.707107,
+            0.0,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "upper_leg_left",
+      "parent": "hip_l",
+      "pos": [
+        0.025,
+        0.0,
+        -0.0185
+      ],
+      "quat": [
+        0.5,
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "joint": {
+        "name": "left_hip_pitch",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.570796326795005,
+          1.5707963267947882
+        ],
+        "actuator_index": 2
+      },
+      "geoms": [
+        {
+          "mesh": "upper_leg_left.stl",
+          "pos": [
+            -0.0,
+            -0.0,
+            -0.0425
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.022,
+            0.0357771,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            -0.707107,
+            -0.0,
+            -0.707107
+          ]
+        },
+        {
+          "mesh": "upper_leg_rigidity_plate.stl",
+          "pos": [
+            0.0,
+            -0.0,
+            -0.0425
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.022,
+            0.0357771,
+            -0.004
+          ],
+          "quat": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            -0.0,
+            -0.0,
+            0.0125
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg",
+      "parent": "upper_leg_left",
+      "pos": [
+        0.022,
+        0.0357771,
+        -0.004
+      ],
+      "quat": [
+        0.0,
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "joint": {
+        "name": "left_knee",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.570796326795012,
+          1.570796326794781
+        ],
+        "actuator_index": 3
+      },
+      "geoms": [
+        {
+          "mesh": "leg.stl",
+          "pos": [
+            -0.022,
+            0.0357771,
+            0.0385
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            0.042,
+            -0.0115
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ankle_left",
+      "parent": "leg",
+      "pos": [
+        0.0,
+        0.042,
+        -0.026
+      ],
+      "quat": [
+        0.0,
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "left_ankle",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.5707963267949019,
+          1.5707963267948912
+        ],
+        "actuator_index": 4
+      },
+      "geoms": [
+        {
+          "mesh": "sole_left.stl",
+          "pos": [
+            -0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "foot_left.stl",
+          "pos": [
+            -0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration_default.stl",
+          "pos": [
+            0.0,
+            0.0,
+            -0.0322
+          ],
+          "quat": [
+            0.0,
+            0.0,
+            -0.0,
+            1.0
+          ]
+        },
+        {
+          "mesh": "ankle_left.stl",
+          "pos": [
+            -0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "trunk_base",
+      "pos": [
+        0.026,
+        0.0145,
+        0.0324215
+      ],
+      "quat": [
+        0.0,
+        0.0,
+        0.707107,
+        -0.707107
+      ],
+      "joint": {
+        "name": "neck_pitch",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.5707963267948966,
+          1.0471975511965976
+        ],
+        "actuator_index": 5
+      },
+      "geoms": [
+        {
+          "mesh": "neck.stl",
+          "pos": [
+            0.022,
+            0.05,
+            0.028
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.0145
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            -0.05,
+            0.0145
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "neck.stl",
+          "pos": [
+            0.022,
+            0.05,
+            0.003
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "neck_pitch",
+      "parent": "neck",
+      "pos": [
+        0.0,
+        -0.05,
+        -0.0
+      ],
+      "quat": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "head_pitch",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.5707963267948974,
+          1.5707963267948957
+        ],
+        "actuator_index": 6
+      },
+      "geoms": [
+        {
+          "mesh": "neck_pitch.stl",
+          "pos": [
+            -0.0,
+            0.0287931,
+            -0.0145
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            -0.0,
+            0.0207931,
+            -0.0145
+          ],
+          "quat": [
+            0.707107,
+            0.707107,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "yaw_roll_motion",
+      "parent": "neck_pitch",
+      "pos": [
+        -0.0,
+        0.0186931,
+        -0.0145
+      ],
+      "quat": [
+        0.0,
+        0.0,
+        -0.707107,
+        -0.707107
+      ],
+      "joint": {
+        "name": "head_yaw",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -2.967059728390373,
+          2.967059728390348
+        ],
+        "actuator_index": 7
+      },
+      "geoms": [
+        {
+          "mesh": "yaw_roll_motion.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.01
+          ],
+          "quat": [
+            0.707107,
+            0.0,
+            -0.0,
+            0.707107
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.0145
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            -0.016,
+            0.0,
+            0.0145
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.707107,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.018,
+            0.0,
+            0.0145
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.707107,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "jaw_soft",
+      "parent": "yaw_roll_motion",
+      "pos": [
+        -0.0179,
+        0.0,
+        0.0145
+      ],
+      "quat": [
+        0.707107,
+        -0.0,
+        -0.707107,
+        -0.0
+      ],
+      "joint": {
+        "name": "head_roll",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -0.43633231299859127,
+          0.4363323129985735
+        ],
+        "actuator_index": 8
+      },
+      "geoms": [
+        {
+          "mesh": "lens.stl",
+          "pos": [
+            0.0155,
+            -9.13778e-05,
+            -0.05548
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "face_part.stl",
+          "pos": [
+            -0.0045,
+            -9.13778e-05,
+            -0.0178
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.003,
+            0.0255,
+            -0.018
+          ],
+          "quat": [
+            0.707107,
+            0.0,
+            -0.0,
+            -0.707107
+          ]
+        },
+        {
+          "mesh": "jaw_soft.stl",
+          "pos": [
+            -0.0046,
+            0.0,
+            -0.0179996
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "motor_support.stl",
+          "pos": [
+            -0.0045,
+            0.0,
+            -0.018
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "top_head_shell.stl",
+          "pos": [
+            -0.0045,
+            -0.0,
+            -0.018
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.0145
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration_default.stl",
+          "pos": [
+            0.0032,
+            -0.04,
+            -0.018
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "elec_rpi_robot_hat_pcb.stl",
+          "pos": [
+            0.02694,
+            0.0289936,
+            -0.0519
+          ],
+          "quat": [
+            0.707107,
+            0.0,
+            0.0,
+            -0.707107
+          ]
+        },
+        {
+          "mesh": "soft_mouth_top.stl",
+          "pos": [
+            -0.00420071,
+            1.7776e-08,
+            -0.0180814
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "noenoeil.stl",
+          "pos": [
+            -0.0045,
+            -9.13778e-05,
+            -0.0178
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "jaw.stl",
+          "pos": [
+            -0.0045,
+            0.0,
+            -0.018
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "bottom_head_shell.stl",
+          "pos": [
+            -0.0043,
+            -0.0,
+            -0.018
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "m12_lens_holder.stl",
+          "pos": [
+            0.0155,
+            -9.13778e-05,
+            -0.05558
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            -0.5
+          ]
+        },
+        {
+          "mesh": "pcb__raspberry_pi_zero_2_w.stl",
+          "pos": [
+            0.015435,
+            -1.13778e-05,
+            -0.06001
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            -0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "speaker.stl",
+          "pos": [
+            0.01,
+            -0.016786,
+            0.0260226
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bearing_roll",
+      "parent": "trunk_base",
+      "pos": [
+        0.006,
+        -0.0175,
+        -0.005
+      ],
+      "quat": [
+        0.0,
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "joint": {
+        "name": "right_hip_yaw",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -0.5235987755982988,
+          0.4363323129985824
+        ],
+        "actuator_index": 9
+      },
+      "geoms": [
+        {
+          "mesh": "yaw2roll.stl",
+          "pos": [
+            -0.0175,
+            -0.002,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            -0.0,
+            0.0,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            -0.707107,
+            0.707107,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "bearing_roll.stl",
+          "pos": [
+            -0.0175,
+            -0.002,
+            0.0125
+          ],
+          "quat": [
+            0.0,
+            -1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            -0.0,
+            0.0165,
+            0.0125
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hip_l_2",
+      "parent": "bearing_roll",
+      "pos": [
+        -0.0,
+        0.0165,
+        0.0125
+      ],
+      "quat": [
+        0.0,
+        -0.0,
+        0.707107,
+        0.707107
+      ],
+      "joint": {
+        "name": "right_hip_roll",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -0.3839724354387525,
+          0.3839724354387525
+        ],
+        "actuator_index": 10
+      },
+      "geoms": [
+        {
+          "mesh": "hip_l.stl",
+          "pos": [
+            -0.0175,
+            0.0,
+            -0.0185
+          ],
+          "quat": [
+            0.707107,
+            -0.707107,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            0.025,
+            0.0,
+            -0.0185
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            -0.5,
+            -0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "upper_leg_right",
+      "parent": "hip_l_2",
+      "pos": [
+        0.025,
+        0.0,
+        -0.0185
+      ],
+      "quat": [
+        0.5,
+        -0.5,
+        0.5,
+        -0.5
+      ],
+      "joint": {
+        "name": "right_hip_pitch",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.5707963267949268,
+          1.5707963267948664
+        ],
+        "actuator_index": 11
+      },
+      "geoms": [
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            -0.022,
+            0.0357771,
+            0.0125
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.707107,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration__22x16x4.stl",
+          "pos": [
+            -0.022,
+            0.0357771,
+            0.0
+          ],
+          "quat": [
+            0.0,
+            1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "upper_leg_rigidity_plate.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.0435
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "upper_leg_right.stl",
+          "pos": [
+            -0.0,
+            0.0,
+            -0.0425
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            0.0,
+            0.0,
+            0.0125
+          ],
+          "quat": [
+            0.5,
+            0.5,
+            -0.5,
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leg_2",
+      "parent": "upper_leg_right",
+      "pos": [
+        -0.022,
+        0.0357771,
+        -0.004
+      ],
+      "quat": [
+        0.0,
+        1.0,
+        -0.0,
+        -0.0
+      ],
+      "joint": {
+        "name": "right_knee",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.570796326794932,
+          1.570796326794861
+        ],
+        "actuator_index": 12
+      },
+      "geoms": [
+        {
+          "mesh": "xl330.stl",
+          "pos": [
+            -0.042,
+            0.0,
+            -0.0115
+          ],
+          "quat": [
+            0.707107,
+            -0.0,
+            -0.707107,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "leg.stl",
+          "pos": [
+            -0.0357771,
+            -0.022,
+            0.0385
+          ],
+          "quat": [
+            0.707107,
+            0.0,
+            0.707107,
+            -0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ankle_right",
+      "parent": "leg_2",
+      "pos": [
+        -0.042,
+        0.0,
+        -0.026
+      ],
+      "quat": [
+        0.0,
+        -0.707107,
+        -0.707107,
+        0.0
+      ],
+      "joint": {
+        "name": "right_ankle",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "type": "hinge",
+        "pos": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.5707963267949054,
+          1.5707963267948877
+        ],
+        "actuator_index": 13
+      },
+      "geoms": [
+        {
+          "mesh": "ankle_right.stl",
+          "pos": [
+            0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "sole_right.stl",
+          "pos": [
+            0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "mesh": "seeed_bearing__configuration_default.stl",
+          "pos": [
+            -0.0,
+            0.0,
+            -0.0292
+          ],
+          "quat": [
+            0.0,
+            1.0,
+            -0.0,
+            -0.0
+          ]
+        },
+        {
+          "mesh": "foot_right.stl",
+          "pos": [
+            0.022,
+            0.00622291,
+            -0.0647
+          ],
+          "quat": [
+            0.5,
+            -0.5,
+            0.5,
+            0.5
+          ]
+        }
+      ]
+    }
+  ],
+  "jaw_hinge_local": [
+    0.0,
+    4e-05,
+    0.0075
+  ],
+  "jaw_max_open_rad": 0.32
+}

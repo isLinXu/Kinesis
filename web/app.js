@@ -59,6 +59,7 @@ const renderer = new PhotorealEmbodiedRenderer(
     sendWS({ type: 'disturbance', kind: 'move_object', payload: { obj_id: objId, x, y } });
   }
 );
+window.__kinesisRenderer = renderer;
 
 function renderLoop() {
   renderer.render();
@@ -1298,6 +1299,17 @@ document.querySelectorAll('.duck-act-btn').forEach((btn) => {
     const command = { action: btn.dataset.action };
     if (btn.dataset.target) command.target = btn.dataset.target;
     sendWS({ type: 'desktop_robot_command', command });
+  });
+});
+
+document.querySelectorAll('.duck-color-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const cw = btn.dataset.colorway || 'classic';
+    document.querySelectorAll('.duck-color-btn').forEach((b) => b.classList.toggle('active', b === btn));
+    if (renderer && typeof renderer.setMicroduckColorway === 'function') {
+      renderer.setMicroduckColorway(cw);
+    }
+    sendWS({ type: 'desktop_robot_command', command: { colorway: cw } });
   });
 });
 

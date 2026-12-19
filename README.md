@@ -46,6 +46,12 @@
       <br />
       <sub><b>Zero-Clipping 5-Finger Dexterous Hand × NVIDIA Microduck</b>: 9 semantic gestures with per-finger force feedback alongside bipedal gait, gaze tracking, and expressions</sub>
     </td>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./docs/assets/microduck_4colorways.png" alt="Official Microduck 4 Colorways CAD" width="88%" />
+      <br />
+      <sub><b>Official Pollen / NVIDIA Microduck 15-DOF CAD (107k tris, Apache-2.0)</b>: real-time switching across all 4 official colorways — <b>Cream</b>, <b>Graphite</b>, <b>Lavender</b>, and <b>Sky</b> — with single central M12 camera eye and RANSAC-hinged articulated grasping beak</sub>
+    </td>
   </tr>
 </table>
 

@@ -46,6 +46,12 @@
       <br />
       <sub><b>零穿模 5 指灵巧手 × NVIDIA Microduck 同台协同</b>：9 种语义手势实时力控反馈 + 小黄鸭双足步态/凝视/表情联动</sub>
     </td>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./docs/assets/microduck_4colorways.png" alt="官方 Microduck 四套官方配色 CAD" width="88%" />
+      <br />
+      <sub><b>Pollen / NVIDIA Microduck 官方 15-DOF CAD（107k 三角面，Apache-2.0）</b>：居中单颗 M12 镜头眼 + 物理铰链可动抓物嘴 + 4 套官方配色（<b>Cream 奶油白 / Graphite 石墨灰 / Lavender 薰衣草 / Sky 天空蓝</b>）一键切换</sub>
+    </td>
   </tr>
 </table>
 

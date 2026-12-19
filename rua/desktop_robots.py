@@ -323,6 +323,7 @@ class DesktopRobotManager:
         self.beak: float = 0.0  # 0=closed, 1=open (quack/grasp)
 
         # Behavior & emotions
+        self.colorway: str = "classic"  # classic (Cream) | charcoal (Graphite) | purple (Lavender) | blue (Sky)
         self.emotion: str = "neutral"
         self.active_behavior: str = "idle"
         self._behavior_timer: float = 0.0
@@ -477,6 +478,21 @@ class DesktopRobotManager:
                 _clamp(float(h[3]) if len(h) > 3 else 0.0, -0.45, 0.45),
             ]
 
+        if cmd.get("colorway"):
+            raw_cw = str(cmd["colorway"]).strip().lower()
+            cw_map = {
+                "classic": "classic", "cream": "classic",
+                "charcoal": "charcoal", "graphite": "charcoal",
+                "purple": "purple", "lavender": "purple",
+                "blue": "blue", "sky": "blue",
+            }
+            if raw_cw in cw_map:
+                self.colorway = cw_map[raw_cw]
+                label_map = {"classic": "Cream 奶油白", "charcoal": "Graphite 石墨灰", "purple": "Lavender 薰衣草", "blue": "Sky 天空蓝"}
+                self.last_status_note = f"Microduck 外壳配色切换为 {label_map[self.colorway]}"
+                if not action:
+                    return {"ok": True, "colorway": self.colorway, "note": self.last_status_note, "state": self.get_state()}
+
         if isinstance(cmd.get("vel"), list) and len(cmd["vel"]) >= 3:
             self.active_behavior = "velocity"
             self._behavior_timer = max(0.3, duration)
@@ -539,7 +555,7 @@ class DesktopRobotManager:
             self._behavior_phase = 0.0
             self.cmd_vel = [0.0, 0.0, 0.0]
             self.emotion = "happy"
-            self.last_status_note = "小黄鸭抬头晃动天线并张嘴打招呼（Quack!）"
+            self.last_status_note = "Microduck 抬头张合鸭嘴打招呼（Quack!）"
         elif action in ("dance", "happy"):
             self.active_behavior = "dance"
             self._behavior_timer = 3.6
@@ -887,6 +903,7 @@ class DesktopRobotManager:
             "head_joints": [round(v, 3) for v in self.head_joints],
             "antennas": [round(v, 3) for v in self.antennas],
             "beak": round(self.beak, 3),
+            "colorway": self.colorway,
             "emotion": self.emotion,
             "emotion_color": EMOTION_COLORS.get(self.emotion, "#38bdf8"),
             "look_at_target": self.look_at_target,

@@ -256,6 +256,8 @@ export class PhotorealEmbodiedRenderer {
     this.sensorNoise = false;
     this.showFrustum = false;
     this.frankaLoaded = false;
+    this.microduckLoaded = false;
+    this.microduckColorway = 'classic';
 
     // Real physical video elements (Browser WebRTC webcam or backend OpenCV/RealSense MJPEG)
     this.externalMedia = { exo: null, wrist: null };
@@ -272,8 +274,9 @@ export class PhotorealEmbodiedRenderer {
     this._buildCameras();
     this._initFrankaHierarchy();
     this._buildDexterousHand();
-    this._buildMicroduck();
+    this._initMicroduckHierarchy();
     this._loadFrankaMeshes();
+    this._loadMicroduckMeshes();
     this._bindInteractions();
 
     window.addEventListener('resize', () => this._resize());
@@ -1163,180 +1166,318 @@ export class PhotorealEmbodiedRenderer {
     this.handMount.add(this.dexHandGroup);
   }
 
-  _buildMicroduck() {
-    // Iconic 15-DOF NVIDIA Isaac Lab / Open Duck Mini · Microduck (小黄鸭) in Z-up world!
-    // Local frame: +X forward, +Y left, +Z up
+  _initMicroduckHierarchy() {
+    // Official Pollen Robotics / Hugging Face x NVIDIA GTC Microduck (15-DOF, 25cm, Apache-2.0 CAD)
+    // Native MJCF Z-up frame (+X forward, +Y left, +Z up) inside this.world!
     this.duckRoot = new THREE.Group();
     this.duckRoot.position.set(-0.36, 0.14, 0.0);
     this.duckRoot.rotation.z = -0.35;
 
-    const yellowShell = new THREE.MeshPhysicalMaterial({
-      color: 0xfacc15,
-      roughness: 0.26,
-      metalness: 0.06,
-      clearcoat: 0.45,
-      clearcoatRoughness: 0.2,
-    });
-    const whiteShell = new THREE.MeshPhysicalMaterial({
-      color: 0xf8fafc,
-      roughness: 0.28,
-      metalness: 0.08,
-      clearcoat: 0.35,
-    });
-    const orangeBeak = new THREE.MeshPhysicalMaterial({
-      color: 0xf97316,
-      roughness: 0.30,
-      metalness: 0.05,
-      clearcoat: 0.32,
-    });
-    const servoDark = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
-      roughness: 0.42,
-      metalness: 0.65,
-    });
-    const visorGlass = new THREE.MeshPhysicalMaterial({
-      color: 0x090d16,
-      roughness: 0.08,
-      metalness: 0.25,
-      clearcoat: 0.9,
-    });
-    const nvGreen = new THREE.MeshStandardMaterial({
-      color: 0x76b900,
-      roughness: 0.25,
-      emissive: 0x76b900,
-      emissiveIntensity: 0.75,
-    });
+    // Anchor tilted by body_roll/body_pitch and auto-planted so stance sole rests flush on tabletop z=0
+    this.duckRigAnchor = new THREE.Group();
+    this.duckRoot.add(this.duckRigAnchor);
 
-    this.duckBody = new THREE.Group();
-    this.duckBody.position.set(0, 0, 0.125);
-    this.duckRoot.add(this.duckBody);
+    this.duckBodies = new Map();
+    this.duckJoints = new Map();
+    this.duckMeshes = [];
+    this.duckSoleProbes = []; // { body, localPts: Vector3[] } for instant ground pinning
+    this.duckJawPivot = null;
+    this.duckJawAxis = new THREE.Vector3(0, 1, 0);
+    this.duckJawMaxOpen = 0.32;
+    this.duckMatCache = new Map();
+    this.duckHeadRef = null;
+    this._tmpQuat = new THREE.Quaternion();
+    this._tmpVec = new THREE.Vector3();
 
-    // Compact duck torso shell + belly plate + RK3566/Pi backpack
-    const torso = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.078, 0.078), yellowShell);
-    torso.position.set(0, 0, 0.012);
-    torso.castShadow = true;
-    torso.receiveShadow = true;
-    const belly = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.058, 0.056), whiteShell);
-    belly.position.set(0.034, 0, 0.010);
-    const chestLed = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.026, 0.008), nvGreen);
-    chestLed.position.set(0.041, 0, 0.024);
-    const backpack = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.060, 0.058), servoDark);
-    backpack.position.set(-0.044, 0, 0.016);
-    backpack.castShadow = true;
-    // Cute stubby tail fin
-    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.016, 0.032, 6), yellowShell);
-    tail.rotation.z = Math.PI / 2;
-    tail.rotation.y = -0.3;
-    tail.position.set(-0.062, 0, 0.005);
-    this.duckBody.add(torso, belly, chestLed, backpack, tail);
-
-    // 2x5-DOF Articulated Bipedal Legs (left y=+0.036, right y=-0.036)
-    this.duckLegs = [];
-    for (let side = 0; side < 2; side++) {
-      const ySign = side === 0 ? 1 : -1;
-      const hip = new THREE.Group();
-      hip.position.set(0.0, ySign * 0.042, -0.022);
-
-      const hipDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.022, 16), servoDark);
-      const thigh = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.016, 0.052), whiteShell);
-      thigh.position.set(-0.006, 0, -0.026);
-      thigh.castShadow = true;
-
-      const knee = new THREE.Group();
-      knee.position.set(-0.010, 0, -0.050);
-      const kneeDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.020, 14), servoDark);
-      const shin = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.015, 0.052), yellowShell);
-      shin.position.set(0.008, 0, -0.025);
-      shin.castShadow = true;
-
-      const ankle = new THREE.Group();
-      ankle.position.set(0.012, 0, -0.050);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(0.064, 0.034, 0.010), orangeBeak);
-      foot.position.set(0.012, 0, -0.004);
-      foot.castShadow = true;
-      foot.receiveShadow = true;
-
-      ankle.add(foot);
-      knee.add(kneeDrum, shin, ankle);
-      hip.add(hipDrum, thigh, knee);
-      this.duckBody.add(hip);
-      this.duckLegs.push({ hip, knee, ankle });
-    }
-
-    // 4-DOF Neck & Head + Iconic Visor + Articulated Beak + Twin Antennas
-    this.duckNeck = new THREE.Group();
-    this.duckNeck.position.set(0.010, 0, 0.052);
-    const neckPost = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.036, 16), servoDark);
-    neckPost.rotation.x = Math.PI / 2;
-    neckPost.position.set(0, 0, 0.018);
-    this.duckNeck.add(neckPost);
-
-    this.duckHead = new THREE.Group();
-    this.duckHead.position.set(0.006, 0, 0.038);
-    this.duckNeck.add(this.duckHead);
-    this.duckBody.add(this.duckNeck);
-
-    // Wide stylized BDX/Microduck head shell
-    const headMain = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.092, 0.050), yellowShell);
-    headMain.position.set(0.006, 0, 0.022);
-    headMain.castShadow = true;
-    const headCrown = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.076, 0.012), whiteShell);
-    headCrown.position.set(0.002, 0, 0.050);
-    const visor = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.084, 0.024), visorGlass);
-    visor.position.set(0.039, 0, 0.028);
-
-    // Expressive glowing eyes inside visor
-    this.duckEyeMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-    const eyeL = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.004, 16), this.duckEyeMat);
-    eyeL.rotation.z = Math.PI / 2;
-    eyeL.position.set(0.046, 0.022, 0.029);
-    const eyeR = eyeL.clone();
-    eyeR.position.set(0.046, -0.022, 0.029);
-
-    // Articulated upper + lower orange duck beak
-    this.duckUpperBeak = new THREE.Group();
-    this.duckUpperBeak.position.set(0.042, 0, 0.013);
-    const upperBill = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.046, 0.009), orangeBeak);
-    upperBill.position.set(0.016, 0, 0.002);
-    upperBill.castShadow = true;
-    this.duckUpperBeak.add(upperBill);
-
-    this.duckLowerBeak = new THREE.Group();
-    this.duckLowerBeak.position.set(0.040, 0, 0.005);
-    const lowerBill = new THREE.Mesh(new THREE.BoxGeometry(0.030, 0.040, 0.007), orangeBeak);
-    lowerBill.position.set(0.014, 0, -0.002);
-    this.duckLowerBeak.add(lowerBill);
-
-    // Twin expressive antennas perched on head sides
-    this.duckAntennas = [];
-    for (let side = 0; side < 2; side++) {
-      const ySign = side === 0 ? 1 : -1;
-      const ant = new THREE.Group();
-      ant.position.set(-0.006, ySign * 0.046, 0.042);
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.004, 0.048, 10), servoDark);
-      rod.rotation.x = Math.PI / 2;
-      rod.position.set(0, 0, 0.024);
-      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 8), this.duckEyeMat);
-      bulb.position.set(0, 0, 0.050);
-      ant.add(rod, bulb);
-      this.duckHead.add(ant);
-      this.duckAntennas.push(ant);
-    }
-
-    this.duckHead.add(headMain, headCrown, visor, eyeL, eyeR, this.duckUpperBeak, this.duckLowerBeak);
     this.world.add(this.duckRoot);
 
-    // Subtle gaze line when Microduck is tracking a tabletop object
+    // Subtle gaze line from Microduck's central camera eye when tracking a tabletop object
     const gazeGeo = new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(0, 0, 0),
       new THREE.Vector3(0.1, 0, 0),
     ]);
     this.duckGazeLine = new THREE.Line(
       gazeGeo,
-      new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.65 })
+      new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.68 })
     );
     this.duckGazeLine.visible = false;
     this.world.add(this.duckGazeLine);
+  }
+
+  _getMicroduckColorSpecs(variantKey) {
+    // Official Pollen Robotics / Hugging Face Microduck colourways (Apache-2.0, validated against real units)
+    const AMBER_YELLOW  = { color: [1.0, 0.413, 0.007], roughness: 0.38, metalness: 0.0 };
+    const BRIGHT_ORANGE = { color: [1.0, 0.144, 0.008], roughness: 0.42, metalness: 0.0 };
+    const CLEAN_YELLOW  = { color: [1.0, 0.608, 0.021], roughness: 0.38, metalness: 0.0 };
+    const CREAM         = { color: [0.888, 0.86, 0.798], roughness: 0.34, metalness: 0.0 };
+    const DARK          = { color: [0.014, 0.014, 0.017], roughness: 0.52, metalness: 0.28 };
+    const GRAY          = { color: [0.256, 0.256, 0.279], roughness: 0.48, metalness: 0.32 };
+    const LENS          = { color: [0.01, 0.012, 0.022], roughness: 0.05, metalness: 0.05, clearcoat: 0.95 };
+    const WARM_GRAY     = { color: [0.328, 0.312, 0.283], roughness: 0.35, metalness: 0.0 };
+    const CHARCOAL      = { color: [0.032, 0.032, 0.038], roughness: 0.46, metalness: 0.04 };
+    const CHARCOAL_BODY = { color: [0.022, 0.022, 0.026], roughness: 0.48, metalness: 0.04 };
+    const PURPLE_RING   = { color: [0.443, 0.308, 0.663], roughness: 0.38, metalness: 0.0 };
+    const PURPLE_SOLE   = { color: [0.221, 0.134, 0.465], roughness: 0.44, metalness: 0.0 };
+    const LAVENDER      = { color: [0.462, 0.367, 0.688], roughness: 0.34, metalness: 0.0 };
+    const SOFT_PURPLE   = { color: [0.36, 0.23, 0.48], roughness: 0.44, metalness: 0.0 };
+    const PALE_BLUE     = { color: [0.441, 0.613, 0.723], roughness: 0.34, metalness: 0.0 };
+
+    const VARIANTS = {
+      classic: {
+        headDome: CREAM, facePlate: WARM_GRAY, trim: BRIGHT_ORANGE,
+        beakUpper: AMBER_YELLOW, beakLower: BRIGHT_ORANGE, tongue: AMBER_YELLOW,
+        eyeRing: AMBER_YELLOW, lens: LENS, bodyShell: CREAM, sideShells: CREAM,
+        legShells: CREAM, feet: BRIGHT_ORANGE, soles: CLEAN_YELLOW,
+        hips: GRAY, mechDark: DARK, mechGray: GRAY,
+      },
+      charcoal: {
+        headDome: CHARCOAL, facePlate: WARM_GRAY, trim: CLEAN_YELLOW,
+        beakUpper: SOFT_PURPLE, beakLower: CLEAN_YELLOW, tongue: SOFT_PURPLE,
+        eyeRing: PURPLE_RING, lens: LENS, bodyShell: CHARCOAL_BODY, sideShells: CHARCOAL_BODY,
+        legShells: CHARCOAL_BODY, feet: CLEAN_YELLOW, soles: PURPLE_SOLE,
+        hips: GRAY, mechDark: DARK, mechGray: GRAY,
+      },
+      purple: {
+        headDome: LAVENDER, facePlate: WARM_GRAY, trim: CLEAN_YELLOW,
+        beakUpper: SOFT_PURPLE, beakLower: CLEAN_YELLOW, tongue: SOFT_PURPLE,
+        eyeRing: PALE_BLUE, lens: LENS, bodyShell: LAVENDER, sideShells: LAVENDER,
+        legShells: LAVENDER, feet: CLEAN_YELLOW, soles: PURPLE_SOLE,
+        hips: GRAY, mechDark: DARK, mechGray: GRAY,
+      },
+      blue: {
+        headDome: PALE_BLUE, facePlate: WARM_GRAY, trim: BRIGHT_ORANGE,
+        beakUpper: AMBER_YELLOW, beakLower: BRIGHT_ORANGE, tongue: AMBER_YELLOW,
+        eyeRing: AMBER_YELLOW, lens: LENS, bodyShell: PALE_BLUE, sideShells: PALE_BLUE,
+        legShells: PALE_BLUE, feet: BRIGHT_ORANGE, soles: CLEAN_YELLOW,
+        hips: GRAY, mechDark: DARK, mechGray: GRAY,
+      },
+    };
+    const aliases = { cream: 'classic', graphite: 'charcoal', lavender: 'purple', sky: 'blue' };
+    const key = aliases[variantKey] || (VARIANTS[variantKey] ? variantKey : 'classic');
+    const v = VARIANTS[key];
+    return {
+      key,
+      fallback: v.mechGray,
+      slots: {
+        'top_head_shell.stl': v.headDome,
+        'bottom_head_shell.stl': v.trim,
+        'face_part.stl': v.facePlate,
+        'noenoeil.stl': v.eyeRing,
+        'lens.stl': v.lens,
+        'm12_lens_holder.stl': v.mechDark,
+        'soft_mouth_top.stl': v.beakUpper,
+        'jaw.stl': v.beakLower,
+        'jaw_soft.stl': v.tongue,
+        'trunk_base.stl': v.bodyShell,
+        'left_shell.stl': v.sideShells,
+        'right_shell.stl': v.sideShells,
+        'upper_leg_left.stl': v.legShells,
+        'upper_leg_right.stl': v.legShells,
+        'hip_l.stl': v.hips,
+        'foot_left.stl': v.feet,
+        'foot_right.stl': v.feet,
+        'ankle_left.stl': v.feet,
+        'ankle_right.stl': v.feet,
+        'sole_left.stl': v.soles,
+        'sole_right.stl': v.soles,
+        'xl330.stl': v.mechDark,
+        'leg.stl': v.mechGray,
+        'seeed_bearing__configuration_default.stl': v.mechDark,
+        'yaw2roll.stl': v.mechDark,
+        'bearing_roll.stl': v.mechDark,
+        'neck.stl': v.mechGray,
+        'np_f970.stl': v.mechDark,
+        'pcb__raspberry_pi_zero_2_w.stl': v.mechDark,
+        'elec_rpi_robot_hat_pcb.stl': v.mechDark,
+        'banana_pcb_locker.stl': v.mechDark,
+        'speaker.stl': v.mechDark,
+        'upper_leg_rigidity_plate.stl': v.mechGray,
+        'yaw_roll_motion.stl': v.mechGray,
+        'neck_pitch.stl': v.mechGray,
+        'motor_support.stl': v.mechGray,
+        'power_support.stl': v.mechGray,
+        'seeed_bearing__configuration__22x16x4.stl': v.mechGray,
+      },
+    };
+  }
+
+  _duckMatFor(spec) {
+    const key = `${spec.color.join(',')}|${spec.roughness}|${spec.metalness}|${spec.clearcoat || 0}`;
+    let m = this.duckMatCache.get(key);
+    if (!m) {
+      m = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color(spec.color[0], spec.color[1], spec.color[2]),
+        roughness: spec.roughness ?? 0.42,
+        metalness: spec.metalness ?? 0.0,
+        clearcoat: spec.clearcoat ?? 0.14,
+        clearcoatRoughness: 0.35,
+      });
+      this.duckMatCache.set(key, m);
+    }
+    return m;
+  }
+
+  setMicroduckColorway(variantKey) {
+    const cfg = this._getMicroduckColorSpecs(variantKey);
+    this.microduckColorway = cfg.key;
+    for (const mesh of this.duckMeshes) {
+      const spec = cfg.slots[mesh.userData.meshName] || cfg.fallback;
+      mesh.material = this._duckMatFor(spec);
+    }
+  }
+
+  _setMicroduckJoint(name, angle) {
+    const j = this.duckJoints.get(name);
+    if (!j) return;
+    let a = angle;
+    if (j.range) a = Math.min(j.range[1], Math.max(j.range[0], a));
+    this._tmpQuat.setFromAxisAngle(j.axis, a);
+    j.body.quaternion.copy(j.baseQuat).multiply(this._tmpQuat);
+  }
+
+  _groundMicroduckToTable() {
+    if (!this.duckSoleProbes.length || !this.duckRigAnchor) return;
+    this.duckRigAnchor.position.z = 0;
+    this.duckRoot.updateMatrixWorld(true);
+    let minZ = Infinity;
+    const invRoot = this.duckRoot.matrixWorld.clone().invert();
+    for (const probe of this.duckSoleProbes) {
+      const toDuckRoot = new THREE.Matrix4().multiplyMatrices(invRoot, probe.body.matrixWorld);
+      for (const lp of probe.localPts) {
+        this._tmpVec.copy(lp).applyMatrix4(toDuckRoot);
+        if (this._tmpVec.z < minZ) minZ = this._tmpVec.z;
+      }
+    }
+    if (Number.isFinite(minZ)) {
+      this.duckRigAnchor.position.z = -minZ;
+    }
+  }
+
+  async _loadMicroduckMeshes() {
+    try {
+      const [manResp, binResp] = await Promise.all([
+        fetch('/assets/microduck/microduck_manifest.json'),
+        fetch('/assets/microduck/microduck_meshes.bin'),
+      ]);
+      const manifest = await manResp.json();
+      const arrayBuf = await binResp.arrayBuffer();
+
+      // Build shared BufferGeometry cache for all 38 unique CAD meshes
+      const geoCache = new Map();
+      for (const [mname, info] of Object.entries(manifest.meshes)) {
+        const pos = new Float32Array(arrayBuf, info.pos_offset, info.vertex_count * 3);
+        const nrm = new Float32Array(arrayBuf, info.norm_offset, info.vertex_count * 3);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+        geo.computeBoundingBox();
+        geoCache.set(mname, geo);
+      }
+
+      // 1. Create exact MJCF body hierarchy (native Z-up!)
+      for (const b of manifest.bodies) {
+        const g = new THREE.Group();
+        g.name = b.name;
+        g.position.set(b.pos[0], b.pos[1], b.pos[2]);
+        setQuatWXYZ(g, b.quat[0], b.quat[1], b.quat[2], b.quat[3]);
+        this.duckBodies.set(b.name, g);
+      }
+      for (const b of manifest.bodies) {
+        const g = this.duckBodies.get(b.name);
+        if (b.parent && this.duckBodies.has(b.parent)) {
+          this.duckBodies.get(b.parent).add(g);
+        } else {
+          this.duckRigAnchor.add(g);
+        }
+      }
+      for (const b of manifest.bodies) {
+        if (!b.joint || (b.joint.type && b.joint.type !== 'hinge')) continue;
+        const g = this.duckBodies.get(b.name);
+        this.duckJoints.set(b.joint.name, {
+          body: g,
+          axis: new THREE.Vector3(...b.joint.axis).normalize(),
+          baseQuat: g.quaternion.clone(),
+          range: b.joint.range || null,
+        });
+      }
+
+      // 2. Attach all 38 CAD meshes with official colorway materials
+      const colorCfg = this._getMicroduckColorSpecs(this.microduckColorway);
+      const jawMeshes = [];
+      for (const b of manifest.bodies) {
+        const g = this.duckBodies.get(b.name);
+        if (!g) continue;
+        for (const geom of b.geoms) {
+          const geo = geoCache.get(geom.mesh);
+          if (!geo) continue;
+          const spec = colorCfg.slots[geom.mesh] || colorCfg.fallback;
+          const mesh = new THREE.Mesh(geo, this._duckMatFor(spec));
+          mesh.userData.meshName = geom.mesh;
+          mesh.position.set(geom.pos[0], geom.pos[1], geom.pos[2]);
+          setQuatWXYZ(mesh, geom.quat[0], geom.quat[1], geom.quat[2], geom.quat[3]);
+          mesh.castShadow = true;
+          mesh.receiveShadow = true;
+          g.add(mesh);
+          this.duckMeshes.push(mesh);
+          if (geom.mesh === 'jaw.stl' || geom.mesh === 'jaw_soft.stl') {
+            jawMeshes.push(mesh);
+          }
+          // Precompute 8 sole bounding-box corners in body-local space for <0.01ms floor pinning
+          if (geom.mesh === 'sole_left.stl' || geom.mesh === 'sole_right.stl') {
+            const bb = geo.boundingBox;
+            const localPts = [];
+            const matGeom = new THREE.Matrix4().compose(mesh.position, mesh.quaternion, mesh.scale);
+            for (const bx of [bb.min.x, bb.max.x]) {
+              for (const by of [bb.min.y, bb.max.y]) {
+                for (const bz of [bb.min.z, bb.max.z]) {
+                  localPts.push(new THREE.Vector3(bx, by, bz).applyMatrix4(matGeom));
+                }
+              }
+            }
+            this.duckSoleProbes.push({ body: g, localPts });
+          }
+        }
+      }
+
+      // 3. Apply official Microduck standing keyframe BEFORE fitting jaw hinge pivot
+      const STAND = {
+        left_hip_yaw: 0, left_hip_roll: -0.087266, left_hip_pitch: -0.457924, left_knee: -0.00494, left_ankle: 0.452984,
+        neck_pitch: 0.349066, head_pitch: 0.349066, head_yaw: 0, head_roll: 0,
+        right_hip_yaw: 0, right_hip_roll: 0.087266, right_hip_pitch: 0.457924, right_knee: 0.00494, right_ankle: -0.452984,
+      };
+      for (const [jn, ang] of Object.entries(STAND)) this._setMicroduckJoint(jn, ang);
+      this.duckHeadRef = this.duckBodies.get('jaw_soft') || null;
+
+      // 4. Re-create official RANSAC-fitted physical jaw hinge pivot (Pollen Robotics duck.js)
+      if (jawMeshes.length > 0) {
+        const headBody = jawMeshes[0].parent;
+        this.duckRoot.updateMatrixWorld(true);
+        const jawMesh = jawMeshes.find((m) => m.userData.meshName === 'jaw.stl') || jawMeshes[0];
+        const hingeLocal = new THREE.Vector3(...(manifest.jaw_hinge_local || [0, 0.00004, 0.0075]));
+        const hingeWorld = jawMesh.localToWorld(hingeLocal.clone());
+        const hingeInBody = headBody.worldToLocal(hingeWorld.clone());
+        // In duckRoot Z-up frame: +X forward, +Y left, +Z up -> +angle around +Y swings beak tip down (-Z)
+        const duckQuat = this.duckRoot.getWorldQuaternion(new THREE.Quaternion());
+        const axisWorld = new THREE.Vector3(0, 1, 0).applyQuaternion(duckQuat).normalize();
+        const bodyQuatInv = headBody.getWorldQuaternion(new THREE.Quaternion()).invert();
+        this.duckJawAxis = axisWorld.applyQuaternion(bodyQuatInv).normalize();
+        this.duckJawMaxOpen = manifest.jaw_max_open_rad || 0.32;
+        const pivot = new THREE.Group();
+        pivot.name = 'jaw_pivot';
+        pivot.position.copy(hingeInBody);
+        headBody.add(pivot);
+        for (const m of jawMeshes) {
+          m.position.sub(hingeInBody);
+          pivot.add(m);
+        }
+        this.duckJawPivot = pivot;
+      }
+
+      this._groundMicroduckToTable();
+      this.microduckLoaded = true;
+    } catch (err) {
+      console.error('Failed to load official Microduck CAD meshes:', err);
+    }
   }
 
   async _loadFrankaMeshes() {
@@ -1741,7 +1882,7 @@ export class PhotorealEmbodiedRenderer {
       }
     }
 
-    // 6. Sync 15-DOF NVIDIA Microduck (小黄鸭) Desktop Robot!
+    // 6. Sync Official 15-DOF Pollen Robotics / NVIDIA Microduck CAD Desktop Robot!
     const dr = emb.desktop_robot;
     if (dr && this.duckRoot) {
       this.duckRoot.visible = dr.visible !== false;
@@ -1749,48 +1890,66 @@ export class PhotorealEmbodiedRenderer {
       this.duckRoot.position.set(p[0], p[1], p[2] || 0);
       this.duckRoot.rotation.z = dr.yaw || 0;
 
-      if (this.duckBody) {
-        this.duckBody.position.z = dr.body_height || 0.125;
-        this.duckBody.rotation.x = dr.body_roll || 0;
-        this.duckBody.rotation.y = dr.body_pitch || 0;
+      if (dr.colorway && dr.colorway !== this.microduckColorway && this.microduckLoaded) {
+        this.setMicroduckColorway(dr.colorway);
       }
 
-      const lj = dr.leg_joints || [];
-      for (let side = 0; side < 2; side++) {
-        const leg = this.duckLegs[side];
-        if (!leg) continue;
-        const off = side * 5;
-        leg.hip.rotation.z = lj[off + 0] || 0;
-        leg.hip.rotation.x = lj[off + 1] || 0;
-        leg.hip.rotation.y = lj[off + 2] || 0;
-        leg.knee.rotation.y = lj[off + 3] || 0;
-        leg.ankle.rotation.y = lj[off + 4] || 0;
+      if (this.microduckLoaded) {
+        if (this.duckRigAnchor) {
+          this.duckRigAnchor.rotation.x = (dr.body_roll || 0) * 0.85;
+          this.duckRigAnchor.rotation.y = (dr.body_pitch || 0) * 0.85;
+        }
+
+        // Map backend gait/behavior deltas onto official MJCF STAND pose with verified world-axis signs!
+        const lj = dr.leg_joints || [0, 0, -0.24, 0.48, -0.24, 0, 0, -0.24, 0.48, -0.24];
+        const lHipYaw   = -(lj[0] || 0);
+        const lHipRoll  = -0.087266 + (lj[1] || 0);
+        const lHipPitch = -0.457924 + ((lj[2] ?? -0.24) + 0.24) * 0.85;
+        const lKnee     = -0.004940 + ((lj[3] ??  0.48) - 0.48) * 0.90;
+        const lAnkle    =  0.452984 + ((lj[4] ?? -0.24) + 0.24) * 0.85;
+
+        const rHipYaw   = -(lj[5] || 0);
+        const rHipRoll  =  0.087266 + (lj[6] || 0);
+        const rHipPitch =  0.457924 - ((lj[7] ?? -0.24) + 0.24) * 0.85;
+        const rKnee     =  0.004940 - ((lj[8] ??  0.48) - 0.48) * 0.90;
+        const rAnkle    = -0.452984 - ((lj[9] ?? -0.24) + 0.24) * 0.85;
+
+        this._setMicroduckJoint('left_hip_yaw', lHipYaw);
+        this._setMicroduckJoint('left_hip_roll', lHipRoll);
+        this._setMicroduckJoint('left_hip_pitch', lHipPitch);
+        this._setMicroduckJoint('left_knee', lKnee);
+        this._setMicroduckJoint('left_ankle', lAnkle);
+        this._setMicroduckJoint('right_hip_yaw', rHipYaw);
+        this._setMicroduckJoint('right_hip_roll', rHipRoll);
+        this._setMicroduckJoint('right_hip_pitch', rHipPitch);
+        this._setMicroduckJoint('right_knee', rKnee);
+        this._setMicroduckJoint('right_ankle', rAnkle);
+
+        const hj = dr.head_joints || [0, 0, 0, 0];
+        this._setMicroduckJoint('neck_pitch', 0.349066 - (hj[0] || 0));
+        this._setMicroduckJoint('head_pitch', 0.349066 + (hj[1] || 0));
+        this._setMicroduckJoint('head_yaw', hj[2] || 0);
+        this._setMicroduckJoint('head_roll', -(hj[3] || 0));
+
+        // Articulated 1-DOF grasping lower jaw around physical RANSAC-fitted axle boss!
+        if (this.duckJawPivot) {
+          const beakOpen = Math.max(0, Math.min(1, dr.beak || 0));
+          this.duckJawPivot.quaternion.setFromAxisAngle(this.duckJawAxis, this.duckJawMaxOpen * beakOpen);
+        }
+
+        // Auto-plant lowest stance sole flush on the optical table (z = 0.000)
+        this._groundMicroduckToTable();
       }
 
-      const hj = dr.head_joints || [0, 0, 0, 0];
-      if (this.duckNeck) this.duckNeck.rotation.y = hj[0] || 0;
-      if (this.duckHead) {
-        this.duckHead.rotation.y = hj[1] || 0;
-        this.duckHead.rotation.z = hj[2] || 0;
-        this.duckHead.rotation.x = hj[3] || 0;
-      }
-
-      const ant = dr.antennas || [0.22, 0.22];
-      if (this.duckAntennas[0]) this.duckAntennas[0].rotation.y = -0.35 + (ant[0] || 0);
-      if (this.duckAntennas[1]) this.duckAntennas[1].rotation.y = -0.35 + (ant[1] || 0);
-
-      const beakOpen = dr.beak || 0;
-      if (this.duckUpperBeak) this.duckUpperBeak.rotation.y = -beakOpen * 0.28;
-      if (this.duckLowerBeak) this.duckLowerBeak.rotation.y = beakOpen * 0.42;
-
-      if (this.duckEyeMat && dr.emotion_color) {
-        this.duckEyeMat.color.set(dr.emotion_color);
-      }
-
-      // Live gaze sightline when tracking a tabletop object
+      // Live gaze sightline from central camera eye when tracking a tabletop object
       if (this.duckGazeLine) {
         if (dr.active_behavior === 'look_at' && dr.look_at_pos) {
-          const headPos = new THREE.Vector3(p[0], p[1], (dr.body_height || 0.125) + 0.105);
+          let headPos = new THREE.Vector3(p[0], p[1], 0.235);
+          if (this.duckHeadRef) {
+            this.duckRoot.updateMatrixWorld(true);
+            const hw = this.duckHeadRef.getWorldPosition(new THREE.Vector3());
+            headPos = this.world.worldToLocal(hw);
+          }
           const tgtPos = new THREE.Vector3(dr.look_at_pos[0], dr.look_at_pos[1], dr.look_at_pos[2]);
           this.duckGazeLine.geometry.setFromPoints([headPos, tgtPos]);
           this.duckGazeLine.visible = true;

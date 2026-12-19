@@ -1,0 +1,3 @@
+Microduck 3D CAD meshes & MJCF kinematics derived from
+Pollen Robotics / Hugging Face (pollen-robotics/microduck-simulator),
+licensed under the Apache License, Version 2.0.

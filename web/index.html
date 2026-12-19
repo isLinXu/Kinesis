@@ -360,16 +360,23 @@
                 <div id="dexhand-hw-status" class="mono-dim">状态: 仿真待机 | 手势: 五指张开 | 总握力: 0.0N（可运行 python3 tools/hil_dexhand_bridge.py）</div>
               </div>
 
-              <div class="sub-head">🦆 英伟达 Microduck 小黄鸭 &amp; 桌面机器人接入 (15-DOF / Isaac Lab)</div>
+              <div class="sub-head">🦆 NVIDIA / Pollen Microduck 官方 15-DOF CAD (25cm · Isaac Lab)</div>
               <div class="deploy-box">
                 <div class="deploy-row">
                   <select id="sel-desktop-driver">
-                    <option value="microduck_sim">英伟达 Microduck / Open Duck Mini 小黄鸭（15-DOF 3D 仿真）</option>
-                    <option value="microduck_udp">Microduck 小黄鸭 UDP 网桥（Isaac Lab ONNX / RK3566 / Pi）</option>
+                    <option value="microduck_sim">Pollen / NVIDIA Microduck 官方 CAD（15-DOF · 107k 三角面仿真）</option>
+                    <option value="microduck_udp">Microduck UDP 网桥（Isaac Lab ONNX / RK3566 / Pi）</option>
                     <option value="microduck_sts_serial">Open Duck Mini v2 Feetech STS3215 14舵机串口直驱</option>
                     <option value="reachy_mini_udp">Pollen / Hugging Face Reachy Mini 桌面伴随机器人 UDP</option>
                     <option value="desktop_pet_udp">通用桌面伴随/四足机器人（Mini Pupper / DeskPet）UDP</option>
                   </select>
+                </div>
+                <div class="deploy-row">
+                  <span class="mono-dim" style="font-size:10px;white-space:nowrap;">官方配色</span>
+                  <button class="s2r-pill active duck-color-btn" data-colorway="classic"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f7e6cb;border:1px solid #f97316;margin-right:4px;vertical-align:middle;"></span>Cream</button>
+                  <button class="s2r-pill duck-color-btn" data-colorway="charcoal"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6c6a68;border:1px solid #facc15;margin-right:4px;vertical-align:middle;"></span>Graphite</button>
+                  <button class="s2r-pill duck-color-btn" data-colorway="purple"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#bfa9cf;border:1px solid #facc15;margin-right:4px;vertical-align:middle;"></span>Lavender</button>
+                  <button class="s2r-pill duck-color-btn" data-colorway="blue"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#a9dbe8;border:1px solid #f97316;margin-right:4px;vertical-align:middle;"></span>Sky</button>
                 </div>
                 <div class="deploy-row">
                   <input id="input-desktop-endpoint" type="text" value="127.0.0.1:9200" placeholder="host:port 或 /dev/cu.usbmodem..." />
