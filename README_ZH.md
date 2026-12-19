@@ -14,7 +14,8 @@
 [![MuJoCo Benchmarks](https://img.shields.io/badge/Official_MuJoCo-99%2F99_(100%25)-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![LIBERO](https://img.shields.io/badge/LIBERO_40-40%2F40_(100%25)-059669?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_(4.06ms)-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
-[![Multi-Embodiment](https://img.shields.io/badge/Multi--Embodiment-Arm_%2B_DexHand_%2B_Microduck-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
+[![Multi-Embodiment](https://img.shields.io/badge/Multi--Embodiment-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
+[![Terrains](https://img.shields.io/badge/Simulated_Terrains-6_Real--World_Environments-0EA5E9?style=flat-square)](./rua/terrains.py)
 
 [核心亮点](#-核心亮点) · [视觉预览](#-视觉预览) · [系统架构](#-系统架构) · [定量评测](#-定量评测与消融结果) · [快速开始](#-快速开始) · [多具身与真机](#-多具身硬件总线与-sim2real-真机) · [JEPA v2 实验台](#-kinesis-jepa-v2-对比评测与训练) · [API 参考](#-rest--websocket-接口速查)
 
@@ -27,7 +28,7 @@
 - **Omni 全双工流式语音交互**（含 16.8 MB 4-bit **Earlybird-29M** 80 ms 预测式流式 ASR + **Faster-Whisper**）
 - **自研训练的 Kinesis-JEPA v2 视觉-动作世界模型**（EMA + VICReg 抗坍塌 + Roll-JEPA $4\times 4$ 时间分解 BPTT + OpenSolved ZT-CTA 反义动词切空间）
 - **双速具身智能体与 3D 时空记忆**（`< 50 ms` System 1 反射 + System 2 技能规划 + 3D 物体移动账本）
-- **三通道多具身真机硬件总线**（7-DOF 机械臂 × 5 指仿生灵巧手 × 15-DOF **NVIDIA Microduck 小黄鸭** 桌面机器人 + Sim2Real 同步双视角相机）
+- **四通道多具身真机硬件总线 × 6 大多地形模拟环境**（7-DOF 机械臂 × 5 指灵巧手 × 15-DOF **Pollen/NVIDIA Microduck** × 12-DOF **宇树 Unitree Go2 / B2 机器狗**，支持光学实验台 / 户外台阶与 15° 斜坡 / 野外崎岖碎石 / 工业物流仓储 / 居家实木厨房 / 城市草坪公园 6 大解析同步真实地形一键切换）
 - **在线可视化 3D PBR 工作室 & 99 项官方 MuJoCo 具身基准实时验证台**
 
 ---
@@ -47,10 +48,22 @@
       <sub><b>零穿模 5 指灵巧手 × NVIDIA Microduck 同台协同</b>：9 种语义手势实时力控反馈 + 小黄鸭双足步态/凝视/表情联动</sub>
     </td>
   <tr>
-    <td colspan="2" align="center">
-      <img src="./docs/assets/microduck_4colorways.png" alt="官方 Microduck 四套官方配色 CAD" width="88%" />
+    <td width="50%" align="center">
+      <img src="./docs/assets/unitree_go2_hero.png" alt="宇树 Unitree Go2 官方 12-DOF CAD 与 Microduck" />
       <br />
-      <sub><b>Pollen / NVIDIA Microduck 官方 15-DOF CAD（107k 三角面，Apache-2.0）</b>：居中单颗 M12 镜头眼 + 物理铰链可动抓物嘴 + 4 套官方配色（<b>Cream 奶油白 / Graphite 石墨灰 / Lavender 薰衣草 / Sky 天空蓝</b>）一键切换</sub>
+      <sub><b>宇树 Unitree Go2 官方 12-DOF CAD（196k 三角面，BSD-3-Clause）× Microduck</b>：<code>Unitree / 02</code> 浮雕机身、4D 激光雷达 L1 圆顶、3-DOF 解析腿部逆解、招手打招呼与 SDK2 DDS-UDP HIL 网桥</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/assets/microduck_4colorways.png" alt="官方 Microduck 四套官方配色 CAD" />
+      <br />
+      <sub><b>Pollen / NVIDIA Microduck 官方 15-DOF CAD（107k 三角面，Apache-2.0）</b>：居中单颗 M12 镜头眼 + 物理铰链抓物嘴 + 4 套官方配色（<b>Cream / Graphite / Lavender / Sky</b>）一键切换</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./docs/assets/terrains_6worlds.png" alt="6 大真实具身多地形模拟环境" width="98%" />
+      <br />
+      <sub><b>6 大真实多地形具身模拟环境</b>：精密光学实验台 · 户外 4 级台阶与 15° 斜坡 · 野外崎岖碎石沙地 · 工业物流仓储车间 · 居家实木厨房客厅 · 城市草坪公园</sub>
     </td>
   </tr>
 </table>
@@ -213,6 +226,9 @@ python3 tools/hil_microduck_bridge.py --host 127.0.0.1 --port 9200
 
 # 终端 3：5 指仿生灵巧手（Inspire RH56 / LEAP 16-DOF / Unitree Dex3）HIL 网桥 (udp://127.0.0.1:9205)
 python3 tools/hil_dexhand_bridge.py --host 127.0.0.1 --port 9205
+
+# 终端 4：宇树 Unitree Go2 / B2 12-DOF 机器狗 SDK2/DDS HIL 网桥 (udp://127.0.0.1:9215)
+python3 tools/hil_unitree_bridge.py --host 127.0.0.1 --port 9215
 ```
 
 在 Studio 右侧 **「真实模型 & 硬件」** 面板即可一键连接上述三端网桥或切换至实体串口/TCP 驱动（LeRobot SO-100、UR5e、Inspire RS485、LEAP Dynamixel 2.0、Open Duck Mini Feetech STS3215），以及本机/USB/iPhone WebRTC、OpenCV RTSP 或 Intel RealSense D435i 真实摄像头。

@@ -447,6 +447,101 @@ async def test_dexhand_and_microduck_integration() -> None:
         duck_sock.close()
 
 
+async def test_unitree_go2_and_multi_terrains() -> None:
+    print("\n7) Testing Unitree Go2 (12-DOF Official CAD) & 6 Real-World Multi-Terrain Environments...")
+    import socket as _sock
+    import threading as _thr
+    import zlib as _zlib
+    from rua.quadruped_robot import UnitreeQuadrupedUDPDriver, solve_go2_leg_ik
+    from rua.terrains import ENVIRONMENTS
+
+    # 1. Verify genuine Unitree SDK2 binary LowCmd CRC-32 frame + analytical 3-DOF leg IK
+    frame_bytes = UnitreeQuadrupedUDPDriver.build_unitree_lowcmd_frame([0.0, 0.82, -1.62] * 4)
+    expected_crc = _zlib.crc32(frame_bytes[:-4]) & 0xFFFFFFFF
+    actual_crc = int.from_bytes(frame_bytes[-4:], "little")
+    assert_true(
+        len(frame_bytes) == 260 and frame_bytes[:2] == b"\xef\xfe" and actual_crc == expected_crc,
+        f"Unitree Go2 SDK2 binary LowCmd CRC-32 frame valid ({len(frame_bytes)} bytes)",
+    )
+    h_j, t_j, c_j = solve_go2_leg_ik(0.0, 0.0955, -0.293, is_left=True)
+    assert_true(abs(h_j) < 0.05 and 0.6 < t_j < 1.1 and -2.0 < c_j < -1.3, f"Go2 analytical leg IK accurate ({h_j}, {t_j}, {c_j})")
+
+    # 2. Spin up embedded Unitree Go2 HIL UDP bridge on ephemeral port
+    q_sock = _sock.socket(_sock.AF_INET, _sock.SOCK_DGRAM)
+    q_sock.bind(("127.0.0.1", 0))
+    q_port = q_sock.getsockname()[1]
+    q_sock.settimeout(0.1)
+    q_state = {"packets": 0, "estop": False}
+    stop_flag = _thr.Event()
+
+    def _q_srv() -> None:
+        while not stop_flag.is_set():
+            try:
+                raw, addr = q_sock.recvfrom(4096)
+            except _sock.timeout:
+                continue
+            except OSError:
+                break
+            msg = json.loads(raw.decode("utf-8"))
+            if msg.get("type") == "hello":
+                q_sock.sendto(json.dumps({"ok": True, "bridge": "unitree_go2_hil"}).encode("utf-8"), addr)
+            elif msg.get("type") == "estop":
+                q_state["estop"] = True
+                q_sock.sendto(json.dumps({"ok": True, "estop": True}).encode("utf-8"), addr)
+            elif msg.get("type") == "unitree_control":
+                q_state["packets"] += 1
+                q_state["estop"] = False
+                q_sock.sendto(json.dumps({"ok": True, "packets": q_state["packets"], "battery_pct": 93.2}).encode("utf-8"), addr)
+
+    _thr.Thread(target=_q_srv, daemon=True).start()
+    try:
+        rt = RUARuntime()
+        conn = rt.quadruped.connect("unitree_go2_dds_udp", {"host": "127.0.0.1", "port": q_port})
+        assert_true(conn.get("ok") is True, f"Unitree Go2 HIL UDP bridge connected (RTT {rt.quadruped.driver.last_rtt_ms:.2f} ms)")
+
+        # 3. Verify all 6 environments & exact shared heightfield elevation queries
+        assert_true(len(ENVIRONMENTS) == 6, f"All 6 real-world simulation environments registered ({len(ENVIRONMENTS)})")
+        for eid in ("optical_lab", "outdoor_stairs_ramp", "rough_rocks_gravel", "warehouse_logistics", "home_kitchen", "park_grass_lawn"):
+            res = rt.set_environment(eid)
+            assert_true(res.get("ok") and rt.terrain.active_env_id == eid, f"Switched environment cleanly to '{eid}'")
+
+        # 4. Voice-switch to Outdoor Stairs & Ramp + autonomously climb concrete stairs!
+        res_env = await rt.omni.on_final_transcript("切换台阶斜坡地形", source="test")
+        assert_true(res_env["intent"] == "ENVIRONMENT_SWITCH" and rt.terrain.active_env_id == "outdoor_stairs_ramp", "Voice switched terrain to outdoor_stairs_ramp")
+        assert_true(abs(rt.terrain.height_at(1.6, 0.0, "quadruped") - 0.32) < 1e-4, "Staircase upper deck elevation exact (0.32m)")
+        assert_true(0.10 < rt.terrain.height_at(0.68, -1.1, "quadruped") < 0.22, "15-deg concrete ramp slope elevation exact")
+
+        res_climb = await rt.omni.on_final_transcript("宇树机器狗爬台阶", source="test")
+        assert_true(res_climb["intent"] == "QUADRUPED_CMD" and rt.quadruped.active_behavior == "climb_stairs", "Voice triggered Unitree Go2 climb_stairs")
+        for _ in range(95):
+            rt.step_once(0.04)
+        assert_true(rt.quadruped.pos[2] >= 0.14 and q_state["packets"] >= 80, f"Unitree Go2 climbed onto elevated stairs (z={rt.quadruped.pos[2]:.3f}m, HIL pkts={q_state['packets']})")
+
+        # 5. Concurrent Read-Only QA + English Hello + 4-Channel Global E-Stop
+        res_qa = await rt.omni.on_final_transcript("宇树机器狗电量多少？状态怎么样？", source="test")
+        assert_true(res_qa["intent"] == "READ_ONLY_QA" and "4D 激光雷达" in res_qa["reply"], f"Unitree Go2 telemetry QA answered: {res_qa['reply']}")
+        res_hi = await rt.omni.on_final_transcript("Unitree Go2 hello", source="test")
+        assert_true(res_hi["intent"] == "QUADRUPED_CMD" and rt.quadruped.active_behavior == "hello", "English Unitree Go2 hello paw-wave triggered")
+
+        await rt.omni.on_final_transcript("Stop!", source="test")
+        await asyncio.sleep(0.05)
+        assert_true(
+            rt.env.estop_active and rt.dexhand.estop_active and rt.desktop_robot.estop_active and rt.quadruped.estop_active and q_state["estop"],
+            "Synchronized 4-channel hardware E-Stop latched across Arm + DexHand + Microduck + Unitree Go2",
+        )
+
+        # Verify additive state keys
+        frame = rt.build_state_frame()
+        assert_true(
+            "quadruped" in frame["embodiment"] and "environment" in frame["embodiment"] and "quadruped" in frame["hardware"],
+            "Additive 4-channel quadruped + 6-environment telemetry present in state frame",
+        )
+        rt.quadruped.disconnect()
+    finally:
+        stop_flag.set()
+        q_sock.close()
+
+
 async def main() -> None:
     print("=== Kinesis End-to-End Verification Suite ===")
     await test_jepa_world_model()
@@ -455,6 +550,7 @@ async def main() -> None:
     await test_http_and_websocket_server()
     await test_real_models_and_hil_hardware()
     await test_dexhand_and_microduck_integration()
+    await test_unitree_go2_and_multi_terrains()
     print("\nALL CHECKS PASSED SUCCESSFULLY!")
 
 

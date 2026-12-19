@@ -14,7 +14,8 @@
 [![MuJoCo Benchmarks](https://img.shields.io/badge/Official_MuJoCo-99%2F99_(100%25)-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![LIBERO](https://img.shields.io/badge/LIBERO_40-40%2F40_(100%25)-059669?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_(4.06ms)-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
-[![Multi-Embodiment](https://img.shields.io/badge/Multi--Embodiment-Arm_%2B_DexHand_%2B_Microduck-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
+[![Multi-Embodiment](https://img.shields.io/badge/Multi--Embodiment-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
+[![Terrains](https://img.shields.io/badge/Simulated_Terrains-6_Real--World_Environments-0EA5E9?style=flat-square)](./rua/terrains.py)
 
 [Visual Showcase](#-visual-showcase) · [Highlights](#-core-highlights) · [Architecture](#-system-architecture) · [Benchmarks](#-quantitative-benchmarks--ablations) · [Quick Start](#-quick-start) · [Multi-Embodiment & HIL](#-multi-embodiment-hardware-bus--sim2real) · [JEPA v2 Lab](#-kinesis-jepa-v2-ablation--training) · [API](#-rest--websocket-api-reference)
 
@@ -27,7 +28,7 @@
 - **Omni Full-Duplex Streaming Voice Interaction** — featuring 16.8 MB 4-bit **Earlybird-29M** (80 ms predictive streaming ASR) alongside **Faster-Whisper** for mid-utterance `< 20 ms` E-Stop, barge-in replanning, and zero-interruption concurrent Q&A.
 - **Trained Kinesis-JEPA v2 Visuomotor World Model** — combining **EMA Target + Full-Rank VICReg** anti-collapse, **Roll-JEPA $4\times 4$ factorized BPTT**, and **OpenSolved ZT-CTA** centered tangent alignment (`4.06 ms` / `246.3 Hz` on Apple Silicon MPS).
 - **Dual-Speed Embodied Agent & 3D Spatial Memory** — `< 50 ms` System 1 motor reflexes + asynchronous System 2 hierarchical skill planner + persistent 3D object-movement ledger and temporal keyframe recall.
-- **3-Channel Multi-Embodiment Hardware Bus** — simultaneous control, telemetry readback, and synchronized hardware E-Stop across **7-DOF Robotic Arms**, **5-Finger Dexterous Hands**, and **15-DOF NVIDIA Microduck / Open Duck Mini Desktop Robots** with Sim2Real dual-view cameras.
+- **4-Channel Multi-Embodiment Hardware Bus & 6 Real-World Terrains** — simultaneous control, telemetry readback, and synchronized 4-channel hardware E-Stop across **7-DOF Robotic Arms**, **5-Finger Dexterous Hands**, **15-DOF Pollen/NVIDIA Microduck**, and **12-DOF Unitree Go2 / B2 Quadrupeds** across **6 analytically synchronized terrain arenas** (Optical Lab, Outdoor Stairs & 15° Ramp, Rough Rocks, Logistics Warehouse, Home Kitchen, Urban Grass Park).
 - **Photorealistic 3D PBR Studio & Online 99-Task Official MuJoCo Verification Workbench** — live execution, 3D trajectory inspection, frame-by-frame replay, and live JEPA v2 tangent probing directly in the browser.
 
 ---
@@ -47,10 +48,22 @@
       <sub><b>Zero-Clipping 5-Finger Dexterous Hand × NVIDIA Microduck</b>: 9 semantic gestures with per-finger force feedback alongside bipedal gait, gaze tracking, and expressions</sub>
     </td>
   <tr>
-    <td colspan="2" align="center">
-      <img src="./docs/assets/microduck_4colorways.png" alt="Official Microduck 4 Colorways CAD" width="88%" />
+    <td width="50%" align="center">
+      <img src="./docs/assets/unitree_go2_hero.png" alt="Official Unitree Go2 12-DOF CAD and Microduck" />
       <br />
-      <sub><b>Official Pollen / NVIDIA Microduck 15-DOF CAD (107k tris, Apache-2.0)</b>: real-time switching across all 4 official colorways — <b>Cream</b>, <b>Graphite</b>, <b>Lavender</b>, and <b>Sky</b> — with single central M12 camera eye and RANSAC-hinged articulated grasping beak</sub>
+      <sub><b>Official Unitree Go2 12-DOF CAD (196k tris, BSD-3-Clause) × Microduck</b>: embossed <code>Unitree / 02</code> chassis, 4D LiDAR L1 dome, analytical 3-DOF leg IK, paw-wave greeting &amp; DDS-UDP HIL bridge</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./docs/assets/microduck_4colorways.png" alt="Official Microduck 4 Colorways CAD" />
+      <br />
+      <sub><b>Official Pollen / NVIDIA Microduck 15-DOF CAD (107k tris, Apache-2.0)</b>: real-time switching across all 4 official colorways — <b>Cream</b>, <b>Graphite</b>, <b>Lavender</b>, and <b>Sky</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="./docs/assets/terrains_6worlds.png" alt="6 Real-World Multi-Terrain Simulation Environments" width="98%" />
+      <br />
+      <sub><b>6 Real-World Multi-Terrain Embodied Arenas</b>: Optical Lab · Outdoor 4-Step Stairs &amp; 15° Ramp · Off-Road Rocky Gravel · Industrial Logistics Warehouse · Home Oak Kitchen · Urban Park Grass Lawn</sub>
     </td>
   </tr>
 </table>
@@ -213,6 +226,9 @@ python3 tools/hil_microduck_bridge.py --host 127.0.0.1 --port 9200
 
 # Terminal 3: 5-Finger Dexterous Hand (Inspire RH56 / LEAP / Dex3) HIL Bridge (udp://127.0.0.1:9205)
 python3 tools/hil_dexhand_bridge.py --host 127.0.0.1 --port 9205
+
+# Terminal 4: Unitree Go2 / B2 12-DOF Quadruped SDK2/DDS HIL Bridge (udp://127.0.0.1:9215)
+python3 tools/hil_unitree_bridge.py --host 127.0.0.1 --port 9215
 ```
 
 From the Studio's **Real Models & Hardware** panel, connect to any HIL bridge or switch to real hardware drivers (LeRobot SO-100, UR5e TCP, Inspire RH56 RS485 Modbus-RTU, LEAP Hand Dynamixel 2.0, Open Duck Mini Feetech STS3215) as well as live browser WebRTC, OpenCV USB/RTSP, or Intel RealSense D435i cameras.
