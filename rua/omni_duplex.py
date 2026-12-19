@@ -49,6 +49,17 @@ DEXHAND_MARKERS = [
     "hand fist", "hand grasp", "power grasp", "tripod grasp",
 ]
 
+QUADRUPED_MARKERS = [
+    "宇树", "机器狗", "机械狗", "四足", "go2", "unitree", "b2", "quadruped", "robot dog",
+]
+
+ENVIRONMENT_SWITCH_VERBS = ["切换", "换到", "进入", "打开", "switch to", "change terrain", "load terrain", "load environment"]
+ENVIRONMENT_KEYWORDS = [
+    "地形", "环境", "台阶", "斜坡", "碎石", "沙地", "崎岖", "仓储", "仓库", "车间",
+    "草坪", "公园", "厨房", "客厅", "实验台", "stairs", "ramp", "rough", "rocks",
+    "warehouse", "park", "grass", "lawn", "kitchen", "optical lab",
+]
+
 
 class OmniDuplexEngine:
     """Full-duplex multimodal turn-taking & intent router."""
@@ -62,6 +73,9 @@ class OmniDuplexEngine:
         memory: EmbodiedMemory,
         dexhand: Any = None,
         desktop_robot: Any = None,
+        quadruped: Any = None,
+        terrain: Any = None,
+        on_env_change: Any = None,
     ) -> None:
         self.cfg = cfg
         self.env = env
@@ -70,6 +84,9 @@ class OmniDuplexEngine:
         self.memory = memory
         self.dexhand = dexhand
         self.desktop_robot = desktop_robot
+        self.quadruped = quadruped
+        self.terrain = terrain
+        self.on_env_change = on_env_change
 
         self.duplex_state: str = "IDLE"
         self.mic_active: bool = False
@@ -199,6 +216,8 @@ class OmniDuplexEngine:
                     self.dexhand.emergency_stop(keep_grip=True)
                 if self.desktop_robot is not None:
                     self.desktop_robot.emergency_stop()
+                if self.quadruped is not None:
+                    self.quadruped.emergency_stop()
                 ms = (time.perf_counter() - t0) * 1000.0
                 self.last_latency_ms = ms
                 self.last_intent = "PARTIAL_HARD_STOP"
@@ -223,11 +242,17 @@ class OmniDuplexEngine:
         if any(k == low or (k in low and len(low) <= 14) for k in RESUME_KEYWORDS):
             return "RESUME"
 
-        # Check multi-embodiment direct queries vs commands (Desktop Robot / Dexterous Hand)
+        # Check multi-embodiment direct queries vs commands (Quadruped / Desktop Robot / Dexterous Hand / Terrain)
         is_qa = any(m in low for m in QA_MARKERS)
+        has_quad_ref = any(m in low for m in QUADRUPED_MARKERS)
         has_desktop_ref = any(m in low for m in DESKTOP_ROBOT_MARKERS)
         has_dexhand_ref = any(m in low for m in DEXHAND_MARKERS)
+        has_env_switch = any(v in low for v in ENVIRONMENT_SWITCH_VERBS) and any(k in low for k in ENVIRONMENT_KEYWORDS)
 
+        if has_env_switch and not is_qa:
+            return "ENVIRONMENT_SWITCH"
+        if has_quad_ref and not is_qa:
+            return "QUADRUPED_CMD"
         if has_desktop_ref and not is_qa:
             return "DESKTOP_ROBOT_CMD"
         if has_dexhand_ref and not is_qa:
@@ -291,6 +316,8 @@ class OmniDuplexEngine:
                 self.dexhand.emergency_stop(keep_grip=True)
             if self.desktop_robot is not None:
                 self.desktop_robot.emergency_stop()
+            if self.quadruped is not None:
+                self.quadruped.emergency_stop()
             held = self.env.held_object_id
             hold_note = f"（安全握持「{self.env.objects[held].name_zh}」防跌落）" if held else ""
             reply = f"已立即联动全设备安全急停{hold_note}，说「继续」即可断点恢复。"
@@ -300,6 +327,27 @@ class OmniDuplexEngine:
             self._enqueue_tts(reply, "ESTOP", priority="high")
             self.update_state_machine()
             return {"ok": True, "intent": intent, "reply": reply, "latency_ms": ms, "already_halted": was_partial_stop}
+
+        # 1A. ENVIRONMENT / TERRAIN SWITCH — instant world switch!
+        if intent == "ENVIRONMENT_SWITCH" and self.on_env_change is not None:
+            reply, res = self._dispatch_environment_nl(cleaned)
+            ms = (time.perf_counter() - t0) * 1000.0
+            self.last_latency_ms = ms
+            self._append_dialogue("rua", reply, "TERRAIN", ms)
+            self._enqueue_tts(reply, "TERRAIN")
+            self.update_state_machine()
+            return {"ok": res.get("ok", False), "intent": intent, "reply": reply, "environment": res, "latency_ms": ms}
+
+        # 1B-0. UNITREE QUADRUPED (Go2 / B2) — runs concurrently without halting Arm!
+        if intent == "QUADRUPED_CMD" and self.quadruped is not None:
+            reply, res = self._dispatch_quadruped_nl(cleaned)
+            ms = (time.perf_counter() - t0) * 1000.0
+            self.last_latency_ms = ms
+            self._append_dialogue("rua", reply, "UNITREE-GO2", ms)
+            self.memory.record_event("quadruped", f"宇树机器狗指令：{reply}", self.env.sim_time)
+            self._enqueue_tts(reply, "UNITREE-GO2")
+            self.update_state_machine()
+            return {"ok": True, "intent": intent, "reply": reply, "quadruped": res, "latency_ms": ms}
 
         # 1B. DESKTOP ROBOT (NVIDIA Microduck / Reachy Mini) — runs concurrently without halting Arm!
         if intent == "DESKTOP_ROBOT_CMD" and self.desktop_robot is not None:
@@ -337,7 +385,14 @@ class OmniDuplexEngine:
         if intent == "READ_ONLY_QA":
             self.concurrent_qa_count += 1
             low_q = cleaned.lower()
-            if self.desktop_robot is not None and any(m in low_q for m in DESKTOP_ROBOT_MARKERS):
+            if self.quadruped is not None and any(m in low_q for m in QUADRUPED_MARKERS):
+                qs = self.quadruped.get_state()
+                answer = (
+                    f"宇树机器狗（{qs['model']}）当前处于「{qs['gait_mode']}」步态，"
+                    f"电量 {qs['battery_pct']}% ({qs['voltage_v']}V)，"
+                    f"4D 激光雷达前向测距 {qs['lidar_front_m']}m，IMU 姿态 Roll={qs['imu']['roll_deg']}° Pitch={qs['imu']['pitch_deg']}°。"
+                )
+            elif self.desktop_robot is not None and any(m in low_q for m in DESKTOP_ROBOT_MARKERS):
                 ds = self.desktop_robot.get_state()
                 answer = (
                     f"Microduck 小黄鸭当前处于「{ds['gait_state']} / {ds['emotion']}」状态，"
@@ -398,6 +453,63 @@ class OmniDuplexEngine:
             "skills": plan_out.get("skills", []),
             "latency_ms": ms,
         }
+
+    def _dispatch_environment_nl(self, text: str) -> tuple[str, Dict[str, Any]]:
+        low = text.lower()
+        target_env = "optical_lab"
+        if any(k in low for k in ["台阶", "楼梯", "斜坡", "爬坡", "stairs", "ramp", "parkour"]):
+            target_env = "outdoor_stairs_ramp"
+        elif any(k in low for k in ["碎石", "沙地", "崎岖", "越野", "岩石", "rough", "rock", "gravel"]):
+            target_env = "rough_rocks_gravel"
+        elif any(k in low for k in ["仓储", "仓库", "工业", "车间", "物流", "warehouse", "industrial"]):
+            target_env = "warehouse_logistics"
+        elif any(k in low for k in ["厨房", "客厅", "居家", "实木", "kitchen", "home", "oak"]):
+            target_env = "home_kitchen"
+        elif any(k in low for k in ["草坪", "公园", "草地", "户外", "park", "grass", "lawn"]):
+            target_env = "park_grass_lawn"
+        res = self.on_env_change(target_env)
+        if res.get("ok"):
+            env_info = res["environment"]
+            return f"已将工作台切换至「{env_info['name_zh']}」，全部具身模型已自动适配该地形高度场。", res
+        return f"环境切换失败：{res.get('error', '')}", res
+
+    def _dispatch_quadruped_nl(self, text: str) -> tuple[str, Dict[str, Any]]:
+        low = text.lower()
+        cmd: Dict[str, Any] = {}
+        if any(k in low for k in ["停", "stop", "halt", "立正"]):
+            cmd = {"action": "stop"}
+        elif any(k in low for k in ["爬台阶", "爬楼梯", "上坡", "爬坡", "climb", "stairs"]):
+            cmd = {"action": "climb_stairs"}
+        elif any(k in low for k in ["巡逻", "巡检", "patrol", "inspect"]):
+            cmd = {"action": "patrol"}
+        elif any(k in low for k in ["小跑", "快跑", "trot", "run"]):
+            cmd = {"action": "trot", "duration": 3.0}
+        elif any(k in low for k in ["坐下", "坐", "sit"]):
+            cmd = {"action": "sit"}
+        elif any(k in low for k in ["趴下", "卧下", "躺下", "lie down", "stand down", "down", "crouch"]):
+            cmd = {"action": "stand_down"}
+        elif any(k in low for k in ["站起来", "起立", "站立", "stand up", "stand"]):
+            cmd = {"action": "stand_up"}
+        elif any(k in low for k in ["打招呼", "招手", "握手", "hello", "greet", "wave"]):
+            cmd = {"action": "hello"}
+        elif any(k in low for k in ["伸懒腰", "伸展", "stretch"]):
+            cmd = {"action": "stretch"}
+        elif any(k in low for k in ["跳", "跳跃", "jump"]):
+            cmd = {"action": "jump"}
+        elif any(k in low for k in ["扭腰", "摇尾巴", "跳舞", "wiggle", "dance"]):
+            cmd = {"action": "wiggle"}
+        elif any(k in low for k in ["后退", "往后", "back"]):
+            cmd = {"action": "walk_backward", "duration": 2.2}
+        elif any(k in low for k in ["左转", "往左", "turn left", "left"]):
+            cmd = {"action": "turn_left", "duration": 1.6}
+        elif any(k in low for k in ["右转", "往右", "turn right", "right"]):
+            cmd = {"action": "turn_right", "duration": 1.6}
+        elif any(k in low for k in ["回原点", "回去", "home"]):
+            cmd = {"action": "home"}
+        else:
+            cmd = {"action": "walk_forward", "duration": 2.6}
+        res = self.quadruped.apply_command(cmd)
+        return res.get("note", "已向宇树 Go2 下发四足运动指令。"), res
 
     def _dispatch_desktop_robot_nl(self, text: str) -> tuple[str, Dict[str, Any]]:
         low = text.lower()

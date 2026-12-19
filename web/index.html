@@ -51,26 +51,34 @@
     <main class="workspace" id="studio-workspace">
       <!-- Left: Photoreal Franka 3D Stage + Sim2Real Dual-View Strip + Controls -->
       <section class="stage-col" id="stage-col">
-        <!-- Sim2Real Visual Domain & Camera Controls Strip -->
+        <!-- Multi-Terrain Real-World Simulation & Dual-View Controls Strip -->
         <div class="sim2real-bar">
           <div class="s2r-group">
-            <span class="s2r-label">Sim2Real 场景域：</span>
-            <button class="s2r-pill active" data-domain="optical_lab">光学实验台</button>
-            <button class="s2r-pill" data-domain="oak_kitchen">橡木厨房台</button>
-            <button class="s2r-pill" data-domain="industrial_cell">工业钢台</button>
+            <span class="s2r-label">模拟地形与环境：</span>
+            <button class="s2r-pill active" data-env="optical_lab">🔬 光学实验台</button>
+            <button class="s2r-pill" data-env="outdoor_stairs_ramp">🪜 台阶斜坡</button>
+            <button class="s2r-pill" data-env="rough_rocks_gravel">🪨 崎岖碎石</button>
+            <button class="s2r-pill" data-env="warehouse_logistics">🏭 工业仓储</button>
+            <button class="s2r-pill" data-env="home_kitchen">🏠 居家厨房</button>
+            <button class="s2r-pill" data-env="park_grass_lawn">🌿 户外草坪</button>
             <button id="btn-rand-light" class="s2r-pill" title="随机化环境光照与曝光（Sim2Real Domain Randomization）">🎲 随机光照</button>
           </div>
           <div class="s2r-group">
-            <span class="s2r-label">双视角模态：</span>
-            <button class="s2r-pill active" data-s2rmode="rgb">RGB 真彩</button>
-            <button class="s2r-pill" data-s2rmode="depth">RGB-D 深度</button>
-            <button class="s2r-pill" data-s2rmode="jepa_attn">DINOv2 注意力</button>
-            <button id="btn-quick-detect" class="s2r-pill s2r-accent" title="调用真实 IDEA-Research/grounding-dino-tiny 对当前画面做开放词目标检测">🔍 DINO 检测</button>
+            <span class="s2r-label">视角聚焦：</span>
+            <button class="s2r-pill active" data-focus="overview">🌍 全景</button>
+            <button class="s2r-pill" data-focus="arm">🦾 机械臂</button>
+            <button class="s2r-pill" data-focus="microduck">🦆 Microduck</button>
+            <button class="s2r-pill" data-focus="go2">🐕 宇树Go2</button>
           </div>
           <div class="s2r-group">
-            <label class="s2r-check"><input type="checkbox" id="chk-sensor-noise" /><span>传感器噪声</span></label>
-            <label class="s2r-check"><input type="checkbox" id="chk-frustum" /><span>相机视锥</span></label>
-            <button id="btn-toggle-dual-focus" class="s2r-pill">⊞ 双视角放大</button>
+            <span class="s2r-label">双视角：</span>
+            <button class="s2r-pill active" data-s2rmode="rgb">RGB</button>
+            <button class="s2r-pill" data-s2rmode="depth">深度</button>
+            <button class="s2r-pill" data-s2rmode="jepa_attn">DINOv2</button>
+            <button id="btn-quick-detect" class="s2r-pill s2r-accent" title="调用真实 IDEA-Research/grounding-dino-tiny 开放词检测">🔍 检测</button>
+            <label class="s2r-check"><input type="checkbox" id="chk-sensor-noise" /><span>噪声</span></label>
+            <label class="s2r-check"><input type="checkbox" id="chk-frustum" /><span>视锥</span></label>
+            <button id="btn-toggle-dual-focus" class="s2r-pill">⊞ 放大</button>
           </div>
         </div>
 
@@ -198,6 +206,9 @@
             <button class="qpill qpill-duck" data-cmd="小黄鸭往前走">🦆 小黄鸭巡桌</button>
             <button class="qpill qpill-duck" data-cmd="小黄鸭看看红色杯子">👀 小黄鸭盯红杯</button>
             <button class="qpill qpill-hand" data-cmd="灵巧手比个OK">🖐 灵巧手 OK</button>
+            <button class="qpill qpill-duck" data-cmd="切换台阶斜坡地形">🪜 切台阶地形</button>
+            <button class="qpill qpill-duck" data-cmd="宇树机器狗爬台阶">🐕 Go2 爬台阶</button>
+            <button class="qpill qpill-duck" data-cmd="宇树机器狗打招呼">🐕 Go2 招手</button>
           </div>
         </div>
       </section>
@@ -399,6 +410,39 @@
                   <button class="s2r-pill duck-act-btn" data-action="crouch">🙇 蹲下</button>
                 </div>
                 <div id="desktop-hw-status" class="mono-dim">Microduck 15-DOF 在线 | 电量 96% | ToF 0.42m | IMU Roll 0° Pitch 0°（HIL: tools/hil_microduck_bridge.py）</div>
+              </div>
+
+              <div class="sub-head">🐕 宇树 Unitree Go2 / B2 四足机器狗 (12-DOF 官方 CAD · 4D LiDAR)</div>
+              <div class="deploy-box">
+                <div class="deploy-row">
+                  <select id="sel-quad-driver">
+                    <option value="unitree_go2_sim">宇树 Unitree Go2 官方 12-DOF CAD（全地形仿真）</option>
+                    <option value="unitree_go2_dds_udp">宇树 Unitree Go2 SDK2 / CycloneDDS UDP 网桥</option>
+                    <option value="unitree_b2_udp">宇树 Unitree B2 工业重载机器狗 UDP 网桥</option>
+                  </select>
+                </div>
+                <div class="deploy-row">
+                  <input id="input-quad-endpoint" type="text" value="127.0.0.1:9215" placeholder="host:port (默认 127.0.0.1:9215)" />
+                  <button id="btn-connect-quad" class="btn btn-success btn-sm">连接宇树狗</button>
+                </div>
+                <div class="deploy-row">
+                  <button class="s2r-pill quad-act-btn" data-action="walk_forward">⬆ 前进</button>
+                  <button class="s2r-pill quad-act-btn" data-action="trot">🏃 小跑</button>
+                  <button class="s2r-pill s2r-accent quad-act-btn" data-action="climb_stairs">🪜 爬台阶/坡</button>
+                  <button class="s2r-pill s2r-accent quad-act-btn" data-action="patrol">🛡 自主巡逻</button>
+                  <button class="s2r-pill quad-act-btn" data-action="turn_left">↺ 左转</button>
+                  <button class="s2r-pill quad-act-btn" data-action="turn_right">↻ 右转</button>
+                </div>
+                <div class="deploy-row">
+                  <button class="s2r-pill quad-act-btn" data-action="stand_up">🧍 站立</button>
+                  <button class="s2r-pill quad-act-btn" data-action="sit">🪑 坐下</button>
+                  <button class="s2r-pill quad-act-btn" data-action="stand_down">🛌 趴下</button>
+                  <button class="s2r-pill quad-act-btn" data-action="hello">👋 招手</button>
+                  <button class="s2r-pill quad-act-btn" data-action="stretch">🧘 伸懒腰</button>
+                  <button class="s2r-pill quad-act-btn" data-action="jump">⚡ 弹跳</button>
+                  <button class="s2r-pill quad-act-btn" data-action="home">🏠 归位</button>
+                </div>
+                <div id="quad-hw-status" class="mono-dim">Unitree Go2 12-DOF 在线 | 电量 94% | 4D LiDAR 1.42m | IMU R0° P0°（HIL: tools/hil_unitree_bridge.py）</div>
               </div>
             </div>
           </div>

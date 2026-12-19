@@ -15,9 +15,11 @@ from .jepa import ActionConditionedJEPA
 from .llm_bridge import OpenAICompatibleBridge
 from .memory import EmbodiedMemory
 from .omni_duplex import OmniDuplexEngine
+from .quadruped_robot import UnitreeQuadrupedManager
 from .real_cameras import RealCameraManager
 from .real_models import RealModelHub
 from .real_robots import HardwareRobotManager
+from .terrains import TerrainEnvironmentManager
 
 
 class RUARuntime:
@@ -34,7 +36,10 @@ class RUARuntime:
         self.cameras = RealCameraManager()
         self.hardware = HardwareRobotManager()
         self.dexhand = DexterousHandManager()
+        self.terrain = TerrainEnvironmentManager("optical_lab")
         self.desktop_robot = DesktopRobotManager()
+        self.desktop_robot.on_environment_changed(self.terrain)
+        self.quadruped = UnitreeQuadrupedManager(self.terrain)
         self.omni = OmniDuplexEngine(
             self.cfg.omni,
             self.env,
@@ -43,6 +48,9 @@ class RUARuntime:
             self.memory,
             dexhand=self.dexhand,
             desktop_robot=self.desktop_robot,
+            quadruped=self.quadruped,
+            terrain=self.terrain,
+            on_env_change=self.set_environment,
         )
 
         self._running: bool = False
@@ -83,11 +91,24 @@ class RUARuntime:
         self.omni.reset()
         self.dexhand.reset()
         self.desktop_robot.reset()
+        self.quadruped.reset()
         init_obs = self.env.get_observation()
         self.jepa.observe_and_learn(init_obs)
         self.memory.record_observation(init_obs, self.jepa.metrics.to_dict(), "", force=True)
         self.memory.record_event("system", "工作空间与 JEPA 世界模型已重置", 0.0)
         return self.build_state_frame()
+
+    def set_environment(self, env_id: str) -> Dict[str, Any]:
+        """Switch active multi-terrain simulation environment and adapt all mobile embodiments."""
+        res = self.terrain.set_environment(env_id)
+        if res.get("ok"):
+            self.quadruped.on_environment_changed()
+            self.desktop_robot.on_environment_changed(self.terrain)
+            sp = self.terrain.spec
+            self.memory.record_event("environment", f"切换模拟环境至「{sp.name_zh} ({sp.env_id})」", self.env.sim_time)
+            res["quadruped"] = self.quadruped.get_state()
+            res["desktop_robot"] = self.desktop_robot.get_state()
+        return res
 
     def apply_config_patch(self, patch: Dict[str, Any]) -> Dict[str, Any]:
         self.cfg.apply_patch(patch)
@@ -138,6 +159,7 @@ class RUARuntime:
             arm_ee_pos=self.env.ee_pos,
             arm_estop=self.env.estop_active,
         )
+        self.quadruped.step(dt, arm_estop=self.env.estop_active)
 
         self.jepa.observe_and_learn(next_obs, self._last_cmd_vec)
         self.memory.record_observation(
@@ -196,6 +218,8 @@ class RUARuntime:
         emb_obs = self.env.get_observation()
         emb_obs["dexhand"] = self.dexhand.get_state()
         emb_obs["desktop_robot"] = self.desktop_robot.get_state()
+        emb_obs["quadruped"] = self.quadruped.get_state()
+        emb_obs["environment"] = self.terrain.snapshot()
         return {
             "type": "state",
             "server_time": round(time.time(), 3),
@@ -212,6 +236,7 @@ class RUARuntime:
                 "cameras": self.cameras.snapshot(),
                 "dexhand": self.dexhand.snapshot(),
                 "desktop_robot": self.desktop_robot.snapshot(),
+                "quadruped": self.quadruped.snapshot(),
             },
             "audio_out": tts_out,
         }
@@ -234,6 +259,7 @@ class RUARuntime:
         self.hardware.disconnect()
         self.dexhand.disconnect()
         self.desktop_robot.disconnect()
+        self.quadruped.disconnect()
         if self._demo_task and not self._demo_task.done():
             self._demo_task.cancel()
         if self._loop_task and not self._loop_task.done():

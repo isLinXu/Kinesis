@@ -568,6 +568,30 @@ function updateHUD(st) {
       const fc = `${dr.foot_contacts?.left ? 'L✓' : 'L↑'}/${dr.foot_contacts?.right ? 'R✓' : 'R↑'}`;
       drEl.textContent = `${dr.driver} | ${dr.gait_state}/${dr.emotion} | 电量 ${dr.battery_pct}% | ToF ${dr.tof_front_m}m | 足触 ${fc} | IMU R${dr.imu?.roll_deg ?? 0}° P${dr.imu?.pitch_deg ?? 0}°${rtt}`;
     }
+    if (dr.colorway) {
+      document.querySelectorAll('.duck-color-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.colorway === dr.colorway);
+      });
+    }
+  }
+
+  // Update Active Multi-Terrain Environment switcher highlight
+  if (emb.environment?.active_env) {
+    document.querySelectorAll('[data-env]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.env === emb.environment.active_env);
+    });
+  }
+
+  // Update Unitree Go2 / B2 Quadruped live telemetry
+  if (emb.quadruped) {
+    const qd = emb.quadruped;
+    const qEl = $('quad-hw-status');
+    if (qEl) {
+      const qHw = st.hardware?.quadruped;
+      const rtt = qHw?.driver?.last_rtt_ms ? ` · RTT ${qHw.driver.last_rtt_ms}ms` : '';
+      const fc = ['FL', 'FR', 'RL', 'RR'].map((k) => `${k}${qd.foot_contacts?.[k] ? '✓' : '↑'}`).join(' ');
+      qEl.textContent = `${qd.driver} | ${qd.gait_mode} | 电量 ${qd.battery_pct}% (${qd.voltage_v}V) | 4D LiDAR ${qd.lidar_front_m}m | ${fc} | IMU R${qd.imu?.roll_deg ?? 0}° P${qd.imu?.pitch_deg ?? 0}°${rtt}`;
+    }
   }
 
   const dup = omni.duplex_state || 'IDLE';
@@ -968,12 +992,20 @@ $('input-asr-file')?.addEventListener('change', async (e) => {
   }
 });
 
-// Sim2Real Domain & Dual-View Controls
-document.querySelectorAll('[data-domain]').forEach((btn) => {
+// Multi-Terrain Real-World Simulation Environment & Camera Focus Controls
+document.querySelectorAll('[data-env]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-domain]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderer.setDomainProfile(btn.dataset.domain);
+    const envId = btn.dataset.env;
+    document.querySelectorAll('[data-env]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderer.setEnvironment(envId, true);
+    sendWS({ type: 'set_environment', env_id: envId });
+  });
+});
+
+document.querySelectorAll('[data-focus]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-focus]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderer.focusCamera(btn.dataset.focus);
   });
 });
 
@@ -1310,6 +1342,28 @@ document.querySelectorAll('.duck-color-btn').forEach((btn) => {
       renderer.setMicroduckColorway(cw);
     }
     sendWS({ type: 'desktop_robot_command', command: { colorway: cw } });
+  });
+});
+
+// Unitree Go2 / B2 Quadruped UI bindings
+$('btn-connect-quad')?.addEventListener('click', () => {
+  const driver = $('sel-quad-driver').value;
+  const endpoint = $('input-quad-endpoint').value.trim();
+  const params = {};
+  if (endpoint.includes(':')) {
+    const [h, p] = endpoint.split(':');
+    params.host = h;
+    params.port = parseInt(p, 10) || 9215;
+  } else if (endpoint) {
+    params.host = endpoint;
+  }
+  $('quad-hw-status').textContent = `⏳ 正在连接宇树四足 ${driver}...`;
+  sendWS({ type: 'connect_quadruped', driver, params });
+});
+
+document.querySelectorAll('.quad-act-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    sendWS({ type: 'quadruped_command', command: { action: btn.dataset.action } });
   });
 });
 

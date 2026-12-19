@@ -538,6 +538,19 @@ class RUAWebServer:
                 arm_ee_pos=self.runtime.env.ee_pos,
             )
             await client.send_json({"type": "hardware_event", "channel": "desktop_robot", "result": res})
+        elif mtype == "connect_quadruped":
+            res = await asyncio.to_thread(
+                self.runtime.quadruped.connect,
+                str(msg.get("driver", "unitree_go2_sim")),
+                msg.get("params", {}),
+            )
+            await client.send_json({"type": "hardware_event", "channel": "quadruped", "result": res})
+        elif mtype == "quadruped_command":
+            res = self.runtime.quadruped.apply_command(msg.get("command", msg))
+            await client.send_json({"type": "hardware_event", "channel": "quadruped", "result": res})
+        elif mtype == "set_environment":
+            res = self.runtime.set_environment(str(msg.get("env_id", msg.get("environment", "optical_lab"))))
+            await client.send_json({"type": "hardware_event", "channel": "environment", "result": res})
         elif mtype == "configure_camera":
             res = await asyncio.to_thread(
                 self.runtime.cameras.configure_slot,
@@ -712,10 +725,12 @@ class RUAWebServer:
                 "cameras": self.runtime.cameras.snapshot(),
                 "dexhand": self.runtime.dexhand.snapshot(),
                 "desktop_robot": self.runtime.desktop_robot.snapshot(),
+                "quadruped": self.runtime.quadruped.snapshot(),
                 "scan_robot": self.runtime.hardware.scan_hardware(),
                 "scan_cameras": self.runtime.cameras.scan_available(),
                 "scan_dexhand": self.runtime.dexhand.scan_hardware(),
                 "scan_desktop_robot": self.runtime.desktop_robot.scan_hardware(),
+                "scan_quadruped": self.runtime.quadruped.scan_hardware(),
             }
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
@@ -768,6 +783,35 @@ class RUAWebServer:
                 scene_objects=self.runtime.env.objects,
                 arm_ee_pos=self.runtime.env.ee_pos,
             )
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/hardware/quadruped" and method == "POST":
+            out = await asyncio.to_thread(
+                self.runtime.quadruped.connect,
+                str(payload.get("driver", "unitree_go2_sim")),
+                payload.get("params", payload),
+            )
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/quadruped/state" and method == "GET":
+            out = self.runtime.quadruped.snapshot()
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/quadruped/command" and method == "POST":
+            out = self.runtime.quadruped.apply_command(payload)
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/environment" and method == "GET":
+            out = self.runtime.terrain.snapshot()
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/environment" and method == "POST":
+            out = self.runtime.set_environment(str(payload.get("env_id", payload.get("environment", "optical_lab"))))
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 

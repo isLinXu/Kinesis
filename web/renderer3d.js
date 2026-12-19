@@ -14,6 +14,7 @@ import * as THREE from '/vendor/three.module.min.js';
 import { OrbitControls } from '/vendor/OrbitControls.js';
 import { RoomEnvironment } from '/vendor/RoomEnvironment.js';
 import { RGBELoader } from '/vendor/RGBELoader.js';
+import { buildTerrainArenas, evalTerrainHeight } from '/terrains3d.js';
 
 // Exact panda.xml static joint chain transforms (pos, quat [w, x, y, z])
 const FRANKA_CHAIN = [
@@ -258,6 +259,8 @@ export class PhotorealEmbodiedRenderer {
     this.frankaLoaded = false;
     this.microduckLoaded = false;
     this.microduckColorway = 'classic';
+    this.go2Loaded = false;
+    this.activeEnvId = 'optical_lab';
 
     // Real physical video elements (Browser WebRTC webcam or backend OpenCV/RealSense MJPEG)
     this.externalMedia = { exo: null, wrist: null };
@@ -275,8 +278,10 @@ export class PhotorealEmbodiedRenderer {
     this._initFrankaHierarchy();
     this._buildDexterousHand();
     this._initMicroduckHierarchy();
+    this._initUnitreeGo2Hierarchy();
     this._loadFrankaMeshes();
     this._loadMicroduckMeshes();
+    this._loadUnitreeGo2Meshes();
     this._bindInteractions();
 
     window.addEventListener('resize', () => this._resize());
@@ -377,6 +382,9 @@ export class PhotorealEmbodiedRenderer {
   }
 
   _buildLabEnvironment() {
+    this.tabletopLabGroup = new THREE.Group();
+    this.world.add(this.tabletopLabGroup);
+
     this.texOptical = createOpticalBreadboardTextures();
     this.texOak = createOakWoodTexture();
     this.texSteel = createBrushedSteelTexture();
@@ -393,7 +401,7 @@ export class PhotorealEmbodiedRenderer {
     this.tableMesh.position.set(0, -0.06, -0.028);
     this.tableMesh.receiveShadow = true;
     this.tableMesh.castShadow = true;
-    this.world.add(this.tableMesh);
+    this.tabletopLabGroup.add(this.tableMesh);
 
     // Extruded Aluminum Frame Trim around Workbench (80/20 T-slot profile feel)
     const frameMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.35, metalness: 0.78 });
@@ -405,15 +413,16 @@ export class PhotorealEmbodiedRenderer {
     trimLeft.position.set(-0.655, -0.06, -0.028);
     const trimRight = trimLeft.clone();
     trimRight.position.set(0.655, -0.06, -0.028);
-    this.world.add(trimFront, trimBack, trimLeft, trimRight);
+    this.tabletopLabGroup.add(trimFront, trimBack, trimLeft, trimRight);
 
-    // Heavy Workbench Legs
+    // Heavy Workbench Legs resting cleanly on z = -0.74 floor
     const legMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5, metalness: 0.65 });
     for (const lx of [-0.58, 0.58]) {
       for (const ly of [-0.52, 0.40]) {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.74), legMat);
-        leg.position.set(lx, ly, -0.42);
-        this.world.add(leg);
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.055, 0.685), legMat);
+        leg.position.set(lx, ly, -0.398);
+        leg.castShadow = true;
+        this.tabletopLabGroup.add(leg);
       }
     }
 
@@ -424,31 +433,31 @@ export class PhotorealEmbodiedRenderer {
     plate.position.set(0, -0.44, 0.005);
     plate.receiveShadow = true;
     plate.castShadow = true;
-    this.world.add(plate);
+    this.tabletopLabGroup.add(plate);
 
-    // Lab Studio Floor & Architectural Robotics Lab Backdrop Wall
-    const floorMat = new THREE.MeshStandardMaterial({ color: 0x161c26, roughness: 0.86, metalness: 0.06 });
-    this.floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), floorMat);
-    this.floorMesh.position.set(0, 0, -0.78);
+    // Lab Studio Floor at exact z = -0.74 so Unitree Go2 walks flush beside the workbench!
+    this.labFloorMat = new THREE.MeshStandardMaterial({ color: 0x161c26, roughness: 0.82, metalness: 0.08 });
+    this.floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), this.labFloorMat);
+    this.floorMesh.position.set(0, 0, -0.74);
     this.floorMesh.receiveShadow = true;
-    this.world.add(this.floorMesh);
+    this.tabletopLabGroup.add(this.floorMesh);
 
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x1b2230, roughness: 0.90, metalness: 0.04 });
     this.backWall = new THREE.Mesh(new THREE.PlaneGeometry(12, 5), wallMat);
     this.backWall.rotation.x = -Math.PI / 2;
     this.backWall.position.set(0, -1.55, 1.3);
     this.backWall.receiveShadow = true;
-    this.world.add(this.backWall);
+    this.tabletopLabGroup.add(this.backWall);
 
     // Subtle 80/20 Aluminum Lab Safety Gantry Frame + Realistic Industrial E-Stop & Umbilical Cable!
     const gantryMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.38, metalness: 0.78 });
-    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, 1.85), gantryMat);
-    postL.position.set(-0.74, -0.64, 0.14);
+    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, 1.78), gantryMat);
+    postL.position.set(-0.74, -0.64, 0.15);
     const postR = postL.clone();
     postR.position.x = 0.74;
     const crossBar = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.045, 0.045), gantryMat);
     crossBar.position.set(0, -0.64, 1.04);
-    this.world.add(postL, postR, crossBar);
+    this.tabletopLabGroup.add(postL, postR, crossBar);
 
     // Physical Franka Control Box & Industrial Yellow/Red Mushroom E-Stop Switch on Rear-Left Bench
     const ctrlBox = new THREE.Mesh(
@@ -458,7 +467,7 @@ export class PhotorealEmbodiedRenderer {
     ctrlBox.position.set(-0.46, -0.45, 0.036);
     ctrlBox.castShadow = true;
     ctrlBox.receiveShadow = true;
-    this.world.add(ctrlBox);
+    this.tabletopLabGroup.add(ctrlBox);
 
     const estopBox = new THREE.Mesh(
       new THREE.BoxGeometry(0.068, 0.068, 0.050),
@@ -479,7 +488,7 @@ export class PhotorealEmbodiedRenderer {
     this.estopMushroom.rotation.x = Math.PI / 2;
     this.estopMushroom.position.set(-0.54, -0.28, 0.068);
     this.estopMushroom.castShadow = true;
-    this.world.add(estopBox, estopStem, this.estopMushroom);
+    this.tabletopLabGroup.add(estopBox, estopStem, this.estopMushroom);
 
     // Smooth Curved Black Umbilical Power/Ethernet Cable from Franka Base -> Control Box
     const cableCurve = new THREE.CatmullRomCurve3([
@@ -493,7 +502,12 @@ export class PhotorealEmbodiedRenderer {
       new THREE.MeshStandardMaterial({ color: 0x16191f, roughness: 0.62, metalness: 0.12 })
     );
     cableMesh.castShadow = true;
-    this.world.add(cableMesh);
+    this.tabletopLabGroup.add(cableMesh);
+
+    // Build all 5 additional Multi-Terrain Real-World Arenas (Stairs/Ramp, Rocks, Warehouse, Park, Home Rug)
+    const built = buildTerrainArenas(this.world);
+    this.terrainArenas = built.arenas;
+    this.terrainTextures = built.textures;
 
     // Hide solid backWall when real Studio HDRI background is active so natural studio reflections shine
     this.backWall.visible = false;
@@ -525,12 +539,12 @@ export class PhotorealEmbodiedRenderer {
     lensR.position.set(0.045, 0, 0.019);
     this.zedBody.add(zedHousing, zedFace, lensL, lensR);
     this.exoRigGroup.add(this.zedBody);
-    this.world.add(this.exoRigGroup);
+    this.tabletopLabGroup.add(this.exoRigGroup);
   }
 
   _buildZones() {
     this.zoneGroup = new THREE.Group();
-    this.world.add(this.zoneGroup);
+    this.tabletopLabGroup.add(this.zoneGroup);
 
     // 1. Tray A (0.33, 0.14) — Machined aluminum recessed tray with sky-blue trim
     const trayGroup = new THREE.Group();
@@ -625,7 +639,7 @@ export class PhotorealEmbodiedRenderer {
           this.pickableMeshes.push(child);
         }
       });
-      this.world.add(group);
+      this.tabletopLabGroup.add(group);
       this.objectMeshes[oid] = group;
     };
 
@@ -882,9 +896,9 @@ export class PhotorealEmbodiedRenderer {
     this.controls.target.set(0.0, 0.22, -0.02);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.08;
-    this.controls.minDistance = 0.45;
-    this.controls.maxDistance = 2.6;
-    this.controls.maxPolarAngle = Math.PI * 0.48;
+    this.controls.minDistance = 0.42;
+    this.controls.maxDistance = 7.2;
+    this.controls.maxPolarAngle = Math.PI * 0.485;
     this.controls.update();
 
     // 2. Sim2Real CAM-0: Calibrated Exo / Third-Person ZED 2i Camera (DROID AgentView framing!)
@@ -1480,6 +1494,338 @@ export class PhotorealEmbodiedRenderer {
     }
   }
 
+  // ------------------------------------------------------------------
+  // Channel 4: Official Unitree Go2 12-DOF CAD Quadruped (BSD-3-Clause)
+  // ------------------------------------------------------------------
+  _initUnitreeGo2Hierarchy() {
+    this.go2Root = new THREE.Group();
+    this.go2Root.position.set(1.02, 0.14, -0.74);
+    this.go2Root.rotation.z = 2.72;
+
+    this.go2RigAnchor = new THREE.Group();
+    this.go2RigAnchor.position.set(0, 0, 0.315);
+    this.go2Root.add(this.go2RigAnchor);
+
+    this.go2Bodies = new Map();
+    this.go2Joints = new Map();
+    this.go2FootCalves = []; // [FL_calf, FR_calf, RL_calf, RR_calf] for exact paw-to-terrain contact pinning
+    this.go2JointNames = [
+      'FL_hip_joint', 'FL_thigh_joint', 'FL_calf_joint',
+      'FR_hip_joint', 'FR_thigh_joint', 'FR_calf_joint',
+      'RL_hip_joint', 'RL_thigh_joint', 'RL_calf_joint',
+      'RR_hip_joint', 'RR_thigh_joint', 'RR_calf_joint',
+    ];
+    this.go2LidarLed = null;
+    this.world.add(this.go2Root);
+  }
+
+  async _loadUnitreeGo2Meshes() {
+    const mats = {
+      gray: new THREE.MeshPhysicalMaterial({
+        color: 0xbac2d0,
+        roughness: 0.28,
+        metalness: 0.42,
+        clearcoat: 0.38,
+        clearcoatRoughness: 0.22,
+      }),
+      metal: new THREE.MeshStandardMaterial({
+        color: 0xdce3ec,
+        roughness: 0.22,
+        metalness: 0.72,
+      }),
+      white: new THREE.MeshStandardMaterial({
+        color: 0xf8fafc,
+        roughness: 0.24,
+        metalness: 0.12,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.10,
+      }),
+      black: new THREE.MeshStandardMaterial({
+        color: 0x171a22,
+        roughness: 0.45,
+        metalness: 0.32,
+      }),
+    };
+
+    try {
+      const [manResp, binResp] = await Promise.all([
+        fetch('/assets/unitree_go2/go2_manifest.json'),
+        fetch('/assets/unitree_go2/go2_meshes.bin'),
+      ]);
+      const manifest = await manResp.json();
+      const arrayBuf = await binResp.arrayBuffer();
+
+      const geoCache = new Map();
+      for (const [mname, info] of Object.entries(manifest.meshes)) {
+        const pos = new Float32Array(arrayBuf, info.pos_offset, info.vertex_count * 3);
+        const nrm = new Float32Array(arrayBuf, info.norm_offset, info.vertex_count * 3);
+        const idx = new Uint32Array(arrayBuf, info.idx_offset, info.index_count);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+        geo.setIndex(new THREE.BufferAttribute(idx, 1));
+        geoCache.set(mname, geo);
+      }
+
+      for (const b of manifest.bodies) {
+        const g = new THREE.Group();
+        g.name = b.name;
+        // Root `base` sits at local (0,0,0) inside go2RigAnchor so go2RigAnchor.position.z == exact hip elevation!
+        if (b.parent === null) {
+          g.position.set(0, 0, 0);
+        } else {
+          g.position.set(b.pos[0], b.pos[1], b.pos[2]);
+        }
+        setQuatWXYZ(g, b.quat[0], b.quat[1], b.quat[2], b.quat[3]);
+        this.go2Bodies.set(b.name, g);
+      }
+      for (const b of manifest.bodies) {
+        const g = this.go2Bodies.get(b.name);
+        if (b.parent && this.go2Bodies.has(b.parent)) {
+          this.go2Bodies.get(b.parent).add(g);
+        } else {
+          this.go2RigAnchor.add(g);
+        }
+      }
+      for (const b of manifest.bodies) {
+        if (!b.joint) continue;
+        const g = this.go2Bodies.get(b.name);
+        this.go2Joints.set(b.joint.name, {
+          body: g,
+          axis: new THREE.Vector3(...b.joint.axis).normalize(),
+          baseQuat: g.quaternion.clone(),
+          range: b.joint.range || null,
+        });
+      }
+      for (const b of manifest.bodies) {
+        const g = this.go2Bodies.get(b.name);
+        if (!g) continue;
+        for (const geom of b.geoms) {
+          const geo = geoCache.get(geom.mesh);
+          if (!geo) continue;
+          const m = new THREE.Mesh(geo, mats[geom.material] || mats.gray);
+          m.position.set(geom.pos[0], geom.pos[1], geom.pos[2]);
+          setQuatWXYZ(m, geom.quat[0], geom.quat[1], geom.quat[2], geom.quat[3]);
+          m.castShadow = true;
+          m.receiveShadow = true;
+          g.add(m);
+        }
+      }
+
+      // Signature cyan front status LED bar on Unitree Go2 nose + subtle 4D LiDAR L1 glow ring
+      const baseNode = this.go2Bodies.get('base');
+      if (baseNode) {
+        const ledMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+        this.go2LidarLed = ledMat;
+        const headBar = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.044, 0.008), ledMat);
+        headBar.position.set(0.328, 0.0, 0.036);
+        const lidarRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.041, 0.0025, 10, 28),
+          new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72 })
+        );
+        lidarRing.position.set(0.289, 0.0, -0.036);
+        baseNode.add(headBar, lidarRing);
+      }
+
+      // Apply clean standing keyframe immediately
+      const home = manifest.home_pose || {};
+      for (const [jn, ang] of Object.entries(home)) this._setGo2Joint(jn, ang);
+      this.go2FootCalves = ['FL_calf', 'FR_calf', 'RL_calf', 'RR_calf']
+        .map((n) => this.go2Bodies.get(n))
+        .filter(Boolean);
+      this.go2Loaded = true;
+    } catch (err) {
+      console.error('Failed to load official Unitree Go2 CAD meshes:', err);
+    }
+  }
+
+  _setGo2Joint(name, angle) {
+    const j = this.go2Joints.get(name);
+    if (!j) return;
+    let a = angle;
+    if (j.range) a = Math.min(j.range[1], Math.max(j.range[0], a));
+    this._tmpQuat.setFromAxisAngle(j.axis, a);
+    j.body.quaternion.copy(j.baseQuat).multiply(this._tmpQuat);
+  }
+
+  // ------------------------------------------------------------------
+  // 6 Real-World Embodied Simulation Environments & Camera Focus
+  // ------------------------------------------------------------------
+  setEnvironment(envId, moveCamera = true) {
+    const aliases = { oak_kitchen: 'home_kitchen', industrial_cell: 'warehouse_logistics' };
+    const id = aliases[envId] || envId || 'optical_lab';
+    this.activeEnvId = id;
+    const isTabletop = id === 'optical_lab' || id === 'home_kitchen';
+
+    if (this.tabletopLabGroup) this.tabletopLabGroup.visible = isTabletop;
+    if (this.frankaBase) this.frankaBase.visible = isTabletop;
+    if (this.jepaGroup) this.jepaGroup.visible = isTabletop;
+
+    // Toggle open terrain arenas
+    if (this.terrainArenas) {
+      for (const [k, grp] of Object.entries(this.terrainArenas)) {
+        grp.visible = k === id || (id === 'home_kitchen' && k === 'home_kitchen_addon');
+      }
+    }
+
+    // Configure lighting, shadows, floor/tabletop textures, and sky/HDRI per environment!
+    if (isTabletop) {
+      this.keyLight.position.set(1.4, 2.55, -1.55);
+      this.keyLight.shadow.camera.left = -2.2;
+      this.keyLight.shadow.camera.right = 2.2;
+      this.keyLight.shadow.camera.top = 2.2;
+      this.keyLight.shadow.camera.bottom = -2.2;
+      this.keyLight.shadow.camera.far = 8.0;
+      this.keyLight.shadow.camera.updateProjectionMatrix();
+      this.scene.fog = new THREE.Fog(id === 'home_kitchen' ? '#25201b' : '#131924', 4.5, 11.5);
+
+      if (id === 'home_kitchen') {
+        this.domainProfile = 'oak_kitchen';
+        this.tableTopMat.map = this.texOak;
+        this.tableTopMat.roughnessMap = null;
+        this.tableTopMat.bumpMap = this.texOak;
+        this.tableTopMat.roughness = 0.54;
+        this.tableTopMat.metalness = 0.04;
+        this.labFloorMat.map = this.terrainTextures.hardwoodTex;
+        this.labFloorMat.color.setHex(0xffffff);
+        this.labFloorMat.roughness = 0.58;
+        this.labFloorMat.needsUpdate = true;
+        if (this.hdrEnvs.warm) {
+          this.scene.environment = this.hdrEnvs.warm;
+          this.scene.background = this.hdrEnvs.warm;
+          this.scene.backgroundBlurriness = 0.25;
+          this.scene.backgroundIntensity = 0.62;
+          this.scene.environmentIntensity = 1.05;
+        }
+        this.keyLight.color.setHex(0xffedd5);
+        this.keyLight.intensity = 2.55;
+        this.hemiLight.color.setHex(0xfef3c7);
+        this.hemiLight.intensity = 0.72;
+      } else {
+        this.domainProfile = 'optical_lab';
+        this.tableTopMat.map = this.texOptical.map;
+        this.tableTopMat.roughnessMap = this.texOptical.roughnessMap;
+        this.tableTopMat.bumpMap = this.texOptical.roughnessMap;
+        this.tableTopMat.roughness = 0.66;
+        this.tableTopMat.metalness = 0.30;
+        this.labFloorMat.map = null;
+        this.labFloorMat.color.setHex(0x1b2230);
+        this.labFloorMat.roughness = 0.80;
+        this.labFloorMat.needsUpdate = true;
+        if (this.hdrEnvs.lab) {
+          this.scene.environment = this.hdrEnvs.lab;
+          this.scene.background = this.hdrEnvs.lab;
+          this.scene.backgroundBlurriness = 0.36;
+          this.scene.backgroundIntensity = 0.34;
+          this.scene.environmentIntensity = 0.95;
+        }
+        this.keyLight.color.setHex(0xfff7ec);
+        this.keyLight.intensity = 2.40;
+        this.hemiLight.color.setHex(0xeef6ff);
+        this.hemiLight.intensity = 0.52;
+      }
+      this.tableTopMat.needsUpdate = true;
+    } else {
+      // Open Multi-Terrain Locomotion Arena lighting & wide 6m shadow frustum!
+      this.keyLight.position.set(2.6, 4.4, -2.4);
+      this.keyLight.shadow.camera.left = -3.4;
+      this.keyLight.shadow.camera.right = 3.4;
+      this.keyLight.shadow.camera.top = 3.4;
+      this.keyLight.shadow.camera.bottom = -3.4;
+      this.keyLight.shadow.camera.far = 13.0;
+      this.keyLight.shadow.camera.updateProjectionMatrix();
+
+      if (id === 'outdoor_stairs_ramp') {
+        this.scene.background = new THREE.Color('#b9d6f2');
+        this.scene.fog = new THREE.Fog('#c8dff5', 7.5, 19.0);
+        this.scene.environment = this.hdrEnvs.lab || this.envTexMain;
+        this.scene.environmentIntensity = 0.95;
+        this.keyLight.color.setHex(0xfffbeb);
+        this.keyLight.intensity = 2.65;
+        this.hemiLight.color.setHex(0xe0f2fe);
+        this.hemiLight.intensity = 0.85;
+      } else if (id === 'rough_rocks_gravel') {
+        this.scene.background = new THREE.Color('#d9cbb6');
+        this.scene.fog = new THREE.Fog('#d9cbb6', 7.0, 18.0);
+        this.scene.environment = this.hdrEnvs.warm || this.envTexMain;
+        this.scene.environmentIntensity = 0.90;
+        this.keyLight.color.setHex(0xffe9c7);
+        this.keyLight.intensity = 2.85;
+        this.hemiLight.color.setHex(0xfef3c7);
+        this.hemiLight.intensity = 0.78;
+      } else if (id === 'warehouse_logistics') {
+        this.scene.background = new THREE.Color('#1c2430');
+        this.scene.fog = new THREE.Fog('#1c2430', 6.5, 16.0);
+        this.scene.environment = this.hdrEnvs.lab || this.envTexMain;
+        this.scene.environmentIntensity = 1.02;
+        this.keyLight.color.setHex(0xf0f9ff);
+        this.keyLight.intensity = 2.55;
+        this.hemiLight.color.setHex(0xcbd5e1);
+        this.hemiLight.intensity = 0.70;
+      } else if (id === 'park_grass_lawn') {
+        this.scene.background = new THREE.Color('#a8d8f8');
+        this.scene.fog = new THREE.Fog('#c3e4fa', 7.5, 19.0);
+        this.scene.environment = this.hdrEnvs.warm || this.envTexMain;
+        this.scene.environmentIntensity = 0.96;
+        this.keyLight.color.setHex(0xfffce8);
+        this.keyLight.intensity = 2.75;
+        this.hemiLight.color.setHex(0xdcfce7);
+        this.hemiLight.intensity = 0.88;
+      }
+    }
+
+    if (moveCamera) {
+      this.focusCamera('overview');
+    }
+  }
+
+  focusCamera(targetKey) {
+    // Remember world Z-up (x, y, z) -> Three.js Y-up (x, z, -y)!
+    const isTabletop = this.activeEnvId === 'optical_lab' || this.activeEnvId === 'home_kitchen';
+    if (targetKey === 'go2' && this.go2Root) {
+      const p = this.go2Root.position;
+      const yaw = this.go2Root.rotation.z;
+      const fx = Math.cos(yaw), fy = Math.sin(yaw);
+      const camX = p.x + fx * 0.95 - fy * 0.72;
+      const camY = p.y + fy * 0.95 + fx * 0.72;
+      this.mainCamera.position.set(camX, p.z + 0.62, -camY);
+      this.controls.target.set(p.x, p.z + 0.24, -p.y);
+      this.controls.update();
+      return;
+    }
+    if (targetKey === 'microduck' && this.duckRoot) {
+      const p = this.duckRoot.position;
+      this.mainCamera.position.set(p.x + 0.36, p.z + 0.26, -(p.y + 0.22));
+      this.controls.target.set(p.x, p.z + 0.14, -p.y);
+      this.controls.update();
+      return;
+    }
+    if (targetKey === 'arm') {
+      this.mainCamera.position.set(0.84, 0.78, -0.98);
+      this.controls.target.set(0.0, 0.22, -0.02);
+      this.controls.update();
+      return;
+    }
+    // Overview framing per active environment!
+    if (isTabletop) {
+      this.mainCamera.position.set(1.42, 0.92, -1.68);
+      this.controls.target.set(0.18, -0.10, 0.04);
+    } else if (this.activeEnvId === 'outdoor_stairs_ramp') {
+      this.mainCamera.position.set(-1.35, 1.38, 2.25);
+      this.controls.target.set(0.45, 0.18, 0.15);
+    } else if (this.activeEnvId === 'rough_rocks_gravel') {
+      this.mainCamera.position.set(-1.65, 1.28, 1.92);
+      this.controls.target.set(0.20, 0.16, -0.05);
+    } else if (this.activeEnvId === 'warehouse_logistics') {
+      this.mainCamera.position.set(-1.95, 1.48, 1.72);
+      this.controls.target.set(0.25, 0.28, -0.10);
+    } else if (this.activeEnvId === 'park_grass_lawn') {
+      this.mainCamera.position.set(-1.55, 1.24, 1.85);
+      this.controls.target.set(0.20, 0.16, -0.05);
+    }
+    this.controls.update();
+  }
+
   async _loadFrankaMeshes() {
     // Authentic photorealistic Franka Emika Panda PBR materials
     this.frankaMaterials = {
@@ -1944,7 +2290,7 @@ export class PhotorealEmbodiedRenderer {
       // Live gaze sightline from central camera eye when tracking a tabletop object
       if (this.duckGazeLine) {
         if (dr.active_behavior === 'look_at' && dr.look_at_pos) {
-          let headPos = new THREE.Vector3(p[0], p[1], 0.235);
+          let headPos = new THREE.Vector3(p[0], p[1], (p[2] || 0) + 0.235);
           if (this.duckHeadRef) {
             this.duckRoot.updateMatrixWorld(true);
             const hw = this.duckHeadRef.getWorldPosition(new THREE.Vector3());
@@ -1956,6 +2302,60 @@ export class PhotorealEmbodiedRenderer {
         } else {
           this.duckGazeLine.visible = false;
         }
+      }
+    }
+
+    // 7. Sync Active Multi-Terrain Environment (if switched via Voice / REST API)
+    const envObj = emb.environment;
+    if (envObj && envObj.active_env && envObj.active_env !== this.activeEnvId) {
+      this.setEnvironment(envObj.active_env, true);
+    }
+
+    // 8. Sync Channel 4: Official 12-DOF Unitree Go2 / B2 Quadruped CAD!
+    const qd = emb.quadruped;
+    if (qd && this.go2Root) {
+      this.go2Root.visible = qd.visible !== false;
+      const qp = qd.pos || [1.02, 0.14, -0.74];
+      this.go2Root.position.set(qp[0], qp[1], qp[2]);
+      this.go2Root.rotation.z = qd.yaw || 0;
+
+      if (this.go2RigAnchor) {
+        const sc = qd.chassis_scale || 1.0;
+        this.go2RigAnchor.scale.setScalar(sc);
+        this.go2RigAnchor.position.z = (qd.body_height || 0.315) * sc;
+        this.go2RigAnchor.rotation.x = qd.body_roll || 0;
+        this.go2RigAnchor.rotation.y = qd.body_pitch || 0;
+      }
+
+      if (this.go2Loaded && Array.isArray(qd.joints_12) && qd.joints_12.length >= 12) {
+        for (let i = 0; i < 12; i++) {
+          this._setGo2Joint(this.go2JointNames[i], qd.joints_12[i]);
+        }
+        // Exact paw-to-terrain grounding so lowest stance rubber paw hugs stairs/ramps/rocks/floors with 0mm gap!
+        const airborne = qd.gait_mode === 'jump' && !(qd.foot_contacts?.FL || qd.foot_contacts?.FR || qd.foot_contacts?.RL || qd.foot_contacts?.RR);
+        if (!airborne && this.go2FootCalves.length === 4 && this.go2RigAnchor) {
+          this.go2Root.updateMatrixWorld(true);
+          const probes = [new THREE.Vector3(0, 0, -0.235), new THREE.Vector3(0, 0, -0.025)];
+          let minClearance = Infinity;
+          for (const calfNode of this.go2FootCalves) {
+            for (const lp of probes) {
+              const pwScene = lp.clone().applyMatrix4(calfNode.matrixWorld);
+              const pwWorld = this.world.worldToLocal(pwScene);
+              const gz = evalTerrainHeight(this.activeEnvId, pwWorld.x, pwWorld.y, 'quadruped');
+              const clearance = pwWorld.z - gz;
+              if (clearance < minClearance) minClearance = clearance;
+            }
+          }
+          if (Number.isFinite(minClearance) && Math.abs(minClearance) < 0.28) {
+            this.go2RigAnchor.position.z -= minClearance;
+          }
+        }
+      }
+
+      if (this.go2LidarLed) {
+        this.go2LidarLed.color.setHex(
+          qd.estop ? 0xef4444 : qd.gait_mode === 'trot' || qd.gait_mode === 'walk' ? 0x10b981 : 0x38bdf8
+        );
       }
     }
   }

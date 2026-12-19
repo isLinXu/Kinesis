@@ -301,6 +301,9 @@ class DesktopRobotManager:
         self.driver: Optional[PhysicalDesktopRobotDriver] = None
         self.safety = DesktopRobotSafetyConfig()
         self.visible: bool = True
+        self._terrain: Any = None
+        self._active_home_pos: List[float] = list(self.HOME_POS)
+        self._active_home_yaw: float = self.HOME_YAW
 
         # Pose on Kinesis desktop (meters, radians)
         self.pos: List[float] = list(self.HOME_POS)
@@ -342,9 +345,27 @@ class DesktopRobotManager:
         self.estop_active: bool = False
         self.last_status_note: str = "Microduck 小黄鸭桌面待命（15-DOF · Isaac Lab ONNX 步态）"
 
+    def on_environment_changed(self, terrain: Any) -> None:
+        """Adapt Microduck's home pose, geofence bounds, and elevation to the active terrain."""
+        self._terrain = terrain
+        sp = terrain.spec
+        self._active_home_pos = list(sp.duck_home_pos)
+        self._active_home_yaw = sp.duck_home_yaw
+        self.safety.x_bounds = sp.duck_bounds_x
+        self.safety.y_bounds = sp.duck_bounds_y
+        gz = terrain.height_at(sp.duck_home_pos[0], sp.duck_home_pos[1], channel="desktop_robot")
+        self.pos = [sp.duck_home_pos[0], sp.duck_home_pos[1], gz]
+        self.yaw = sp.duck_home_yaw
+        self.cmd_vel = [0.0, 0.0, 0.0]
+        self.vel = [0.0, 0.0, 0.0]
+        self.active_behavior = "idle"
+        self._nav_goal = None
+
     def reset(self) -> None:
-        self.pos = list(self.HOME_POS)
-        self.yaw = self.HOME_YAW
+        self.pos = list(self._active_home_pos)
+        if self._terrain is not None:
+            self.pos[2] = self._terrain.height_at(self.pos[0], self.pos[1], channel="desktop_robot")
+        self.yaw = self._active_home_yaw
         self.body_height = 0.125
         self.body_roll = 0.0
         self.body_pitch = 0.0
@@ -726,10 +747,12 @@ class DesktopRobotManager:
         ny = self.pos[1] + (self.vel[0] * s + self.vel[1] * c) * dt
         nx = _clamp(nx, self.safety.x_bounds[0], self.safety.x_bounds[1])
         ny = _clamp(ny, self.safety.y_bounds[0], self.safety.y_bounds[1])
-        # Keep safe clearance from Franka Panda base at (0.0, -0.34)
-        if math.hypot(nx - 0.0, ny - (-0.34)) < self.safety.min_arm_base_clearance:
+        # Keep safe clearance from Franka Panda base when in tabletop lab mode
+        if (self._terrain is None or self._terrain.spec.table_visible) and math.hypot(nx - 0.0, ny - (-0.34)) < self.safety.min_arm_base_clearance:
             ny = max(ny, -0.14)
         self.pos[0], self.pos[1] = nx, ny
+        if self._terrain is not None:
+            self.pos[2] = self._terrain.height_at(nx, ny, channel="desktop_robot")
         self.yaw = _wrap_angle(self.yaw + self.vel[2] * dt)
 
         # Bipedal gait oscillator -> 10-DOF leg kinematics + body sway + foot contacts

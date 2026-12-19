@@ -1,0 +1,1070 @@
+{
+  "source": "Unitree Robotics / Google DeepMind mujoco_menagerie (unitree_go2, BSD-3-Clause)",
+  "bodies": [
+    {
+      "name": "base",
+      "parent": null,
+      "pos": [
+        0.0,
+        0.0,
+        0.445
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": null,
+      "geoms": [
+        {
+          "mesh": "base_0",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "base_1",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "base_2",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "base_3",
+          "material": "white",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "base_4",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FL_hip",
+      "parent": "base",
+      "pos": [
+        0.1934,
+        0.0465,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FL_hip_joint",
+        "class": "abduction",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.0472,
+          1.0472
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "hip_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "hip_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FL_thigh",
+      "parent": "FL_hip",
+      "pos": [
+        0.0,
+        0.0955,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FL_thigh_joint",
+        "class": "front_hip",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -1.5708,
+          3.4907
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "thigh_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "thigh_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FL_calf",
+      "parent": "FL_thigh",
+      "pos": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FL_calf_joint",
+        "class": "knee",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -2.7227,
+          -0.83776
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "calf_0",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "calf_1",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "foot",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            -0.213
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR_hip",
+      "parent": "base",
+      "pos": [
+        0.1934,
+        -0.0465,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FR_hip_joint",
+        "class": "abduction",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.0472,
+          1.0472
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "hip_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            4.63268e-05,
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "hip_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            4.63268e-05,
+            1.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR_thigh",
+      "parent": "FR_hip",
+      "pos": [
+        0.0,
+        -0.0955,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FR_thigh_joint",
+        "class": "front_hip",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -1.5708,
+          3.4907
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "thigh_mirror_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "thigh_mirror_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FR_calf",
+      "parent": "FR_thigh",
+      "pos": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "FR_calf_joint",
+        "class": "knee",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -2.7227,
+          -0.83776
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "calf_mirror_0",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "calf_mirror_1",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "foot",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            -0.213
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RL_hip",
+      "parent": "base",
+      "pos": [
+        -0.1934,
+        0.0465,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RL_hip_joint",
+        "class": "abduction",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.0472,
+          1.0472
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "hip_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            4.63268e-05,
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "hip_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            4.63268e-05,
+            0.0,
+            1.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RL_thigh",
+      "parent": "RL_hip",
+      "pos": [
+        0.0,
+        0.0955,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RL_thigh_joint",
+        "class": "back_hip",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -0.5236,
+          4.5379
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "thigh_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "thigh_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RL_calf",
+      "parent": "RL_thigh",
+      "pos": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RL_calf_joint",
+        "class": "knee",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -2.7227,
+          -0.83776
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "calf_0",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "calf_1",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "foot",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            -0.213
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RR_hip",
+      "parent": "base",
+      "pos": [
+        -0.1934,
+        -0.0465,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RR_hip_joint",
+        "class": "abduction",
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "range": [
+          -1.0472,
+          1.0472
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "hip_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            2.14617e-09,
+            4.63268e-05,
+            4.63268e-05,
+            -1.0
+          ]
+        },
+        {
+          "mesh": "hip_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            2.14617e-09,
+            4.63268e-05,
+            4.63268e-05,
+            -1.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RR_thigh",
+      "parent": "RR_hip",
+      "pos": [
+        0.0,
+        -0.0955,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RR_thigh_joint",
+        "class": "back_hip",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -0.5236,
+          4.5379
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "thigh_mirror_0",
+          "material": "metal",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "thigh_mirror_1",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "name": "RR_calf",
+      "parent": "RR_thigh",
+      "pos": [
+        0.0,
+        0.0,
+        -0.213
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "name": "RR_calf_joint",
+        "class": "knee",
+        "axis": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "range": [
+          -2.7227,
+          -0.83776
+        ]
+      },
+      "geoms": [
+        {
+          "mesh": "calf_mirror_0",
+          "material": "gray",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "calf_mirror_1",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "mesh": "foot",
+          "material": "black",
+          "pos": [
+            0.0,
+            0.0,
+            -0.213
+          ],
+          "quat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ],
+  "meshes": {
+    "base_0": {
+      "file": "base_0.obj",
+      "vertex_count": 8738,
+      "index_count": 30390,
+      "pos_offset": 0,
+      "pos_bytes": 104856,
+      "norm_offset": 104856,
+      "norm_bytes": 104856,
+      "idx_offset": 209712,
+      "idx_bytes": 121560
+    },
+    "base_1": {
+      "file": "base_1.obj",
+      "vertex_count": 6389,
+      "index_count": 11886,
+      "pos_offset": 331272,
+      "pos_bytes": 76668,
+      "norm_offset": 407940,
+      "norm_bytes": 76668,
+      "idx_offset": 484608,
+      "idx_bytes": 47544
+    },
+    "base_2": {
+      "file": "base_2.obj",
+      "vertex_count": 2120,
+      "index_count": 6015,
+      "pos_offset": 532152,
+      "pos_bytes": 25440,
+      "norm_offset": 557592,
+      "norm_bytes": 25440,
+      "idx_offset": 583032,
+      "idx_bytes": 24060
+    },
+    "base_3": {
+      "file": "base_3.obj",
+      "vertex_count": 2870,
+      "index_count": 6960,
+      "pos_offset": 607092,
+      "pos_bytes": 34440,
+      "norm_offset": 641532,
+      "norm_bytes": 34440,
+      "idx_offset": 675972,
+      "idx_bytes": 27840
+    },
+    "base_4": {
+      "file": "base_4.obj",
+      "vertex_count": 46564,
+      "index_count": 178533,
+      "pos_offset": 703812,
+      "pos_bytes": 558768,
+      "norm_offset": 1262580,
+      "norm_bytes": 558768,
+      "idx_offset": 1821348,
+      "idx_bytes": 714132
+    },
+    "calf_0": {
+      "file": "calf_0.obj",
+      "vertex_count": 5878,
+      "index_count": 19536,
+      "pos_offset": 2535480,
+      "pos_bytes": 70536,
+      "norm_offset": 2606016,
+      "norm_bytes": 70536,
+      "idx_offset": 2676552,
+      "idx_bytes": 78144
+    },
+    "calf_1": {
+      "file": "calf_1.obj",
+      "vertex_count": 2396,
+      "index_count": 6159,
+      "pos_offset": 2754696,
+      "pos_bytes": 28752,
+      "norm_offset": 2783448,
+      "norm_bytes": 28752,
+      "idx_offset": 2812200,
+      "idx_bytes": 24636
+    },
+    "calf_mirror_0": {
+      "file": "calf_mirror_0.obj",
+      "vertex_count": 5877,
+      "index_count": 19536,
+      "pos_offset": 2836836,
+      "pos_bytes": 70524,
+      "norm_offset": 2907360,
+      "norm_bytes": 70524,
+      "idx_offset": 2977884,
+      "idx_bytes": 78144
+    },
+    "calf_mirror_1": {
+      "file": "calf_mirror_1.obj",
+      "vertex_count": 2399,
+      "index_count": 6159,
+      "pos_offset": 3056028,
+      "pos_bytes": 28788,
+      "norm_offset": 3084816,
+      "norm_bytes": 28788,
+      "idx_offset": 3113604,
+      "idx_bytes": 24636
+    },
+    "foot": {
+      "file": "foot.obj",
+      "vertex_count": 13190,
+      "index_count": 13212,
+      "pos_offset": 3138240,
+      "pos_bytes": 158280,
+      "norm_offset": 3296520,
+      "norm_bytes": 158280,
+      "idx_offset": 3454800,
+      "idx_bytes": 52848
+    },
+    "hip_0": {
+      "file": "hip_0.obj",
+      "vertex_count": 19634,
+      "index_count": 54168,
+      "pos_offset": 3507648,
+      "pos_bytes": 235608,
+      "norm_offset": 3743256,
+      "norm_bytes": 235608,
+      "idx_offset": 3978864,
+      "idx_bytes": 216672
+    },
+    "hip_1": {
+      "file": "hip_1.obj",
+      "vertex_count": 18329,
+      "index_count": 56916,
+      "pos_offset": 4195536,
+      "pos_bytes": 219948,
+      "norm_offset": 4415484,
+      "norm_bytes": 219948,
+      "idx_offset": 4635432,
+      "idx_bytes": 227664
+    },
+    "thigh_0": {
+      "file": "thigh_0.obj",
+      "vertex_count": 19093,
+      "index_count": 55275,
+      "pos_offset": 4863096,
+      "pos_bytes": 229116,
+      "norm_offset": 5092212,
+      "norm_bytes": 229116,
+      "idx_offset": 5321328,
+      "idx_bytes": 221100
+    },
+    "thigh_1": {
+      "file": "thigh_1.obj",
+      "vertex_count": 9591,
+      "index_count": 35124,
+      "pos_offset": 5542428,
+      "pos_bytes": 115092,
+      "norm_offset": 5657520,
+      "norm_bytes": 115092,
+      "idx_offset": 5772612,
+      "idx_bytes": 140496
+    },
+    "thigh_mirror_0": {
+      "file": "thigh_mirror_0.obj",
+      "vertex_count": 19051,
+      "index_count": 55251,
+      "pos_offset": 5913108,
+      "pos_bytes": 228612,
+      "norm_offset": 6141720,
+      "norm_bytes": 228612,
+      "idx_offset": 6370332,
+      "idx_bytes": 221004
+    },
+    "thigh_mirror_1": {
+      "file": "thigh_mirror_1.obj",
+      "vertex_count": 9580,
+      "index_count": 35124,
+      "pos_offset": 6591336,
+      "pos_bytes": 114960,
+      "norm_offset": 6706296,
+      "norm_bytes": 114960,
+      "idx_offset": 6821256,
+      "idx_bytes": 140496
+    }
+  },
+  "home_pose": {
+    "FL_hip_joint": 0.0,
+    "FL_thigh_joint": 0.82,
+    "FL_calf_joint": -1.62,
+    "FR_hip_joint": 0.0,
+    "FR_thigh_joint": 0.82,
+    "FR_calf_joint": -1.62,
+    "RL_hip_joint": 0.0,
+    "RL_thigh_joint": 0.82,
+    "RL_calf_joint": -1.62,
+    "RR_hip_joint": 0.0,
+    "RR_thigh_joint": 0.82,
+    "RR_calf_joint": -1.62
+  }
+}
