@@ -23,13 +23,21 @@ class LLMConfig:
     model: str = "gpt-4o-mini"
     api_key: str = ""
     api_key_env: str = "RUA_API_KEY"
-    timeout_sec: float = 8.0
+    timeout_sec: float = 12.0
+    multimodal_vision: bool = True
 
     def resolved_api_key(self) -> str:
+        override = str(getattr(self, "api_key_override", "") or "")
+        if override:
+            return override
         if self.api_key:
             return self.api_key
         if self.api_key_env:
-            return os.environ.get(self.api_key_env, "")
+            val = os.environ.get(self.api_key_env, "")
+            if val:
+                return val
+        if "deepseek" in self.base_url.lower():
+            return os.environ.get("DEEPSEEK_API_KEY", "")
         return ""
 
 
@@ -40,6 +48,12 @@ class OmniConfig:
     barge_in_enabled: bool = True
     tts_enabled: bool = True
     vad_sensitivity: float = 0.65
+    echo_suppression_enabled: bool = True
+    smart_endpointing: bool = True
+    server_tts_enabled: bool = False
+    tts_rate: float = 1.12
+    vad_silence_ms: int = 850
+    vad_fast_silence_ms: int = 560
 
 
 @dataclass
@@ -171,4 +185,6 @@ def load_config(path: Path | None = None) -> RUAConfig:
         cfg.llm.model = os.environ["RUA_MODEL"]
     if os.environ.get("RUA_API_KEY"):
         cfg.llm.api_key = os.environ["RUA_API_KEY"]
+    if os.environ.get("RUA_LLM_MODE") in ("local", "openai_compatible"):
+        cfg.llm.mode = os.environ["RUA_LLM_MODE"]
     return cfg

@@ -25,7 +25,7 @@ const webcamStreams = { exo: null, wrist: null };
 const webcamVideos = { exo: null, wrist: null };
 const cvPollTimers = { exo: null, wrist: null };
 
-// Voice / Local Streaming ASR state (Earlybird-29M 16kHz PCM + Faster-Whisper + Web Speech fallback)
+// Voice / Local Streaming ASR state (Hybrid Bilingual / Earlybird-29M / Faster-Whisper / Web Speech)
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 let micRunning = false;
@@ -34,13 +34,27 @@ let localMicStream = null;
 let localMicSource = null;
 let localMicProcessor = null;
 let localMicGain = null;
-let localMicEngine = 'earlybird_29m';
+let localMicEngine = 'hybrid_bilingual';
 let localMicUtteranceOpen = false;
 let localMicSpeechHeard = false;
 let localMicSilenceMs = 0;
+let localMicUtteranceMs = 0;
+let localMicOnsetStreak = 0;
+let localMicNoiseFloor = 0.008;
+let localMicPreRoll = [];
+let localMicPreRollSamples = 0;
 let localMicPcmQueue = [];
 let localMicPcmSamples = 0;
+let localMicLastPartialText = '';
 let pendingAsrUploadEngine = 'earlybird_29m';
+
+// Full-Duplex Interruptible TTS Playback Engine (WebAudio + gen_id-guarded SpeechSynthesis fallback)
+let activeTtsGenId = 0;
+let ttsPlayingActive = false;
+let ttsPlaybackQueue = [];
+let ttsAudioCtx = null;
+let ttsActiveSource = null;
+let ttsActiveGain = null;
 
 function sendWS(payload) {
   if (ws && ws.readyState === WebSocket.OPEN) {
@@ -111,7 +125,16 @@ function connectWS() {
       updateHUD(msg);
       drawJEPACharts(msg.jepa);
     }
+    if (msg.type === 'tts_cancel') {
+      cancelAllTTSOutput(Number(msg.cancel_gen_id || 0));
+      return;
+    }
+    if (msg.type === 'tts_audio_chunk') {
+      handleAudioOut({ tts_items: [msg] });
+      return;
+    }
     if (msg.type === 'asr_stream_update') {
+      localMicLastPartialText = msg.final ? '' : String(msg.text || '');
       renderEarlybirdStrip(msg);
       return;
     }
@@ -161,33 +184,135 @@ function connectWS() {
 }
 
 // ------------------------------------------------------------------
-// Full-Duplex Interruptible TTS Output
+// Full-Duplex Interruptible TTS Output (WebAudio clickless <15ms cancel + gen_id guard)
 // ------------------------------------------------------------------
+function base64ToArrayBuffer(b64) {
+  const bin = atob(b64);
+  const len = bin.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes.buffer;
+}
+
+function cancelAllTTSOutput(cancelGenId = 0) {
+  if (cancelGenId > activeTtsGenId) activeTtsGenId = cancelGenId;
+  else activeTtsGenId += 1;
+  ttsPlaybackQueue = [];
+  ttsPlayingActive = false;
+
+  if (ttsActiveSource) {
+    try {
+      if (ttsActiveGain && ttsAudioCtx) {
+        const now = ttsAudioCtx.currentTime;
+        ttsActiveGain.gain.cancelScheduledValues(now);
+        ttsActiveGain.gain.setValueAtTime(ttsActiveGain.gain.value, now);
+        ttsActiveGain.gain.linearRampToValueAtTime(0.0001, now + 0.012);
+        ttsActiveSource.stop(now + 0.015);
+      } else {
+        ttsActiveSource.stop();
+      }
+    } catch (_) {}
+    ttsActiveSource = null;
+    ttsActiveGain = null;
+  }
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+}
+
+async function pumpTTSQueue() {
+  if (ttsPlayingActive || ttsPlaybackQueue.length === 0) return;
+  const item = ttsPlaybackQueue.shift();
+  if (!item || !item.speak || !item.text) {
+    pumpTTSQueue();
+    return;
+  }
+  const genId = Number(item.gen_id || 0);
+  if (genId > 0 && genId < activeTtsGenId) {
+    pumpTTSQueue();
+    return;
+  }
+  if (genId > activeTtsGenId) activeTtsGenId = genId;
+  ttsPlayingActive = true;
+  sendWS({ type: 'tts_started', gen_id: genId, chunk_idx: item.chunk_idx || 0 });
+
+  const finishChunk = () => {
+    ttsActiveSource = null;
+    ttsActiveGain = null;
+    ttsPlayingActive = false;
+    // Ignore stale callbacks after a newer barge-in cancellation
+    if (genId > 0 && genId < activeTtsGenId) return;
+    if (ttsPlaybackQueue.length > 0) {
+      pumpTTSQueue();
+    } else if (item.is_final !== false) {
+      sendWS({ type: 'tts_finished', gen_id: genId, chunk_idx: item.chunk_idx || 0 });
+    }
+  };
+
+  // Path 1: High-fidelity local 16kHz WAV streaming via WebAudio (clickless 12ms fade-out cancel!)
+  if (item.audio_wav_b64 && (window.AudioContext || window.webkitAudioContext)) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!ttsAudioCtx) ttsAudioCtx = new AudioCtx();
+      if (ttsAudioCtx.state === 'suspended') await ttsAudioCtx.resume();
+      const buf = await ttsAudioCtx.decodeAudioData(base64ToArrayBuffer(item.audio_wav_b64));
+      if (genId > 0 && genId < activeTtsGenId) {
+        ttsPlayingActive = false;
+        return;
+      }
+      const src = ttsAudioCtx.createBufferSource();
+      const gain = ttsAudioCtx.createGain();
+      src.buffer = buf;
+      gain.gain.value = 1.0;
+      src.connect(gain);
+      gain.connect(ttsAudioCtx.destination);
+      ttsActiveSource = src;
+      ttsActiveGain = gain;
+      src.onended = finishChunk;
+      src.start(0);
+      return;
+    } catch (_) {
+      // Fall through cleanly to browser SpeechSynthesis
+    }
+  }
+
+  // Path 2: Browser Web Speech API fallback (auto ZH/EN lang + gen_id guard)
+  if (!('speechSynthesis' in window)) {
+    finishChunk();
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(item.text);
+  utter.lang = item.lang || 'zh-CN';
+  utter.rate = Number(item.rate || 1.12);
+  utter.onend = finishChunk;
+  utter.onerror = finishChunk;
+  window.speechSynthesis.speak(utter);
+}
+
 function handleAudioOut(audioOut) {
-  if (!audioOut || !('speechSynthesis' in window)) return;
+  if (!audioOut) return;
   if (audioOut.cancel_tts) {
-    window.speechSynthesis.cancel();
+    cancelAllTTSOutput(Number(audioOut.cancel_gen_id || 0));
   }
   const items = audioOut.tts_items || [];
   for (const item of items) {
     if (!item.speak || !item.text) continue;
-    if (item.priority === 'high') {
-      window.speechSynthesis.cancel();
+    const pr = String(item.priority || 'normal');
+    if (pr === 'critical' || pr === 'high') {
+      cancelAllTTSOutput(Math.max(0, Number(item.gen_id || 1) - 1));
     }
-    const utter = new SpeechSynthesisUtterance(item.text);
-    utter.lang = 'zh-CN';
-    utter.rate = 1.15;
-    utter.onend = () => sendWS({ type: 'tts_finished' });
-    utter.onerror = () => sendWS({ type: 'tts_finished' });
-    window.speechSynthesis.speak(utter);
+    ttsPlaybackQueue.push(item);
+  }
+  if (ttsPlaybackQueue.length > 0 && !ttsPlayingActive) {
+    pumpTTSQueue();
   }
 }
 
 // ------------------------------------------------------------------
-// Real Full-Duplex Microphone: Earlybird-29M 16kHz PCM / Faster-Whisper / Web Speech
+// Real Full-Duplex Microphone: Hybrid Bilingual / Earlybird-29M / Faster-Whisper / Web Speech
 // ------------------------------------------------------------------
 function getSelectedAsrEngine() {
-  return $('sel-asr-engine')?.value || 'earlybird_29m';
+  return $('sel-asr-engine')?.value || 'hybrid_bilingual';
 }
 
 function renderEarlybirdStrip(upd) {
@@ -205,7 +330,11 @@ function renderEarlybirdStrip(upd) {
   }
   strip.classList.remove('hidden');
 
-  const engLabel = eng === 'earlybird_29m' ? '⚡ Earlybird-29M' : '🎙 Faster-Whisper';
+  const engLabel = eng.includes('hybrid')
+    ? `🔀 ${eng}`
+    : eng === 'earlybird_29m'
+      ? '⚡ Earlybird-29M'
+      : '🎙 Faster-Whisper';
   const stepMs = Number(upd.step_ms || 0).toFixed(1);
   const audioS = Number(upd.audio_s || 0).toFixed(2);
   badge.textContent = upd.final
@@ -285,7 +414,18 @@ function int16ToBase64(int16Arr) {
   return btoa(bin);
 }
 
-function flushLocalPcmQueue(force = false) {
+function pushPreRollPcm(pcm16) {
+  if (!pcm16 || pcm16.length === 0) return;
+  localMicPreRoll.push(pcm16);
+  localMicPreRollSamples += pcm16.length;
+  // Keep rolling 320 ms (5120 samples @ 16kHz) so first syllables are never clipped!
+  while (localMicPreRollSamples > 5120 && localMicPreRoll.length > 1) {
+    const old = localMicPreRoll.shift();
+    localMicPreRollSamples -= old.length;
+  }
+}
+
+function flushLocalPcmQueue(force = false, vadMeta = null) {
   // Send in ~1600-sample (100 ms) chunks so Earlybird emits smooth 80 ms streaming updates
   if (!force && localMicPcmSamples < 1280) return;
   if (localMicPcmSamples === 0) return;
@@ -297,11 +437,17 @@ function flushLocalPcmQueue(force = false) {
   }
   localMicPcmQueue = [];
   localMicPcmSamples = 0;
-  sendWS({
+  const payload = {
     type: 'asr_stream_chunk',
     pcm16_b64: int16ToBase64(merged),
     sample_rate: 16000,
-  });
+  };
+  if (vadMeta) {
+    payload.rms_db = vadMeta.rms_db;
+    payload.noise_floor_db = vadMeta.noise_floor_db;
+    payload.snr_db = vadMeta.snr_db;
+  }
+  sendWS(payload);
 }
 
 function stopLocalPcmMic(dispatchPending = true) {
@@ -312,8 +458,13 @@ function stopLocalPcmMic(dispatchPending = true) {
   }
   localMicSpeechHeard = false;
   localMicSilenceMs = 0;
+  localMicUtteranceMs = 0;
+  localMicOnsetStreak = 0;
+  localMicPreRoll = [];
+  localMicPreRollSamples = 0;
   localMicPcmQueue = [];
   localMicPcmSamples = 0;
+  localMicLastPartialText = '';
 
   try { if (localMicProcessor) localMicProcessor.disconnect(); } catch (_) {}
   try { if (localMicSource) localMicSource.disconnect(); } catch (_) {}
@@ -355,12 +506,22 @@ async function startLocalPcmMic(engine) {
     localMicUtteranceOpen = false;
     localMicSpeechHeard = false;
     localMicSilenceMs = 0;
+    localMicUtteranceMs = 0;
+    localMicOnsetStreak = 0;
+    localMicNoiseFloor = 0.008;
+    localMicPreRoll = [];
+    localMicPreRollSamples = 0;
     localMicPcmQueue = [];
     localMicPcmSamples = 0;
+    localMicLastPartialText = '';
     micRunning = true;
 
     $('btn-mic').classList.add('listening');
-    $('mic-label').textContent = engine === 'earlybird_29m' ? 'Earlybird 聆听中...' : 'Whisper 聆听中...';
+    $('mic-label').textContent = engine === 'hybrid_bilingual'
+      ? '混合流式聆听中...'
+      : engine === 'earlybird_29m'
+        ? 'Earlybird 聆听中...'
+        : 'Whisper 聆听中...';
     sendWS({ type: 'mic_state', active: true });
     renderEarlybirdStrip({ engine, text: '', words: [], guess: [], step_ms: 0, audio_s: 0, final: false });
 
@@ -371,37 +532,84 @@ async function startLocalPcmMic(engine) {
       let sumSq = 0;
       for (let i = 0; i < input.length; i++) sumSq += input[i] * input[i];
       const rms = Math.sqrt(sumSq / input.length);
+      const pcm16 = downsampleToInt16(input, ctx.sampleRate, 16000);
 
-      const speechActive = rms > 0.014;
+      // Adaptive noise-floor tracking (updates only during non-speech, non-TTS intervals)
+      if (!localMicUtteranceOpen && !ttsPlayingActive) {
+        const alpha = rms < localMicNoiseFloor ? 0.14 : 0.035;
+        localMicNoiseFloor = Math.max(0.003, Math.min(0.075, (1 - alpha) * localMicNoiseFloor + alpha * rms));
+      }
+
+      const sens = Number(currentConfig?.omni?.vad_sensitivity ?? 0.65);
+      const onsetMult = Math.max(1.85, 4.30 - 2.55 * sens);
+      const minFloor = Math.max(0.008, 0.021 - 0.013 * sens);
+      let onsetThresh = Math.max(minFloor, localMicNoiseFloor * onsetMult);
+      const releaseThresh = Math.max(minFloor * 0.62, localMicNoiseFloor * (onsetMult * 0.62));
+      // Double-talk guard: require stronger voice & 2 consecutive frames while robot TTS is playing
+      if (ttsPlayingActive && !localMicUtteranceOpen) {
+        onsetThresh *= 1.45;
+      }
+
+      const rmsDb = Math.round(20 * Math.log10(Math.max(rms, 1e-5)) * 10) / 10;
+      const noiseDb = Math.round(20 * Math.log10(Math.max(localMicNoiseFloor, 1e-5)) * 10) / 10;
+      const snrDb = Math.round((rmsDb - noiseDb) * 10) / 10;
+      const vadMeta = { rms_db: rmsDb, noise_floor_db: noiseDb, snr_db: snrDb };
+
+      const speechActive = rms >= (localMicUtteranceOpen ? releaseThresh : onsetThresh);
       if (speechActive) {
         if (!localMicUtteranceOpen) {
-          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-          localMicUtteranceOpen = true;
-          localMicSpeechHeard = true;
-          localMicSilenceMs = 0;
-          sendWS({ type: 'asr_stream_start', engine: localMicEngine, sample_rate: 16000, guess: 2 });
-        } else {
-          localMicSpeechHeard = true;
-          localMicSilenceMs = 0;
+          localMicOnsetStreak += 1;
+          pushPreRollPcm(pcm16);
+          const needFrames = ttsPlayingActive ? 2 : 1;
+          if (localMicOnsetStreak >= needFrames) {
+            cancelAllTTSOutput(0);
+            localMicUtteranceOpen = true;
+            localMicSpeechHeard = true;
+            localMicSilenceMs = 0;
+            localMicUtteranceMs = 0;
+            localMicOnsetStreak = 0;
+            sendWS({ type: 'asr_stream_start', engine: localMicEngine, sample_rate: 16000, guess: 2 });
+            // Prepend 320 ms pre-roll ring buffer so first syllables are never clipped!
+            for (const pre of localMicPreRoll) {
+              localMicPcmQueue.push(pre);
+              localMicPcmSamples += pre.length;
+            }
+            localMicPreRoll = [];
+            localMicPreRollSamples = 0;
+            flushLocalPcmQueue(false, vadMeta);
+          }
+          return;
         }
+        localMicSpeechHeard = true;
+        localMicSilenceMs = 0;
       } else if (localMicUtteranceOpen) {
         localMicSilenceMs += chunkMs;
+      } else {
+        localMicOnsetStreak = 0;
+        pushPreRollPcm(pcm16);
       }
 
       if (localMicUtteranceOpen) {
-        const pcm16 = downsampleToInt16(input, ctx.sampleRate, 16000);
+        localMicUtteranceMs += chunkMs;
         if (pcm16.length > 0) {
           localMicPcmQueue.push(pcm16);
           localMicPcmSamples += pcm16.length;
-          flushLocalPcmQueue(false);
+          flushLocalPcmQueue(false, vadMeta);
         }
-        // Auto-endpoint utterance after ~1.15s of trailing silence for hands-free continuous commands
-        if (localMicSpeechHeard && localMicSilenceMs >= 1150) {
-          flushLocalPcmQueue(true);
+        // Smart adaptive endpointing: crisp short commands flush faster (580ms) than long sentences (880ms)
+        const smartEp = currentConfig?.omni?.smart_endpointing !== false;
+        const fastMs = Number(currentConfig?.omni?.vad_fast_silence_ms ?? 560);
+        const normMs = Number(currentConfig?.omni?.vad_silence_ms ?? 850);
+        const isShortCmd = smartEp && localMicLastPartialText.trim().length > 0 && localMicLastPartialText.trim().length <= 18;
+        const silenceLimit = isShortCmd ? fastMs : normMs;
+        if ((localMicSpeechHeard && localMicSilenceMs >= silenceLimit) || localMicUtteranceMs >= 15000) {
+          flushLocalPcmQueue(true, vadMeta);
           sendWS({ type: 'asr_stream_end', dispatch: true });
           localMicUtteranceOpen = false;
           localMicSpeechHeard = false;
           localMicSilenceMs = 0;
+          localMicUtteranceMs = 0;
+          localMicLastPartialText = '';
         }
       }
     };
@@ -430,7 +638,7 @@ function toggleMic() {
     return;
   }
 
-  if (engine === 'earlybird_29m' || engine === 'faster_whisper') {
+  if (engine === 'hybrid_bilingual' || engine === 'earlybird_29m' || engine === 'faster_whisper') {
     startLocalPcmMic(engine);
     return;
   }
@@ -660,6 +868,13 @@ function updateHUD(st) {
 
   $('flag-barge').textContent = `BARGE-IN: ${omni.barge_in_count}`;
   $('flag-qa').textContent = `并发QA: ${omni.concurrent_qa_count}`;
+  const fEcho = $('flag-echo');
+  if (fEcho) {
+    const snr = omni.vad_metrics?.snr_db;
+    fEcho.textContent = snr !== undefined && omni.mic_active
+      ? `ECHO: ${omni.echo_suppressed_count || 0} · SNR ${Number(snr).toFixed(0)}dB`
+      : `ECHO: ${omni.echo_suppressed_count || 0}`;
+  }
 
   const partEl = $('partial-preview');
   if (omni.partial_transcript) {
@@ -936,6 +1151,7 @@ function populateConfigForm(cfg) {
   $('cfg-llm-url').value = cfg.llm.base_url;
   $('cfg-llm-model').value = cfg.llm.model;
   $('cfg-llm-key').value = '';
+  if ($('cfg-llm-vision')) $('cfg-llm-vision').checked = cfg.llm.multimodal_vision !== false;
   $('cfg-jepa-k').value = cfg.jepa.cem_samples;
   $('cfg-jepa-h').value = cfg.jepa.horizon;
   $('cfg-jepa-tau').value = cfg.jepa.surprise_threshold;
@@ -943,6 +1159,8 @@ function populateConfigForm(cfg) {
   $('cfg-omni-abf').checked = Boolean(cfg.omni.act_before_finish);
   $('cfg-omni-barge').checked = Boolean(cfg.omni.barge_in_enabled);
   $('cfg-omni-tts').checked = Boolean(cfg.omni.tts_enabled);
+  if ($('cfg-omni-echo')) $('cfg-omni-echo').checked = cfg.omni.echo_suppression_enabled !== false;
+  if ($('cfg-omni-server-tts')) $('cfg-omni-server-tts').checked = Boolean(cfg.omni.server_tts_enabled);
   $('cfg-agent-reflect').checked = Boolean(cfg.agent.reflection_enabled);
 }
 
@@ -960,7 +1178,7 @@ function submitCommand() {
   const input = $('input-command');
   const txt = input.value.trim();
   if (!txt) return;
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  cancelAllTTSOutput(0);
   sendWS({ type: 'final_transcript', text: txt, source: 'text' });
   input.value = '';
 }
@@ -971,7 +1189,7 @@ $('input-command').addEventListener('keydown', (e) => {
 });
 $('input-command').addEventListener('input', (e) => {
   if ($('chk-stream-type').checked) {
-    sendWS({ type: 'partial_transcript', text: e.target.value });
+    sendWS({ type: 'partial_transcript', text: e.target.value, source: 'text' });
   }
 });
 
@@ -1150,6 +1368,8 @@ $('btn-save-config').addEventListener('click', () => {
       act_before_finish: $('cfg-omni-abf').checked,
       barge_in_enabled: $('cfg-omni-barge').checked,
       tts_enabled: $('cfg-omni-tts').checked,
+      echo_suppression_enabled: $('cfg-omni-echo') ? $('cfg-omni-echo').checked : true,
+      server_tts_enabled: $('cfg-omni-server-tts') ? $('cfg-omni-server-tts').checked : false,
     },
     agent: {
       reflection_enabled: $('cfg-agent-reflect').checked,
@@ -1157,7 +1377,20 @@ $('btn-save-config').addEventListener('click', () => {
   };
   const keyVal = $('cfg-llm-key').value.trim();
   if (keyVal) patch.llm.api_key = keyVal;
+  if ($('cfg-llm-vision')) patch.llm.multimodal_vision = $('cfg-llm-vision').checked;
   sendWS({ type: 'update_config', patch });
+});
+
+$('btn-preset-deepseek')?.addEventListener('click', () => {
+  $('cfg-llm-mode').value = 'openai_compatible';
+  $('cfg-llm-url').value = 'https://api.deepseek.com/v1';
+  $('cfg-llm-model').value = 'deepseek-flash';
+  if ($('cfg-llm-vision')) $('cfg-llm-vision').checked = true;
+  $('cfg-llm-key')?.focus();
+});
+
+$('btn-preset-local')?.addEventListener('click', () => {
+  $('cfg-llm-mode').value = 'local';
 });
 
 // Periodic live vision frame streaming -> REAL facebook/dinov2-small on M3 Max MPS!

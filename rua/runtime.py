@@ -47,6 +47,7 @@ class RUARuntime:
             terrain=self.terrain,
             on_env_change=self.set_environment,
             models=self.models,
+            cameras=self.cameras,
         )
         self.omni = OmniDuplexEngine(
             self.cfg.omni,
@@ -59,6 +60,9 @@ class RUARuntime:
             quadruped=self.quadruped,
             terrain=self.terrain,
             on_env_change=self.set_environment,
+            llm=self.llm,
+            cameras=self.cameras,
+            models=self.models,
         )
 
         self._running: bool = False
@@ -257,6 +261,67 @@ class RUARuntime:
         finally:
             self._detect_busy = False
 
+    async def ask_vision_vlm_async(
+        self,
+        question: str,
+        cam_id: str = "both",
+        jpeg_b64: Optional[str] = None,
+        speak: bool = True,
+    ) -> Dict[str, Any]:
+        """Run streaming multimodal VLM visual Q&A (e.g. DeepSeek V4.1-Flash) with optional TTS."""
+        if not self.llm.is_remote_enabled():
+            return {
+                "ok": False,
+                "error": "Remote multimodal VLM not configured. Set mode=openai_compatible + base_url + api_key via /v1/config.",
+            }
+        images: List[tuple[str, bytes]] = []
+        if jpeg_b64:
+            raw = self.cameras.ingest_jpeg_b64("exo" if cam_id == "both" else cam_id, jpeg_b64)
+            if raw:
+                images.append((cam_id if cam_id != "both" else "exo", raw))
+        if not images:
+            cams = ("exo", "wrist") if cam_id == "both" else (cam_id,)
+            for cid in cams:
+                raw_j = self.cameras.get_latest_jpeg(cid)
+                if raw_j:
+                    images.append((cid, raw_j))
+
+        obs = self.env.get_observation()
+        extra_ctx = {
+            "environment": self.terrain.snapshot(),
+            "dexhand": self.dexhand.get_state(),
+            "desktop_robot": self.desktop_robot.get_state(),
+            "quadruped": self.quadruped.get_state(),
+            "jepa_safety": dict(self.agent.safety_gate_stats),
+            "vision_detections": list(getattr(self.models, "latest_detections", {}).get("exo", []))[:6],
+        }
+        import threading
+        cancel_ev = threading.Event()
+        self.omni._vlm_cancel_event = cancel_ev
+        tag = "VLM-MULTIMODAL"
+
+        def _on_clause(cl: str) -> None:
+            if speak and not cancel_ev.is_set():
+                self.omni._enqueue_tts(cl, tag, priority="normal")
+
+        try:
+            res = await self.llm.answer_multimodal_qa_stream(
+                question,
+                obs,
+                extra_ctx=extra_ctx,
+                images=images or None,
+                on_clause=_on_clause if speak else None,
+                cancel_event=cancel_ev,
+            )
+            if res.get("ok") and res.get("answer"):
+                self.omni._append_dialogue("user", question, "VISION-ASK")
+                self.omni._append_dialogue("rua", str(res["answer"]), tag, float(res.get("total_ms", 0.0)))
+                self.memory.record_event("vision_vlm", f"多模态VLM({res.get('model')}): {str(res['answer'])[:60]}", self.env.sim_time)
+            return res
+        finally:
+            if self.omni._vlm_cancel_event is cancel_ev:
+                self.omni._vlm_cancel_event = None
+
     def build_state_frame(self) -> Dict[str, Any]:
         tts_out = self.omni.drain_tts_events()
         emb_obs = self.env.get_observation()
@@ -275,6 +340,7 @@ class RUARuntime:
             "omni": self.omni.snapshot(),
             "memory": self.memory.snapshot(),
             "models": self.models.snapshot(),
+            "llm": self.llm.snapshot(),
             "hardware": {
                 "robot": self.hardware.snapshot(),
                 "cameras": self.cameras.snapshot(),

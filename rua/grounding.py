@@ -184,21 +184,44 @@ class EmbodiedGrounder:
                     moved.sort(reverse=True)
                     return [moved[0][1]], f"memory_ledger_moved({moved[0][1]})"
 
-        # 5. Property & Superlative Sets ("所有易碎的杯子", "最轻的物体", "最重的物体")
-        if any(m in low for m in _FRAGILE_MARKERS):
-            frag_ids = _filter([oid for oid, o in objs.items() if o.fragile])
-            if frag_ids:
-                # If quantifier or generic drinkware ("易碎的杯子" / "所有易碎品"), return full fragile set!
-                explicit = _filter(cls._match_objects_ordered(low, env))
-                has_specific_color = any(
-                    any(c in low for c in [objs[oid].color_name, "红", "黄", "蓝", "绿", "橙"])
-                    for oid in explicit
-                )
-                if has_specific_color and explicit:
-                    return explicit, "property+color_explicit"
-                if any(q in low for q in _ALL_QUANTIFIERS) or any(d in low for d in _DRINKWARE_MARKERS) or "易碎品" in low or "fragile" in low:
-                    return frag_ids, f"property_fragile_set({len(frag_ids)})"
-                return [frag_ids[0]], "property_fragile_single"
+        # 5. Property & Superlative Sets ("所有易碎的杯子", "非易碎最轻的", "最重的物体")
+        # Polarity guard: filter negated fragility ("非易碎", "不是易碎", "non-fragile", "not fragile") FIRST!
+        _NON_FRAGILE_PAT = r"(?:非易碎|不是易碎品?|不易碎|不怕摔|non[-\s]?fragile|not\s+fragile|sturdy)"
+        want_non_fragile = bool(re.search(_NON_FRAGILE_PAT, low, flags=re.IGNORECASE))
+        low_no_neg_frag = re.sub(_NON_FRAGILE_PAT, " ", low, flags=re.IGNORECASE)
+        want_fragile = (not want_non_fragile) and any(m in low_no_neg_frag for m in _FRAGILE_MARKERS)
+
+        if want_non_fragile or want_fragile:
+            pool_ids = _filter([oid for oid, o in objs.items() if (not o.fragile if want_non_fragile else o.fragile)])
+            if pool_ids:
+                # Chain with superlatives when both polarity & comparative are present ("最轻的非易碎物品", "离中心最近的")
+                if any(k in low for k in ["最轻", "lightest"]):
+                    pick = min((objs[oid] for oid in pool_ids), key=lambda o: o.mass)
+                    return [pick.obj_id], f"property_{'non_fragile' if want_non_fragile else 'fragile'}+lightest({pick.mass}kg)"
+                if any(k in low for k in ["最重", "heaviest"]):
+                    pick = max((objs[oid] for oid in pool_ids), key=lambda o: o.mass)
+                    return [pick.obj_id], f"property_{'non_fragile' if want_non_fragile else 'fragile'}+heaviest({pick.mass}kg)"
+                if any(k in low for k in ["离中心最近", "最靠近中心", "closest to center", "nearest center"]):
+                    pick = min((objs[oid] for oid in pool_ids), key=lambda o: math.hypot(o.pos[0], o.pos[1]))
+                    return [pick.obj_id], f"property_{'non_fragile' if want_non_fragile else 'fragile'}+nearest_center"
+                if want_fragile:
+                    explicit = _filter(cls._match_objects_ordered(low, env))
+                    has_specific_color = any(
+                        any(c in low for c in [objs[oid].color_name, "红", "黄", "蓝", "绿", "橙"])
+                        for oid in explicit
+                    )
+                    if has_specific_color and explicit:
+                        return explicit, "property+color_explicit"
+                    if any(q in low for q in _ALL_QUANTIFIERS) or any(d in low for d in _DRINKWARE_MARKERS) or "易碎品" in low or "fragile" in low:
+                        return pool_ids, f"property_fragile_set({len(pool_ids)})"
+                    return [pool_ids[0]], "property_fragile_single"
+                # Non-fragile explicit alias intersection or full non-fragile set
+                explicit = [oid for oid in _filter(cls._match_objects_ordered(low, env)) if oid in pool_ids]
+                if explicit:
+                    return explicit, f"property_non_fragile_explicit({len(explicit)})"
+                if any(q in low for q in _ALL_QUANTIFIERS):
+                    return pool_ids, f"property_non_fragile_set({len(pool_ids)})"
+                return [pool_ids[0]], "property_non_fragile_single"
 
         if any(k in low for k in ["最轻", "lightest"]):
             cand = [o for oid, o in objs.items() if oid not in excl]

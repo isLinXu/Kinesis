@@ -89,7 +89,7 @@ class ManagedEarlybirdStream:
             return []
         t0 = time.perf_counter()
         with self._hub._earlybird_lock:
-            updates = self._stream.feed(arr)
+            updates = self._stream.feed(arr, coalesce=(len(arr) >= 2560))
         total_ms = (time.perf_counter() - t0) * 1000.0
         if not updates:
             return []
@@ -307,7 +307,7 @@ class RealModelHub:
         return st
 
     def load_jepa_v2(self, ckpt_path: Optional[str] = None) -> Dict[str, Any]:
-        """Load trained Kinesis-JEPA v2 checkpoint (Roll-BPTT 4x4 + ZT-CTA) for live hot-swap inference."""
+        """Load trained Kinesis-JEPA v3 (Sim+Real Cross-Embodiment) or v2 checkpoint for live hot-swap inference."""
         st = self.models_status["kinesis_jepa_v2"]
         if st["status"] in ("loading", "ready"):
             return st
@@ -315,21 +315,64 @@ class RealModelHub:
         st["error"] = ""
         t0 = time.perf_counter()
         try:
-            path = Path(ckpt_path) if ckpt_path else (Path(__file__).resolve().parent.parent / "jepa_lab" / "checkpoints" / "kinesis_jepa_v2.pt")
+            ckpt_dir = Path(__file__).resolve().parent.parent / "jepa_lab" / "checkpoints"
+            if ckpt_path:
+                path = Path(ckpt_path)
+            elif (ckpt_dir / "kinesis_jepa_v3.pt").is_file():
+                path = ckpt_dir / "kinesis_jepa_v3.pt"
+            else:
+                path = ckpt_dir / "kinesis_jepa_v2.pt"
+
             if not path.is_file():
                 st["status"] = "unloaded"
-                st["error"] = "Checkpoint not trained yet (run jepa_lab/train_and_eval.py)"
+                st["error"] = "Checkpoint not trained yet (run jepa_lab/train_v3.py or train_and_eval.py)"
                 return st
-            from jepa_lab.models import KinesisJEPAv2
 
             blob = torch.load(path, map_location="cpu", weights_only=False)
+            if blob.get("version") == "v3" or blob.get("model_key") == "kinesis_jepa_v3":
+                from jepa_lab.models_v3 import KinesisJEPAv3
+
+                cfg_v3 = blob.get("config", {})
+                model = KinesisJEPAv3(
+                    blob["domain_stats"],
+                    num_domains=int(cfg_v3.get("num_domains", 8)),
+                    latent_dim=int(cfg_v3.get("latent_dim", 384)),
+                    fiber_rank=int(cfg_v3.get("fiber_rank", 24)),
+                    default_domain_id=int(cfg_v3.get("default_domain_id", 4)),
+                )
+                model.load_state_dict(blob["state_dict"], strict=True)
+                with self._mps_lock:
+                    model = model.to(self.device).eval()
+                    dv = torch.zeros(1, 896, device=self.device)
+                    dp = torch.zeros(1, 9, device=self.device)
+                    with torch.no_grad():
+                        _ = model.encode(dv, dp)
+                    if self.device == "mps":
+                        torch.mps.synchronize()
+                with self._lock:
+                    self._jepa_v2 = model
+                    self._jepa_v2_meta = blob.get("eval_offline", {})
+                ev = self._jepa_v2_meta
+                real_avg = ev.get("real_robot_avg") or {}
+                st["model_id"] = "kinesis/jepa-v3-sim-real"
+                st["role"] = "Sim+Real Cross-Embodiment JEPA v3 (DROID+Austin+xArm+Taco+LIBERO+MT50)"
+                st["load_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
+                st["device"] = self.device
+                st["params"] = f"{model.count_params() / 1e6:.2f}M"
+                st["rollout_cos16"] = float(real_avg.get("cos_t16", 0.0))
+                st["surprise_auc"] = float(real_avg.get("surprise_auc", 0.0))
+                st["verb_reversal_pct"] = float(ev.get("verb_reversal_acc_pct", 0.0))
+                st["status"] = "ready"
+                return st
+
+            from jepa_lab.models import KinesisJEPAv2
+
             stats = blob["stats"]
             meta = blob.get("meta", {})
             model = KinesisJEPAv2(stats, num_tasks=max(8, len(meta.get("tasks", []))))
             model.load_state_dict(blob["state_dict"], strict=True)
             with self._mps_lock:
                 model = model.to(self.device).eval()
-                # Quick warmup pass
                 dv = torch.zeros(1, 896, device=self.device)
                 dp = torch.zeros(1, 9, device=self.device)
                 with torch.no_grad():
@@ -389,10 +432,12 @@ class RealModelHub:
             from .earlybird_asr import Earlybird
 
             with self._earlybird_lock:
-                eb = Earlybird.from_pretrained(st["model_id"], threads=None)
+                # 1 CPU thread eliminates PyTorch OpenMP futex spinlock thrashing on tiny [1,1,288]
+                # streaming decoder matmuls (19ms/step @ 1 thread vs 6340ms/step @ 8 threads on macOS!)
+                eb = Earlybird.from_pretrained(st["model_id"], threads=1)
                 # Quick 240 ms silence warmup to warm JIT/kernel caches
                 s = eb.stream(guess=2)
-                s.feed(np.zeros(1280 * 3, dtype=np.float32))
+                s.feed(np.zeros(1280 * 3, dtype=np.float32), coalesce=True)
             with self._lock:
                 self._earlybird = eb
             st["load_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
@@ -420,7 +465,7 @@ class RealModelHub:
         t0 = time.perf_counter()
         try:
             from faster_whisper import WhisperModel
-            model = WhisperModel(st["model_id"], device="cpu", compute_type="int8", local_files_only=True)
+            model = WhisperModel(st["model_id"], device="cpu", compute_type="int8", cpu_threads=2, local_files_only=True)
             with self._lock:
                 self._whisper = model
             st["load_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
@@ -677,25 +722,88 @@ class RealModelHub:
         except Exception as exc:
             return {"ok": False, "engine": "earlybird_29m", "error": str(exc)[:160], "text": ""}
 
+    def transcribe_whisper_pcm_partial(
+        self,
+        pcm_bytes: bytes,
+        sample_rate: int = 16000,
+        language: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Low-latency in-memory interim Faster-Whisper transcription for live ZH/EN streaming partials."""
+        if self._whisper is None or not pcm_bytes:
+            return {"ok": False, "engine": "faster_whisper", "text": "", "final": False}
+        t0 = time.perf_counter()
+        try:
+            from .earlybird_asr import pcm16_bytes_to_float32
+            from .voice_duplex import EmbodiedASRNormalizer, WHISPER_INITIAL_PROMPT_ZH
+
+            samples = pcm16_bytes_to_float32(pcm_bytes, sample_rate=sample_rate)
+            if len(samples) < 3200:  # < 200 ms
+                return {"ok": True, "engine": "faster_whisper", "text": "", "final": False, "inference_ms": 0.0}
+            # Only decode the most recent 6.0 s for bounded streaming partial latency
+            if len(samples) > 16000 * 6:
+                samples = samples[-16000 * 6 :]
+            prompt = WHISPER_INITIAL_PROMPT_ZH if (not language or str(language).lower().startswith("zh")) else None
+            with self._lock:
+                model = self._whisper
+            segments, info = model.transcribe(
+                samples,
+                language=language,
+                beam_size=1,
+                vad_filter=True,
+                initial_prompt=prompt,
+                condition_on_previous_text=False,
+            )
+            raw_text = "".join(seg.text for seg in segments).strip()
+            text = EmbodiedASRNormalizer.normalize(raw_text, source="faster_whisper")
+            ms = round((time.perf_counter() - t0) * 1000.0, 1)
+            return {
+                "ok": True,
+                "engine": "faster_whisper",
+                "text": text,
+                "raw_text": raw_text,
+                "language": getattr(info, "language", language or "auto"),
+                "inference_ms": ms,
+                "audio_s": round(len(samples) / 16000.0, 3),
+                "final": False,
+            }
+        except Exception as exc:
+            return {"ok": False, "engine": "faster_whisper", "error": str(exc)[:160], "text": "", "final": False}
+
     def transcribe_whisper_wav(self, audio_bytes: bytes, language: Optional[str] = None) -> Dict[str, Any]:
-        """Run REAL on-device Systran/faster-whisper-tiny transcription on WAV/WebM audio bytes."""
+        """Run REAL on-device Systran/faster-whisper-tiny transcription on WAV/PCM/WebM bytes."""
         if self._whisper is None:
             return {"ok": False, "engine": "faster_whisper", "error": "Faster-Whisper not loaded yet", "text": ""}
         t0 = time.perf_counter()
         tmp_path = None
         try:
-            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
-                tf.write(audio_bytes)
-                tmp_path = tf.name
+            from .earlybird_asr import decode_audio_bytes
+            from .voice_duplex import EmbodiedASRNormalizer, WHISPER_INITIAL_PROMPT_ZH
+
+            prompt = WHISPER_INITIAL_PROMPT_ZH if (not language or str(language).lower().startswith("zh")) else None
+            audio_input: Any = None
+            # Fast zero-disk path for WAV/FLAC/PCM16 bytes
+            if audio_bytes[:4] in (b"RIFF", b"fLaC", b"OggS"):
+                arr = decode_audio_bytes(audio_bytes, sample_rate=16000)
+                if len(arr) > 0:
+                    audio_input = arr
+            if audio_input is None:
+                with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+                    tf.write(audio_bytes)
+                    tmp_path = tf.name
+                audio_input = tmp_path
+
             with self._lock:
                 model = self._whisper
             segments, info = model.transcribe(
-                tmp_path,
+                audio_input,
                 language=language,
-                beam_size=1,
+                beam_size=2,
                 vad_filter=True,
+                initial_prompt=prompt,
+                condition_on_previous_text=False,
             )
-            text = "".join(seg.text for seg in segments).strip()
+            raw_text = "".join(seg.text for seg in segments).strip()
+            text = EmbodiedASRNormalizer.normalize(raw_text, source="faster_whisper")
             ms = (time.perf_counter() - t0) * 1000.0
             st = self.models_status["faster_whisper"]
             st["inference_ms"] = round(ms, 1)
@@ -704,7 +812,8 @@ class RealModelHub:
                 "ok": True,
                 "engine": "faster_whisper",
                 "text": text,
-                "language": getattr(info, "language", "auto"),
+                "raw_text": raw_text,
+                "language": getattr(info, "language", language or "auto"),
                 "inference_ms": round(ms, 1),
             }
         except Exception as exc:

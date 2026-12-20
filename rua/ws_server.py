@@ -21,47 +21,23 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Set, Tuple
 from urllib.parse import parse_qs, urlsplit
 
+import numpy as np
+
 from .benchmark_manager import LiveBenchmarkManager
+from .earlybird_asr import pcm16_bytes_to_float32
 from .runtime import RUARuntime
+from .voice_duplex import (
+    AdaptiveVoiceVAD,
+    EmbodiedASRNormalizer,
+    build_confidence_gated_partial,
+)
 
 WS_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
-_EARLYBIRD_STOP_WORDS = {"stop", "halt", "freeze", "pause", "estop"}
-
-
-def _clean_asr_word(word: str) -> str:
-    return re.sub(r"[^a-zA-Z0-9\u4e00-\u9fff]+", "", word).lower()
 
 
 def _build_confidence_gated_partial(update: Dict[str, Any]) -> str:
-    """Filter Earlybird streaming words by calibrated confidence for safe mid-word triggers.
-
-    - Stop keywords require >= 0.72 confidence from actually heard words (never from lookahead guess)
-      so E-Stop triggers sub-second (~0.40s) with zero false positives.
-    - Non-stop words require >= 0.45 confidence; high-confidence non-stop lookahead guesses (>= 0.35)
-      also feed Act-Before-Finish visual pre-attention.
-    """
-    tokens = []
-    for item in update.get("words") or []:
-        w = str(item.get("word", "")).strip()
-        conf = float(item.get("conf", 0.0))
-        norm = _clean_asr_word(w)
-        if not norm:
-            continue
-        if norm in _EARLYBIRD_STOP_WORDS:
-            if conf >= 0.72:
-                tokens.append(w)
-        elif conf >= 0.45:
-            tokens.append(w)
-
-    for item in update.get("guess") or []:
-        w = str(item.get("word", "")).strip()
-        conf = float(item.get("conf", 0.0))
-        norm = _clean_asr_word(w)
-        if not norm or norm in _EARLYBIRD_STOP_WORDS:
-            continue
-        if conf >= 0.35:
-            tokens.append(w)
-    return " ".join(tokens).strip()
+    """Delegate to negation-preserving calibrated partial gate in voice_duplex."""
+    return build_confidence_gated_partial(update)
 
 
 def _pcm16_to_wav_bytes(pcm_bytes: bytes, sample_rate: int = 16000) -> bytes:
@@ -98,9 +74,17 @@ class WebSocketClient:
         self._send_lock = asyncio.Lock()
         self.asr_stream: Any = None
         self.asr_engine: str = "earlybird_29m"
+        self.asr_language: Optional[str] = None
         self.asr_pcm_buf: bytearray = bytearray()
         self.asr_sample_rate: int = 16000
+        self.asr_last_partial_bytes: int = 0
+        self.asr_last_eb_conf: float = 0.0
+        self.asr_vad = AdaptiveVoiceVAD(sample_rate=16000)
+        self.asr_continuous_open: bool = False
+        self.asr_stream_id: int = 0
+        self.asr_latest_stream_id: int = 0
         self.asr_stream_lock = asyncio.Lock()
+        self.asr_queue: "asyncio.Queue[Optional[Dict[str, Any]]]" = asyncio.Queue()
 
     async def send_json(self, payload: Dict[str, Any]) -> None:
         if self.closed:
@@ -126,7 +110,11 @@ class WebSocketClient:
             if self.closed:
                 return
             self.writer.write(bytes(header) + payload)
-            await self.writer.drain()
+            try:
+                await asyncio.wait_for(self.writer.drain(), timeout=0.5)
+            except asyncio.TimeoutError:
+                # Never let a backpressured WS client stall the 25Hz real-time robot control loop
+                return
 
     async def recv_text(self) -> Optional[str]:
         while not self.closed:
@@ -327,9 +315,22 @@ class RUAWebServer:
         self._ws_clients.add(client)
 
         async def push_frame(frame: Dict[str, Any]) -> None:
+            ao = frame.get("audio_out") or {}
+            items = ao.get("tts_items") or []
+            if items and any(it.get("needs_server_synth") for it in items):
+                # Strip needs_server_synth items from sync state frame and stream them async as audio finishes!
+                sync_items = []
+                for it in items:
+                    if it.get("needs_server_synth"):
+                        asyncio.create_task(self._synthesize_and_push_tts_chunk(client, dict(it)))
+                    else:
+                        sync_items.append(it)
+                frame = dict(frame)
+                frame["audio_out"] = {**ao, "tts_items": sync_items}
             await client.send_json(frame)
 
         self.runtime.subscribe(push_frame)
+        asr_worker = asyncio.create_task(self._asr_worker_loop(client))
         try:
             # Send initial config + skills + current state immediately
             await client.send_json(
@@ -349,25 +350,225 @@ class RUAWebServer:
                     msg = json.loads(raw_msg)
                 except ValueError:
                     continue
-                await self._dispatch_ws_message(client, msg)
+                mtype = msg.get("type", "")
+                if mtype in ("asr_stream_start", "asr_stream_chunk", "asr_continuous_chunk", "asr_stream_end"):
+                    # Stamp monotonic stream_id immediately on WS reader so stale queued streams are discarded
+                    if mtype == "asr_stream_start":
+                        client.asr_latest_stream_id += 1
+                    msg = dict(msg)
+                    msg["_stream_id"] = client.asr_latest_stream_id
+                    await client.asr_queue.put(msg)
+                else:
+                    await self._dispatch_ws_message(client, msg)
         finally:
+            await client.asr_queue.put(None)
+            asr_worker.cancel()
+            try:
+                await asr_worker
+            except BaseException:
+                pass
             self.runtime.unsubscribe(push_frame)
             self._ws_clients.discard(client)
             await client.close()
+
+    async def _synthesize_and_push_tts_chunk(self, client: WebSocketClient, chunk: Dict[str, Any]) -> None:
+        """Synthesize 16 kHz local WAV off the event loop and push if gen_id wasn't barged-in."""
+        gen_id = int(chunk.get("gen_id", 0))
+        if gen_id < self.runtime.omni.tts_generation_id or client.closed:
+            return
+        synth = await asyncio.to_thread(
+            self.runtime.omni.local_tts.synthesize_wav_b64,
+            str(chunk.get("text", "")),
+            chunk.get("lang"),
+            float(chunk.get("rate", self.runtime.cfg.omni.tts_rate)),
+        )
+        # Drop silently if user barged in while TTS was synthesizing!
+        if gen_id < self.runtime.omni.tts_generation_id or client.closed:
+            return
+        chunk.pop("needs_server_synth", None)
+        if synth.get("ok") and synth.get("audio_wav_b64"):
+            chunk["audio_wav_b64"] = synth["audio_wav_b64"]
+            chunk["sample_rate"] = synth.get("sample_rate", 16000)
+            chunk["duration_s"] = synth.get("duration_s", 0.0)
+            chunk["synth_ms"] = synth.get("synth_ms", 0.0)
+            chunk["tts_engine"] = synth.get("engine", "macos_say_16k")
+        await client.send_json({"type": "tts_audio_chunk", **chunk})
+
+    async def _asr_worker_loop(self, client: WebSocketClient) -> None:
+        """Per-client non-blocking ASR coroutine with automatic PCM chunk coalescing & stale-stream skip."""
+        while not client.closed:
+            msg = await client.asr_queue.get()
+            if msg is None:
+                break
+            try:
+                mtype = msg.get("type", "")
+                sid = int(msg.get("_stream_id", client.asr_latest_stream_id))
+                # Discard chunks/ends belonging to a superseded stream immediately
+                if mtype in ("asr_stream_chunk", "asr_stream_end") and sid < client.asr_latest_stream_id:
+                    continue
+                if mtype == "asr_stream_start":
+                    client.asr_stream_id = sid
+                    await self._dispatch_ws_message(client, msg)
+                    continue
+                if mtype == "asr_stream_chunk":
+                    # Coalesce any back-to-back queued PCM16 chunks so streaming never falls behind real-time
+                    sr = int(msg.get("sample_rate", client.asr_sample_rate) or client.asr_sample_rate)
+                    b64_first = str(msg.get("pcm16_b64", ""))
+                    if "rms_db" in msg or "snr_db" in msg:
+                        self.runtime.omni.update_vad_metrics(msg)
+                    buf = bytearray(base64.b64decode(b64_first.split(",", 1)[-1])) if b64_first else bytearray()
+                    pending_non_chunk: Optional[Dict[str, Any]] = None
+                    while not client.asr_queue.empty():
+                        nxt = client.asr_queue.get_nowait()
+                        if nxt is None:
+                            return
+                        nxt_sid = int(nxt.get("_stream_id", client.asr_latest_stream_id))
+                        if nxt.get("type") == "asr_stream_chunk" and nxt_sid == sid and int(nxt.get("sample_rate", sr) or sr) == sr:
+                            nb = str(nxt.get("pcm16_b64", ""))
+                            if nb:
+                                buf.extend(base64.b64decode(nb.split(",", 1)[-1]))
+                            if "rms_db" in nxt or "snr_db" in nxt:
+                                self.runtime.omni.update_vad_metrics(nxt)
+                        else:
+                            pending_non_chunk = nxt
+                            break
+                    skip_slow_partial = bool(
+                        pending_non_chunk is not None
+                        and pending_non_chunk.get("type") in ("asr_stream_end", "asr_stream_start")
+                    )
+                    if buf:
+                        await self._ingest_asr_pcm_chunk(
+                            client,
+                            base64.b64encode(bytes(buf)).decode("ascii"),
+                            sr,
+                            skip_fw_partial=skip_slow_partial,
+                        )
+                    if pending_non_chunk is not None:
+                        p_sid = int(pending_non_chunk.get("_stream_id", client.asr_latest_stream_id))
+                        if pending_non_chunk.get("type") == "asr_stream_start":
+                            client.asr_stream_id = p_sid
+                            await self._dispatch_ws_message(client, pending_non_chunk)
+                        elif p_sid >= client.asr_latest_stream_id:
+                            await self._dispatch_ws_message(client, pending_non_chunk)
+                else:
+                    await self._dispatch_ws_message(client, msg)
+            except asyncio.CancelledError:
+                break
+            except Exception:
+                continue
+
+    async def _ingest_asr_pcm_chunk(
+        self,
+        client: WebSocketClient,
+        pcm16_b64: str,
+        sr: int,
+        skip_fw_partial: bool = False,
+    ) -> None:
+        """Ingest one streaming PCM16 audio chunk for Earlybird-29M, Faster-Whisper, or Hybrid Bilingual."""
+        if not pcm16_b64:
+            return
+        async with client.asr_stream_lock:
+            raw = base64.b64decode(pcm16_b64.split(",", 1)[-1])
+            if client.asr_engine in ("faster_whisper", "hybrid_bilingual") and raw:
+                if len(client.asr_pcm_buf) + len(raw) <= sr * 2 * 30:
+                    client.asr_pcm_buf.extend(raw)
+
+            emitted_eb = False
+            if client.asr_engine in ("earlybird_29m", "hybrid_bilingual") and client.asr_stream is not None:
+                # Skip Earlybird partial decode only if explicitly locked to non-English
+                explicit_non_en = bool(client.asr_language and not str(client.asr_language).lower().startswith("en"))
+                if not explicit_non_en:
+                    updates = await asyncio.to_thread(client.asr_stream.feed_pcm16_b64, pcm16_b64, sr)
+                    if updates:
+                        best_trigger = None
+                        for u in updates:
+                            words = u.get("words") or []
+                            if words:
+                                client.asr_last_eb_conf = sum(float(w.get("conf", 0.0)) for w in words) / float(len(words))
+                            gated = _build_confidence_gated_partial(u)
+                            if gated:
+                                pres = self.runtime.omni.on_partial_transcript(gated, source="earlybird_29m")
+                                trig = pres.get("triggered")
+                                if trig:
+                                    u["trigger"] = trig
+                                    if trig == "PARTIAL_HARD_STOP" or best_trigger is None:
+                                        best_trigger = trig
+                        last_u = dict(updates[-1])
+                        if best_trigger and not last_u.get("trigger"):
+                            last_u["trigger"] = best_trigger
+                        if client.asr_engine == "hybrid_bilingual":
+                            last_u["engine"] = "hybrid(earlybird_29m)"
+                        await client.send_json({"type": "asr_stream_update", "stream_id": client.asr_stream_id, **last_u})
+                        emitted_eb = True
+
+            # Incremental streaming partials for Faster-Whisper (in hybrid_bilingual, Earlybird handles
+            # ultra-fast streaming partials and Faster-Whisper runs at most 1 mid-utterance check on
+            # sustained non-English/low-conf audio before the single high-accuracy final decode!)
+            need_fw_partial = (not skip_fw_partial) and (
+                client.asr_engine == "faster_whisper"
+                or (
+                    client.asr_engine == "hybrid_bilingual"
+                    and (
+                        (client.asr_language and not str(client.asr_language).lower().startswith("en"))
+                        or (not emitted_eb and client.asr_last_partial_bytes == 0 and len(client.asr_pcm_buf) >= int(sr * 2 * 1.4))
+                    )
+                )
+            )
+            step_bytes = int(sr * 2 * (1.25 if client.asr_engine == "hybrid_bilingual" else 0.90))
+            if (
+                need_fw_partial
+                and self.runtime.models.models_status["faster_whisper"]["status"] == "ready"
+                and (len(client.asr_pcm_buf) - client.asr_last_partial_bytes) >= step_bytes
+                and len(client.asr_pcm_buf) >= int(sr * 2 * 0.55)
+            ):
+                client.asr_last_partial_bytes = len(client.asr_pcm_buf)
+                pcm_snap = bytes(client.asr_pcm_buf)
+                fw_part = await asyncio.to_thread(
+                    self.runtime.models.transcribe_whisper_pcm_partial,
+                    pcm_snap,
+                    sr,
+                    client.asr_language,
+                )
+                ptext = str(fw_part.get("text", "")).strip()
+                if fw_part.get("ok") and ptext:
+                    pres = self.runtime.omni.on_partial_transcript(ptext, source="faster_whisper")
+                    trig = pres.get("triggered")
+                    await client.send_json(
+                        {
+                            "type": "asr_stream_update",
+                            "stream_id": client.asr_stream_id,
+                            "engine": "hybrid(faster_whisper)" if client.asr_engine == "hybrid_bilingual" else "faster_whisper",
+                            "text": ptext,
+                            "words": [],
+                            "guess": [],
+                            "audio_s": fw_part.get("audio_s", round(len(pcm_snap) / max(1, sr * 2), 3)),
+                            "step_ms": fw_part.get("inference_ms", 0.0),
+                            "language": fw_part.get("language", "auto"),
+                            "trigger": trig,
+                            "final": False,
+                        }
+                    )
 
     async def _dispatch_ws_message(self, client: WebSocketClient, msg: Dict[str, Any]) -> None:
         mtype = msg.get("type", "")
         if mtype == "vad_start":
             self.runtime.omni.mic_active = True
-            self.runtime.omni.on_vad_start()
+            res = self.runtime.omni.on_vad_start()
+            if res.get("tts_cancelled"):
+                await client.send_json({"type": "tts_cancel", "cancel_gen_id": res.get("cancel_gen_id", 0), "barge_in_cancel_ms": res.get("barge_in_cancel_ms", 0.0)})
         elif mtype == "vad_end":
             self.runtime.omni.on_vad_end()
+        elif mtype == "vad_metrics":
+            self.runtime.omni.update_vad_metrics(msg)
         elif mtype == "mic_state":
             self.runtime.omni.mic_active = bool(msg.get("active", False))
+        elif mtype == "tts_started":
+            self.runtime.omni.on_tts_started(msg.get("gen_id"), int(msg.get("chunk_idx", 0) or 0))
         elif mtype == "tts_finished":
-            self.runtime.omni.on_tts_finished()
+            self.runtime.omni.on_tts_finished(msg.get("gen_id"), msg.get("chunk_idx"))
         elif mtype == "partial_transcript":
-            self.runtime.omni.on_partial_transcript(str(msg.get("text", "")))
+            src = str(msg.get("source", "voice"))
+            self.runtime.omni.on_partial_transcript(str(msg.get("text", "")), source=src)
         elif mtype == "final_transcript":
             text = str(msg.get("text", ""))
             source = str(msg.get("source", "voice"))
@@ -376,9 +577,13 @@ class RUAWebServer:
             engine = str(msg.get("engine", "earlybird_29m")).strip().lower()
             sr = int(msg.get("sample_rate", 16000) or 16000)
             guess = int(msg.get("guess", 2))
+            language = msg.get("language")
             async with client.asr_stream_lock:
                 client.asr_pcm_buf.clear()
                 client.asr_sample_rate = sr
+                client.asr_language = language
+                client.asr_last_partial_bytes = 0
+                client.asr_last_eb_conf = 0.0
                 if engine in ("earlybird", "earlybird_29m"):
                     client.asr_engine = "earlybird_29m"
                     if self.runtime.models.models_status["earlybird_29m"]["status"] == "unloaded":
@@ -389,6 +594,16 @@ class RUAWebServer:
                         self.runtime.models.models_status["earlybird_29m"].get("error")
                         or "Earlybird-29M is still loading"
                     )
+                elif engine in ("hybrid", "hybrid_bilingual", "auto"):
+                    client.asr_engine = "hybrid_bilingual"
+                    if self.runtime.models.models_status["earlybird_29m"]["status"] == "unloaded":
+                        await asyncio.to_thread(self.runtime.models.load_earlybird)
+                    if self.runtime.models.models_status["faster_whisper"]["status"] == "unloaded":
+                        await asyncio.to_thread(self.runtime.models.load_whisper)
+                    client.asr_stream = self.runtime.models.create_earlybird_stream(guess=guess)
+                    fw_ready = self.runtime.models.models_status["faster_whisper"]["status"] == "ready"
+                    ready = (client.asr_stream is not None) or fw_ready
+                    err = "" if ready else "Both Earlybird-29M and Faster-Whisper are still loading"
                 else:
                     client.asr_engine = "faster_whisper"
                     client.asr_stream = None
@@ -399,11 +614,15 @@ class RUAWebServer:
                         self.runtime.models.models_status["faster_whisper"].get("error")
                         or "Faster-Whisper is still loading"
                     )
+            self.runtime.omni.asr_engine_active = client.asr_engine
             self.runtime.omni.mic_active = True
-            self.runtime.omni.on_vad_start()
+            vad_res = self.runtime.omni.on_vad_start()
+            if vad_res.get("tts_cancelled"):
+                await client.send_json({"type": "tts_cancel", "cancel_gen_id": vad_res.get("cancel_gen_id", 0), "barge_in_cancel_ms": vad_res.get("barge_in_cancel_ms", 0.0)})
             await client.send_json(
                 {
                     "type": "asr_stream_status",
+                    "stream_id": client.asr_stream_id,
                     "status": "started",
                     "engine": client.asr_engine,
                     "ready": ready,
@@ -413,42 +632,129 @@ class RUAWebServer:
         elif mtype == "asr_stream_chunk":
             pcm16_b64 = str(msg.get("pcm16_b64", ""))
             sr = int(msg.get("sample_rate", client.asr_sample_rate) or client.asr_sample_rate)
-            async with client.asr_stream_lock:
-                if client.asr_engine == "earlybird_29m" and client.asr_stream is not None:
-                    updates = await asyncio.to_thread(client.asr_stream.feed_pcm16_b64, pcm16_b64, sr)
-                    if updates:
-                        best_trigger = None
-                        for u in updates:
-                            gated = _build_confidence_gated_partial(u)
-                            if gated:
-                                pres = self.runtime.omni.on_partial_transcript(gated)
-                                trig = pres.get("triggered")
-                                if trig:
-                                    u["trigger"] = trig
-                                    if trig == "PARTIAL_HARD_STOP" or best_trigger is None:
-                                        best_trigger = trig
-                        last_u = dict(updates[-1])
-                        if best_trigger and not last_u.get("trigger"):
-                            last_u["trigger"] = best_trigger
-                        await client.send_json({"type": "asr_stream_update", **last_u})
-                elif client.asr_engine == "faster_whisper" and pcm16_b64:
-                    raw = base64.b64decode(pcm16_b64.split(",", 1)[-1])
-                    if len(client.asr_pcm_buf) + len(raw) <= sr * 2 * 30:
-                        client.asr_pcm_buf.extend(raw)
+            if "rms_db" in msg or "snr_db" in msg:
+                self.runtime.omni.update_vad_metrics(msg)
+            await self._ingest_asr_pcm_chunk(client, pcm16_b64, sr)
+        elif mtype == "asr_continuous_chunk":
+            # Server-side adaptive VAD + 320ms pre-roll for continuous raw PCM16 streams (headless robots / CLI)
+            pcm16_b64 = str(msg.get("pcm16_b64", ""))
+            sr = int(msg.get("sample_rate", 16000) or 16000)
+            engine = str(msg.get("engine", client.asr_engine or "hybrid_bilingual")).strip().lower()
+            language = msg.get("language", client.asr_language)
+            if pcm16_b64:
+                raw = base64.b64decode(pcm16_b64.split(",", 1)[-1])
+                samples = pcm16_bytes_to_float32(raw, sample_rate=sr)
+                # Sync sensitivity/endpointing from live config
+                client.asr_vad.sensitivity = self.runtime.cfg.omni.vad_sensitivity
+                client.asr_vad.silence_ms = float(self.runtime.cfg.omni.vad_silence_ms)
+                client.asr_vad.fast_silence_ms = float(self.runtime.cfg.omni.vad_fast_silence_ms)
+                short_hint = bool(
+                    self.runtime.cfg.omni.smart_endpointing
+                    and self.runtime.omni.partial_transcript
+                    and len(self.runtime.omni.partial_transcript.split()) <= 4
+                    and len(self.runtime.omni.partial_transcript) <= 18
+                )
+                ev = client.asr_vad.process_frame(
+                    samples,
+                    tts_active=self.runtime.omni.tts_speaking,
+                    short_command_hint=short_hint,
+                )
+                self.runtime.omni.mic_active = True
+                self.runtime.omni.update_vad_metrics(client.asr_vad.telemetry())
+                if ev.kind == "speech_start" and ev.audio_samples is not None:
+                    client.asr_continuous_open = True
+                    client.asr_latest_stream_id += 1
+                    client.asr_stream_id = client.asr_latest_stream_id
+                    await self._dispatch_ws_message(
+                        client,
+                        {"type": "asr_stream_start", "engine": engine, "sample_rate": 16000, "guess": 2, "language": language},
+                    )
+                    pcm_i16 = np.clip(ev.audio_samples * 32767.0, -32768, 32767).astype("<i2").tobytes()
+                    await self._ingest_asr_pcm_chunk(client, base64.b64encode(pcm_i16).decode("ascii"), 16000, skip_fw_partial=(client.asr_queue.qsize() >= 4))
+                elif ev.kind == "speech_continue" and client.asr_continuous_open and ev.audio_samples is not None:
+                    pcm_i16 = np.clip(ev.audio_samples * 32767.0, -32768, 32767).astype("<i2").tobytes()
+                    await self._ingest_asr_pcm_chunk(client, base64.b64encode(pcm_i16).decode("ascii"), 16000, skip_fw_partial=(client.asr_queue.qsize() >= 4))
+                elif ev.kind == "speech_end" and client.asr_continuous_open:
+                    if ev.audio_samples is not None and len(ev.audio_samples) > 0:
+                        pcm_i16 = np.clip(ev.audio_samples * 32767.0, -32768, 32767).astype("<i2").tobytes()
+                        await self._ingest_asr_pcm_chunk(client, base64.b64encode(pcm_i16).decode("ascii"), 16000, skip_fw_partial=True)
+                    client.asr_continuous_open = False
+                    await self._dispatch_ws_message(
+                        client,
+                        {"type": "asr_stream_end", "dispatch": True, "language": language, "endpoint_reason": ev.reason},
+                    )
         elif mtype == "asr_stream_end":
             dispatch = bool(msg.get("dispatch", True))
-            language = msg.get("language")
+            language = msg.get("language", client.asr_language)
             async with client.asr_stream_lock:
                 if client.asr_engine == "earlybird_29m" and client.asr_stream is not None:
                     final_u = await asyncio.to_thread(client.asr_stream.finish)
                     client.asr_stream = None
-                    final_text = str(final_u.get("text", "")).strip()
+                    final_text = EmbodiedASRNormalizer.normalize(str(final_u.get("text", "")).strip(), source="earlybird_29m")
+                    final_u["text"] = final_text
                     omni_res = None
                     if final_text and dispatch:
                         omni_res = await self.runtime.omni.on_final_transcript(final_text, source="earlybird_29m")
                     else:
                         self.runtime.omni.on_vad_end()
-                    await client.send_json({"type": "asr_stream_update", **final_u, "omni": omni_res})
+                    await client.send_json({"type": "asr_stream_update", "stream_id": client.asr_stream_id, **final_u, "omni": omni_res})
+                elif client.asr_engine == "hybrid_bilingual":
+                    eb_u = None
+                    if client.asr_stream is not None:
+                        eb_u = await asyncio.to_thread(client.asr_stream.finish)
+                        client.asr_stream = None
+                    pcm_bytes = bytes(client.asr_pcm_buf)
+                    client.asr_pcm_buf.clear()
+                    sr = client.asr_sample_rate
+                    eb_text = str((eb_u or {}).get("text", "")).strip()
+                    eb_words = (eb_u or {}).get("words") or []
+                    eb_avg_conf = (
+                        sum(float(w.get("conf", 0.0)) for w in eb_words) / float(len(eb_words))
+                        if eb_words else 0.0
+                    )
+                    # Route to Faster-Whisper when language is ZH, Earlybird is empty, or EN confidence is weak (<0.68)
+                    # Also route to Whisper if Earlybird has suspicious short/low-conf output on non-English audio
+                    prefer_whisper = bool(
+                        (language and not str(language).lower().startswith("en"))
+                        or not eb_text
+                        or eb_avg_conf < 0.72
+                    )
+                    chosen_engine = "earlybird_29m"
+                    final_text = EmbodiedASRNormalizer.normalize(eb_text, source="earlybird_29m")
+                    step_ms = float((eb_u or {}).get("step_ms", 0.0))
+                    detected_lang = "en"
+                    err_str = ""
+                    if prefer_whisper and len(pcm_bytes) >= 640 and self.runtime.models.models_status["faster_whisper"]["status"] == "ready":
+                        wav_bytes = _pcm16_to_wav_bytes(pcm_bytes, sample_rate=sr)
+                        fw_res = await asyncio.to_thread(self.runtime.models.transcribe_whisper_wav, wav_bytes, language)
+                        if fw_res.get("ok") and fw_res.get("text"):
+                            chosen_engine = "faster_whisper"
+                            final_text = str(fw_res["text"]).strip()
+                            step_ms = float(fw_res.get("inference_ms", 0.0))
+                            detected_lang = str(fw_res.get("language", "auto"))
+                        else:
+                            err_str = str(fw_res.get("error", ""))
+                    omni_res = None
+                    if final_text and dispatch:
+                        omni_res = await self.runtime.omni.on_final_transcript(final_text, source=chosen_engine)
+                    else:
+                        self.runtime.omni.on_vad_end()
+                    await client.send_json(
+                        {
+                            "type": "asr_stream_update",
+                            "stream_id": client.asr_stream_id,
+                            "engine": f"hybrid({chosen_engine})",
+                            "text": final_text,
+                            "words": eb_words if chosen_engine == "earlybird_29m" else [],
+                            "guess": [],
+                            "audio_s": round(len(pcm_bytes) / max(1, sr * 2), 3),
+                            "step_ms": round(step_ms, 1),
+                            "language": detected_lang,
+                            "final": True,
+                            "omni": omni_res,
+                            "error": err_str,
+                        }
+                    )
                 elif client.asr_engine == "faster_whisper":
                     pcm_bytes = bytes(client.asr_pcm_buf)
                     client.asr_pcm_buf.clear()
@@ -471,6 +777,7 @@ class RUAWebServer:
                     await client.send_json(
                         {
                             "type": "asr_stream_update",
+                            "stream_id": client.asr_stream_id,
                             "engine": "faster_whisper",
                             "text": final_text,
                             "words": [],
@@ -699,6 +1006,26 @@ class RUAWebServer:
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 
+        if path == "/v1/vision/ask" and method == "POST":
+            out = await self.runtime.ask_vision_vlm_async(
+                question=str(payload.get("question", "请简明描述当前画面中的物体与安全状态。")),
+                cam_id=str(payload.get("cam_id", "both")),
+                jpeg_b64=payload.get("jpeg_b64"),
+                speak=bool(payload.get("speak", True)),
+            )
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/llm/status" and method == "GET":
+            out = self.runtime.llm.snapshot()
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/llm/probe" and method == "POST":
+            out = await asyncio.to_thread(self.runtime.llm.probe_models_sync)
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
         if path == "/v1/asr" and method == "POST":
             audio_b64 = str(payload.get("audio_b64", ""))
             raw_audio = base64.b64decode(audio_b64.split(",", 1)[-1]) if audio_b64 else b""
@@ -716,6 +1043,28 @@ class RUAWebServer:
                 src = str(out.get("engine", "local_asr"))
                 cmd_res = await self.runtime.omni.on_final_transcript(out["text"], source=src)
                 out["omni"] = cmd_res
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/tts" and method == "POST":
+            text = str(payload.get("text", ""))
+            lang = payload.get("lang")
+            rate = float(payload.get("rate", self.runtime.cfg.omni.tts_rate) or self.runtime.cfg.omni.tts_rate)
+            voice = payload.get("voice")
+            pad_ms = int(payload.get("pad_ms", 0) or 0)
+            out = await asyncio.to_thread(
+                self.runtime.omni.local_tts.synthesize_wav_b64,
+                text,
+                lang,
+                rate,
+                voice,
+                pad_ms,
+            )
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/voice/telemetry" and method == "GET":
+            out = self.runtime.omni.get_voice_telemetry()
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 

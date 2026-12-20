@@ -156,11 +156,13 @@
               <span id="flag-tts" class="mini-badge">TTS ON</span>
               <span id="flag-barge" class="mini-badge">BARGE-IN: 0</span>
               <span id="flag-qa" class="mini-badge">并发QA: 0</span>
+              <span id="flag-echo" class="mini-badge" title="自回声抑制与实时信噪比">ECHO: 0</span>
             </div>
             <div class="omni-controls-right">
               <select id="sel-asr-engine" class="asr-select" title="选择本地实时语音转文本引擎">
-                <option value="earlybird_29m" selected>⚡ Earlybird-29M 本地预测流式 (EN · 16.8MB)</option>
-                <option value="faster_whisper">🎙 Faster-Whisper 本地 (中/英)</option>
+                <option value="hybrid_bilingual" selected>🔀 中英混合流式 (Earlybird + Whisper)</option>
+                <option value="earlybird_29m">⚡ Earlybird-29M 本地预测流式 (EN · 16.8MB)</option>
+                <option value="faster_whisper">🎙 Faster-Whisper 本地流式 (中/英)</option>
                 <option value="web_speech">🌐 浏览器语音 (中/英)</option>
               </select>
               <label class="toggle-inline" title="输入时自动流式发送半句，实时触发 Act-Before-Finish 预瞄与半句急停">
@@ -728,6 +730,10 @@
       <div class="modal-body">
         <div class="form-section">
           <div class="form-title">大模型推理端点 (LLM / VLM Bridge)</div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+            <button id="btn-preset-deepseek" type="button" class="btn btn-sm">⚡ 快捷填充 DeepSeek V4.1-Flash (多模态)</button>
+            <button id="btn-preset-local" type="button" class="btn btn-ghost btn-sm">恢复本地零 Key 模式</button>
+          </div>
           <label>规划模式
             <select id="cfg-llm-mode">
               <option value="local">local（零密钥内置语义规划，开箱即用）</option>
@@ -735,13 +741,17 @@
             </select>
           </label>
           <label>API Base URL
-            <input id="cfg-llm-url" type="text" placeholder="https://api.openai.com/v1" />
+            <input id="cfg-llm-url" type="text" placeholder="https://api.deepseek.com/v1" />
           </label>
           <label>Model ID
-            <input id="cfg-llm-model" type="text" placeholder="gpt-4o-mini / qwen-vl-max" />
+            <input id="cfg-llm-model" type="text" placeholder="deepseek-flash / gpt-4o-mini" />
           </label>
           <label>API Key（留空保持不变，仅保存在内存运行时）
             <input id="cfg-llm-key" type="password" placeholder="sk-..." />
+          </label>
+          <label class="checkbox-label">
+            <input id="cfg-llm-vision" type="checkbox" checked />
+            开启双视角实时图像多模态理解（附加 Exo/Wrist 画面）
           </label>
         </div>
 
@@ -771,6 +781,8 @@
             <label><input type="checkbox" id="cfg-omni-abf" /> Act-Before-Finish 边说边做</label>
             <label><input type="checkbox" id="cfg-omni-barge" /> 语音全双工打断 (Barge-In)</label>
             <label><input type="checkbox" id="cfg-omni-tts" /> 启用机器人语音播报 (TTS)</label>
+            <label><input type="checkbox" id="cfg-omni-echo" /> 自回声反馈抑制 (Echo Guard)</label>
+            <label><input type="checkbox" id="cfg-omni-server-tts" /> 本地 16kHz 音频流 TTS (WebAudio)</label>
             <label><input type="checkbox" id="cfg-agent-reflect" /> JEPA 惊奇度闭环反思</label>
           </div>
         </div>

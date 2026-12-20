@@ -404,10 +404,42 @@ class ActionConditionedJEPA:
         std = np.full((H, self.ACTION_DIM), macro_step * 0.85, dtype=np.float64)
         std[:, 3] = 0.12
 
-        obstacle = obs.get("obstacle", {})
-        obs_active = bool(obstacle.get("active", False))
-        obs_pos = np.array(obstacle.get("pos", [0.0, 0.0, 2.0]), dtype=np.float64)
-        obs_safe_r = float(obstacle.get("radius", 0.075)) + 0.075
+        # Build unified dynamic obstacle list (supports velocity-extrapolated spheres + companion cylinders like Microduck)
+        dyn_obs_raw = obs.get("dynamic_obstacles")
+        dyn_obstacles: List[Dict[str, Any]] = []
+        if isinstance(dyn_obs_raw, list) and dyn_obs_raw:
+            for item in dyn_obs_raw:
+                if not item.get("active", True):
+                    continue
+                dyn_obstacles.append(
+                    {
+                        "pos": np.array(item.get("pos", [0.0, 0.0, 2.0]), dtype=np.float64),
+                        "vel": np.array(item.get("vel", [0.0, 0.0, 0.0]), dtype=np.float64),
+                        "radius": float(item.get("radius", 0.075)),
+                        "margin": float(item.get("margin", 0.088)),
+                        "shape": str(item.get("shape", "sphere")),
+                        "z_min": float(item.get("z_min", 0.0)),
+                        "z_max": float(item.get("z_max", 0.275)),
+                        "weight_scale": float(item.get("weight_scale", 1.0)),
+                    }
+                )
+        else:
+            obstacle = obs.get("obstacle", {})
+            if bool(obstacle.get("active", False)):
+                dyn_obstacles.append(
+                    {
+                        "pos": np.array(obstacle.get("pos", [0.0, 0.0, 2.0]), dtype=np.float64),
+                        "vel": np.array(obstacle.get("vel", [0.0, 0.0, 0.0]), dtype=np.float64),
+                        "radius": float(obstacle.get("radius", 0.075)),
+                        "margin": 0.088,
+                        "shape": "sphere",
+                        "z_min": 0.0,
+                        "z_max": 0.50,
+                        "weight_scale": 1.0,
+                    }
+                )
+        obs_active = len(dyn_obstacles) > 0
+        dt_macro = dt * 1.35
 
         best_actions = mean.copy()
         best_cost = 1e9
@@ -419,19 +451,29 @@ class ActionConditionedJEPA:
         for _ in range(iters):
             noise = self.rng.normal(0.0, 1.0, size=(K, H, self.ACTION_DIM))
             samples = mean[None, :, :] + noise * std[None, :, :]
-            # Always include zero-noise mean + upward arc proposal when obstacle is active
+            # Always include zero-noise mean + upward vault & lateral dodge proposals when obstacles are active
             samples[0] = mean
-            if obs_active and K >= 4:
+            if obs_active and K >= 6:
                 arc_up = mean.copy()
-                arc_up[: H // 2, 2] = macro_step * 0.95
-                arc_up[H // 2 :, 2] = -macro_step * 0.35
+                arc_up[: max(2, H // 2), 2] = macro_step * 0.98
+                arc_up[max(2, H // 2) :, 2] = -macro_step * 0.25
                 samples[1] = arc_up
                 arc_left = mean.copy()
-                arc_left[: H // 2, 1] = -macro_step * 0.85
+                arc_left[: H // 2, 1] = -macro_step * 0.90
+                arc_left[: H // 2, 2] = np.maximum(arc_left[: H // 2, 2], macro_step * 0.45)
                 samples[2] = arc_left
                 arc_right = mean.copy()
-                arc_right[: H // 2, 1] = macro_step * 0.85
+                arc_right[: H // 2, 1] = macro_step * 0.90
+                arc_right[: H // 2, 2] = np.maximum(arc_right[: H // 2, 2], macro_step * 0.45)
                 samples[3] = arc_right
+                arc_bx = mean.copy()
+                arc_bx[: H // 2, 0] = -macro_step * 0.90
+                arc_bx[: H // 2, 2] = np.maximum(arc_bx[: H // 2, 2], macro_step * 0.45)
+                samples[4] = arc_bx
+                arc_fx = mean.copy()
+                arc_fx[: H // 2, 0] = macro_step * 0.90
+                arc_fx[: H // 2, 2] = np.maximum(arc_fx[: H // 2, 2], macro_step * 0.45)
+                samples[5] = arc_fx
 
             samples[:, :, :3] = np.clip(samples[:, :, :3], -macro_step, macro_step)
             samples[:, :, 3] = np.clip(samples[:, :, 3], -1.0, 1.0)
@@ -454,8 +496,10 @@ class ActionConditionedJEPA:
                 z_traj[:, h_idx + 1, :] = z
 
                 # Latent linear readout -> 3D point for safety boundary & obstacle potential field
+                p_prev = p_traj[:, h_idx, :]
                 p_h = z @ self.W_probe.T + probe_offset[None, :]
                 p_traj[:, h_idx + 1, :] = p_h
+                p_mid = 0.5 * (p_prev + p_h)
 
                 # Table & workspace boundary safety barrier
                 low_z = np.maximum(0.0, 0.048 - p_h[:, 2])
@@ -463,9 +507,41 @@ class ActionConditionedJEPA:
                 bound_cost += 25.0 * (low_z ** 2 + high_z ** 2)
 
                 if obs_active:
-                    d_obs = np.linalg.norm(p_h - obs_pos[None, :], axis=1)
-                    penetration = np.maximum(0.0, obs_safe_r - d_obs)
-                    coll_cost += self.cfg.obstacle_weight * (penetration ** 2 * 90.0 + penetration * 10.0)
+                    t_h = (h_idx + 1) * dt_macro
+                    t_mid = (h_idx + 0.5) * dt_macro
+                    for ob in dyn_obstacles:
+                        op_h = ob["pos"] + ob["vel"] * t_h
+                        op_mid = ob["pos"] + ob["vel"] * t_mid
+                        # Keep extrapolated positions inside physical workspace corridor
+                        op_h = np.array([
+                            max(-0.46, min(0.46, float(op_h[0]))),
+                            max(-0.30, min(0.30, float(op_h[1]))),
+                            max(0.04, min(0.46, float(op_h[2]))),
+                        ])
+                        op_mid = np.array([
+                            max(-0.46, min(0.46, float(op_mid[0]))),
+                            max(-0.30, min(0.30, float(op_mid[1]))),
+                            max(0.04, min(0.46, float(op_mid[2]))),
+                        ])
+                        w_obs = self.cfg.obstacle_weight * ob["weight_scale"]
+                        if ob["shape"] == "cylinder":
+                            # Vertical cylindrical keep-out volume (e.g., tabletop Microduck bipedal robot)
+                            r_cyl = ob["radius"]
+                            z_max = ob["z_max"]
+                            d_xy_h = np.hypot(p_h[:, 0] - op_h[0], p_h[:, 1] - op_h[1])
+                            pen_h = np.minimum(np.maximum(0.0, r_cyl - d_xy_h), np.maximum(0.0, z_max - p_h[:, 2]))
+                            d_xy_m = np.hypot(p_mid[:, 0] - op_mid[0], p_mid[:, 1] - op_mid[1])
+                            pen_m = np.minimum(np.maximum(0.0, r_cyl - d_xy_m), np.maximum(0.0, z_max - p_mid[:, 2]))
+                            pen = np.maximum(pen_h, pen_m)
+                            coll_cost += w_obs * (pen ** 2 * 160.0 + pen * 18.0)
+                        else:
+                            # Spherical moving obstacle with swept midpoint anti-tunneling check
+                            v_spd = float(np.linalg.norm(ob["vel"][:2]))
+                            r_safe = ob["radius"] + ob["margin"] + min(0.045, 0.035 * v_spd)
+                            d_h = np.linalg.norm(p_h - op_h[None, :], axis=1)
+                            d_m = np.linalg.norm(p_mid - op_mid[None, :], axis=1)
+                            pen = np.maximum(0.0, r_safe - np.minimum(d_h, d_m))
+                            coll_cost += w_obs * (pen ** 2 * 125.0 + pen * 14.0)
 
             # Stage + Terminal JEPA latent distance to z_goal + bias-calibrated latent-probe 3D alignment
             stage_latent_cost = 0.85 * np.mean(np.sum((z_traj[:, 1:, :] - z_goal[None, None, :]) ** 2, axis=2), axis=1)
@@ -502,8 +578,8 @@ class ActionConditionedJEPA:
         step_norm = float(np.linalg.norm(first_action[:3]))
         if step_norm > max_step:
             first_action[:3] *= max_step / step_norm
-        # Fine snap when very close to target so robot settles cleanly without jitter
-        if dist_3d < 0.018 and not (obs_active and float(final_coll_pen[np.argmin(final_costs)]) > 0.05):
+        # Fine snap when very close to target so robot settles cleanly without jitter (never override active obstacle dodge)
+        if dist_3d < 0.018 and not (obs_active and float(final_coll_pen[np.argmin(final_costs)]) > 0.01):
             first_action[:3] = dir_vec * 0.85
         first_action[3] = float(np.clip((target_gripper - grip_curr) * 3.0, -1.0, 1.0))
 
