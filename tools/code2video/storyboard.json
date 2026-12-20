@@ -1,0 +1,191 @@
+{
+  "framework": "Kinesis Code2Video (Planner -> Coder -> Visual Critic)",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "transition_sec": 0.45,
+  "total_duration_sec": 60.85,
+  "total_frames": 1826,
+  "scenes": [
+    {
+      "scene_id": "s01_hero",
+      "index": 1,
+      "chapter": "01 · OVERVIEW",
+      "title": "Kinesis",
+      "subtitle": "Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)",
+      "duration": 7.0,
+      "accent_hex": "#38BDF8",
+      "assets": [
+        "studio_overview.png"
+      ],
+      "keyframe_frac": 0.72,
+      "chime_offsets": [
+        1.2,
+        2.5,
+        3.6
+      ],
+      "start_sec": 0.0,
+      "end_sec": 7.0,
+      "start_frame": 0,
+      "end_frame": 210
+    },
+    {
+      "scene_id": "s02_architecture",
+      "index": 2,
+      "chapter": "02 · ARCHITECTURE",
+      "title": "4-Layer Closed-Loop RUA Architecture",
+      "subtitle": "From 80 ms predictive voice streaming to 246 Hz world-model MPC and 4-channel HIL",
+      "duration": 8.0,
+      "accent_hex": "#818CF8",
+      "assets": [
+        "system_architecture.png"
+      ],
+      "keyframe_frac": 0.72,
+      "chime_offsets": [
+        1.4,
+        3.0,
+        4.6,
+        6.2
+      ],
+      "start_sec": 6.55,
+      "end_sec": 14.55,
+      "start_frame": 196,
+      "end_frame": 436
+    },
+    {
+      "scene_id": "s03_voice_duplex",
+      "index": 3,
+      "chapter": "03 · OMNI FULL-DUPLEX",
+      "title": "Sub-20 ms Voice Barge-In & Negation Guard",
+      "subtitle": "Earlybird-29M 4-bit + Faster-Whisper + Adaptive VAD — 25/26 (96.2%) verified live over /ws",
+      "duration": 8.0,
+      "accent_hex": "#34D399",
+      "assets": [],
+      "keyframe_frac": 0.74,
+      "chime_offsets": [
+        1.6,
+        3.8,
+        5.8
+      ],
+      "start_sec": 14.1,
+      "end_sec": 22.1,
+      "start_frame": 423,
+      "end_frame": 663
+    },
+    {
+      "scene_id": "s04_jepa_v2",
+      "index": 4,
+      "chapter": "04 · WORLD MODEL",
+      "title": "Kinesis-JEPA v2: Non-Collapsing & Blackout-Resilient",
+      "subtitle": "EMA + VICReg + Roll-BPTT 4x4 + ZT-CTA — 246.3 Hz MPS, 0.9976 Surprise AUC, 0.0 pp drop under corruption",
+      "duration": 9.0,
+      "accent_hex": "#A78BFA",
+      "assets": [
+        "libero_libero_spatial_exo.png",
+        "libero_libero_spatial_wrist.png",
+        "libero_libero_object_exo.png",
+        "libero_libero_object_wrist.png"
+      ],
+      "keyframe_frac": 0.76,
+      "chime_offsets": [
+        1.5,
+        4.0,
+        6.4
+      ],
+      "start_sec": 21.65,
+      "end_sec": 30.65,
+      "start_frame": 650,
+      "end_frame": 920
+    },
+    {
+      "scene_id": "s05_multi_embodiment",
+      "index": 5,
+      "chapter": "05 · MULTI-EMBODIMENT",
+      "title": "4-Channel Synchronized Hardware Bus",
+      "subtitle": "Franka 7-DOF Arm · 5-Finger DexHand · Pollen/NVIDIA Microduck (15-DOF) · Unitree Go2 (12-DOF)",
+      "duration": 9.0,
+      "accent_hex": "#F59E0B",
+      "assets": [
+        "dexhand_microduck_closeup.png",
+        "unitree_go2_hero.png",
+        "microduck_4colorways.png"
+      ],
+      "keyframe_frac": 0.7,
+      "chime_offsets": [
+        1.2,
+        3.4,
+        5.8
+      ],
+      "start_sec": 30.2,
+      "end_sec": 39.2,
+      "start_frame": 906,
+      "end_frame": 1176
+    },
+    {
+      "scene_id": "s06_terrains",
+      "index": 6,
+      "chapter": "06 · SIM2REAL WORLDS",
+      "title": "6 Analytically Synchronized Physics Terrains",
+      "subtitle": "Shared terrain heightfield h(x, y) & friction across locomotion, manipulation, and PBR rendering",
+      "duration": 7.0,
+      "accent_hex": "#0EA5E9",
+      "assets": [
+        "terrains_6worlds.png"
+      ],
+      "keyframe_frac": 0.65,
+      "chime_offsets": [
+        1.2,
+        3.2,
+        5.2
+      ],
+      "start_sec": 38.75,
+      "end_sec": 45.75,
+      "start_frame": 1162,
+      "end_frame": 1372
+    },
+    {
+      "scene_id": "s07_benchmarks",
+      "index": 7,
+      "chapter": "07 · VERIFICATION",
+      "title": "99/99 Official MuJoCo & Adversarial Stress Bench",
+      "subtitle": "Zero-shot 96.8% across 247 MuJoCo episodes + 0.0% safety violations in 100-round chaos stress",
+      "duration": 9.5,
+      "accent_hex": "#10B981",
+      "assets": [
+        "benchmark_workbench.png",
+        "mujoco_dualview_collage.png"
+      ],
+      "keyframe_frac": 0.78,
+      "chime_offsets": [
+        1.5,
+        4.2,
+        6.8
+      ],
+      "start_sec": 45.3,
+      "end_sec": 54.8,
+      "start_frame": 1359,
+      "end_frame": 1644
+    },
+    {
+      "scene_id": "s08_outro",
+      "index": 8,
+      "chapter": "08 · OPEN SOURCE",
+      "title": "Deploy Kinesis Locally in One Command",
+      "subtitle": "Zero cloud API keys · 5/5 on-device foundation models · Apache 2.0",
+      "duration": 6.5,
+      "accent_hex": "#38BDF8",
+      "assets": [],
+      "keyframe_frac": 0.68,
+      "chime_offsets": [
+        1.0,
+        2.8
+      ],
+      "start_sec": 54.35,
+      "end_sec": 60.85,
+      "start_frame": 1630,
+      "end_frame": 1825
+    }
+  ]
+}

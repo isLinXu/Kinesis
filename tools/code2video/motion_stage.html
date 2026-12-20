@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Kinesis Code2Video v2 — Deterministic GPU Motion Stage (1920x1080)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #050811;
+    color: #f8fafc;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Avenir Next", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: "SF Mono", Menlo, Monaco, Consolas, monospace; }
+  #bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 0;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    z-index: 2;
+  }
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 54px 72px 60px;
+  }
+  .scene.active { display: block; }
+
+  /* Shared Header */
+  .hdr-top { display: flex; justify-content: space-between; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 16px; border-radius: 999px;
+    font-family: "SF Mono", Menlo, monospace; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    background: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+  }
+  .brand-mark {
+    font-family: "SF Mono", Menlo, monospace; font-size: 15px; font-weight: 700;
+    letter-spacing: 0.1em; color: rgba(148, 163, 184, 0.78);
+  }
+  .sc-title {
+    margin-top: 12px; font-size: 46px; font-weight: 800; letter-spacing: -0.025em;
+    color: #f8fafc; line-height: 1.1;
+  }
+  .sc-sub {
+    margin-top: 8px; font-size: 21px; color: #94a3b8; font-weight: 500;
+  }
+  .sc-rule {
+    margin-top: 16px; height: 2px; border-radius: 2px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8 55%, transparent);
+    transform-origin: left center;
+  }
+
+  /* Glass Card */
+  .glass {
+    background: linear-gradient(155deg, rgba(15, 23, 42, 0.86), rgba(9, 14, 28, 0.82));
+    border: 1.5px solid rgba(148, 163, 184, 0.22);
+    border-radius: 22px;
+    box-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .glass::before {
+    content: ""; position: absolute; top: 0; left: 28px; right: 28px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--glow, #38bdf8), transparent);
+    opacity: 0.9;
+  }
+
+  /* ACT 1: Hero Opening */
+  .hero-wrap {
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+  }
+  .hero-logo {
+    font-size: 138px; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+    background: linear-gradient(115deg, #ffffff 10%, #7dd3fc 52%, #a78bfa 82%, #34d399 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 12px 44px rgba(56, 189, 248, 0.35));
+  }
+  .hero-line {
+    width: 520px; height: 4px; border-radius: 4px; margin: 18px auto 22px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+    transform-origin: center;
+  }
+  .hero-sub {
+    font-size: 34px; font-weight: 600; color: #e2e8f0; letter-spacing: -0.01em;
+    max-width: 1200px;
+  }
+  .hero-desc {
+    margin-top: 14px; font-size: 20px; color: #94a3b8; max-width: 1400px;
+  }
+  .hero-kpis {
+    display: grid; grid-template-columns: repeat(4, 396px); gap: 24px;
+    margin-top: 52px;
+  }
+  .kpi {
+    padding: 26px 28px; text-align: left;
+  }
+  .kpi-num { font-size: 46px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
+  .kpi-title { margin-top: 10px; font-size: 20px; font-weight: 700; color: #f1f5f9; }
+  .kpi-sub { margin-top: 5px; font-size: 15px; color: #94a3b8; font-family: "SF Mono", Menlo, monospace; }
+
+  /* ACT 3: Architecture + Voice */
+  .split-60-40 {
+    display: grid; grid-template-columns: 1080px 672px; gap: 24px;
+    margin-top: 22px; height: 786px;
+  }
+  .panel-pad { padding: 24px 28px; height: 100%; display: flex; flex-direction: column; }
+  .panel-kicker {
+    font-family: "SF Mono", Menlo, monospace; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px;
+  }
+
+  /* ACT 5: JEPA Manifold */
+  .split-52-48 {
+    display: grid; grid-template-columns: 924px 828px; gap: 24px;
+    margin-top: 22px; height: 786px;
+  }
+
+  /* ACT 6B: Finale Benchmarks */
+  .split-50-50 {
+    display: grid; grid-template-columns: 876px 876px; gap: 24px;
+    margin-top: 22px; height: 786px;
+  }
+  .bar-row { margin-bottom: 20px; }
+  .bar-lbls {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 19px; font-weight: 650; margin-bottom: 8px;
+  }
+  .bar-track {
+    height: 22px; border-radius: 11px; background: rgba(30, 41, 59, 0.85);
+    position: relative; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; border-radius: 11px; position: absolute; top: 0; left: 0;
+  }
+  .bar-base {
+    height: 100%; border-radius: 11px; position: absolute; top: 0; left: 0;
+    background: rgba(148, 163, 184, 0.32);
+  }
+  .trio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: auto;
+  }
+  .trio-box {
+    padding: 18px 16px; border-radius: 16px;
+    background: rgba(16, 185, 129, 0.11);
+    border: 1.5px solid rgba(52, 211, 153, 0.42);
+  }
+  .trio-t { font-size: 15px; color: #cbd5e1; font-weight: 650; line-height: 1.3; }
+  .trio-v { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; }
+  .trio-old { font-family: "SF Mono", Menlo, monospace; font-size: 16px; color: #fb7185; text-decoration: line-through; }
+  .trio-new { font-family: "SF Mono", Menlo, monospace; font-size: 38px; font-weight: 850; color: #34d399; }
+
+  /* ACT 7: Outro */
+  .term-box {
+    width: 1220px; margin-top: 38px; text-align: left;
+  }
+  .term-head {
+    display: flex; align-items: center; gap: 10px; padding: 14px 22px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    background: rgba(15, 23, 42, 0.9);
+  }
+  .dot { width: 13px; height: 13px; border-radius: 50%; }
+  .term-body {
+    padding: 28px 34px; font-family: "SF Mono", Menlo, monospace;
+    font-size: 22px; line-height: 1.95; background: rgba(6, 10, 20, 0.92);
+  }
+  .outro-pills {
+    display: flex; gap: 18px; margin-top: 34px; justify-content: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" width="1920" height="1080"></canvas>
+
+<div id="stage">
+  <!-- ===================== ACT 1: HERO OPENING ===================== -->
+  <div id="act1_opening" class="scene">
+    <div class="hero-wrap">
+      <div id="a1-pill" class="pill" style="margin-bottom:22px;">OPEN-SOURCE EMBODIED AI FRAMEWORK  ·  APACHE 2.0</div>
+      <div id="a1-logo" class="hero-logo">KINESIS</div>
+      <div id="a1-line" class="hero-line"></div>
+      <div id="a1-sub" class="hero-sub">Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)</div>
+      <div id="a1-desc" class="hero-desc">80 ms Predictive Voice Barge-In  ·  246 Hz Kinesis-JEPA v2  ·  DeepSeek V4.1-Flash Multimodal  ·  4-Channel Hardware Bus × 6 Terrains</div>
+      <div class="hero-kpis">
+        <div id="a1-k0" class="glass kpi" style="--glow:#34d399;">
+          <div class="kpi-num" style="color:#34d399;">99 / 99</div>
+          <div class="kpi-title">Official MuJoCo Tasks</div>
+          <div class="kpi-sub">96.8% across 247 eps · LIBERO 40/40</div>
+        </div>
+        <div id="a1-k1" class="glass kpi" style="--glow:#a78bfa;">
+          <div class="kpi-num" style="color:#a78bfa;">246.3 Hz</div>
+          <div class="kpi-title">Kinesis-JEPA v2 MPS</div>
+          <div class="kpi-sub">0.9976 AUC · 0.0 pp blackout drop</div>
+        </div>
+        <div id="a1-k2" class="glass kpi" style="--glow:#38bdf8;">
+          <div class="kpi-num" style="color:#38bdf8;">0.0%</div>
+          <div class="kpi-title">Chaos Safety Violations</div>
+          <div class="kpi-sub">0/100 collisions, penetrations &amp; overlaps</div>
+        </div>
+        <div id="a1-k3" class="glass kpi" style="--glow:#f59e0b;">
+          <div class="kpi-num" style="color:#f59e0b;">4 Ch × 6 Worlds</div>
+          <div class="kpi-title">Multi-Embodiment Bus</div>
+          <div class="kpi-sub">Franka · DexHand · Microduck · Go2</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ACT 3: 4-LAYER ARCHITECTURE & FULL-DUPLEX VOICE ===================== -->
+  <div id="act3_arch_voice" class="scene">
+    <div class="hdr-top">
+      <div class="pill" style="border-color:rgba(129,140,248,0.6);color:#c7d2fe;background:rgba(129,140,248,0.16);">ARCHITECTURE &amp; OMNI FULL-DUPLEX</div>
+      <div class="brand-mark">KINESIS · RUA v2</div>
+    </div>
+    <div class="sc-title">4-Layer Closed-Loop Runtime &amp; Sub-Millisecond Voice Barge-In</div>
+    <div class="sc-sub">Live animated signal flow from 80 ms predictive ASR &amp; DeepSeek V4.1-Flash multimodal VLM to 50 Hz 4-channel HIL actuation</div>
+    <div id="a3-rule" class="sc-rule"></div>
+
+    <div class="split-60-40">
+      <div class="glass panel-pad" style="--glow:#818cf8;">
+        <div class="panel-kicker" style="color:#a5b4fc;">ANIMATED 4-LAYER CLOSED-LOOP DATAFLOW</div>
+        <canvas id="arch-canvas" width="1024" height="700" style="width:1024px;height:700px;"></canvas>
+      </div>
+      <div class="glass panel-pad" style="--glow:#34d399;">
+        <div class="panel-kicker" style="color:#6ee7b7;">FULL-DUPLEX VOICE SPECTRUM &amp; BARGE-IN ARBITER</div>
+        <canvas id="voice-canvas" width="616" height="700" style="width:616px;height:700px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ACT 5: JEPA V2 LATENT MANIFOLD & BLACKOUT RESILIENCE ===================== -->
+  <div id="act5_jepa_manifold" class="scene">
+    <div class="hdr-top">
+      <div class="pill" style="border-color:rgba(167,139,250,0.65);color:#ddd6fe;background:rgba(167,139,250,0.16);">KINESIS-JEPA v2 WORLD MODEL</div>
+      <div class="brand-mark">KINESIS · RUA v2</div>
+    </div>
+    <div class="sc-title">Non-Collapsing Latent Geometry &amp; Blackout-Resilient Control</div>
+    <div class="sc-sub">EMA + Full-Rank VICReg + Roll-BPTT 4×4 + ZT-CTA Tangent Alignment — 246.3 Hz on Apple Silicon MPS (5.93M params)</div>
+    <div id="a5-rule" class="sc-rule"></div>
+
+    <div class="split-52-48">
+      <div class="glass panel-pad" style="--glow:#a78bfa;">
+        <div class="panel-kicker" style="color:#c4b5fd;">3D LATENT MANIFOLD: ROLL-JEPA COLLAPSE vs. KINESIS-JEPA v2 FULL RANK</div>
+        <canvas id="jepa-manifold-canvas" width="868" height="700" style="width:868px;height:700px;"></canvas>
+      </div>
+      <div class="glass panel-pad" style="--glow:#34d399;">
+        <div class="panel-kicker" style="color:#6ee7b7;">20% CAMERA BLACKOUT + NOISE → LATENT COASTING (0.0 pp DROP)</div>
+        <canvas id="jepa-blackout-canvas" width="772" height="700" style="width:772px;height:700px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ACT 6B: QUANTITATIVE FINALE ===================== -->
+  <div id="act6b_results_finale" class="scene">
+    <div class="hdr-top">
+      <div class="pill" style="border-color:rgba(52,211,153,0.65);color:#6ee7b7;background:rgba(16,185,129,0.16);">QUANTITATIVE VERIFICATION</div>
+      <div class="brand-mark">KINESIS · RUA v2</div>
+    </div>
+    <div class="sc-title">99/99 Official MuJoCo &amp; Adversarial Chaos Stress Verification</div>
+    <div class="sc-sub">Zero-shot native MuJoCo evaluation + unchanged adversarial stress harness + live DeepSeek V4.1-Flash OOD validation</div>
+    <div id="a6-rule" class="sc-rule"></div>
+
+    <div class="split-50-50">
+      <div class="glass panel-pad" style="--glow:#34d399;">
+        <div class="panel-kicker" style="color:#6ee7b7;">OFFICIAL 99-TASK MUJOCO SUITE (v1 BASELINE → v4 FINAL)</div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;">
+          <div style="font-size:44px;font-weight:900;color:#f8fafc;">99 / 99 Solved</div>
+          <div class="mono" style="font-size:18px;color:#34d399;font-weight:700;">239/247 eps (96.8%) · 93 perfect</div>
+        </div>
+        <div id="mujoco-bars"></div>
+        <div style="margin-top:auto;padding:18px 20px;border-radius:16px;background:rgba(56,189,248,0.1);border:1.5px solid rgba(56,189,248,0.35);display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="mono" style="font-size:13px;color:#7dd3fc;font-weight:700;">FULL-DUPLEX VOICE I/O + DEEPSEEK MULTIMODAL</div>
+            <div style="font-size:20px;font-weight:700;margin-top:4px;">Voice Duplex 25/26 (96.2%)  ·  DeepSeek Live 6/6 (100%)</div>
+          </div>
+          <div class="mono" style="font-size:26px;font-weight:800;color:#38bdf8;">0.043 ms</div>
+        </div>
+      </div>
+
+      <div class="glass panel-pad" style="--glow:#38bdf8;">
+        <div class="panel-kicker" style="color:#7dd3fc;">ADVERSARIAL STRESS &amp; DEEPSEEK OOD-32 (UNCHANGED HARNESS)</div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:24px;">
+          <div style="font-size:42px;font-weight:900;color:#f8fafc;">3-Stage Hardening</div>
+          <div class="mono" style="font-size:16px;color:#94a3b8;font-weight:700;">18/18 Zero Regression</div>
+        </div>
+        <div id="stress-bars"></div>
+        <div class="trio-grid">
+          <div class="trio-box">
+            <div class="trio-t">Arm ↔ Microduck<br/>Collisions (100r)</div>
+            <div class="trio-v"><span class="trio-old">22%</span><span class="trio-new">0.0%</span></div>
+          </div>
+          <div class="trio-box">
+            <div class="trio-t">High-Speed Obs<br/>Penetration (100r)</div>
+            <div class="trio-v"><span class="trio-old">21%</span><span class="trio-new">0.0%</span></div>
+          </div>
+          <div class="trio-box">
+            <div class="trio-t">Crowded-Zone<br/>Overlaps (100r)</div>
+            <div class="trio-v"><span class="trio-old">31%</span><span class="trio-new">0.0%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ACT 7: OUTRO ===================== -->
+  <div id="act7_outro" class="scene">
+    <div class="hero-wrap">
+      <div id="a7-logo" class="hero-logo" style="font-size:112px;">KINESIS</div>
+      <div id="a7-sub" class="hero-sub" style="margin-top:12px;font-size:30px;">Deploy 5/5 On-Device Embodied Foundation Models Locally</div>
+      <div id="a7-term" class="glass term-box" style="--glow:#38bdf8;">
+        <div class="term-head">
+          <span class="dot" style="background:#fb7185;"></span>
+          <span class="dot" style="background:#fbbf24;"></span>
+          <span class="dot" style="background:#34d399;"></span>
+          <span class="mono" style="margin-left:10px;font-size:15px;color:#94a3b8;">kinesis — quickstart</span>
+        </div>
+        <div id="a7-term-body" class="term-body"></div>
+      </div>
+      <div id="a7-pills" class="outro-pills">
+        <div class="pill" style="font-size:17px;">GitHub: github.com/isLinXu/Kinesis</div>
+        <div class="pill" style="font-size:17px;border-color:rgba(167,139,250,0.6);color:#ddd6fe;background:rgba(167,139,250,0.15);">Project Page: islinxu.github.io/Kinesis</div>
+        <div class="pill" style="font-size:17px;border-color:rgba(52,211,153,0.6);color:#6ee7b7;background:rgba(16,185,129,0.15);">License: Apache-2.0</div>
+      </div>
+      <div class="mono" style="margin-top:34px;font-size:16px;color:#64748b;">
+        Synthesized via Kinesis Code2Video v2 (Real Metal WebGL2 Studio Recording + GPU HTML5/Canvas Motion + Voiceover)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+  const easeOutCubic = (t, t0, t1) => { const x = clamp((t - t0) / Math.max(1e-5, t1 - t0)); return 1 - Math.pow(1 - x, 3); };
+  const easeOutQuint = (t, t0, t1) => { const x = clamp((t - t0) / Math.max(1e-5, t1 - t0)); return 1 - Math.pow(1 - x, 5); };
+
+  // Global animated particle & orbital canvas background
+  const bg = document.getElementById('bg-canvas');
+  const bctx = bg.getContext('2d');
+  const particles = Array.from({length: 56}, (_, i) => ({
+    x: (i * 197.3) % 1920,
+    y: (i * 113.7) % 1080,
+    vx: 14 + (i % 5) * 6,
+    vy: ((i % 7) - 3) * 4,
+    r: 1.5 + (i % 3) * 1.1,
+    hue: [199, 238, 160, 265][i % 4]
+  }));
+
+  function drawBg(t, accent) {
+    const g = bctx.createLinearGradient(0, 0, 1920, 1080);
+    g.addColorStop(0, '#040711');
+    g.addColorStop(1, '#0b1326');
+    bctx.fillStyle = g;
+    bctx.fillRect(0, 0, 1920, 1080);
+
+    // Dual radial blooms
+    const r1 = bctx.createRadialGradient(1580, 170, 20, 1580, 170, 680);
+    r1.addColorStop(0, accent || 'rgba(56,189,248,0.22)');
+    r1.addColorStop(1, 'rgba(5,8,17,0)');
+    bctx.fillStyle = r1; bctx.fillRect(0, 0, 1920, 1080);
+
+    const r2 = bctx.createRadialGradient(280, 920, 20, 280, 920, 620);
+    r2.addColorStop(0, 'rgba(129,140,248,0.16)');
+    r2.addColorStop(1, 'rgba(5,8,17,0)');
+    bctx.fillStyle = r2; bctx.fillRect(0, 0, 1920, 1080);
+
+    // Subtle precision optical grid
+    bctx.strokeStyle = 'rgba(148,163,184,0.05)';
+    bctx.lineWidth = 1;
+    bctx.beginPath();
+    for (let x = 0; x <= 1920; x += 64) { bctx.moveTo(x, 0); bctx.lineTo(x, 1080); }
+    for (let y = 0; y <= 1080; y += 64) { bctx.moveTo(0, y); bctx.lineTo(1920, y); }
+    bctx.stroke();
+
+    // Animated constellation particles
+    bctx.save();
+    bctx.globalCompositeOperation = 'lighter';
+    for (const p of particles) {
+      const px = (p.x + t * p.vx) % 1920;
+      const py = (p.y + t * p.vy + 1080) % 1080;
+      bctx.fillStyle = `hsla(${p.hue}, 90%, 72%, 0.28)`;
+      bctx.beginPath();
+      bctx.arc(px, py, p.r, 0, Math.PI * 2);
+      bctx.fill();
+    }
+    bctx.restore();
+  }
+
+  // ---------------- ACT 1: OPENING ----------------
+  function renderAct1(t) {
+    drawBg(t, 'rgba(56,189,248,0.26)');
+    // Extra glowing orbital ellipses behind KINESIS logo
+    bctx.save();
+    bctx.globalCompositeOperation = 'lighter';
+    const cx = 960, cy = 350;
+    const rk = easeOutCubic(t, 0, 1.8);
+    [[640, 145, '#38bdf8', 0.55], [490, 110, '#a78bfa', -0.42], [790, 175, '#34d399', 0.25]].forEach(([rx, ry, col, spd]) => {
+      bctx.strokeStyle = col;
+      bctx.globalAlpha = 0.22 * rk;
+      bctx.lineWidth = 2;
+      bctx.beginPath();
+      const maxA = Math.PI * 2 * rk;
+      for (let i = 0; i <= 120; i++) {
+        const a = (i / 120) * maxA + t * spd;
+        const x = cx + Math.cos(a) * rx;
+        const y = cy + Math.sin(a) * ry;
+        if (i === 0) bctx.moveTo(x, y); else bctx.lineTo(x, y);
+      }
+      bctx.stroke();
+      const headA = maxA + t * spd;
+      bctx.globalAlpha = 0.85 * rk;
+      bctx.fillStyle = col;
+      bctx.beginPath();
+      bctx.arc(cx + Math.cos(headA) * rx, cy + Math.sin(headA) * ry, 5, 0, Math.PI * 2);
+      bctx.fill();
+    });
+    bctx.restore();
+
+    const setReveal = (id, t0, t1, dy=26) => {
+      const k = easeOutQuint(t, t0, t1);
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.opacity = k;
+      el.style.transform = `translateY(${(1 - k) * dy}px)`;
+    };
+    setReveal('a1-pill', 0.1, 0.8, 18);
+    setReveal('a1-logo', 0.2, 1.2, 34);
+    document.getElementById('a1-line').style.transform = `scaleX(${easeOutCubic(t, 0.55, 1.35)})`;
+    setReveal('a1-sub', 0.7, 1.5, 22);
+    setReveal('a1-desc', 1.0, 1.8, 18);
+    for (let i = 0; i < 4; i++) setReveal(`a1-k${i}`, 1.3 + i * 0.25, 2.2 + i * 0.25, 32);
+  }
+
+  // ---------------- ACT 3: 4-LAYER ARCHITECTURE & FULL-DUPLEX VOICE ----------------
+  function renderAct3(t) {
+    drawBg(t, 'rgba(129,140,248,0.24)');
+    document.getElementById('a3-rule').style.transform = `scaleX(${easeOutCubic(t, 0.1, 0.9)})`;
+
+    // Left Canvas: Animated 4-Layer Architecture with glowing flowing data packets
+    const ac = document.getElementById('arch-canvas');
+    const ctx = ac.getContext('2d');
+    ctx.clearRect(0, 0, ac.width, ac.height);
+
+    const layers = [
+      { y: 24, h: 126, tag: 'LAYER I · OMNI FULL-DUPLEX VOICE I/O', main: 'Earlybird-29M (80ms) + Faster-Whisper + 320ms Adaptive VAD', sub: 'Negation Guard · Self-TTS Echo Suppression · 16 kHz Streaming TTS', col: '#38bdf8' },
+      { y: 196, h: 126, tag: 'LAYER II · DUAL-SPEED EMBODIED AGENT', main: 'System 1 (<50ms Reflex)  ⇄  System 2 (HTN / DeepSeek V4.1-Flash)', sub: '3D Kalman Tracker · Anisotropic Ellipsoid CBF · Auto-Eviction · Active 3D Memory', col: '#818cf8' },
+      { y: 368, h: 126, tag: 'LAYER III · KINESIS-JEPA v2 WORLD MODEL', main: 'EMA + Full-Rank VICReg · Roll-BPTT 4×4 · ZT-CTA + Latent Coasting', sub: '246.3 Hz MPS · 5/5 On-Device Model Hub · SE(3) CEM MPC (K=64, H=8)', col: '#a78bfa' },
+      { y: 540, h: 126, tag: 'LAYER IV · 4-CHANNEL HARDWARE DAL & 6 TERRAINS', main: 'Franka 7-DOF (:9100) · DexHand (:9205) · Microduck (:9200) · Go2 (:9215)', sub: '50 Hz HIL UDP (0.097ms RTT) · Analytical Heightfields h(x,y) · Dual-View RGB-D', col: '#34d399' },
+    ];
+    const activeIdx = Math.min(3, Math.floor((t * 0.55) % 4));
+
+    // Draw downward command flow arrows + glowing moving packets
+    for (let i = 0; i < 3; i++) {
+      const y0 = layers[i].y + layers[i].h;
+      const y1 = layers[i + 1].y;
+      const xDown = 340, xUp = 610;
+      ctx.strokeStyle = 'rgba(148,163,184,0.35)';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(xDown, y0); ctx.lineTo(xDown, y1); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xUp, y1); ctx.lineTo(xUp, y0); ctx.stroke();
+
+      // Animated pulse packet going down
+      const pD = (t * 1.3 + i * 0.33) % 1;
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(xDown, y0 + (y1 - y0) * pD, 5.5, 0, Math.PI * 2); ctx.fill();
+      // Animated feedback packet going up
+      const pU = (t * 1.1 + i * 0.27) % 1;
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(xUp, y1 - (y1 - y0) * pU, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Right-hand Crimson <20ms E-Stop Express Lane (Layer I -> Layer IV)
+    const ex = 948;
+    const estopPulse = 0.5 + 0.5 * Math.sin(t * 7.5);
+    ctx.strokeStyle = `rgba(251,113,133,${0.45 + 0.5 * estopPulse})`;
+    ctx.lineWidth = 4;
+    ctx.setLineDash([10, 6]);
+    ctx.lineDashOffset = -t * 75;
+    ctx.beginPath();
+    ctx.moveTo(860, 86);
+    ctx.lineTo(ex, 86);
+    ctx.lineTo(ex, 604);
+    ctx.lineTo(860, 604);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // E-stop pulsing orb
+    const ep = (t * 0.9) % 1;
+    ctx.fillStyle = '#fb7185';
+    ctx.beginPath(); ctx.arc(ex, 86 + (604 - 86) * ep, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.save();
+    ctx.translate(976, 345);
+    ctx.rotate(Math.PI / 2);
+    ctx.font = '700 14px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#fda4af';
+    ctx.textAlign = 'center';
+    ctx.fillText('SYNCHRONIZED 4-CH E-STOP (<20ms BYPASS)', 0, 0);
+    ctx.restore();
+
+    // Draw the 4 Layer Cards
+    layers.forEach((L, idx) => {
+      const k = easeOutCubic(t, idx * 0.25, idx * 0.25 + 0.7);
+      const isAct = idx === activeIdx;
+      ctx.save();
+      ctx.globalAlpha = k;
+      ctx.fillStyle = isAct ? 'rgba(24, 37, 68, 0.95)' : 'rgba(13, 21, 39, 0.88)';
+      ctx.strokeStyle = isAct ? L.col : 'rgba(100,116,139,0.45)';
+      ctx.lineWidth = isAct ? 3 : 1.5;
+      ctx.beginPath();
+      ctx.roundRect(18, L.y + (1 - k) * 16, 842, L.h, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glowing left indicator bar
+      ctx.fillStyle = L.col;
+      ctx.beginPath(); ctx.roundRect(18, L.y + 18 + (1 - k) * 16, 6, L.h - 36, 3); ctx.fill();
+
+      ctx.font = '700 14px "SF Mono", Menlo, monospace';
+      ctx.fillStyle = L.col;
+      ctx.fillText(L.tag, 40, L.y + 34 + (1 - k) * 16);
+
+      ctx.font = '700 21px -apple-system, "Avenir Next", sans-serif';
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(L.main, 40, L.y + 70 + (1 - k) * 16);
+
+      ctx.font = '500 16px -apple-system, "Avenir Next", sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(L.sub, 40, L.y + 104 + (1 - k) * 16);
+      ctx.restore();
+    });
+
+    // Right Canvas: Live 64-Band FFT Audio Spectrum + Barge-In Shockwave
+    const vc = document.getElementById('voice-canvas');
+    const vctx = vc.getContext('2d');
+    vctx.clearRect(0, 0, vc.width, vc.height);
+
+    const phase = t < 3.6 ? 0 : (t < 7.2 ? 1 : 2);
+    const phaseMeta = [
+      { badge: 'STREAMING ASR · 80ms STEP', text: '"Pick up the red mug and put it on B..."', gate: 'PRE-ATTEND → NEW_TASK (24.1 ms/step)', col: '#38bdf8' },
+      { badge: 'NEGATION GUARD ACTIVE', text: '"Don\'t stop! Keep moving what you hold"', gate: 'SHIELDED: BUSY=TRUE · 0 FALSE STOPS', col: '#34d399' },
+      { badge: 'MID-UTTERANCE BARGE-IN!', text: '"STOP! Hold fragile glass!"', gate: '0.043ms SSE ABORT + 4-CH E-STOP · 0% DROP', col: '#fb7185' },
+    ][phase];
+
+    // Live 48-bar FFT Spectrum Visualizer
+    const barCount = 48;
+    const baseY = 175;
+    for (let i = 0; i < barCount; i++) {
+      const f = i / barCount;
+      const env = Math.sin(Math.PI * f) ** 0.75;
+      const energy = phase === 2 ? 1.25 : 0.9;
+      const h = (12 + 92 * env * energy * (0.45 + 0.55 * Math.abs(Math.sin(t * 7.5 + i * 0.42)))) * clamp(t / 0.6);
+      const bx = 24 + i * 12;
+      const grad = vctx.createLinearGradient(0, baseY - h, 0, baseY + h * 0.5);
+      grad.addColorStop(0, phaseMeta.col);
+      grad.addColorStop(1, 'rgba(56,189,248,0.12)');
+      vctx.fillStyle = grad;
+      vctx.beginPath();
+      vctx.roundRect(bx, baseY - h, 8, h * 1.45, 4);
+      vctx.fill();
+    }
+
+    // Expanding E-Stop Shockwave Ring in Phase 2
+    if (phase === 2) {
+      const dt = t - 7.2;
+      for (let r = 0; r < 3; r++) {
+        const u = clamp((dt - r * 0.25) / 1.4);
+        if (u > 0 && u < 1) {
+          vctx.strokeStyle = `rgba(251,113,133,${(1 - u) * 0.75})`;
+          vctx.lineWidth = 3;
+          vctx.beginPath();
+          vctx.arc(308, baseY, 30 + u * 230, 0, Math.PI * 2);
+          vctx.stroke();
+        }
+      }
+    }
+
+    // Active Utterance & Arbiter Box
+    vctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    vctx.strokeStyle = phaseMeta.col;
+    vctx.lineWidth = 2;
+    vctx.beginPath(); vctx.roundRect(16, 286, 584, 152, 16); vctx.fill(); vctx.stroke();
+
+    vctx.font = '700 14px "SF Mono", Menlo, monospace';
+    vctx.fillStyle = phaseMeta.col;
+    vctx.fillText(phaseMeta.badge, 36, 318);
+
+    vctx.font = '700 22px -apple-system, "Avenir Next", sans-serif';
+    vctx.fillStyle = '#f8fafc';
+    vctx.fillText(phaseMeta.text, 36, 362);
+
+    vctx.font = '700 15px "SF Mono", Menlo, monospace';
+    vctx.fillStyle = '#e2e8f0';
+    vctx.fillText('→ ' + phaseMeta.gate, 36, 408);
+
+    // Bottom Verified Metrics Mini-Cards (2x2 grid)
+    const stats = [
+      ['25 / 26 (96.2%)', 'Voice Duplex Suite', '#34d399'],
+      ['0.043 ms', 'Live SSE + TTS Cancel', '#fb7185'],
+      ['DeepSeek V4.1', 'Dual-View Multimodal', '#a78bfa'],
+      ['100% Shield', 'Negation & Echo Guard', '#38bdf8'],
+    ];
+    stats.forEach(([val, lbl, col], idx) => {
+      const cx = 16 + (idx % 2) * 298;
+      const cy = 468 + Math.floor(idx / 2) * 112;
+      vctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      vctx.strokeStyle = 'rgba(148,163,184,0.25)';
+      vctx.lineWidth = 1.5;
+      vctx.beginPath(); vctx.roundRect(cx, cy, 284, 96, 14); vctx.fill(); vctx.stroke();
+      vctx.font = '800 28px -apple-system, "Avenir Next", sans-serif';
+      vctx.fillStyle = col;
+      vctx.fillText(val, cx + 20, cy + 46);
+      vctx.font = '600 15px "SF Mono", Menlo, monospace';
+      vctx.fillStyle = '#94a3b8';
+      vctx.fillText(lbl, cx + 20, cy + 76);
+    });
+  }
+
+  // ---------------- ACT 5: JEPA V2 MANIFOLD & BLACKOUT RESILIENCE ----------------
+  function renderAct5(t) {
+    drawBg(t, 'rgba(167,139,250,0.26)');
+    document.getElementById('a5-rule').style.transform = `scaleX(${easeOutCubic(t, 0.1, 0.9)})`;
+
+    // Left: 3D Projected Manifold (M1 Collapsed Line vs M3 Full-Rank Torus + ZT-CTA Vectors)
+    const mc = document.getElementById('jepa-manifold-canvas');
+    const ctx = mc.getContext('2d');
+    ctx.clearRect(0, 0, mc.width, mc.height);
+
+    // Top-left inset: M1 Roll-JEPA Collapse
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(12, 10, 390, 170, 14); ctx.fill(); ctx.stroke();
+    ctx.font = '700 14px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('M1 · ROLL-JEPA (NO EMA): RANK COLLAPSE', 28, 38);
+    ctx.font = '700 18px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#f59e0b';
+    ctx.fillText('EffRank = 4.48 (1D Collapse)', 28, 70);
+    // Draw collapsed squashed dots along a 1D line
+    for (let i = 0; i < 36; i++) {
+      const u = i / 35;
+      const px = 48 + u * 315;
+      const py = 132 - u * 24 + Math.sin(t * 2 + i) * 3.5;
+      ctx.fillStyle = 'rgba(245,158,11,0.72)';
+      ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Top-right KPI inset: M3 Kinesis-JEPA v2
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.12)';
+    ctx.strokeStyle = 'rgba(52, 211, 153, 0.65)';
+    ctx.beginPath(); ctx.roundRect(422, 10, 434, 170, 14); ctx.fill(); ctx.stroke();
+    ctx.font = '700 14px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#6ee7b7';
+    ctx.fillText('M3 · KINESIS-JEPA v2 ROBUST (PROMOTED)', 440, 38);
+    ctx.font = '800 27px -apple-system, "Avenir Next", sans-serif';
+    ctx.fillStyle = '#34d399';
+    ctx.fillText('EffRank 24.95  (5.6× M1)', 440, 80);
+    ctx.font = '600 16px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.fillText('cos(t+16)=0.9758 · Surprise AUC=0.9976', 440, 120);
+    ctx.fillStyle = '#a78bfa';
+    ctx.fillText('Zero-Shot Verb Reversal: 58.3% · 246 Hz', 440, 150);
+
+    // Main 3D Rotating Full-Rank Latent Manifold
+    const cx = 434, cy = 448;
+    const rotY = t * 0.55;
+    const rotX = 0.42;
+    const pts = [];
+    for (let i = 0; i < 16; i++) {
+      for (let j = 0; j < 22; j++) {
+        const u = (i / 16) * Math.PI * 2;
+        const v = (j / 22) * Math.PI * 2;
+        const R = 165, r = 64;
+        const x0 = (R + r * Math.cos(v)) * Math.cos(u);
+        const y0 = r * Math.sin(v);
+        const z0 = (R + r * Math.cos(v)) * Math.sin(u);
+        const x1 = x0 * Math.cos(rotY) - z0 * Math.sin(rotY);
+        const z1 = x0 * Math.sin(rotY) + z0 * Math.cos(rotY);
+        const y2 = y0 * Math.cos(rotX) - z1 * Math.sin(rotX);
+        const z2 = y0 * Math.sin(rotX) + z1 * Math.cos(rotX);
+        const sc = 560 / (560 + z2);
+        pts.push({ x: cx + x1 * sc, y: cy + y2 * sc, z: z2, u });
+      }
+    }
+    pts.sort((a, b) => b.z - a.z);
+    for (const p of pts) {
+      const alpha = clamp(0.18 + (240 - p.z) / 480, 0.12, 0.85);
+      const hue = 195 + 85 * (0.5 + 0.5 * Math.sin(p.u));
+      ctx.fillStyle = `hsla(${hue}, 88%, 68%, ${alpha})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Animated ZT-CTA Opposite-Verb Tangent Vectors (push <-> pull)
+    const vLen = 138 * easeOutCubic(t, 0.6, 2.0);
+    const drawVec = (dx, dy, col, lbl) => {
+      ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + dx, cy + dy); ctx.stroke();
+      const ang = Math.atan2(dy, dx);
+      ctx.beginPath();
+      ctx.moveTo(cx + dx, cy + dy);
+      ctx.lineTo(cx + dx - 16 * Math.cos(ang - 0.4), cy + dy - 16 * Math.sin(ang - 0.4));
+      ctx.lineTo(cx + dx - 16 * Math.cos(ang + 0.4), cy + dy - 16 * Math.sin(ang + 0.4));
+      ctx.closePath(); ctx.fill();
+      ctx.font = '700 16px "SF Mono", Menlo, monospace';
+      ctx.fillText(lbl, cx + dx + (dx > 0 ? 12 : -175), cy + dy + 6);
+    };
+    drawVec(vLen, -vLen * 0.48, '#34d399', '+m̂("push right")');
+    drawVec(-vLen, vLen * 0.48, '#fb7185', '-m̂("pull left")');
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.font = '700 15px "SF Mono", Menlo, monospace';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('z_goal = z_t + m̂(z_t, u)   [Zero-Template Centered Tangent Alignment]', 118, 678);
+
+    // Right: Animated Camera Blackout & Latent Coasting Trajectory Bridge
+    const bc = document.getElementById('jepa-blackout-canvas');
+    const b2 = bc.getContext('2d');
+    b2.clearRect(0, 0, bc.width, bc.height);
+
+    // Simulated Dual-View Sensor Feed Status (flashes blackout bursts!)
+    const inBlackout = (t > 2.4 && t < 4.2) || (t > 6.2 && t < 7.6);
+    ['EXO CAMERA FEED', 'WRIST CAMERA FEED'].forEach((label, idx) => {
+      const bx = 14 + idx * 378;
+      const blackThis = inBlackout && (idx === 0 || t > 3.0);
+      b2.fillStyle = blackThis ? '#05060a' : '#111d36';
+      b2.strokeStyle = blackThis ? '#fb7185' : '#38bdf8';
+      b2.lineWidth = 2;
+      b2.beginPath(); b2.roundRect(bx, 12, 364, 176, 14); b2.fill(); b2.stroke();
+
+      if (!blackThis) {
+        // Animated grid + detected target bbox
+        b2.strokeStyle = 'rgba(56,189,248,0.22)';
+        b2.lineWidth = 1;
+        for (let gx = bx + 24; gx < bx + 350; gx += 36) { b2.beginPath(); b2.moveTo(gx, 24); b2.lineTo(gx, 176); b2.stroke(); }
+        const tx = bx + 150 + Math.sin(t * 1.4 + idx) * 48;
+        const ty = 92 + Math.cos(t * 1.1) * 18;
+        b2.strokeStyle = '#34d399'; b2.lineWidth = 2.5;
+        b2.strokeRect(tx - 36, ty - 26, 72, 52);
+        b2.font = '700 13px "SF Mono", Menlo, monospace'; b2.fillStyle = '#34d399';
+        b2.fillText('DINOv2 + JEPA LOCK', tx - 56, ty - 34);
+      } else {
+        b2.font = '800 20px "SF Mono", Menlo, monospace';
+        b2.fillStyle = '#fb7185';
+        b2.fillText('⚠ BLACKOUT / OCCLUSION', bx + 46, 102);
+        b2.font = '600 14px "SF Mono", Menlo, monospace';
+        b2.fillStyle = '#fda4af';
+        b2.fillText('LATENT COASTING ENGAGED', bx + 74, 134);
+      }
+      b2.font = '700 13px "SF Mono", Menlo, monospace';
+      b2.fillStyle = blackThis ? '#fda4af' : '#7dd3fc';
+      b2.fillText(label, bx + 14, 34);
+    });
+
+    // Animated Trajectory Plot: Unprotected Policy (diverges on blackout) vs Kinesis-JEPA v2 Latent Coasting
+    b2.fillStyle = 'rgba(10, 16, 30, 0.9)';
+    b2.strokeStyle = 'rgba(148,163,184,0.26)';
+    b2.lineWidth = 1.5;
+    b2.beginPath(); b2.roundRect(14, 212, 742, 294, 16); b2.fill(); b2.stroke();
+    b2.font = '700 14px "SF Mono", Menlo, monospace';
+    b2.fillStyle = '#94a3b8';
+    b2.fillText('CLOSED-LOOP TRAJECTORY ROLLOUT UNDER 20% BLACKOUTS + σ=18 NOISE', 34, 242);
+
+    // Highlight blackout shaded bands
+    [[0.26, 0.44], [0.64, 0.78]].forEach(([f0, f1]) => {
+      b2.fillStyle = 'rgba(251, 113, 133, 0.15)';
+      b2.fillRect(42 + f0 * 684, 260, (f1 - f0) * 684, 224);
+    });
+
+    const prog = clamp(t / 8.8);
+    const steps = Math.max(2, Math.floor(prog * 140));
+    // Red diverged curve (no coasting)
+    b2.strokeStyle = 'rgba(251, 113, 133, 0.85)'; b2.lineWidth = 3;
+    b2.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / 140;
+      const x = 42 + u * 684;
+      let drift = 0;
+      if (u > 0.26) drift += (u - 0.26) * 210 * Math.sin(u * 24);
+      const y = 376 - Math.sin(u * Math.PI * 1.3) * 64 + drift * 0.45;
+      if (i === 0) b2.moveTo(x, y); else b2.lineTo(x, clamp(y, 268, 480));
+    }
+    b2.stroke();
+
+    // Emerald smooth curve (Kinesis-JEPA v2 Latent Coasting!)
+    b2.strokeStyle = '#34d399'; b2.lineWidth = 4.5;
+    b2.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const u = i / 140;
+      const x = 42 + u * 684;
+      const y = 376 - Math.sin(u * Math.PI * 1.3) * 64;
+      if (i === 0) b2.moveTo(x, y); else b2.lineTo(x, y);
+    }
+    b2.stroke();
+
+    // Legend inside plot
+    b2.font = '700 14px "SF Mono", Menlo, monospace';
+    b2.fillStyle = '#34d399'; b2.fillText('━ Kinesis-JEPA v2 Robust + Latent Coasting (37.5% SR)', 34, 474);
+    b2.fillStyle = '#fb7185'; b2.fillText('━ Baseline w/o Invariance (0.0% SR under corruption)', 34, 496);
+
+    // Bottom 3 Result Boxes
+    const cards = [
+      ['Clean LIBERO', '25.0% → 37.5%', '#34d399'],
+      ['Corrupted LIBERO', '0.0% → 37.5%', '#34d399'],
+      ['Degradation Gap', '0.0 pp Drop', '#38bdf8'],
+    ];
+    cards.forEach(([l, v, c], idx) => {
+      const cx = 14 + idx * 252;
+      b2.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      b2.strokeStyle = c; b2.lineWidth = 1.5;
+      b2.beginPath(); b2.roundRect(cx, 532, 238, 138, 14); b2.fill(); b2.stroke();
+      b2.font = '600 14px "SF Mono", Menlo, monospace'; b2.fillStyle = '#94a3b8';
+      b2.fillText(l, cx + 18, 568);
+      b2.font = '800 21px "SF Mono", Menlo, monospace'; b2.fillStyle = c;
+      b2.fillText(v, cx + 18, 622);
+    });
+  }
+
+  // ---------------- ACT 6B: QUANTITATIVE FINALE ----------------
+  function renderAct6B(t) {
+    drawBg(t, 'rgba(16,185,129,0.24)');
+    document.getElementById('a6-rule').style.transform = `scaleX(${easeOutCubic(t, 0.1, 0.8)})`;
+
+    const mujoco = [
+      ['Official LIBERO (All 4 Suites · 40 BDDL)', 27.5, 100.0, '40/40 (100%)', 'linear-gradient(90deg,#10b981,#34d399)'],
+      ['Gymnasium FrankaKitchen-v1', 25.0, 100.0, '4.0/4.0 (100%)', 'linear-gradient(90deg,#10b981,#34d399)'],
+      ['Meta-World MT50 (MT10 100%)', 57.3, 97.3, '50/50 (97.3%)', 'linear-gradient(90deg,#0ea5e9,#38bdf8)'],
+      ['Gymnasium-Robotics Fetch (40 eps)', 87.5, 92.5, '37/40 (92.5%)', 'linear-gradient(90deg,#0ea5e9,#38bdf8)'],
+      ['robosuite v1.4.1 Franka Panda', 41.7, 91.7, '4/4 (91.7%)', 'linear-gradient(90deg,#818cf8,#a78bfa)'],
+    ];
+    document.getElementById('mujoco-bars').innerHTML = mujoco.map(([name, v1, v4, tag, grad], i) => {
+      const k = easeOutCubic(t, 0.25 + i * 0.22, 1.35 + i * 0.22);
+      return `<div class="bar-row">
+        <div class="bar-lbls"><span>${name}</span><span class="mono" style="color:#34d399;font-size:17px;">${tag}</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${(v4 * k).toFixed(1)}%;background:${grad};"></div>
+          <div class="bar-base" style="width:${(v1 * k).toFixed(1)}%;"></div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const stress = [
+      ['Noisy Sensor Avg SR (σ=1.5–3.5 cm)', 35.0, 91.7, '35.0% → 91.7% (+56.7 pp)', 'linear-gradient(90deg,#10b981,#34d399)'],
+      ['100-Round Chaos Strict SR (RawGoal 79%)', 33.0, 71.0, '33.0% → 71.0% (+38.0 pp)', 'linear-gradient(90deg,#0ea5e9,#38bdf8)'],
+      ['OOD-32 Colloquial (Local → DeepSeek V4.1)', 25.0, 62.5, '25.0% → 62.5% (2.5×)', 'linear-gradient(90deg,#818cf8,#a78bfa)'],
+      ['JEPA v2 Pure-Visual Corrupted LIBERO', 0.0, 37.5, '0.0% → 37.5% (0.0 pp drop)', 'linear-gradient(90deg,#a855f7,#34d399)'],
+    ];
+    document.getElementById('stress-bars').innerHTML = stress.map(([name, v0, v2, tag, grad], i) => {
+      const k = easeOutCubic(t, 0.35 + i * 0.25, 1.45 + i * 0.25);
+      return `<div class="bar-row">
+        <div class="bar-lbls"><span>${name}</span><span class="mono" style="color:#7dd3fc;font-size:16px;">${tag}</span></div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${(v2 * k).toFixed(1)}%;background:${grad};"></div>
+          <div class="bar-base" style="width:${(v0 * k).toFixed(1)}%;background:rgba(251,113,133,0.48);"></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // ---------------- ACT 7: OUTRO ----------------
+  function renderAct7(t) {
+    drawBg(t, 'rgba(56,189,248,0.24)');
+    const k1 = easeOutQuint(t, 0.1, 1.0);
+    document.getElementById('a7-logo').style.opacity = k1;
+    document.getElementById('a7-sub').style.opacity = easeOutCubic(t, 0.3, 1.1);
+    document.getElementById('a7-term').style.opacity = easeOutCubic(t, 0.5, 1.3);
+    document.getElementById('a7-pills').style.opacity = easeOutCubic(t, 2.0, 3.0);
+
+    const lines = [
+      ['$ git clone https://github.com/isLinXu/Kinesis.git && cd Kinesis', 0.7, '#38bdf8'],
+      ['$ pip install -r requirements.txt && ./run.sh', 1.5, '#34d399'],
+      ['# -> 3D Studio:       http://127.0.0.1:8790', 2.3, '#94a3b8'],
+      ['# -> 99-Task Lab:     http://127.0.0.1:8790/#benchmarks', 2.8, '#94a3b8'],
+      ['# -> DeepSeek VLM:    RUA_API_BASE_URL=https://api.deepseek.com/v1 ./run.sh', 3.3, '#c4b5fd'],
+    ];
+    document.getElementById('a7-term-body').innerHTML = lines.map(([txt, t0, col]) => {
+      const p = clamp((t - t0) / 0.75);
+      if (p <= 0) return '<div style="height:42px;"></div>';
+      const shown = txt.slice(0, Math.round(txt.length * p));
+      const cur = (p > 0.02 && p < 0.98) ? '<span style="color:#f8fafc;">▋</span>' : '';
+      return `<div style="color:${col};">${shown}${cur}</div>`;
+    }).join('');
+  }
+
+  const renderers = {
+    act1_opening: renderAct1,
+    act3_arch_voice: renderAct3,
+    act5_jepa_manifold: renderAct5,
+    act6b_results_finale: renderAct6B,
+    act7_outro: renderAct7,
+  };
+
+  window.renderScene = function(sceneId, t) {
+    document.querySelectorAll('.scene').forEach(el => el.classList.toggle('active', el.id === sceneId));
+    if (renderers[sceneId]) renderers[sceneId](t);
+  };
+
+  // Default preview frame
+  window.renderScene('act1_opening', 3.5);
+})();
+</script>
+</body>
+</html>
