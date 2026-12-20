@@ -632,6 +632,52 @@ class KinesisJEPAv2(BaseJEPABenchModel):
             chunk_size=self.chunk_size,
         )
 
+        # P2: Inference-only Surprise-Gated Latent Coasting & Blackout Self-Protection state
+        # (Plain Python attrs — zero impact on checkpoint state_dict compatibility!)
+        self.reset_coasting()
+
+    def reset_coasting(self) -> None:
+        """Reset online latent-coasting & per-view visual consensus filters for a new rollout."""
+        self._coast_task_sig: Optional[Tuple[int, float]] = None
+        self._coast_prev_proprio: Optional[torch.Tensor] = None
+        self._coast_v_exo_ema: Optional[torch.Tensor] = None
+        self._coast_v_wrist_ema: Optional[torch.Tensor] = None
+        self._coast_v_exo_last: Optional[torch.Tensor] = None
+        self._coast_v_wrist_last: Optional[torch.Tensor] = None
+        self._coast_v_exo_prev_raw: Optional[torch.Tensor] = None
+        self._coast_v_wrist_prev_raw: Optional[torch.Tensor] = None
+        self._coast_v_exo_last_bad: Optional[torch.Tensor] = None
+        self._coast_v_wrist_last_bad: Optional[torch.Tensor] = None
+        self._coast_exo_locked: bool = False
+        self._coast_wrist_locked: bool = False
+        self._coast_exo_cand: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
+        self._coast_wrist_cand: Optional[Tuple[torch.Tensor, torch.Tensor]] = None
+        self._coast_exo_reanchor_streak: int = 0
+        self._coast_wrist_reanchor_streak: int = 0
+        self._coast_z_pred: Optional[torch.Tensor] = None
+        self._coast_action_tail: Optional[torch.Tensor] = None
+        self._coast_tail_offset: int = 0
+        self._coast_last_grip: float = -1.0
+        self._coast_streak: int = 0
+        self._coast_active_last: bool = False
+        self._coast_stats: Dict[str, int] = {
+            "calls": 0,
+            "view_repairs": 0,
+            "latent_blends": 0,
+            "latent_coasts": 0,
+            "pause_retries": 0,
+            "reanchors": 0,
+        }
+
+    def get_coasting_telemetry(self) -> Dict[str, Any]:
+        return {
+            "active": self._coast_active_last,
+            "streak": self._coast_streak,
+            "exo_locked": self._coast_exo_locked,
+            "wrist_locked": self._coast_wrist_locked,
+            **dict(self._coast_stats),
+        }
+
     @torch.no_grad()
     def update_ema_target(self, decay: float = 0.985) -> None:
         for p_o, p_t in zip(self.encoder.parameters(), self.encoder_tgt.parameters()):
@@ -685,6 +731,146 @@ class KinesisJEPAv2(BaseJEPABenchModel):
         m_hat, _ = self.predict_tangent(z_t, e_text)
         return z_t + m_hat, m_hat
 
+    def _decode_action_from_latent(
+        self,
+        z: torch.Tensor,
+        proprio: torch.Tensor,
+        e_text: torch.Tensor,
+        task_ids: Optional[torch.Tensor] = None,
+    ) -> torch.Tensor:
+        m_t, _ = self.predict_tangent(z, e_text)
+        cond = 0.45 * m_t + self.text_cond(F.normalize(e_text.float(), dim=-1))
+        if task_ids is not None:
+            cond = cond + self.task_embedding(task_ids.clamp(0, 15))
+        return self.intent_actor(z, cond, self.norm_proprio(proprio))
+
+    @staticmethod
+    def _cls_cos(a: torch.Tensor, b: torch.Tensor) -> float:
+        return float(F.cosine_similarity(a[:, :384].float(), b[:, :384].float(), dim=-1).clamp(-1.0, 1.0).item())
+
+    def _filter_single_view(
+        self,
+        view_name: str,
+        v_raw: torch.Tensor,
+    ) -> Tuple[torch.Tensor, bool, bool]:
+        """Temporal-consensus single-view blackout/occlusion filter.
+
+        Returns `(v_out, is_corrupted, is_bootstrap_uncertain)` without any hardcoded scene priors.
+        """
+        ema = getattr(self, f"_coast_v_{view_name}_ema")
+        last_clean = getattr(self, f"_coast_v_{view_name}_last")
+        prev_raw = getattr(self, f"_coast_v_{view_name}_prev_raw")
+        locked = bool(getattr(self, f"_coast_{view_name}_locked"))
+        cand = getattr(self, f"_coast_{view_name}_cand")
+        re_streak = int(getattr(self, f"_coast_{view_name}_reanchor_streak"))
+
+        if ema is None:
+            # Frame 0: tentative anchor until Frame 1 confirms temporal agreement
+            setattr(self, f"_coast_v_{view_name}_ema", v_raw.detach().clone())
+            setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+            setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+            return v_raw, False, False
+
+        cos_prev = self._cls_cos(v_raw, prev_raw)
+
+        # Bootstrap tie-breaker if Frame 0 or Frame 1 happened to be a black frame!
+        if not locked:
+            if cand is None:
+                if cos_prev >= 0.56:
+                    # Frames 0 & 1 agree -> lock cleanly!
+                    new_ema = 0.65 * ema + 0.35 * v_raw.detach()
+                    setattr(self, f"_coast_v_{view_name}_ema", new_ema)
+                    setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+                    setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+                    setattr(self, f"_coast_{view_name}_locked", True)
+                    return v_raw, False, False
+                else:
+                    # Disagreement on Frame 0 vs Frame 1 -> store both candidates, pause 1 replan for Frame 2 tie-break
+                    setattr(self, f"_coast_{view_name}_cand", (ema.detach().clone(), v_raw.detach().clone()))
+                    setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+                    return v_raw, True, True
+            else:
+                c0, c1 = cand
+                s0 = self._cls_cos(v_raw, c0)
+                s1 = self._cls_cos(v_raw, c1)
+                if max(s0, s1) >= 0.56:
+                    winner = c0 if s0 >= s1 else c1
+                    new_ema = 0.55 * winner + 0.45 * v_raw.detach()
+                    setattr(self, f"_coast_v_{view_name}_ema", new_ema)
+                    setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+                    setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+                    setattr(self, f"_coast_{view_name}_locked", True)
+                    setattr(self, f"_coast_{view_name}_cand", None)
+                    return v_raw, False, False
+                else:
+                    setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+                    return v_raw, True, True
+
+        # Normal locked regime: compare against both EMA and last trusted frame
+        cos_clean = max(self._cls_cos(v_raw, ema), self._cls_cos(v_raw, last_clean))
+        last_bad = getattr(self, f"_coast_v_{view_name}_last_bad")
+        setattr(self, f"_coast_v_{view_name}_prev_raw", v_raw.detach().clone())
+
+        # Immediate blackout-recovery unlock: if previous tick was a blackout (last_bad set) and
+        # the incoming frame jumped cleanly AWAY from the blackout signature (cos_bad < 0.65)
+        # after blind arm motion shifted the wrist viewpoint, accept the live recovery frame!
+        if last_bad is not None and cos_clean < 0.48:
+            cos_bad = self._cls_cos(v_raw, last_bad)
+            if cos_bad < 0.65 and self._coast_streak >= 1:
+                setattr(self, f"_coast_v_{view_name}_ema", v_raw.detach().clone())
+                setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+                setattr(self, f"_coast_v_{view_name}_last_bad", None)
+                setattr(self, f"_coast_{view_name}_reanchor_streak", 0)
+                self._coast_stats["reanchors"] += 1
+                return v_raw, False, False
+
+        if cos_clean >= 0.88:
+            # Clean frame: zero smoothing lag!
+            setattr(self, f"_coast_v_{view_name}_ema", 0.68 * ema + 0.32 * v_raw.detach())
+            setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+            setattr(self, f"_coast_v_{view_name}_last_bad", None)
+            setattr(self, f"_coast_{view_name}_reanchor_streak", 0)
+            return v_raw, False, False
+
+        if cos_clean >= 0.48:
+            # Noisy or cutout-occluded live frame: temporal DINOv2 denoising cancels random noise & moving patches!
+            alpha_v = (cos_clean - 0.48) / (0.88 - 0.48)  # 0..1
+            w_cur = 0.38 + 0.42 * alpha_v
+            v_denoised = w_cur * v_raw + (1.0 - w_cur) * ema
+            setattr(self, f"_coast_v_{view_name}_ema", 0.78 * ema + 0.22 * v_raw.detach())
+            setattr(self, f"_coast_v_{view_name}_last", v_denoised.detach().clone())
+            setattr(self, f"_coast_v_{view_name}_last_bad", None)
+            setattr(self, f"_coast_{view_name}_reanchor_streak", 0)
+            return v_denoised, False, False
+
+        # cos_clean < 0.48: Blackout or extreme visual shift!
+        setattr(self, f"_coast_v_{view_name}_last_bad", v_raw.detach().clone())
+        # NEVER re-anchor onto frozen/identical black frames (||v_raw - prev_raw|| ~ 0, cos_prev ~ 1.0)!
+        # Only re-anchor if 5+ consecutive NON-FROZEN live frames agree on a genuine new visual regime.
+        diff_prev = float((v_raw[:, :384].float() - prev_raw[:, :384].float()).norm().item())
+        is_frozen_black = diff_prev < 0.04 or cos_prev > 0.995
+        if (not is_frozen_black) and cos_prev >= 0.78:
+            re_streak += 1
+            setattr(self, f"_coast_{view_name}_reanchor_streak", re_streak)
+            if re_streak >= 5:
+                setattr(self, f"_coast_v_{view_name}_ema", v_raw.detach().clone())
+                setattr(self, f"_coast_v_{view_name}_last", v_raw.detach().clone())
+                setattr(self, f"_coast_{view_name}_reanchor_streak", 0)
+                self._coast_stats["reanchors"] += 1
+                return v_raw, False, False
+        else:
+            setattr(self, f"_coast_{view_name}_reanchor_streak", 0)
+
+        # Transient blackout/severe occlusion -> substitute last trusted clean view feature!
+        self._coast_stats["view_repairs"] += 1
+        return last_clean.detach().clone(), True, False
+
+    def _make_pause_chunk(self, device: torch.device, dtype: torch.dtype) -> torch.Tensor:
+        """Build a zero-translation, hold-gripper normalized action chunk for safe Pause-and-Retry."""
+        phys_zero = torch.zeros(1, self.chunk_size, self.action_dim, device=device, dtype=torch.float32)
+        phys_zero[:, :, 6] = float(self._coast_last_grip)
+        return self.norm_action(phys_zero).to(dtype=dtype)
+
     def predict_action_chunk(
         self,
         vis: torch.Tensor,
@@ -692,13 +878,104 @@ class KinesisJEPAv2(BaseJEPABenchModel):
         e_text: torch.Tensor,
         task_ids: Optional[torch.Tensor] = None,
         prev_act: Optional[torch.Tensor] = None,
+        use_latent_coasting: bool = True,
     ) -> torch.Tensor:
-        z = self.encode(vis, proprio)
-        m_t, _ = self.predict_tangent(z, e_text)
-        cond = 0.45 * m_t + self.text_cond(F.normalize(e_text.float(), dim=-1))
-        if task_ids is not None:
-            cond = cond + self.task_embedding(task_ids.clamp(0, 15))
-        return self.intent_actor(z, cond, self.norm_proprio(proprio))
+        # Batched training or offline evaluation: pure stateless forward pass
+        if self.training or not use_latent_coasting or vis.shape[0] != 1 or vis.shape[-1] != 896:
+            z = self.encode(vis, proprio)
+            return self._decode_action_from_latent(z, proprio, e_text, task_ids)
+
+        # Online closed-loop single-stream inference with Surprise-Gated Latent Coasting & Pause-Retry
+        task_sig = (
+            int(task_ids[0].item()) if task_ids is not None else -1,
+            round(float(e_text[0, :8].float().sum().item()), 4),
+        )
+        p_cur = proprio.detach().float()
+        reset_needed = False
+        if self._coast_task_sig is None or self._coast_task_sig != task_sig:
+            reset_needed = True
+        elif self._coast_prev_proprio is not None:
+            ee_jump = float((p_cur[0, :3] - self._coast_prev_proprio[0, :3]).norm().item())
+            if ee_jump > 0.16:
+                reset_needed = True
+        if reset_needed:
+            self.reset_coasting()
+            self._coast_task_sig = task_sig
+
+        self._coast_stats["calls"] += 1
+        self._coast_prev_proprio = p_cur.clone()
+        self._coast_active_last = False
+
+        v_exo_rep, exo_bad, exo_boot = self._filter_single_view("exo", vis[:, :448])
+        v_wr_rep, wr_bad, wr_boot = self._filter_single_view("wrist", vis[:, 448:])
+        v_rep = torch.cat([v_exo_rep, v_wr_rep], dim=-1)
+
+        # If initial frames disagree (Frame 0 or Frame 1 blackout), safely pause 1 replan until Frame 2 locks!
+        if (exo_boot or wr_boot) and self._coast_z_pred is None:
+            self._coast_streak += 1
+            self._coast_active_last = True
+            self._coast_stats["pause_retries"] += 1
+            return self._make_pause_chunk(vis.device, vis.dtype)
+
+        z_rep = self.encode(v_rep, proprio)
+        any_bad = exo_bad or wr_bad
+        both_bad = exo_bad and wr_bad
+        e_rep = (
+            self.compute_visual_surprise(self._coast_z_pred, z_rep)
+            if self._coast_z_pred is not None
+            else 0.0
+        )
+
+        # Tier 2: Single- or Dual-Camera Blackout OR Extreme Surprise Spike (>= 0.62) -> JEPA Latent Coasting + Pause-Retry!
+        # Critically: advance time via JEPA's action-conditioned rolled latent `z_coast` + planned action tail
+        # instead of feeding stale frames that repeat old actions!
+        if self._coast_z_pred is not None and (any_bad or e_rep >= 0.62):
+            self._coast_streak += 1
+            self._coast_active_last = True
+            has_tail = self._coast_action_tail is not None and (self._coast_tail_offset + 4) <= self.chunk_size
+            if both_bad and (self._coast_streak >= 4 or not has_tail):
+                # Prolonged total dual-camera blindness after exhausting 16-step clean horizon -> safe Pause-and-Retry!
+                self._coast_stats["pause_retries"] += 1
+                return self._make_pause_chunk(vis.device, vis.dtype)
+
+            self._coast_stats["latent_coasts"] += 1
+            # For dual-blackout use pure JEPA rolled latent; for single-view blackout fuse surviving view + rolled latent
+            z_coast = self._coast_z_pred.detach() if both_bad else (0.72 * self._coast_z_pred.detach() + 0.28 * z_rep)
+            a_from_coast = self._decode_action_from_latent(z_coast, proprio, e_text, task_ids)
+
+            if has_tail:
+                off = self._coast_tail_offset
+                tail_slice = self._coast_action_tail[:, off : off + 4, :]
+                a_out = a_from_coast.clone()
+                w_tail = 0.85 if both_bad else 0.72
+                a_out[:, :4, :] = w_tail * tail_slice + (1.0 - w_tail) * a_from_coast[:, :4, :]
+                self._coast_tail_offset += 4
+            else:
+                a_out = a_from_coast
+
+            phys = self.denorm_action(a_out)
+            self._coast_last_grip = 1.0 if float(phys[0, 0, 6].item()) >= 0.0 else -1.0
+            self._coast_z_pred = self.rollout_latent(z_coast, a_out)[3].detach()
+            return a_out
+
+        # Tier 1: Moderate visual noise / cutout (both cameras alive!) -> Surprise-Adaptive Latent Innovation Filter
+        if self._coast_z_pred is not None and e_rep >= 0.22:
+            w_pred = min(0.55, (e_rep - 0.20) / 0.48)
+            z_use = (1.0 - w_pred) * z_rep + w_pred * self._coast_z_pred.detach()
+            self._coast_stats["latent_blends"] += 1
+            self._coast_active_last = True
+        else:
+            # Tier 0: Clean visual observation -> 100% crisp unsmoothed latent!
+            z_use = z_rep
+
+        self._coast_streak = 0
+        a_norm = self._decode_action_from_latent(z_use, proprio, e_text, task_ids)
+        phys_clean = self.denorm_action(a_norm)
+        self._coast_last_grip = 1.0 if float(phys_clean[0, 0, 6].item()) >= 0.0 else -1.0
+        self._coast_action_tail = a_norm.detach().clone()
+        self._coast_tail_offset = 4
+        self._coast_z_pred = self.rollout_latent(z_use, a_norm)[3].detach()
+        return a_norm
 
     @torch.no_grad()
     def compute_visual_surprise(

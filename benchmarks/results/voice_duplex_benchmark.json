@@ -1,0 +1,359 @@
+{
+  "generated_at": "2026-12-20 14:06:47",
+  "wall_time_s": 84.62,
+  "passed": 25,
+  "total": 26,
+  "pass_rate_pct": 96.2,
+  "fixtures_count": 7,
+  "by_pillar": {
+    "V1_vad_acoustic": {
+      "passed": 5,
+      "total": 5,
+      "pass_rate_pct": 100.0
+    },
+    "V2_live_asr_ws": {
+      "passed": 5,
+      "total": 6,
+      "pass_rate_pct": 83.3
+    },
+    "V3_negation_echo": {
+      "passed": 5,
+      "total": 5,
+      "pass_rate_pct": 100.0
+    },
+    "V4_barge_in_output": {
+      "passed": 4,
+      "total": 4,
+      "pass_rate_pct": 100.0
+    },
+    "V5_concurrent_output": {
+      "passed": 3,
+      "total": 3,
+      "pass_rate_pct": 100.0
+    },
+    "V6_tts_output": {
+      "passed": 3,
+      "total": 3,
+      "pass_rate_pct": 100.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "V1.1",
+      "pillar": "V1_vad_acoustic",
+      "title": "320 ms Pre-Roll Ring Buffer (Zero Onset Clipping)",
+      "passed": true,
+      "latency_ms": 2.65,
+      "details": "onset_burst=400ms (contains soft consonant before loud vowel)",
+      "metrics": {
+        "onset_burst_ms": 400.0
+      }
+    },
+    {
+      "case_id": "V1.2",
+      "pillar": "V1_vad_acoustic",
+      "title": "Dynamic Noise-Floor Adaptation (Stationary 0.022 RMS Noise + 10 dB Speech)",
+      "passed": true,
+      "latency_ms": 198.68,
+      "details": "false_starts_on_fan=0, speech_detected=True, noise_floor_db=-31.7",
+      "metrics": {
+        "false_starts": 0,
+        "speech_detected": true,
+        "noise_floor_db": -31.7
+      }
+    },
+    {
+      "case_id": "V1.3",
+      "pillar": "V1_vad_acoustic",
+      "title": "Single-Frame Impulsive Click Rejection During Active TTS",
+      "passed": true,
+      "latency_ms": 13.1,
+      "details": "click_ev=silence, after_ev=silence, double_talk_rejections=1",
+      "metrics": {
+        "double_talk_rejections": 1
+      }
+    },
+    {
+      "case_id": "V1.4",
+      "pillar": "V1_vad_acoustic",
+      "title": "Double-Talk Guard (Reject Speaker Bleed, Pass Human Barge-In <=120 ms)",
+      "passed": true,
+      "latency_ms": 9.45,
+      "details": "bleed_triggered=False, human_barge_triggered=True in 80ms",
+      "metrics": {
+        "bleed_triggered": false,
+        "barge_in_vad_ms": 80.0
+      }
+    },
+    {
+      "case_id": "V1.5",
+      "pillar": "V1_vad_acoustic",
+      "title": "Adaptive Smart Endpointing (Short Command Fast Flush vs Multi-Clause)",
+      "passed": true,
+      "latency_ms": 64.06,
+      "details": "fast=560ms (silence_fast), normal=880ms (silence_normal), saved=320ms",
+      "metrics": {
+        "fast_ms": 560.0,
+        "normal_ms": 880.0,
+        "saved_ms": 320.0
+      }
+    },
+    {
+      "case_id": "V2.1",
+      "pillar": "V2_live_asr_ws",
+      "title": "Earlybird-29M EN Live WS Streaming + Pre-Attend + Physical Pick-Place",
+      "passed": true,
+      "latency_ms": 1207.3,
+      "details": "text='Pick up the red mug and put it on coaster B.', intent=NEW_TASK, pre_attend=True, step=24.1ms/80ms, placed=True",
+      "metrics": {
+        "text": "Pick up the red mug and put it on coaster B.",
+        "first_partial_ms": 120.3,
+        "mean_step_ms": 24.1,
+        "pre_attend": true,
+        "placed": true
+      }
+    },
+    {
+      "case_id": "V2.2",
+      "pillar": "V2_live_asr_ws",
+      "title": "Earlybird-29M EN Live Mid-Motion E-Stop over /ws",
+      "passed": true,
+      "latency_ms": 209.9,
+      "details": "text='Stop', partial_stop=True, final_stop=True, estop=True",
+      "metrics": {
+        "partial_stop": true,
+        "stop_latency_ms": 209.9
+      }
+    },
+    {
+      "case_id": "V2.3",
+      "pillar": "V2_live_asr_ws",
+      "title": "Faster-Whisper ZH Live Streaming Partials + Normalized Pick-Place",
+      "passed": true,
+      "latency_ms": 3118.1,
+      "details": "text='把红色马克杯放到B区杯垫。', partials=4, intent=NEW_TASK, placed=True",
+      "metrics": {
+        "text": "把红色马克杯放到B区杯垫。",
+        "partial_count": 4,
+        "first_partial_ms": 1086.8,
+        "placed": true
+      }
+    },
+    {
+      "case_id": "V2.4",
+      "pillar": "V2_live_asr_ws",
+      "title": "Faster-Whisper ZH Live Mid-Sentence E-Stop over /ws",
+      "passed": true,
+      "latency_ms": 1291.2,
+      "details": "text='急停，立刻停下来，。', partial_stop=True, final_stop=True, estop=True",
+      "metrics": {
+        "partial_stop": true,
+        "stop_latency_ms": 1291.2
+      }
+    },
+    {
+      "case_id": "V2.5",
+      "pillar": "V2_live_asr_ws",
+      "title": "Hybrid Bilingual Auto-Routing (Seamless EN + ZH on Single Stream)",
+      "passed": false,
+      "latency_ms": 8307.6,
+      "details": "EN[hybrid(faster_whisper)]='Hey MicroDark, say hello.'(ok=False) | ZH[hybrid(faster_whisper)]='把蓝色方块放到C区回收盒。'(ok=True)",
+      "metrics": {
+        "en_engine": "hybrid(faster_whisper)",
+        "zh_engine": "hybrid(faster_whisper)",
+        "ok_en": false,
+        "ok_zh": true
+      }
+    },
+    {
+      "case_id": "V2.6",
+      "pillar": "V2_live_asr_ws",
+      "title": "Server-Side Continuous Raw PCM16 VAD Auto-Onset & Auto-Endpoint",
+      "passed": true,
+      "latency_ms": 806.2,
+      "details": "auto_text='你现在抓的是什么?', intent=READ_ONLY_QA, vad_snr=-7.5dB",
+      "metrics": {
+        "text": "你现在抓的是什么?",
+        "intent": "READ_ONLY_QA",
+        "vad_metrics": {
+          "rms_db": -48.2,
+          "noise_floor_db": -40.7,
+          "snr_db": -7.5,
+          "zcr": 0.5
+        }
+      }
+    },
+    {
+      "case_id": "V3.1",
+      "pillar": "V3_negation_echo",
+      "title": "Low-Conf Negation Guard ('don't'[0.22] + 'stop'[0.92] != E-Stop)",
+      "passed": true,
+      "latency_ms": 2443.36,
+      "details": "gated='don't stop keep moving', trigger=None, estop=False, busy=True",
+      "metrics": {
+        "gated": "don't stop keep moving",
+        "estop": false
+      }
+    },
+    {
+      "case_id": "V3.2",
+      "pillar": "V3_negation_echo",
+      "title": "Chinese Negated-Stop Streaming Partial Guard ('别停下手里的活')",
+      "passed": true,
+      "latency_ms": 0.09,
+      "details": "trigger=None, estop=False, busy=True",
+      "metrics": {}
+    },
+    {
+      "case_id": "V3.3",
+      "pillar": "V3_negation_echo",
+      "title": "Lookahead Guess Stop-Word Immunity (Guesses Never Trigger E-Stop)",
+      "passed": true,
+      "latency_ms": 0.06,
+      "details": "gated='move the mug', trigger=None",
+      "metrics": {}
+    },
+    {
+      "case_id": "V3.4",
+      "pillar": "V3_negation_echo",
+      "title": "Self-TTS Acoustic Echo Suppression (Prevents Self-E-Stop Loop)",
+      "passed": true,
+      "latency_ms": 30.44,
+      "details": "partial=SELF_ECHO_SUPPRESSED, final=SELF_ECHO_SUPPRESSED, suppressed=2",
+      "metrics": {
+        "suppressed_count": 2
+      }
+    },
+    {
+      "case_id": "V3.5",
+      "pillar": "V3_negation_echo",
+      "title": "Genuine User E-Stop Cuts Through Active Robot Q&A Speech",
+      "passed": true,
+      "latency_ms": 92.23,
+      "details": "intent=HARD_STOP, estop=True",
+      "metrics": {}
+    },
+    {
+      "case_id": "V4.1",
+      "pillar": "V4_barge_in_output",
+      "title": "Live WS VAD Barge-In TTS Cancellation (<20 ms Backend, <100 ms WS RTT)",
+      "passed": true,
+      "latency_ms": 0.36,
+      "details": "ws_rtt=0.36ms, backend_cancel=0.003ms, gen=17->18",
+      "metrics": {
+        "ws_cancel_ms": 0.36,
+        "backend_cancel_ms": 0.003
+      }
+    },
+    {
+      "case_id": "V4.2",
+      "pillar": "V4_barge_in_output",
+      "title": "Stale tts_finished(old_gen_id) Race Condition Immunity",
+      "passed": true,
+      "latency_ms": 9.74,
+      "details": "old_gen=19 rejected(stale=True), new_gen=21 accepted=True",
+      "metrics": {
+        "old_gen": 19,
+        "new_gen": 21
+      }
+    },
+    {
+      "case_id": "V4.3",
+      "pillar": "V4_barge_in_output",
+      "title": "Mid-Motion Voice Barge-In Redirect (Cancel TTS + Safe Target Switch)",
+      "passed": true,
+      "latency_ms": 11296.5,
+      "details": "blue_zone=recycle_c, barge_in=1, tts_cancels=1",
+      "metrics": {
+        "placed_blue": true,
+        "barge_in_count": 1,
+        "tts_cancel_count": 1
+      }
+    },
+    {
+      "case_id": "V4.4",
+      "pillar": "V4_barge_in_output",
+      "title": "Full-Duplex Politeness (Defer Ambient During User Speech + Critical Preempt)",
+      "passed": true,
+      "latency_ms": 21.64,
+      "details": "deferred_while_vad=1, flushed_after_vad=1, critical_preempt_cancel=True",
+      "metrics": {}
+    },
+    {
+      "case_id": "V5.1",
+      "pillar": "V5_concurrent_output",
+      "title": "Mid-Task Concurrent Q&A + Clean Spoken Output + Undisturbed Placement",
+      "passed": true,
+      "latency_ms": 948.13,
+      "details": "intent=READ_ONLY_QA, chunks=5, clean_spoken=True, red_zone=coaster_b",
+      "metrics": {
+        "chunks": 5,
+        "placed": true
+      }
+    },
+    {
+      "case_id": "V5.2",
+      "pillar": "V5_concurrent_output",
+      "title": "Cross-Embodiment Voice Multiplexing + Telemetry Spoken Normalization",
+      "passed": true,
+      "latency_ms": 68.6,
+      "details": "duck=DESKTOP_ROBOT_CMD, go2_qa=READ_ONLY_QA, arm_busy=True, spoken='宇树机器狗（Unitree Go2 (12-DOF Official CAD)）当前处于idle...'",
+      "metrics": {
+        "normalized_ok": true,
+        "chunks": 3
+      }
+    },
+    {
+      "case_id": "V5.3",
+      "pillar": "V5_concurrent_output",
+      "title": "Streaming Clause Chunking (Low-TTFA First Chunk + Auto ZH/EN Detection)",
+      "passed": true,
+      "latency_ms": 0.12,
+      "details": "zh_chunks=4(c0=16ch, zh-CN), en_chunks=2(c0=21ch, en-US)",
+      "metrics": {
+        "zh_chunk_count": 4,
+        "en_chunk_count": 2
+      }
+    },
+    {
+      "case_id": "V6.1",
+      "pillar": "V6_tts_output",
+      "title": "POST /v1/tts Local 16 kHz ZH/EN Audio Synthesis + LRU Cache + Telemetry",
+      "passed": true,
+      "latency_ms": 3016.7,
+      "details": "ZH cold=1451.71ms/warm=0.01ms (3.942s), EN cold=1536.62ms (3.168s)",
+      "metrics": {
+        "tts_ok": true,
+        "zh_cold_ms": 1451.71,
+        "zh_warm_ms": 0.01,
+        "en_cold_ms": 1536.62
+      }
+    },
+    {
+      "case_id": "V6.2",
+      "pillar": "V6_tts_output",
+      "title": "Live WS Server-Side WebAudio WAV Chunk Push (/v1/config Hot-Swap)",
+      "passed": true,
+      "latency_ms": 1426.6,
+      "details": "ws_tts_chunks=1, embedded_wav=True, delivery=tts_audio_chunk, first_text='Microduck 抬头张合鸭嘴打招呼（Quack!）'",
+      "metrics": {
+        "ws_tts_chunks": 1,
+        "embedded_wav": true
+      }
+    },
+    {
+      "case_id": "V6.3",
+      "pillar": "V6_tts_output",
+      "title": "Acoustic Round-Trip Intelligibility (RUA TTS Output -> Local ASR Verification)",
+      "passed": true,
+      "latency_ms": 435.9,
+      "details": "ZH_back='一将红色马克杯安全放置到B区杯垫。'(4/4) | EN_back='Emergency stop engaged, holding the red mug safely.'(4/4)",
+      "metrics": {
+        "zh_back": "一将红色马克杯安全放置到B区杯垫。",
+        "en_back": "Emergency stop engaged, holding the red mug safely.",
+        "zh_recall": 1.0,
+        "en_recall": 1.0
+      }
+    }
+  ]
+}

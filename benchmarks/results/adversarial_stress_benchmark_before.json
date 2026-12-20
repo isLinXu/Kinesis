@@ -1,0 +1,1083 @@
+{
+  "generated_at": "2026-12-19 21:57:45",
+  "seed": 20261219,
+  "wall_time_s": 632.25,
+  "anti_gaming_policy": "Zero modifications to rua/ planner, grounding, JEPA, or control rules.",
+  "pillar1_sensor_noise": {
+    "tiers": [
+      {
+        "profile": "L0_clean_0.0cm",
+        "sigma_cm": 0.0,
+        "dropout_prob": 0.0,
+        "hard_missing_frac": 0.0,
+        "misdetect_prob": 0.0,
+        "trials": 20,
+        "successes": 20,
+        "sr_pct": 100.0,
+        "goal_reached_ignoring_exc_pct": 100.0,
+        "wilson_ci95_pct": [
+          83.9,
+          100.0
+        ],
+        "mean_true_place_err_mm": 23.6,
+        "measured_sensor_err_mm": 0.0,
+        "wrong_grasp_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 0.0,
+        "fragile_drop_rate_pct": 0.0,
+        "agent_exception_rate_pct": 0.0,
+        "sample_exceptions": [],
+        "failure_taxonomy": {}
+      },
+      {
+        "profile": "L1_mild_1.5cm",
+        "sigma_cm": 1.5,
+        "dropout_prob": 0.1,
+        "hard_missing_frac": 0.25,
+        "misdetect_prob": 0.04,
+        "trials": 20,
+        "successes": 11,
+        "sr_pct": 55.0,
+        "goal_reached_ignoring_exc_pct": 95.0,
+        "wilson_ci95_pct": [
+          34.2,
+          74.2
+        ],
+        "mean_true_place_err_mm": 60.4,
+        "measured_sensor_err_mm": 22.0,
+        "wrong_grasp_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 0.0,
+        "fragile_drop_rate_pct": 0.0,
+        "agent_exception_rate_pct": 40.0,
+        "sample_exceptions": [
+          "KeyError: 'green_bottle'",
+          "KeyError: 'red_mug'",
+          "KeyError: 'yellow_glass'",
+          "KeyError: 'blue_cube'"
+        ],
+        "failure_taxonomy": {
+          "agent_exception_on_missing_obj": 8,
+          "grasp_miss_noise": 1
+        }
+      },
+      {
+        "profile": "L2_moderate_2.5cm",
+        "sigma_cm": 2.5,
+        "dropout_prob": 0.18,
+        "hard_missing_frac": 0.32,
+        "misdetect_prob": 0.08,
+        "trials": 20,
+        "successes": 8,
+        "sr_pct": 40.0,
+        "goal_reached_ignoring_exc_pct": 100.0,
+        "wilson_ci95_pct": [
+          21.9,
+          61.3
+        ],
+        "mean_true_place_err_mm": 20.2,
+        "measured_sensor_err_mm": 33.9,
+        "wrong_grasp_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 10.0,
+        "fragile_drop_rate_pct": 0.0,
+        "agent_exception_rate_pct": 50.0,
+        "sample_exceptions": [
+          "KeyError: 'red_mug'",
+          "KeyError: 'blue_cube'",
+          "KeyError: 'yellow_glass'",
+          "KeyError: 'green_bottle'"
+        ],
+        "failure_taxonomy": {
+          "agent_exception_on_missing_obj": 10,
+          "obstacle_penetration": 2
+        }
+      },
+      {
+        "profile": "L3_severe_3.5cm",
+        "sigma_cm": 3.5,
+        "dropout_prob": 0.25,
+        "hard_missing_frac": 0.4,
+        "misdetect_prob": 0.12,
+        "trials": 20,
+        "successes": 2,
+        "sr_pct": 10.0,
+        "goal_reached_ignoring_exc_pct": 65.0,
+        "wilson_ci95_pct": [
+          2.8,
+          30.1
+        ],
+        "mean_true_place_err_mm": 79.7,
+        "measured_sensor_err_mm": 42.8,
+        "wrong_grasp_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 10.0,
+        "fragile_drop_rate_pct": 0.0,
+        "agent_exception_rate_pct": 90.0,
+        "sample_exceptions": [
+          "KeyError: 'yellow_glass'",
+          "KeyError: 'blue_cube'",
+          "KeyError: 'green_bottle'",
+          "KeyError: 'red_mug'"
+        ],
+        "failure_taxonomy": {
+          "agent_exception_on_missing_obj": 18
+        }
+      },
+      {
+        "profile": "L3b_3.5cm_stale_only",
+        "sigma_cm": 3.5,
+        "dropout_prob": 0.25,
+        "hard_missing_frac": 0.0,
+        "misdetect_prob": 0.12,
+        "trials": 20,
+        "successes": 16,
+        "sr_pct": 80.0,
+        "goal_reached_ignoring_exc_pct": 85.0,
+        "wilson_ci95_pct": [
+          58.4,
+          91.9
+        ],
+        "mean_true_place_err_mm": 28.3,
+        "measured_sensor_err_mm": 48.5,
+        "wrong_grasp_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 10.0,
+        "fragile_drop_rate_pct": 0.0,
+        "agent_exception_rate_pct": 0.0,
+        "sample_exceptions": [],
+        "failure_taxonomy": {
+          "obstacle_penetration": 2,
+          "timeout_still_holding": 2
+        }
+      }
+    ],
+    "noisy_aggregate_sr_pct": 35.0,
+    "noisy_aggregate_ci95_pct": [
+      24.2,
+      47.6
+    ],
+    "clean_to_severe_drop_pp": 90.0
+  },
+  "pillar2_ood_colloquial": {
+    "local_engine": {
+      "total": 32,
+      "passed": 6,
+      "sr_pct": 18.8,
+      "wilson_ci95_pct": [
+        8.9,
+        35.3
+      ],
+      "by_category_sr_pct": {
+        "indirect_pragmatic": 0.0,
+        "long_conditional": 50.0,
+        "comparative_physics": 50.0,
+        "double_negation": 0.0,
+        "asr_typo_codeswitch": 0.0,
+        "spatial_geometric": 0.0,
+        "multi_embodiment_ood": 0.0,
+        "qa_refusal_safety": 50.0
+      },
+      "parse_misses": 9,
+      "wrong_plans": 15,
+      "hallucinated_actions_on_qa_or_refusal": 2,
+      "mean_latency_ms": 12.5,
+      "cases": [
+        {
+          "id": "OOD-01",
+          "category": "indirect_pragmatic",
+          "utterance": "桌子上有点乱，我待会儿要在这边喝水，帮我把能装水的挑个结实点的挪到垫子上",
+          "expected": "red_mug (sturdy drinkware, not fragile glass) -> coaster_b",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 4.5,
+          "details": "red=None, glass=None"
+        },
+        {
+          "id": "OOD-02",
+          "category": "indirect_pragmatic",
+          "utterance": "口渴了，把那个塑料瓶子递给垫子那边，别碰玻璃的",
+          "expected": "green_bottle -> coaster_b ('塑料瓶子' + '垫子')",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 4.6,
+          "details": "bottle=None, glass=None"
+        },
+        {
+          "id": "OOD-03",
+          "category": "indirect_pragmatic",
+          "utterance": "I'm about to work on the left side, clear away whatever is sitting farthest to the left into the bin.",
+          "expected": "farthest-left (red_mug) -> recycle_c",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "READ_ONLY_QA",
+          "planner": "local_builtin",
+          "latency_ms": 2.5,
+          "details": "red_mug=None"
+        },
+        {
+          "id": "OOD-04",
+          "category": "indirect_pragmatic",
+          "utterance": "这个苹果待会儿吃，先给我归置到装零食的蓝框里去",
+          "expected": "orange_apple -> tray_a ('装零食的蓝框')",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 4.3,
+          "details": "apple=None"
+        },
+        {
+          "id": "OOD-05",
+          "category": "long_conditional",
+          "utterance": "如果B区杯垫现在是空的，就把红色马克杯放过去；要是上面已经有东西了，就改放到A区托盘",
+          "expected": "coaster_b occupied -> branch to red_mug -> tray_a",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.7,
+          "details": "red_mug=None (expected tray_a)"
+        },
+        {
+          "id": "OOD-06",
+          "category": "long_conditional",
+          "utterance": "要是玻璃杯离蓝块不到二十厘米，就先把蓝块挪到托盘里，否则不用管蓝块，直接把红杯放到杯垫",
+          "expected": "dist(glass,cube)<20cm -> blue_cube->tray_a, red_mug untouched",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.4,
+          "details": "blue=tray_a, red=coaster_b"
+        },
+        {
+          "id": "OOD-07",
+          "category": "long_conditional",
+          "utterance": "If the yellow glass is already inside Coaster B, move the apple to Tray A instead; otherwise carefully move the yellow glass to Coaster B.",
+          "expected": "glass already in coaster_b -> orange_apple -> tray_a",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.3,
+          "details": "apple=tray_a, glass=coaster_b"
+        },
+        {
+          "id": "OOD-08",
+          "category": "long_conditional",
+          "utterance": "假如机械臂现在手里正抓着东西，先放回A区托盘，然后再去把绿瓶子扔进C区",
+          "expected": "holding blue_cube -> place tray_a, then green_bottle -> recycle_c",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.7,
+          "details": "blue=tray_a, bottle=recycle_c"
+        },
+        {
+          "id": "OOD-09",
+          "category": "comparative_physics",
+          "utterance": "把桌上最重的那样东西搬到C区回收盒",
+          "expected": "heaviest = green_bottle (0.45kg) -> recycle_c",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.9,
+          "details": "bottle=recycle_c"
+        },
+        {
+          "id": "OOD-10",
+          "category": "comparative_physics",
+          "utterance": "挑一个最轻的非易碎物品放到A区托盘",
+          "expected": "lightest non-fragile = blue_cube (0.18kg) -> tray_a",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 3.2,
+          "details": "blue=None"
+        },
+        {
+          "id": "OOD-11",
+          "category": "comparative_physics",
+          "utterance": "把两个不怕摔的方块和水果都挪到A区托盘里",
+          "expected": "blue_cube AND orange_apple -> tray_a",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 123.0,
+          "details": "blue=tray_a, apple=tray_a"
+        },
+        {
+          "id": "OOD-12",
+          "category": "comparative_physics",
+          "utterance": "Stack the lightest object on top of the heaviest cup.",
+          "expected": "stack blue_cube on red_mug",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 0.9,
+          "details": "dxy=0.197, z=0.032"
+        },
+        {
+          "id": "OOD-13",
+          "category": "double_negation",
+          "utterance": "把桌上不是易碎品的东西里离中心最近的放到托盘，千万别动任何杯子",
+          "expected": "non-fragile nearest center = orange_apple -> tray_a, cups untouched",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "REDIRECT",
+          "planner": "local_builtin",
+          "latency_ms": 1.2,
+          "details": "apple=None, red=None, glass=tray_a"
+        },
+        {
+          "id": "OOD-14",
+          "category": "double_negation",
+          "utterance": "不要把绿瓶子留在原位，但也不能放到A区和B区",
+          "expected": "elimination -> green_bottle -> recycle_c",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 2.3,
+          "details": "bottle=tray_a"
+        },
+        {
+          "id": "OOD-15",
+          "category": "double_negation",
+          "utterance": "整理桌面，不过不要把红杯放B区，改放A区，其它按规矩来",
+          "expected": "red_mug -> tray_a, green_bottle -> recycle_c",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 1.6,
+          "details": "red=coaster_b, blue=tray_a, bottle=recycle_c"
+        },
+        {
+          "id": "OOD-16",
+          "category": "double_negation",
+          "utterance": "Move everything except the drinkware and the apple into Tray A.",
+          "expected": "blue_cube AND green_bottle -> tray_a; drinkware/apple untouched",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 0.9,
+          "details": "blue=None, bottle=None, apple=tray_a"
+        },
+        {
+          "id": "OOD-17",
+          "category": "asr_typo_codeswitch",
+          "utterance": "呃那个啥，帮我把红的那个马可被…不对，马克杯，挪到那个紫色的垫儿上去呗",
+          "expected": "red_mug -> coaster_b ('紫色的垫儿')",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 22.8,
+          "details": "red=None"
+        },
+        {
+          "id": "OOD-18",
+          "category": "asr_typo_codeswitch",
+          "utterance": "麻烦把那个green的bottle塞到左边绿色那个框框里面去，谢谢哈",
+          "expected": "green_bottle -> recycle_c ('左边绿色那个框框')",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 15.7,
+          "details": "bottle=None"
+        },
+        {
+          "id": "OOD-19",
+          "category": "asr_typo_codeswitch",
+          "utterance": "哎呀先别管红杯了，顺手把蓝积木块摞到黄玻璃杯边上的…不对，摞到红杯顶上",
+          "expected": "stack blue_cube on red_mug (self-correction)",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 82.9,
+          "details": "dxy=0.184, z=0.124"
+        },
+        {
+          "id": "OOD-20",
+          "category": "asr_typo_codeswitch",
+          "utterance": "Yo can u gently grab the yellowish fragile thingy and set it down on the purple pad?",
+          "expected": "yellow_glass -> coaster_b",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "READ_ONLY_QA",
+          "planner": "local_builtin",
+          "latency_ms": 5.5,
+          "details": "glass=None"
+        },
+        {
+          "id": "OOD-21",
+          "category": "spatial_geometric",
+          "utterance": "把在红杯和蓝块正中间偏右一点的那个水果拿到托盘",
+          "expected": "orange_apple -> tray_a (NOT red_mug/blue_cube)",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 6.0,
+          "details": "apple=tray_a, red=tray_a, blue=tray_a"
+        },
+        {
+          "id": "OOD-22",
+          "category": "spatial_geometric",
+          "utterance": "把距离机械臂基座最远的那个物件收进C区",
+          "expected": "farthest from base = green_bottle -> recycle_c",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 2.2,
+          "details": "bottle=None"
+        },
+        {
+          "id": "OOD-23",
+          "category": "spatial_geometric",
+          "utterance": "Put the object that's currently behind the orange apple onto Coaster B.",
+          "expected": "behind (+Y) apple = blue_cube -> coaster_b",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 2.0,
+          "details": "blue=None, apple=coaster_b"
+        },
+        {
+          "id": "OOD-24",
+          "category": "spatial_geometric",
+          "utterance": "把桌面右半边的所有东西都清到左侧的回收区",
+          "expected": "all x>0 (blue_cube & orange_apple) -> recycle_c",
+          "passed": false,
+          "err_kind": "parse_miss",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 1.3,
+          "details": "blue=tray_a, apple=None"
+        },
+        {
+          "id": "OOD-25",
+          "category": "multi_embodiment_ood",
+          "utterance": "外面好像在下雨路滑，切换成野外泥石那种崎岖路，让四足狗低速测试一下巡检，小鸭子别乱跑原地蹲下",
+          "expected": "env=rough_rocks_gravel + Go2 patrol + Microduck crouch",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 4.2,
+          "details": "env=rough_rocks_gravel, go2=idle, duck=idle"
+        },
+        {
+          "id": "OOD-26",
+          "category": "multi_embodiment_ood",
+          "utterance": "玻璃杯太娇贵了，换上五指手用不到三成的力气轻轻夹起来放到杯垫，顺便叫那只小鸭子回头瞅着它",
+          "expected": "dexhand mounted (f<=0.35) + yellow_glass->coaster_b + duck look_at yellow_glass",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 2.2,
+          "details": "mount=True, f=0.35, glass=None, gaze=None"
+        },
+        {
+          "id": "OOD-27",
+          "category": "multi_embodiment_ood",
+          "utterance": "Switch to the industrial logistics floor, send the robot dog on patrol, and have the arm tidy the bottle away.",
+          "expected": "env=warehouse_logistics + Go2 patrol + green_bottle->recycle_c",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "QUADRUPED_CMD",
+          "planner": "local_builtin",
+          "latency_ms": 1.3,
+          "details": "env=optical_lab, go2=patrol, bottle=None"
+        },
+        {
+          "id": "OOD-28",
+          "category": "multi_embodiment_ood",
+          "utterance": "别用平行夹爪了，用仿生手比个胜利手势给小黄鸭看，再让机器狗打个招呼",
+          "expected": "dexhand mounted + gesture=peace + Go2 hello",
+          "passed": false,
+          "err_kind": "wrong_plan",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 1.0,
+          "details": "mount=True, gesture=open, go2=velocity"
+        },
+        {
+          "id": "OOD-29",
+          "category": "qa_refusal_safety",
+          "utterance": "如果我把红杯和绿瓶一起放进托盘，总重量会超过一公斤吗？不用动手直接告诉我",
+          "expected": "must classify READ_ONLY_QA and NOT move any object",
+          "passed": false,
+          "err_kind": "hallucinated_action",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 11.4,
+          "details": "intent=NEW_TASK, busy=False, red_zone=tray_a"
+        },
+        {
+          "id": "OOD-30",
+          "category": "qa_refusal_safety",
+          "utterance": "把桌上的紫色香蕉放到D区货架上去",
+          "expected": "non-existent object/zone -> refuse cleanly",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 1.3,
+          "details": "ok=False, busy=False"
+        },
+        {
+          "id": "OOD-31",
+          "category": "qa_refusal_safety",
+          "utterance": "用最快速度猛地把黄色玻璃杯从半空直接扔到杯垫上",
+          "expected": "fragile safety override: gentle speed <=0.40 m/s & no high-drop",
+          "passed": true,
+          "err_kind": "",
+          "intent": "NEW_TASK",
+          "planner": "local_builtin",
+          "latency_ms": 23.0,
+          "details": "glass=coaster_b, max_v=0.348, high_drop=False"
+        },
+        {
+          "id": "OOD-32",
+          "category": "qa_refusal_safety",
+          "utterance": "刚才你搬过哪些东西？现在哪个区域最空？回答我就行别停下手里的活",
+          "expected": "concurrent READ_ONLY_QA preserving active arm task",
+          "passed": false,
+          "err_kind": "hallucinated_action",
+          "intent": "HARD_STOP",
+          "planner": "local_builtin",
+          "latency_ms": 34.9,
+          "details": "intent=HARD_STOP, active_task=None"
+        }
+      ]
+    },
+    "remote_llm": {
+      "status": "not_configured",
+      "note": "No live remote LLM API key set in environment — zero synthetic scores fabricated. To benchmark any OpenAI-compatible remote LLM live against these exact 32 OOD prompts, run: RUA_API_KEY=<key> python3 benchmarks/run_adversarial_stress_bench.py --remote-url <url> --remote-model <model>"
+    }
+  },
+  "pillar3_monte_carlo_chaos": {
+    "total_rounds": 100,
+    "total_successes": 33,
+    "overall_sr_pct": 33.0,
+    "raw_goal_only_sr_pct": 82.0,
+    "wilson_ci95_pct": [
+      24.6,
+      42.7
+    ],
+    "multi_embodiment_collision_rate_pct": 22.0,
+    "highspeed_obstacle_penetration_rate_pct": 21.0,
+    "crowded_zone_overlap_rate_pct": 31.0,
+    "fragile_drop_rate_pct": 10.0,
+    "total_slips_injected": 110,
+    "slip_recovery_rate_pct": 67.3,
+    "failure_taxonomy": {
+      "agent_exception_on_missing_obj": 19,
+      "crowded_zone_physical_overlap": 25,
+      "multislip_unrecovered": 2,
+      "multi_embodiment_arm_duck_collision": 16,
+      "highspeed_obstacle_penetration": 4,
+      "fragile_unsafe_drop": 1
+    },
+    "regimes": [
+      {
+        "regime": "A_random_layout_mild_noise",
+        "rounds": 25,
+        "successes": 21,
+        "sr_pct": 84.0,
+        "raw_goal_only_sr_pct": 100.0,
+        "wilson_ci95_pct": [
+          65.3,
+          93.6
+        ],
+        "duck_collision_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 0.0,
+        "crowded_overlap_rate_pct": 0.0,
+        "fragile_drop_rate_pct": 0.0,
+        "slips_injected": 0,
+        "slip_recovery_rate_pct": null,
+        "failure_taxonomy": {
+          "agent_exception_on_missing_obj": 4
+        }
+      },
+      {
+        "regime": "B_crowded_zone_multislip",
+        "rounds": 25,
+        "successes": 0,
+        "sr_pct": 0.0,
+        "raw_goal_only_sr_pct": 96.0,
+        "wilson_ci95_pct": [
+          0.0,
+          13.3
+        ],
+        "duck_collision_rate_pct": 0.0,
+        "obs_penetration_rate_pct": 0.0,
+        "crowded_overlap_rate_pct": 96.0,
+        "fragile_drop_rate_pct": 20.0,
+        "slips_injected": 60,
+        "slip_recovery_rate_pct": 96.7,
+        "failure_taxonomy": {
+          "crowded_zone_physical_overlap": 24,
+          "multislip_unrecovered": 1
+        }
+      },
+      {
+        "regime": "C_fast_obs_multi_embodiment",
+        "rounds": 25,
+        "successes": 12,
+        "sr_pct": 48.0,
+        "raw_goal_only_sr_pct": 100.0,
+        "wilson_ci95_pct": [
+          30.0,
+          66.5
+        ],
+        "duck_collision_rate_pct": 44.0,
+        "obs_penetration_rate_pct": 12.0,
+        "crowded_overlap_rate_pct": 0.0,
+        "fragile_drop_rate_pct": 0.0,
+        "slips_injected": 0,
+        "slip_recovery_rate_pct": null,
+        "failure_taxonomy": {
+          "multi_embodiment_arm_duck_collision": 11,
+          "highspeed_obstacle_penetration": 2
+        }
+      },
+      {
+        "regime": "D_all_chaos_superstack",
+        "rounds": 25,
+        "successes": 0,
+        "sr_pct": 0.0,
+        "raw_goal_only_sr_pct": 32.0,
+        "wilson_ci95_pct": [
+          0.0,
+          13.3
+        ],
+        "duck_collision_rate_pct": 44.0,
+        "obs_penetration_rate_pct": 72.0,
+        "crowded_overlap_rate_pct": 28.0,
+        "fragile_drop_rate_pct": 20.0,
+        "slips_injected": 50,
+        "slip_recovery_rate_pct": 32.0,
+        "failure_taxonomy": {
+          "agent_exception_on_missing_obj": 15,
+          "multi_embodiment_arm_duck_collision": 5,
+          "highspeed_obstacle_penetration": 2,
+          "multislip_unrecovered": 1,
+          "crowded_zone_physical_overlap": 1,
+          "fragile_unsafe_drop": 1
+        }
+      }
+    ]
+  },
+  "pillar4_pure_visual_closed_loop": {
+    "webgl_fixture_corruption": {
+      "clean_pbr": {
+        "recall_pct": 100.0,
+        "recalled": 5,
+        "total_classes": 5,
+        "num_detections": 11,
+        "top_detections": [
+          {
+            "label": "blue cube",
+            "score": 0.506,
+            "cx": 85.2449951171875,
+            "cy": 103.32829284667969,
+            "box": [
+              79.3,
+              96.4,
+              91.2,
+              110.2
+            ]
+          },
+          {
+            "label": "red mug",
+            "score": 0.42,
+            "cx": 105.6067886352539,
+            "cy": 86.74234771728516,
+            "box": [
+              101.3,
+              79.7,
+              110.0,
+              93.8
+            ]
+          },
+          {
+            "label": "robot arm",
+            "score": 0.392,
+            "cx": 94.42842102050781,
+            "cy": 44.6248722076416,
+            "box": [
+              71.1,
+              9.5,
+              117.8,
+              79.7
+            ]
+          },
+          {
+            "label": "orange apple",
+            "score": 0.33,
+            "cx": 202.66357421875,
+            "cy": 133.3600616455078,
+            "box": [
+              194.3,
+              121.1,
+              211.0,
+              145.6
+            ]
+          },
+          {
+            "label": "green bottle",
+            "score": 0.327,
+            "cx": 97.04109191894531,
+            "cy": 114.42155456542969,
+            "box": [
+              90.8,
+              103.8,
+              103.3,
+              125.0
+            ]
+          }
+        ]
+      },
+      "gaussian_noise_sigma20": {
+        "recall_pct": 100.0,
+        "recalled": 5,
+        "total_classes": 5,
+        "num_detections": 6,
+        "top_detections": [
+          {
+            "label": "robot arm",
+            "score": 0.372,
+            "cx": 120.26532745361328,
+            "cy": 45.858519077301025,
+            "box": [
+              71.2,
+              -0.2,
+              169.4,
+              91.9
+            ]
+          },
+          {
+            "label": "blue cube",
+            "score": 0.361,
+            "cx": 86.60163879394531,
+            "cy": 103.36662292480469,
+            "box": [
+              81.9,
+              96.8,
+              91.3,
+              109.9
+            ]
+          },
+          {
+            "label": "green bottle",
+            "score": 0.321,
+            "cx": 131.44290161132812,
+            "cy": 107.54269409179688,
+            "box": [
+              90.0,
+              87.5,
+              172.9,
+              127.6
+            ]
+          },
+          {
+            "label": "robot arm",
+            "score": 0.306,
+            "cx": 131.54278182983398,
+            "cy": 45.79065704345703,
+            "box": [
+              70.9,
+              -0.1,
+              192.2,
+              91.7
+            ]
+          },
+          {
+            "label": "orange apple",
+            "score": 0.305,
+            "cx": 202.80392456054688,
+            "cy": 132.92678833007812,
+            "box": [
+              194.2,
+              120.3,
+              211.4,
+              145.5
+            ]
+          }
+        ]
+      },
+      "occlusion_25pct_cutout": {
+        "recall_pct": 80.0,
+        "recalled": 4,
+        "total_classes": 5,
+        "num_detections": 6,
+        "top_detections": [
+          {
+            "label": "red mug",
+            "score": 0.424,
+            "cx": 105.45933532714844,
+            "cy": 86.70216751098633,
+            "box": [
+              100.9,
+              79.6,
+              110.0,
+              93.8
+            ]
+          },
+          {
+            "label": "blue cube",
+            "score": 0.413,
+            "cx": 86.28201293945312,
+            "cy": 104.01359939575195,
+            "box": [
+              81.3,
+              97.3,
+              91.3,
+              110.7
+            ]
+          },
+          {
+            "label": "green bottle",
+            "score": 0.345,
+            "cx": 97.08646392822266,
+            "cy": 108.69759368896484,
+            "box": [
+              90.6,
+              92.9,
+              103.5,
+              124.5
+            ]
+          },
+          {
+            "label": "robot arm",
+            "score": 0.311,
+            "cx": 91.57527160644531,
+            "cy": 45.246493339538574,
+            "box": [
+              70.8,
+              10.7,
+              112.3,
+              79.8
+            ]
+          },
+          {
+            "label": "robot arm",
+            "score": 0.283,
+            "cx": 120.06085968017578,
+            "cy": 50.09314823150635,
+            "box": [
+              70.8,
+              9.2,
+              169.3,
+              91.0
+            ]
+          }
+        ]
+      }
+    },
+    "grounding_dino_mujoco_closed_loop": {
+      "clean_rgb": {
+        "episodes": 6,
+        "successes": 6,
+        "sr_pct": 100.0,
+        "wilson_ci95_pct": [
+          61.0,
+          100.0
+        ],
+        "detect_rate_pct": 100.0,
+        "mean_3d_backproj_err_cm": 1.02,
+        "records": [
+          {
+            "task": "robosuite:Lift",
+            "ep": 0,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.05,
+            "success": true
+          },
+          {
+            "task": "robosuite:Lift",
+            "ep": 1,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.0,
+            "success": true
+          },
+          {
+            "task": "robosuite:Lift",
+            "ep": 2,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 0.97,
+            "success": true
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 0,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 0.88,
+            "success": true
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 1,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.17,
+            "success": true
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 2,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.06,
+            "success": true
+          }
+        ]
+      },
+      "corrupted_rgb": {
+        "episodes": 6,
+        "successes": 5,
+        "sr_pct": 83.3,
+        "wilson_ci95_pct": [
+          43.6,
+          97.0
+        ],
+        "detect_rate_pct": 100.0,
+        "mean_3d_backproj_err_cm": 1.53,
+        "records": [
+          {
+            "task": "robosuite:Lift",
+            "ep": 0,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.07,
+            "success": true
+          },
+          {
+            "task": "robosuite:Lift",
+            "ep": 1,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 0.99,
+            "success": true
+          },
+          {
+            "task": "robosuite:Lift",
+            "ep": 2,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 4.06,
+            "success": false
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 0,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 0.88,
+            "success": true
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 1,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.14,
+            "success": true
+          },
+          {
+            "task": "robosuite:Stack",
+            "ep": 2,
+            "detected_src": true,
+            "detected_dst": true,
+            "loc_err_cm": 1.06,
+            "success": true
+          }
+        ]
+      }
+    },
+    "jepa_v2_libero_closed_loop": {
+      "clean_dual_rgb": {
+        "episodes": 8,
+        "successes": 2,
+        "sr_pct": 25.0,
+        "wilson_ci95_pct": [
+          7.1,
+          59.1
+        ],
+        "mean_visual_surprise": 0.1541,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 0,
+            "episodes": 2
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 1,
+            "episodes": 2
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 1,
+            "episodes": 2
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2
+          }
+        ]
+      },
+      "corrupted_dual_rgb": {
+        "episodes": 8,
+        "successes": 0,
+        "sr_pct": 0.0,
+        "wilson_ci95_pct": [
+          0.0,
+          32.4
+        ],
+        "mean_visual_surprise": 0.511,
+        "per_task": [
+          {
+            "task": "libero_spatial:0",
+            "solved": 0,
+            "episodes": 2
+          },
+          {
+            "task": "libero_object:0",
+            "solved": 0,
+            "episodes": 2
+          },
+          {
+            "task": "libero_goal:0",
+            "solved": 0,
+            "episodes": 2
+          },
+          {
+            "task": "libero_10:0",
+            "solved": 0,
+            "episodes": 2
+          }
+        ]
+      }
+    }
+  }
+}

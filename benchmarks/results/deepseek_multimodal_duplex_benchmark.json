@@ -1,0 +1,102 @@
+{
+  "base_url": "https://api.deepseek.com/v1",
+  "model": "deepseek-flash",
+  "passed": 6,
+  "total": 6,
+  "pass_rate_pct": 100.0,
+  "results": [
+    {
+      "id": "D1_model_probe",
+      "passed": true,
+      "latency_ms": 124.9,
+      "evidence": {
+        "model": "DeepSeek-V4.1-Flash",
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "text"
+        ],
+        "context_window": 1048576
+      }
+    },
+    {
+      "id": "D2_multimodal_dualview_vqa",
+      "passed": true,
+      "latency_ms": 1776.7,
+      "evidence": {
+        "model": "deepseek-flash",
+        "images_sent": 2,
+        "ttft_ms": 1603.6,
+        "clauses": 3,
+        "tts_chunks_queued": 4,
+        "tts_wav_duration_s": 10.626,
+        "answer_preview": "画面里，桌面上有一台白色机械臂，以及绿色饮料瓶、蓝色方块、橙色苹果、红色马克杯和黄色玻璃杯等物品；桌旁地面还有一只四足机器狗。需要轻拿轻放的易碎品是红色马克杯和黄色玻璃杯。"
+      }
+    },
+    {
+      "id": "D3_vision_multi_embodiment_plan",
+      "passed": true,
+      "latency_ms": 1878.8,
+      "evidence": {
+        "planner": "remote_llm:deepseek-flash",
+        "images_sent": 2,
+        "skills": [
+          "pick_and_place",
+          "desktop_robot_action",
+          "switch_environment",
+          "quadruped_action"
+        ],
+        "red_mug_zone": "coaster_b",
+        "terrain": "outdoor_stairs_ramp",
+        "ticks": 158,
+        "reply": "好的：红色马克杯放B区杯垫，小黄鸭打招呼，切换户外台阶后机器狗爬台阶。"
+      }
+    },
+    {
+      "id": "D4_voice_asr_deepseek_tts_loop",
+      "passed": true,
+      "latency_ms": 6197.3,
+      "evidence": {
+        "asr_text": "把蓝色方块放到C区回收盒。",
+        "planner": "remote_llm:deepseek-flash",
+        "blue_cube_zone": "recycle_c",
+        "reply": "好的，把蓝色方块放进C区回收盒。",
+        "tts_out_duration_s": 3.958,
+        "ticks": 160
+      }
+    },
+    {
+      "id": "D5_concurrent_multimodal_vqa_mid_task",
+      "passed": true,
+      "latency_ms": 1618.7,
+      "evidence": {
+        "intent": "READ_ONLY_QA",
+        "busy_before": true,
+        "busy_after": true,
+        "active_task": "pick_and_place",
+        "vlm_images": 2,
+        "vlm_ttft_ms": 1298.7,
+        "blue_cube_final_zone": "tray_a",
+        "reply_preview": "[任务不停机并发回复] 桌上有红色马克杯、蓝色方块、绿色饮料瓶、黄色玻璃杯和橙色苹果，另外还有托盘、杯垫这些区域标记；其中红杯和黄玻璃杯比较易碎，注意别碰倒。"
+      }
+    },
+    {
+      "id": "D6_live_barge_in_stream_abort_estop",
+      "passed": true,
+      "latency_ms": 0.043,
+      "evidence": {
+        "holding_glass_before": true,
+        "holding_glass_after_estop": true,
+        "estop_active": true,
+        "barge_in_cancel_ms": 0.043,
+        "partial_trigger": null,
+        "vlm_aborted": true,
+        "vlm_stream_aborts": 1,
+        "tts_cancel_count": 1,
+        "vad_tts_cancelled": true
+      }
+    }
+  ]
+}

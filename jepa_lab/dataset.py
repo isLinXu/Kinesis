@@ -132,6 +132,14 @@ class FrozenDINOv2SpatialEncoder:
         self.pos_y = gy.reshape(1, 1, 256)
 
     def _prep_batch(self, imgs_rgb: List[np.ndarray]) -> torch.Tensor:
+        # Fast GPU bilinear resize on MPS/CUDA (avoids per-frame Python/PIL CPU bottleneck!)
+        first_shape = imgs_rgb[0].shape
+        if all(im.shape == first_shape for im in imgs_rgb):
+            x = torch.from_numpy(np.stack(imgs_rgb, axis=0)).to(self.device, dtype=torch.float32)
+            x = x.permute(0, 3, 1, 2).div_(255.0)
+            if first_shape[0] != 224 or first_shape[1] != 224:
+                x = F.interpolate(x, size=(224, 224), mode="bilinear", align_corners=False)
+            return (x - self.mean) / self.std
         arrs = []
         for rgb in imgs_rgb:
             if rgb.shape[0] != 224 or rgb.shape[1] != 224:
@@ -144,14 +152,18 @@ class FrozenDINOv2SpatialEncoder:
         return (x - self.mean) / self.std
 
     @torch.no_grad()
-    def encode_images(self, imgs_rgb: List[np.ndarray], batch_size: int = 32) -> np.ndarray:
+    def encode_images(self, imgs_rgb: List[np.ndarray], batch_size: int = 96) -> np.ndarray:
         outs = []
+        use_amp = self.device.type in ("mps", "cuda")
         for i in range(0, len(imgs_rgb), batch_size):
             batch = self._prep_batch(imgs_rgb[i : i + batch_size])
-            tokens = self.model(pixel_values=batch).last_hidden_state  # [B, 257, 384]
+            if use_amp:
+                with torch.autocast(device_type=self.device.type, dtype=torch.float16):
+                    tokens = self.model(pixel_values=batch).last_hidden_state.float()
+            else:
+                tokens = self.model(pixel_values=batch).last_hidden_state.float()
             cls_tok = F.normalize(tokens[:, 0, :], dim=-1)  # [B, 384]
             patches = tokens[:, 1:257, :]  # [B, 256, 384]
-            # 32 evenly-strided DINOv2 channels -> 2D spatial softmax keypoints [B, 64]
             ch = patches[:, :, ::12].transpose(1, 2)  # [B, 32, 256]
             attn = F.softmax(ch * 1.25, dim=-1)
             ex = (attn * self.pos_x).sum(dim=-1)
@@ -159,8 +171,6 @@ class FrozenDINOv2SpatialEncoder:
             kp = torch.cat([ex, ey], dim=-1)  # [B, 64]
             feat = torch.cat([cls_tok, kp], dim=-1)  # [B, 448]
             outs.append(feat.cpu().numpy().astype(np.float32))
-        if self.device.type == "mps":
-            torch.mps.synchronize()
         return np.concatenate(outs, axis=0)
 
     @torch.no_grad()
