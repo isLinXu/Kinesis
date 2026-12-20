@@ -34,37 +34,59 @@
 
 ## 3. 四层可运行系统架构
 
+<p align="center">
+  <a href="./docs/assets/system_architecture.svg">
+    <img src="./docs/assets/system_architecture.png" alt="Figure 1: Kinesis RUA v2 Hierarchical Full-Duplex World-Model Robot-Using Agent Architecture" width="100%" />
+  </a>
+  <br />
+  <sub>
+    <i>无损矢量源文件：<a href="./docs/assets/system_architecture.svg"><code>docs/assets/system_architecture.svg</code></a>（高清 2× Retina PNG：<code>docs/assets/system_architecture.png</code>）</i>
+  </sub>
+</p>
+
+<details>
+<summary><b>📐 展开可编辑 Mermaid 架构源码</b></summary>
+
 ```mermaid
 flowchart TB
-    subgraph L1["Layer 1 · Omni 全双工交互层 (rua/omni_duplex.py, earlybird_asr.py)"]
+    subgraph L1["Layer I · Omni 全双工交互层 (rua/omni_duplex.py, earlybird_asr.py)"]
         ASR["Earlybird-29M (80ms 流式 EN) · Faster-Whisper (ZH/EN) · Text"]
-        Arb["Full-Duplex Arbiter: HARD_STOP (<20ms) | BARGE_IN | READ_ONLY_QA | MULTI-EMBODIMENT"]
-        ASR --> Arb
+        Arb["Full-Duplex Arbiter: HARD_STOP (<20ms) | BARGE_IN | READ_ONLY_QA | MULTI_TASK"]
+        TTS["Streaming TTS Queue & Barge-In Flush"]
+        ASR --> Arb --> TTS
     end
 
-    subgraph L2["Layer 2 · 双速具身智能体与时空记忆 (rua/agent.py, memory.py, llm_bridge.py)"]
-        S1["System 1 Fast Loop (<50ms)<br/>急停/防跌落 · 微调 · 预瞄 · 并发问答"]
-        S2["System 2 Slow Loop (Async)<br/>HTN/VLM 技能分解 · Grounding-DINO · 惊奇度反思"]
-        Mem["Embodied Spatial Memory<br/>3D 物体轨迹账本 · 时空关键帧 · 事件索引"]
-        S1 <--> Mem
+    subgraph L2["Layer II · 双速具身智能体与主动时空记忆 (rua/agent.py, grounding.py, memory.py, llm_bridge.py)"]
+        S1["System 1 Fast Reflex (<50ms)<br/>急停/防滑 · JEPA 安全微调 · 并发副设备 · 并发问答"]
+        S2["System 2 Grounding, Planning & Verify-Recover (Async)<br/>EmbodiedGrounder · HTN/VLM · 前置修复 · 惊奇度反思"]
+        Mem["Active Embodied Memory ℳ_t<br/>3D 物体轨迹账本 · 时空关键帧 · 蒸馏安全先验"]
+        S1 <--> S2
         S2 <--> Mem
     end
 
-    subgraph L3["Layer 3 · 世界模型与本地基础模型中心 (rua/jepa.py, real_models.py, jepa_lab/)"]
+    subgraph L3["Layer III · 世界模型与 5/5 本地基础模型中心 (rua/jepa.py, real_models.py, jepa_lab/)"]
         Hub["Local Model Hub (5/5 On-Device)<br/>DINOv2-small (MPS) · Kinesis-JEPA v2 (MPS, 4.06ms)<br/>Grounding-DINO · Earlybird-29M · Faster-Whisper"]
-        MPC["SE(3) CEM MPC (K=64, H=8) + ZT-CTA 目标合成 z_goal = z_t + m_hat<br/>实时 Surprise ℰ_t 检测 + 动态障碍绕行"]
+        MPC["SE(3) CEM MPC (K=64, H=8) + ZT-CTA 目标合成 z_goal = z_t + m̂<br/>实时 Surprise ℰ_t 安全门 + 动态障碍绕行"]
         Hub --> MPC
     end
 
-    subgraph L4["Layer 4 · 三通道多具身 DAL 与 Sim2Real 硬件层 (rua/real_*.py, tools/hil_*.py)"]
-        Ch1["Ch-1 机械臂<br/>Franka 7-DOF · SO-100 · UR5e"]
-        Ch2["Ch-2 灵巧手<br/>Inspire RH56 · LEAP 16-DOF · Dex3"]
-        Ch3["Ch-3 桌面机器人<br/>NVIDIA Microduck 15-DOF · Reachy Mini"]
-        Cam["双视角相机<br/>HDRI WebGL2 Sim · WebRTC · OpenCV · RealSense D435i"]
+    subgraph L4["Layer IV · 四通道多具身 DAL 与 6 大地形 Sim2Real (rua/real_*.py, quadruped_robot.py, terrains.py)"]
+        Ch1["Ch-1 机械臂<br/>Franka 7-DOF · SO-100 · UR5e (:9100)"]
+        Ch2["Ch-2 灵巧手<br/>Inspire RH56 · LEAP 16-DOF · Dex3 (:9205)"]
+        Ch3["Ch-3 桌面双足<br/>Pollen/NVIDIA Microduck 15-DOF · Reachy (:9200)"]
+        Ch4["Ch-4 四足机器狗<br/>宇树 Unitree Go2 12-DOF · B2 SDK2/DDS (:9215)"]
+        Cam["双视角相机与 6 大物理地形 h(x,y)<br/>HDRI WebGL2 · WebRTC · OpenCV · RealSense D435i"]
     end
 
-    L1 --> L2 --> L3 --> L4
+    L1 -->|"Intent Stream u_{1:t}"| L2
+    L2 -->|"Skill Goal (z_goal, u, constraints)"| L3
+    L3 -->|"Safety-Clamped Action a_t*"| L4
+    L4 -.->|"25 Hz Closed-Loop Sensory State o_t & ℰ_t"| L3
+    L4 -.->|"QA State Feedback"| L1
+    L1 == "Synchronized 4-Channel Hardware E-Stop (<20ms)" ==> L4
 ```
+
+</details>
 
 ---
 

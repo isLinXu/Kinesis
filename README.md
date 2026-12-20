@@ -4,32 +4,51 @@
 
 ### Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)
 
-**A unified real-time full-duplex embodied agent framework for continuous physical manipulation, multi-embodiment hardware control, and Sim2Real deployment.**
+**A unified, zero-cloud-key embodied agent runtime for continuous physical manipulation, full-duplex voice interaction, multi-embodiment hardware control, and Sim2Real deployment.**
 
-🌐 **English** ([`README_EN.md`](./README_EN.md)) &nbsp;|&nbsp; [**简体中文**](./README_ZH.md)
+🌐 **English** ([`README_EN.md`](./README_EN.md)) &nbsp;|&nbsp; [**简体中文**](./README_ZH.md) &nbsp;|&nbsp; 🌍 [**Project Page**](https://islinxu.github.io/Kinesis/) &nbsp;|&nbsp; 🎬 [**HD Demo Video**](./docs/assets/kinesis_demo.mp4)
 
+[![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-0EA5E9?style=flat-square&logo=githubpages&logoColor=white)](https://islinxu.github.io/Kinesis/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-MPS_%7C_CUDA_%7C_CPU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](./rua/real_models.py)
 [![MuJoCo Benchmarks](https://img.shields.io/badge/Official_MuJoCo-99%2F99_(100%25)-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
-[![LIBERO](https://img.shields.io/badge/LIBERO_40-40%2F40_(100%25)-059669?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
-[![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_(4.06ms)-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
-[![Multi-Embodiment](https://img.shields.io/badge/Multi--Embodiment-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
-[![Terrains](https://img.shields.io/badge/Simulated_Terrains-6_Real--World_Environments-0EA5E9?style=flat-square)](./rua/terrains.py)
+[![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_%C2%B7_0.9976_AUC-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
+[![Stress Safety](https://img.shields.io/badge/Chaos_Safety_Violations-0.0%25_(0%2F100)-059669?style=flat-square)](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
+[![Voice Duplex](https://img.shields.io/badge/Voice_Duplex_I%2FO-25%2F26_(96.2%25)-14B8A6?style=flat-square)](./benchmarks/VOICE_DUPLEX_REPORT.md)
+[![Multi-Embodiment](https://img.shields.io/badge/4_Channels-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
 
-[Visual Showcase](#-visual-showcase) · [Highlights](#-core-highlights) · [Architecture](#-system-architecture) · [Benchmarks](#-quantitative-benchmarks--ablations) · [Quick Start](#-quick-start) · [Multi-Embodiment & HIL](#-multi-embodiment-hardware-bus--sim2real) · [JEPA v2 Lab](#-kinesis-jepa-v2-ablation--training) · [API](#-rest--websocket-api-reference)
+[Demo Video](#-demo-video-code2video) · [Visual Showcase](#-visual-showcase) · [Highlights](#-core-highlights) · [Architecture](#-system-architecture) · [Benchmarks](#-quantitative-benchmarks--ablations) · [Quick Start](#-quick-start) · [Hardware Bus](#-multi-embodiment-hardware-bus--sim2real) · [JEPA v2 Lab](#-kinesis-jepa-v2-ablation--robust-training) · [API](#-rest--websocket-api-reference) · [Citation](#-citation)
 
 </div>
 
 ---
 
-**Kinesis** is an out-of-the-box, real-time full-duplex **Robot-Using Agent (RUA)** engineered for continuous physical space-time and real-world hardware deployment. Inside a single lightweight runtime, Kinesis unifies:
+**Kinesis** is an out-of-the-box, real-time full-duplex **Robot-Using Agent (RUA)** engineered for continuous physical space-time and real-world hardware deployment. Inside a single lightweight runtime with **5/5 local on-device foundation models** (zero cloud API keys required), Kinesis unifies:
 
-- **Omni Full-Duplex Streaming Voice Interaction** — featuring 16.8 MB 4-bit **Earlybird-29M** (80 ms predictive streaming ASR) alongside **Faster-Whisper** for mid-utterance `< 20 ms` E-Stop, barge-in replanning, and zero-interruption concurrent Q&A.
-- **Trained Kinesis-JEPA v2 Visuomotor World Model** — combining **EMA Target + Full-Rank VICReg** anti-collapse, **Roll-JEPA $4\times 4$ factorized BPTT**, and **OpenSolved ZT-CTA** centered tangent alignment (`4.06 ms` / `246.3 Hz` on Apple Silicon MPS).
-- **Dual-Speed Embodied Agent & 3D Spatial Memory** — `< 50 ms` System 1 motor reflexes + asynchronous System 2 hierarchical skill planner + persistent 3D object-movement ledger and temporal keyframe recall.
-- **4-Channel Multi-Embodiment Hardware Bus & 6 Real-World Terrains** — simultaneous control, telemetry readback, and synchronized 4-channel hardware E-Stop across **7-DOF Robotic Arms**, **5-Finger Dexterous Hands**, **15-DOF Pollen/NVIDIA Microduck**, and **12-DOF Unitree Go2 / B2 Quadrupeds** across **6 analytically synchronized terrain arenas** (Optical Lab, Outdoor Stairs & 15° Ramp, Rough Rocks, Logistics Warehouse, Home Kitchen, Urban Grass Park).
-- **Photorealistic 3D PBR Studio & Online 99-Task Official MuJoCo Verification Workbench** — live execution, 3D trajectory inspection, frame-by-frame replay, and live JEPA v2 tangent probing directly in the browser.
+- **🎙️ Omni Full-Duplex Voice I/O (`25/26 = 96.2%`)** — fuses 16.8 MB 4-bit **Earlybird-29M** (80 ms predictive streaming ASR), **Faster-Whisper**, adaptive 320 ms pre-roll VAD, self-TTS acoustic echo suppression, negation-safe confidence gating, and local 16 kHz streaming TTS for `0.36 ms` WS barge-in cancellation, `< 20 ms` E-Stop, and non-blocking concurrent Q&A.
+- **🧠 Robust Kinesis-JEPA v2 World Model (`246.3 Hz` MPS)** — combines **EMA Target + Full-Rank VICReg** (`EffRank = 24.95`, **5.6×** no-EMA Roll-JEPA), **Roll-JEPA $4\times 4$ factorized BPTT**, **OpenSolved ZT-CTA** zero-shot opposite-verb tangents (`58.3%`), **`0.9976` Surprise ROC-AUC**, and **Latent Coasting** blackout protection (**`0.0 pp`** drop under 20% camera blackout + $\sigma=18$ noise + occlusion cutouts).
+- **⚡ Dual-Speed Embodied Agent & 3D Spatial Memory** — `< 50 ms` System 1 reflexes (3D Kalman tracking, anisotropic velocity-aligned ellipsoid CBF, bidirectional Microduck step-aside, slip guard) + asynchronous System 2 grounding, crowded-zone auto-eviction, Verify-Recover reflection, and persistent 3D object-movement ledger.
+- **🤖 4-Channel Multi-Embodiment Hardware Bus × 6 Real-World Terrains** — simultaneous control, telemetry readback, and synchronized 4-channel hardware E-Stop across **7-DOF Robotic Arms**, **5-Finger Dexterous Hands**, **15-DOF Pollen/NVIDIA Microduck**, and **12-DOF Unitree Go2 / B2 Quadrupeds** across **6 analytically synchronized physics heightfield terrains** $h(x, y)$.
+- **📊 Photorealistic 3D PBR Studio & 99-Task Official MuJoCo Workbench** — live execution, 3D trajectory inspection, frame-by-frame replay, and live JEPA v2 tangent probing directly in the browser (`/#benchmarks`).
+
+---
+
+## 🎬 Demo Videos (Code2Video v2 + Live Recorded 3D Workbench)
+
+<p align="center">
+  <a href="https://islinxu.github.io/Kinesis/#demo">
+    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v2 & Live 3D Workbench Demo Preview" width="92%" />
+  </a>
+  <br />
+  <sub>
+    <b>Watch on the <a href="https://islinxu.github.io/Kinesis/#demo">Interactive Project Page</a></b> ·
+    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>Full Code2Video v2 Showcase (78s · 1080p · Voiceover)</b></a> &nbsp;|&nbsp;
+    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>Live Recorded 3D Workbench Demo Reel (38s · 1080p)</b></a>
+    <br />
+    <i>Blends <b>real Apple Metal WebGL2 live 3D Studio &amp; <code>/#benchmarks</code> recordings</b> (Franka JEPA obstacle avoidance, voice barge-in, DexHand, 4-colorway Microduck, Unitree Go2 across 6 terrains, LIBERO replay) with <b>GPU HTML5/SVG/Canvas Code2Video animations</b> — reproduce via <code>python3 -m tools.code2video.record_workbench &amp;&amp; python3 -m tools.code2video.pipeline_v2</code>.</i>
+  </sub>
+</p>
 
 ---
 
@@ -40,18 +59,19 @@
     <td width="50%" align="center">
       <img src="./docs/assets/studio_overview.png" alt="Kinesis 3D PBR Studio Overview" />
       <br />
-      <sub><b>HDRI PBR 3D Embodied Studio</b>: 7-DOF Franka Panda + 5-Finger Dexterous Hand + 15-DOF NVIDIA Microduck + ZED 2i dual-view optical workspace</sub>
+      <sub><b>HDRI PBR 3D Embodied Studio</b>: 7-DOF Franka Panda + 5-Finger Dexterous Hand + 15-DOF NVIDIA Microduck + Unitree Go2 + ZED 2i dual-view optical workspace</sub>
     </td>
     <td width="50%" align="center">
       <img src="./docs/assets/dexhand_microduck_closeup.png" alt="Dexterous Hand and NVIDIA Microduck Closeup" />
       <br />
-      <sub><b>Zero-Clipping 5-Finger Dexterous Hand × NVIDIA Microduck</b>: 9 semantic gestures with per-finger force feedback alongside bipedal gait, gaze tracking, and expressions</sub>
+      <sub><b>Zero-Clipping 5-Finger Dexterous Hand × NVIDIA Microduck</b>: 9 semantic gestures with per-finger force feedback alongside bipedal gait, gaze tracking, and bidirectional step-aside</sub>
     </td>
+  </tr>
   <tr>
     <td width="50%" align="center">
       <img src="./docs/assets/unitree_go2_hero.png" alt="Official Unitree Go2 12-DOF CAD and Microduck" />
       <br />
-      <sub><b>Official Unitree Go2 12-DOF CAD (196k tris, BSD-3-Clause) × Microduck</b>: embossed <code>Unitree / 02</code> chassis, 4D LiDAR L1 dome, analytical 3-DOF leg IK, paw-wave greeting &amp; DDS-UDP HIL bridge</sub>
+      <sub><b>Official Unitree Go2 12-DOF CAD (196k tris, BSD-3-Clause) × Microduck</b>: embossed <code>Unitree / 02</code> chassis, 4D LiDAR L1 dome, analytical 3-DOF leg IK, paw-wave greeting &amp; SDK2 DDS-UDP HIL bridge</sub>
     </td>
     <td width="50%" align="center">
       <img src="./docs/assets/microduck_4colorways.png" alt="Official Microduck 4 Colorways CAD" />
@@ -84,52 +104,79 @@
 
 ## 🌟 Core Highlights
 
-| Pillar | Capabilities & Measured Metrics | Key Modules |
+| Pillar | Capabilities & Verified Metrics | Key Modules |
 | :--- | :--- | :--- |
-| **🎙️ Omni Full-Duplex & Predictive ASR** | Integrates **`sahilmahendrakar/Earlybird-29M`** (16.8 MB 4-bit, 80 ms step, mid-utterance `HARD_STOP` at `0.40 s`) and **`Systran/faster-whisper-tiny`**; `< 20 ms` partial E-Stop (P50 `0.024 ms`), `0.0%` fragile drop rate, concurrent non-blocking Q&A, and live barge-in redirection | [`rua/omni_duplex.py`](./rua/omni_duplex.py)<br/>[`rua/earlybird_asr.py`](./rua/earlybird_asr.py) |
-| **🧠 Kinesis-JEPA v2 World Model** | Unifies **EMA Target + Full-Rank VICReg**, **Roll-JEPA $4\times 4$ BPTT**, **ZT-CTA Centered Tangent Alignment**, and a causal-confusion-free chunk actor (`5.93M` params, **`4.06 ms` / `246.3 Hz`** on MPS): `cos(t+16) = 0.9751`, `Effective Rank = 19.87` (**4.44×** no-EMA Roll-JEPA), unseen opposite-verb accuracy **`50.0%`**, and **2×** Roll-JEPA pure-visual closed-loop LIBERO SR | [`jepa_lab/models.py`](./jepa_lab/models.py)<br/>[`rua/jepa.py`](./rua/jepa.py)<br/>[`rua/real_models.py`](./rua/real_models.py) |
-| **⚡ 5/5 On-Device Foundation Model Hub** | Runs 100% locally with zero cloud API keys: `facebook/dinov2-small` (MPS `43.5 FPS`), `Kinesis-JEPA v2` (MPS `246 Hz`), `IDEA-Research/grounding-dino-tiny` (172M open-vocab detector), `Earlybird-29M` (29M 4-bit), and `Faster-Whisper-tiny` (39M int8) — plus `/v1/config` hot-swap to any OpenAI-compatible VLM/LLM | [`rua/real_models.py`](./rua/real_models.py)<br/>[`rua/llm_bridge.py`](./rua/llm_bridge.py) |
-| **🤖 3-Channel Multi-Embodiment Bus** | Zero-breaking additive DAL supporting concurrent multi-device control and synchronized 3-channel hardware E-Stop:<br/>• **Ch-1 Robotic Arms**: Franka Panda/FR3 UDP (`:9100`) · LeRobot SO-100 Serial · UR3e/5e TCP<br/>• **Ch-2 Dexterous Hands**: Inspire RH56 Modbus-RTU · LEAP 16-DOF Dynamixel 2.0 · Unitree Dex3 (`:9205`)<br/>• **Ch-3 Desktop Robots**: **NVIDIA Microduck / Open Duck Mini (15-DOF)** UDP & Feetech STS3215 (`:9200`) · Reachy Mini | [`rua/real_robots.py`](./rua/real_robots.py)<br/>[`rua/dexterous_hand.py`](./rua/dexterous_hand.py)<br/>[`rua/desktop_robots.py`](./rua/desktop_robots.py) |
-| **📷 Sim2Real Dual-View & 3D PBR** | WebGL2 real HDRI studio maps (`lab_studio.hdr` / `warm_room.hdr`) + 134,888-triangle Franka Panda CAD mesh + synchronized `Exo ZED 2i` & `Wrist RealSense D435i` feeds, with one-click switching to live WebRTC, OpenCV USB/RTSP, or Intel RealSense D435i cameras | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py) |
-| **📊 99-Task Official MuJoCo Benchmarks** | Full zero-shot coverage across **Gymnasium-Robotics** (Fetch + FrankaKitchen), **Meta-World MT50**, **robosuite v1.4.1**, and **Official LIBERO 40**, achieving **99/99 tasks solved (`239/247 = 96.8%` episodes)** with live browser replay & 3D diagnostics at `/#benchmarks` | [`benchmarks/official/`](./benchmarks/official/)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
+| **🎙️ Omni Full-Duplex Voice I/O** | **`25/26 (96.2%)`** live `/ws` voice benchmark: **`Earlybird-29M`** (16.8 MB 4-bit, 80 ms step) + **`Faster-Whisper`** + 320 ms pre-roll adaptive VAD + self-TTS echo suppression + negation-safe stop guard (`"don't stop"` / `"别停下"`) + `0.36 ms` WS barge-in cancel + local 16 kHz TTS (`/v1/tts`) | [`rua/omni_duplex.py`](./rua/omni_duplex.py)<br/>[`rua/voice_duplex.py`](./rua/voice_duplex.py)<br/>[`rua/earlybird_asr.py`](./rua/earlybird_asr.py) |
+| **🧠 Robust Kinesis-JEPA v2** | **EMA + Full-Rank VICReg** + **Roll-JEPA $4\times 4$ BPTT** + **ZT-CTA** + **Latent Coasting** (`5.93M` params, **`4.06 ms` / `246.3 Hz`** MPS): `cos(t+16) = 0.9758`, `EffRank = 24.95` (**5.6×** M1), `Surprise AUC = 0.9976`, unseen opposite-verb **`58.3%`**, and **`0.0 pp`** drop under 20% blackout + noise | [`jepa_lab/models.py`](./jepa_lab/models.py)<br/>[`jepa_lab/train_robust_v2.py`](./jepa_lab/train_robust_v2.py)<br/>[`rua/jepa.py`](./rua/jepa.py) |
+| **🛡️ Hardened Control & Perception** | **3D Kalman object tracking** + **anisotropic velocity-aligned ellipsoid CBF** + **bidirectional Microduck step-aside** + **crowded-zone auto-eviction**: noisy-sensor SR **`35.0% → 91.7%`** (`0.0%` crash) and **`0.0%` (`0/100`)** collisions, penetrations & overlaps under 100-round chaos stress | [`rua/agent.py`](./rua/agent.py)<br/>[`rua/grounding.py`](./rua/grounding.py)<br/>[`rua/memory.py`](./rua/memory.py) |
+| **⚡ 5/5 On-Device Model Hub** | Runs 100% locally with zero cloud API keys: `facebook/dinov2-small` (MPS `43.5 FPS`), `Kinesis-JEPA v2` (`246 Hz`), `IDEA-Research/grounding-dino-tiny` (172M, `1.02 cm` 3D ray-plane err), `Earlybird-29M` (4-bit), and `Faster-Whisper-tiny` (int8) — plus `/v1/config` hot-swap to any OpenAI-compatible VLM/LLM | [`rua/real_models.py`](./rua/real_models.py)<br/>[`rua/llm_bridge.py`](./rua/llm_bridge.py) |
+| **🤖 4-Channel Hardware Bus × 6 Terrains** | Additive 4-channel DAL with concurrent multi-device control, synchronized 4-channel E-Stop, and 6 analytical terrain heightfields $h(x,y)$:<br/>• **Ch-1 Arms**: Franka Panda/FR3 UDP (`:9100`) · LeRobot SO-100 Serial · UR3e/5e TCP<br/>• **Ch-2 DexHands**: Inspire RH56 Modbus-RTU · LEAP 16-DOF Dynamixel 2.0 · Unitree Dex3 (`:9205`)<br/>• **Ch-3 Desktop Bipeds**: **Pollen / NVIDIA Microduck (15-DOF)** UDP & Feetech STS3215 (`:9200`) · Reachy Mini<br/>• **Ch-4 Quadrupeds**: **Unitree Go2 (12-DOF)** & **B2** SDK2/DDS-UDP (`:9215`) | [`rua/real_robots.py`](./rua/real_robots.py)<br/>[`rua/dexterous_hand.py`](./rua/dexterous_hand.py)<br/>[`rua/desktop_robots.py`](./rua/desktop_robots.py)<br/>[`rua/quadruped_robot.py`](./rua/quadruped_robot.py)<br/>[`rua/terrains.py`](./rua/terrains.py) |
+| **📷 Sim2Real Dual-View & 99-Task Lab** | WebGL2 HDRI studio + 134k-tri Franka CAD + synchronized `Exo ZED 2i` & `Wrist RealSense D435i` feeds, live WebRTC / USB / RealSense camera switching, and **99/99 official MuJoCo tasks solved (`96.8%` eps)** with browser replay at `/#benchmarks` | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
 
 ---
 
 ## 🏗️ System Architecture
 
+<p align="center">
+  <a href="./docs/assets/system_architecture.svg">
+    <img src="./docs/assets/system_architecture.png" alt="Figure 1: Kinesis RUA v2 Hierarchical Full-Duplex World-Model Robot-Using Agent Architecture" width="100%" />
+  </a>
+  <br />
+  <sub>
+    <i>Lossless vector source: <a href="./docs/assets/system_architecture.svg"><code>docs/assets/system_architecture.svg</code></a> (click diagram to zoom) · Formal specification &amp; Sim2Real roadmap in <a href="./ARCHITECTURE.md"><code>ARCHITECTURE.md</code></a>.</i>
+  </sub>
+</p>
+
+| Layer | Core Modules | Rate / Latency | Mathematical Role & Control Interfaces |
+| :--- | :--- | :---: | :--- |
+| **Layer I · Omni Full-Duplex** | `Earlybird-29M` · `Faster-Whisper` · Adaptive VAD · Echo/Negation Guard · Local 16 kHz TTS | `80 ms` step · `0.36 ms` WS cancel (`< 20 ms` SLA) | Routes streaming partial tokens $u_{1:t}$ into `HARD_STOP`, `BARGE_IN`, `READ_ONLY_QA`, or `MULTI_TASK` with sub-20 ms hardware E-Stop bypass |
+| **Layer II · Dual-Speed Agent** | System 1 Reflex (3D Kalman + Ellipsoid CBF) · System 2 `EmbodiedGrounder` / HTN-VLM / Auto-Eviction / Verify-Recover · Active Memory $\mathcal{M}_t$ | `< 50 ms` S1 · Async S2 | Decouples reflexive safety & concurrent multi-embodiment control from anaphora/spatial grounding, crowded-zone clearing, and post-condition verification |
+| **Layer III · JEPA v2 World Model** | 5/5 On-Device Model Hub (`DINOv2` · `Kinesis-JEPA v2` · `Grounding-DINO` · ASR) · Latent Coasting · SE(3) CEM MPC | `246.3 Hz` (`4.06 ms` MPS) · `25 Hz` MPC | Computes non-collapsing dual-view rollouts $\hat{z}_{t+1:t+16} = P_\phi(z_t, a)$, ZT-CTA goals $z_{\text{goal}} = z_t + \hat{m}(z_t, u)$, surprise $\mathcal{E}_t$, and receding-horizon $a_t^*$ |
+| **Layer IV · 4-Channel DAL & Sim2Real** | Ch-1 Arms · Ch-2 DexHands · Ch-3 Microduck · Ch-4 Unitree Go2/B2 · Dual-View RGB-D & 6 Terrains | `50 Hz` HIL UDP (`0.097 ms` RTT) | Dispatches velocity/force/geofence-clamped controls across 4 hardware channels and 6 terrain heightfields $h(x,y)$ with synchronized 4-channel E-Stop |
+
+<details>
+<summary><b>📐 View Editable Mermaid Architecture Specification</b></summary>
+
 ```mermaid
 flowchart TB
-    subgraph L1["Layer 1 · Omni Full-Duplex Interaction Layer"]
-        ASR["Earlybird-29M (80ms Streaming EN) · Faster-Whisper (ZH/EN) · Text"]
-        Arb["Full-Duplex Arbiter: HARD_STOP (<20ms) | BARGE_IN | READ_ONLY_QA | MULTI-EMBODIMENT"]
-        ASR --> Arb
+    subgraph L1["Layer I · Omni Full-Duplex Voice I/O & Predictive Streaming ASR"]
+        ASR["Earlybird-29M (80ms 4-bit) · Faster-Whisper (ZH/EN) · 320ms Pre-Roll VAD"]
+        Arb["Negation & Echo-Safe Arbiter: HARD_STOP (<20ms) | BARGE_IN | READ_ONLY_QA | MULTI_TASK"]
+        TTS["Local 16 kHz Streaming TTS (/v1/tts) & 0.36ms Barge-In Flush"]
+        ASR --> Arb --> TTS
     end
 
-    subgraph L2["Layer 2 · Dual-Speed Embodied Agent & 3D Spatial Memory"]
-        S1["System 1 Fast Loop (<50ms)<br/>E-Stop · Slip Hold · Nudge · Concurrent Q&A"]
-        S2["System 2 Slow Loop (Async)<br/>HTN/VLM Skill Planner · Grounding-DINO · Surprise Reflection"]
-        Mem["Embodied Spatial Memory<br/>3D Object Ledger · Temporal Keyframes · Event Recall"]
-        S1 <--> Mem
+    subgraph L2["Layer II · Dual-Speed Embodied Agent & Active Spatial Memory"]
+        S1["System 1 Fast Reflex (<50ms)<br/>3D Kalman Tracker · Ellipsoid CBF · Microduck Step-Aside · Slip Guard"]
+        S2["System 2 Grounding, Planning & Verify-Recover (Async)<br/>EmbodiedGrounder · Crowded-Zone Eviction · HTN/VLM · Surprise Reflection"]
+        Mem["Active Embodied Memory ℳ_t<br/>3D Object Ledger · Temporal Keyframes · Distilled Safety Priors"]
+        S1 <--> S2
         S2 <--> Mem
     end
 
-    subgraph L3["Layer 3 · World Model & 5/5 Local Model Hub"]
+    subgraph L3["Layer III · Kinesis-JEPA v2 World Model & 5/5 On-Device Model Hub"]
         Hub["On-Device Model Hub (Apple MPS / CUDA / CPU)<br/>DINOv2-small · Kinesis-JEPA v2 (4.06ms) · Grounding-DINO · Earlybird-29M · Faster-Whisper"]
-        MPC["SE(3) CEM MPC (K=64, H=8) + ZT-CTA Goal Synthesis z_goal = z_t + m_hat<br/>Real-Time Visual Surprise ℰ_t + Dynamic Obstacle Avoidance"]
+        MPC["EMA+VICReg Encoder → Roll-JEPA 4×4 BPTT + ZT-CTA + Latent Coasting<br/>SE(3) CEM MPC (K=64, H=8) + Visual Surprise ℰ_t Safety Gate (AUC 0.9976)"]
         Hub --> MPC
     end
 
-    subgraph L4["Layer 4 · 3-Channel Multi-Embodiment DAL & Sim2Real Hardware"]
-        Ch1["Ch-1 Robotic Arms<br/>Franka 7-DOF · SO-100 · UR5e"]
-        Ch2["Ch-2 Dexterous Hands<br/>Inspire RH56 · LEAP 16-DOF · Dex3"]
-        Ch3["Ch-3 Desktop Robots<br/>NVIDIA Microduck 15-DOF · Reachy Mini"]
-        Cam["Dual-View Vision<br/>HDRI WebGL2 · WebRTC · OpenCV · RealSense D435i"]
+    subgraph L4["Layer IV · 4-Channel Multi-Embodiment DAL & 6-Terrain Sim2Real"]
+        Ch1["Ch-1 Robotic Arms<br/>Franka 7-DOF · SO-100 · UR5e (:9100)"]
+        Ch2["Ch-2 Dexterous Hands<br/>Inspire RH56 · LEAP 16-DOF · Dex3 (:9205)"]
+        Ch3["Ch-3 Desktop Bipeds<br/>Pollen/NVIDIA Microduck 15-DOF · Reachy (:9200)"]
+        Ch4["Ch-4 Quadrupeds<br/>Unitree Go2 12-DOF · B2 SDK2/DDS (:9215)"]
+        Cam["Dual-View Vision & 6 Physics Terrains h(x,y)<br/>HDRI WebGL2 · WebRTC · OpenCV · RealSense D435i"]
     end
 
-    L1 --> L2 --> L3 --> L4
+    L1 -->|"Intent Stream u_{1:t}"| L2
+    L2 -->|"Skill Goal (z_goal, u, constraints)"| L3
+    L3 -->|"Clamped Action a_t*"| L4
+    L4 -.->|"Closed-Loop Sensory State o_t & Surprise ℰ_t (25 Hz)"| L3
+    L4 -.->|"State Feedback"| L1
+    L1 == "Synchronized 4-Channel E-Stop (<20ms)" ==> L4
 ```
 
-See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the formal RUA specification and Sim2Real progression path.
+</details>
 
 ---
 
@@ -148,24 +195,48 @@ Evaluated strictly with each suite's native `check_success()` / `info["success"]
 | **Official LIBERO (All 4 Suites)** | 40 BDDL tasks | 27.5% | **100.0%** (`40/40`) | +72.5% | `Spatial / Object / Goal / 10` all 10/10 |
 | **Overall Total** | **99 tasks · 247 eps** | `55 / 99` | **`99 / 99` (100% coverage)** | **+44 tasks** | **`239 / 247` eps (`96.8%`) · 93 perfect scores** |
 
-### 2. Kinesis-JEPA v2 Controlled 4-Model Ablation (Apple M3 Max MPS & Pure-Visual Closed-Loop LIBERO)
+### 2. Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark (3-Stage Progression)
 
-Trained and evaluated under identical protocols on **4,706 real dual-view MuJoCo LIBERO frames + bidirectional verb clips**, with **zero privileged 3D object coordinates** (full report: [`benchmarks/JEPA_ABLATION_REPORT.md`](./benchmarks/JEPA_ABLATION_REPORT.md)):
+Evaluated with a **100% byte-for-byte unchanged harness** ([`benchmarks/run_adversarial_stress_bench.py`](./benchmarks/run_adversarial_stress_bench.py), `seed = 20261219`) and **18/18 (100.0%)** zero-regression on [`benchmarks/run_rua_agent_bench.py`](./benchmarks/run_rua_agent_bench.py) (full analysis in [`benchmarks/ADVERSARIAL_STRESS_REPORT.md`](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)):
 
-| Model | Params | `cos(t+16)` ↑ | `rel_L2(t+16)` ↓ | `EffRank` ↑ | Surprise ROC-AUC ↑ | Zero-Shot Verb Reversal ↑ | Pure-Visual LIBERO SR ↑ | MPS Latency |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **M0 · Kinesis Online Linear (Prev Baseline)** | `0.36M` | `0.5625` | `1.5841` | `24.60` *(fixed QR)* | `0.7517` *(slip 0.51)* | `0.0%` | `0/8 (0.0%)` | `1.29 ms` |
-| **M1 · Roll-JEPA** (`h=4×4` BPTT · no EMA) | `2.84M` | `0.9561` | `0.2698` | `4.48` ⚠️*(rank shrink)* | **`0.9756`** | `0.0%` | `1/8 (12.5%)` | `3.00 ms` |
-| **M2 · OpenSolved-JEPA** (ZT-CTA Tangent) | `4.53M` | `0.8837` | `0.4561` | `7.01` | `0.9601` | `16.7%` | `0/8 (0.0%)` | `7.61 ms` |
-| **M3 · Kinesis-JEPA v2 (Production)** | **`5.93M`** | **`0.9751` ★** | **`0.1692` ★** | **`19.87` ★ (4.4× M1)** | `0.9224` *(tp 1.00)* | **`50.0%` ★** | **`2/8 (25.0%)` ★ (2× M1)** | **`4.06 ms` (`246 Hz`)** |
+| Stress Pillar / Metric | Baseline | Round 1 (P0–P2) | Round 2 (Final) | Total Delta | Engineering Root Cause |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Pillar 1 · Noisy Sensor Avg SR ($\sigma = 1.5\text{–}3.5\text{ cm}$)** | `35.0%` | `80.0%` | **`91.7%`** | **+56.7 pp** | `L3 10% → 90%` (**9×**); `0.0%` obs penetration & fragile drop |
+| **Pillar 1 · Hard-Dropout `KeyError` Crash Rate** | `40%–90%` | `0.0%` | **`0.0%`** | **-90.0 pp** | 3D Kalman object tracking + occlusion persistence |
+| **Pillar 2 · 32 OOD Colloquial (Local → DeepSeek V4.1-Flash)** | `18.8%` (`6/32`) | `25.0%` (`8/32` Local) | **`62.5%` (`20/32` DeepSeek)** | **2.5× (+43.7 pp)** | `parse_misses=0`, `hallucinated_acts=0`; live multimodal + duplex suite **`6/6 (100%)`** |
+| **Pillar 3 · 100-Round Chaos Strict SR (RawGoal)** | `33.0%` (`82%`) | `61.0%` (`69%`) | **`71.0%` (`79%`)** | **+38.0 pp** | `A 100%`, `B 80%` (`RawGoal 100%`), `C 80%`, `D 0→24%` |
+| **Pillar 3 · Arm ↔ Microduck Collision (`duck_col`)** | `22.0%` (`44%` C/D) | `0.0%` | **`0.0%` (`0/100`)** | **-22.0 pp** | Live Microduck dynamic obstacle in JEPA MPC + step-aside |
+| **Pillar 3 · High-Speed Obs Penetration (`obs_pen`)** | `21.0%` (`72%` D) | `4.0%` | **`0.0%` (`0/100`)** | **-21.0 pp** | Anisotropic velocity-aligned ellipsoid CBF + sideways dodge |
+| **Pillar 3 · Crowded-Zone Overlap (`crowd_ov`)** | `31.0%` (`96%` B) | `0.0%` | **`0.0%` (`0/100`)** | **-31.0 pp** | Two-pass interior free-slot search + `evict_from_zone` |
+| **Pillar 4A · Pure-Visual Grounding-DINO (0 3D Coords)** | `100%` / `83.3%` | `100%` / `83.3%` | **`100%` / `83.3%`** | `0.0 pp` | `1.02 cm` clean / `1.53 cm` corrupted 3D ray-plane err |
+| **Pillar 4B · Pure-Visual JEPA v2 LIBERO (Clean / Corrupt)** | `25.0%` / `0.0%` | `25.0%` / `0.0%` | **`37.5%` / `37.5%`** | **+37.5 pp** | **Matches clean vision (`0.0 pp` drop)** under 20% blackout + $\sigma=18$ noise |
 
-### 3. Built-in 5-Suite End-to-End System Benchmarks
+### 3. Kinesis-JEPA v2 Controlled 4-Model Ablation & Domain-Randomized Robust Retraining
+
+Evaluated with **zero privileged 3D object coordinates** on real MuJoCo LIBERO dual-view RGB streams (strictly disjoint eval init states `3, 9`; full reports in [`benchmarks/JEPA_ABLATION_REPORT.md`](./benchmarks/JEPA_ABLATION_REPORT.md) and [`benchmarks/ADVERSARIAL_STRESS_REPORT.md`](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)):
+
+| Model | Params | `cos(t+16)` ↑ | `rel_L2(t+16)` ↓ | `EffRank` ↑ | Val Act MAE ↓ | Surprise ROC-AUC ↑ | Verb Reversal ↑ | Clean / Corrupt LIBERO ↑ | MPS Latency |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **M0 · Kinesis Online Linear** | `0.36M` | `0.5625` | `1.5841` | `24.60` *(fixed)* | `0.1840` | `0.7517` | `0.0%` | `0.0%` / `0.0%` | `1.29 ms` |
+| **M1 · Roll-JEPA** (`4×4` BPTT · no EMA) | `2.84M` | `0.9561` | `0.2698` | `4.48` ⚠️ | `0.1190` | `0.9756` | `0.0%` | `12.5%` / — | `3.00 ms` |
+| **M2 · OpenSolved-JEPA** (ZT-CTA) | `4.53M` | `0.8837` | `0.4561` | `7.01` | `0.1325` | `0.9601` | `16.7%` | `0.0%` / — | `7.61 ms` |
+| **M3 · Kinesis-JEPA v2** *(Initial)* | `5.93M` | `0.9751` | `0.1692` | `19.87` | `0.0994` | `0.9224` | `50.0%` | `25.0%` / `0.0%` | `4.06 ms` |
+| **M3 · Kinesis-JEPA v2 Robust (Promoted ★)** | **`5.93M`** | **`0.9758` ★** | **`0.1213` ★** | **`24.95` ★ (5.6× M1)** | **`0.0750` ★** | **`0.9976` ★** | **`58.3%` ★** | **`37.5%` / `37.5%` ★** | **`4.06 ms` (`246 Hz`)** |
+
+### 4. Full-Duplex Voice Input & Output Verification (`25/26 = 96.2%`)
+
+Verified live over real 16 kHz PCM audio and WebSocket `/ws` ([`benchmarks/VOICE_DUPLEX_REPORT.md`](./benchmarks/VOICE_DUPLEX_REPORT.md)):
+- **V1 Acoustic Adaptive VAD (`5/5`)**: 320 ms pre-roll ring buffer (zero onset clipping), dynamic noise floor, click rejection, `80 ms` human barge-in through speaker bleed, and smart endpointing (`-320 ms`).
+- **V2 Live `/ws` Streaming ASR (`5/6`)**: `Earlybird-29M` EN (`24.1 ms/80 ms` step) + `Faster-Whisper` ZH + server-side continuous raw PCM16 auto-VAD.
+- **V3 Negation & Acoustic Echo Guard (`5/5`)**: protects `"don't stop"` / `"别停下手里的活"` (`0.09 ms`), suppresses lookahead stop-word hallucinations, and blocks self-TTS acoustic echo loops.
+- **V4 Full-Duplex Barge-In (`4/4`)**: **`0.36 ms` WS RTT** (`0.003 ms` backend TTS cancel), stale `gen_id` race immunity, and ambient-speech politeness deferral.
+- **V5–V6 Concurrent Q&A & Local 16 kHz TTS (`6/6`)**: undisturbed mid-task Q&A, cross-embodiment voice multiplexing, `/v1/tts` LRU warm cache (`0.01 ms`), WebAudio WS push, and `4/4` ASR acoustic round-trip intelligibility.
+
+### 5. Built-in 5-Suite System & Agent Regression Benchmarks
 
 Full metrics in [`benchmarks/BENCHMARK_REPORT.md`](./benchmarks/BENCHMARK_REPORT.md):
-- **LIBERO-Style Manipulation**: `10/10 (100%)`, mean placement error `11.0 mm`, `6.9×` real-time factor
-- **JEPA Dynamic Obstacle Avoidance Ablation**: Full MPC `100%` (min clearance `+36.1 mm`) vs. no-obstacle ablation `80%` (`-11.7 mm` intrusion, `2.8×` more alerts)
-- **JEPA Surprise Detection & Recovery**: `TPR 100% / FPR 0%`, `11.24×` SNR separation, `4/4 (100%)` disturbance recovery
-- **Omni Full-Duplex & Spatial Memory**: Partial E-Stop P50 `0.024 ms`, `0.0%` fragile drops, `100%` non-blocking concurrent Q&A, `100%` memory recall
+- **RUA Agent 18-Scenario Regression**: **`18/18 (100.0%)`** (`benchmarks/run_rua_agent_bench.py`)
+- **LIBERO-Style Manipulation & Dynamic Obstacle Ablation**: `10/10 (100%)`, `11.0 mm` mean error, `+36.1 mm` min obstacle clearance (`0` intrusions)
 - **7-DOF Franka IK & UDP HIL**: 50-point IK P95 error `1.52 mm` (`2.46 ms`); 200-packet UDP HIL `0%` loss, P50 RTT `0.097 ms`
 
 ---
@@ -193,19 +264,24 @@ KINESIS_PYTHON=python3 ./run.sh --host 127.0.0.1 --port 8790
 ```
 
 Your browser opens automatically to:
-- **🦾 3D Embodied Studio**: `http://127.0.0.1:8790` — Dual-View PBR workspace, full-duplex voice barge-in, 5-finger Dexterous Hand, NVIDIA Microduck, and live hardware connections
+- **🦾 3D Embodied Studio**: `http://127.0.0.1:8790` — Dual-View PBR workspace, full-duplex voice barge-in, 5-finger Dexterous Hand, NVIDIA Microduck, Unitree Go2, 6 terrains, and live hardware connections
 - **📊 Online Benchmark Workbench**: `http://127.0.0.1:8790/#benchmarks` — Live execution & 3D trajectory replay for all 99 official MuJoCo tasks plus the **4-Model JEPA v2 Ablation Dashboard & Interactive ZT-CTA Probe**
 
-> **Note**: On first run, open-source Hugging Face models (`facebook/dinov2-small`, `IDEA-Research/grounding-dino-tiny`, `sahilmahendrakar/Earlybird-29M`, `Systran/faster-whisper-tiny`) cache locally automatically. The trained production checkpoint `jepa_lab/checkpoints/kinesis_jepa_v2.pt` is bundled directly in the repository and hot-loads automatically on startup.
+> **Note**: Open-source Hugging Face models (`facebook/dinov2-small`, `IDEA-Research/grounding-dino-tiny`, `sahilmahendrakar/Earlybird-29M`, `Systran/faster-whisper-tiny`) cache locally automatically on first run. The promoted robust `jepa_lab/checkpoints/kinesis_jepa_v2.pt` checkpoint is bundled directly in the repository and hot-loads on startup.
 
 ### 3. Run Verification & Benchmarks
 
 ```bash
-# Full end-to-end regression suite (JEPA MPC, Omni Full-Duplex, HTTP/WS, HIL, 5 models, multi-embodiment)
+# End-to-end regression suite (JEPA MPC, Omni Full-Duplex, HTTP/WS, HIL, 5 models, 4-channel multi-embodiment)
 python3 tests/verify_rua.py
+python3 benchmarks/run_rua_agent_bench.py
 
-# Built-in 5-suite system & ablation benchmarks
+# Built-in 5-suite system benchmarks & full-duplex voice I/O benchmark
 python3 benchmarks/run_benchmarks.py
+python3 benchmarks/run_voice_duplex_bench.py
+
+# Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark (4 pillars, unchanged harness)
+python3 benchmarks/run_adversarial_stress_bench.py --workers 8
 
 # (Optional) Full 99-task official MuJoCo suite (requires mujoco, gymnasium-robotics, metaworld, robosuite, LIBERO)
 python3 benchmarks/official/run_full_official_benchmarks.py --suites all
@@ -215,29 +291,29 @@ python3 benchmarks/official/run_full_official_benchmarks.py --suites all
 
 ## 🦾 Multi-Embodiment Hardware Bus & Sim2Real
 
-Kinesis ships with **3 standalone Hardware-in-the-Loop (HIL) UDP protocol bridges** for local verification alongside physical Serial/RS485/TCP drivers, all sharing velocity/force guardrails and synchronized 3-channel hardware E-Stop (see [`docs/MULTI_EMBODIMENT_DEVICE_SPEC.md`](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)):
+Kinesis ships with **4 standalone Hardware-in-the-Loop (HIL) UDP protocol bridges** for local verification alongside physical Serial/RS485/TCP/DDS drivers, all sharing velocity/force guardrails and synchronized **4-channel hardware E-Stop** (see [`docs/MULTI_EMBODIMENT_DEVICE_SPEC.md`](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)):
 
 ```bash
-# Terminal 1: Franka Emika Panda / FR3 7-DOF Arm HIL Bridge (udp://127.0.0.1:9100)
+# Terminal 1: Ch-1 Franka Emika Panda / FR3 7-DOF Arm HIL Bridge (udp://127.0.0.1:9100)
 python3 tools/hil_robot_bridge.py --host 127.0.0.1 --port 9100
 
-# Terminal 2: NVIDIA Microduck / Open Duck Mini 15-DOF HIL Bridge (udp://127.0.0.1:9200)
-python3 tools/hil_microduck_bridge.py --host 127.0.0.1 --port 9200
-
-# Terminal 3: 5-Finger Dexterous Hand (Inspire RH56 / LEAP / Dex3) HIL Bridge (udp://127.0.0.1:9205)
+# Terminal 2: Ch-2 5-Finger Dexterous Hand (Inspire RH56 / LEAP / Dex3) HIL Bridge (udp://127.0.0.1:9205)
 python3 tools/hil_dexhand_bridge.py --host 127.0.0.1 --port 9205
 
-# Terminal 4: Unitree Go2 / B2 12-DOF Quadruped SDK2/DDS HIL Bridge (udp://127.0.0.1:9215)
+# Terminal 3: Ch-3 Pollen / NVIDIA Microduck 15-DOF Desktop Biped HIL Bridge (udp://127.0.0.1:9200)
+python3 tools/hil_microduck_bridge.py --host 127.0.0.1 --port 9200
+
+# Terminal 4: Ch-4 Unitree Go2 / B2 12-DOF Quadruped SDK2/DDS HIL Bridge (udp://127.0.0.1:9215)
 python3 tools/hil_unitree_bridge.py --host 127.0.0.1 --port 9215
 ```
 
-From the Studio's **Real Models & Hardware** panel, connect to any HIL bridge or switch to real hardware drivers (LeRobot SO-100, UR5e TCP, Inspire RH56 RS485 Modbus-RTU, LEAP Hand Dynamixel 2.0, Open Duck Mini Feetech STS3215) as well as live browser WebRTC, OpenCV USB/RTSP, or Intel RealSense D435i cameras.
+From the Studio's **Real Models & Hardware** panel, connect to any of the 4 HIL bridges or switch to physical hardware drivers (LeRobot SO-100, UR5e TCP, Inspire RH56 RS485 Modbus-RTU, LEAP Hand Dynamixel 2.0, Open Duck Mini Feetech STS3215, Unitree SDK2) as well as live browser WebRTC, OpenCV USB/RTSP, or Intel RealSense D435i cameras.
 
 ---
 
-## 🧪 Kinesis-JEPA v2 Ablation & Training
+## 🧪 Kinesis-JEPA v2 Ablation & Robust Training
 
-Reproduce the full 4-model controlled ablation (`M0 Linear` / `M1 Roll-JEPA` / `M2 OpenSolved ZT-CTA` / `M3 Kinesis-JEPA v2`) and pure-visual closed-loop MuJoCo LIBERO evaluation:
+Reproduce the 4-model controlled ablation (`M0 Linear` / `M1 Roll-JEPA` / `M2 OpenSolved ZT-CTA` / `M3 Kinesis-JEPA v2`) and domain-randomized blackout-resilient retraining:
 
 ```bash
 # 1. Collect dual-view MuJoCo LIBERO + bidirectional verb-displacement dataset
@@ -246,8 +322,22 @@ python3 jepa_lab/dataset.py
 # 2. Train & evaluate all 4 models on MPS/CUDA
 python3 jepa_lab/train_and_eval.py
 
-# Or retrain only the production Kinesis-JEPA v2 checkpoint
-python3 jepa_lab/train_and_eval.py --only-m3
+# 3. Domain-randomized visual-invariance robust retraining (strictly disjoint train init states)
+python3 jepa_lab/train_robust_v2.py --epochs=45
+```
+
+---
+
+## 🎬 Code2Video v2 & Live Workbench Recorder
+
+Regenerate both the live 3D Studio / `/#benchmarks` recordings and the 1080p hybrid Code2Video showcase directly from code:
+
+```bash
+# 1. Record 4 live 3D Studio & /#benchmarks clips via Chrome Metal WebGL2 + CDP
+python3 -m tools.code2video.record_workbench
+
+# 2. Render GPU HTML5/SVG/Canvas acts + Keynote Voiceover + Ducked Score + XFade MP4s
+python3 -m tools.code2video.pipeline_v2 --crf 20
 ```
 
 ---
@@ -256,15 +346,16 @@ python3 jepa_lab/train_and_eval.py --only-m3
 
 | Endpoint | Method | Description |
 | :--- | :---: | :--- |
-| `/ws` | `WS` | 25 Hz live state telemetry, streaming `Earlybird-29M` PCM audio chunks, barge-in voice control, and 3-channel hardware commands |
-| `/v1/state` · `/v1/skills` | `GET` | Full multi-embodiment / JEPA / spatial-memory snapshot and 12 registered embodied skills |
-| `/v1/config` | `GET/POST` | Hot-swap between local zero-key planner and external OpenAI-compatible VLM/LLM; tune JEPA MPC params live |
+| `/ws` | `WS` | 25 Hz live state telemetry, streaming `Earlybird-29M` PCM audio chunks, barge-in voice control, WebAudio TTS push, and 4-channel hardware commands |
+| `/v1/state` · `/v1/skills` | `GET` | Full multi-embodiment / JEPA / spatial-memory snapshot and registered embodied skills |
+| `/v1/config` | `GET/POST` | Hot-swap between local zero-key planner and external OpenAI-compatible VLM/LLM; tune JEPA MPC & voice duplex params live |
 | `/v1/models` · `/v1/models/load` | `GET/POST` | Inspect status and on-demand load all 5/5 local foundation models |
 | `/v1/vision/frame` · `/v1/vision/detect` | `POST` | Live DINOv2 + Kinesis-JEPA v2 dual-view surprise inference & Grounding-DINO open-vocab detection |
 | `/v1/jepa/benchmark` · `/v1/jepa/predict` | `GET/POST` | Retrieve 4-model ablation metrics & run live ZT-CTA verb-tangent probe + 16-step rollout |
-| `/v1/asr` | `POST` | Unified local ASR router (`Earlybird-29M` predictive EN / `Faster-Whisper` multilingual) |
-| `/v1/hardware` · `/v1/hardware/{robot,dexhand,desktop_robot,camera}` | `GET/POST` | Scan and hot-connect 3-channel hardware drivers and physical cameras |
-| `/v1/dexhand/{state,command}` · `/v1/desktop_robot/{state,command}` | `GET/POST` | Concurrent telemetry readback and control for Dexterous Hands & NVIDIA Microduck |
+| `/v1/asr` · `/v1/tts` | `POST` | Unified local ASR router (`Earlybird-29M` / `Faster-Whisper`) & local 16 kHz ZH/EN TTS with LRU cache |
+| `/v1/hardware` · `/v1/hardware/{robot,dexhand,desktop_robot,quadruped,camera}` | `GET/POST` | Scan and hot-connect 4-channel hardware drivers and physical cameras |
+| `/v1/dexhand/{state,command}` · `/v1/desktop_robot/{state,command}` · `/v1/quadruped/{state,command}` | `GET/POST` | Concurrent telemetry readback and control for Dexterous Hands, Microduck & Unitree Go2 |
+| `/v1/terrain` | `GET/POST` | Switch across the 6 analytically synchronized real-world physics terrains $h(x, y)$ |
 | `/v1/benchmarks/{catalog,run,run_batch,stop,trajectory}` | `GET/POST` | Drive live visual MuJoCo benchmark runs and interactive 3D trajectory replay |
 
 ---
@@ -279,41 +370,65 @@ Kinesis/
 ├── requirements.txt                # Core & on-device model dependencies
 ├── rua/                            # 4-layer RUA core runtime
 │   ├── omni_duplex.py              # Layer 1 · Full-duplex arbiter, <20ms E-Stop & concurrent Q&A
+│   ├── voice_duplex.py             # Layer 1 · Adaptive 320ms VAD, negation gate & echo suppression
 │   ├── earlybird_asr.py            # Layer 1 · Earlybird-29M 4-bit 80ms predictive streaming ASR
-│   ├── agent.py & memory.py        # Layer 2 · Dual-speed planner & 3D spatial memory ledger
+│   ├── agent.py & grounding.py & memory.py   # Layer 2 · Dual-speed planner, Kalman/CBF & 3D memory
 │   ├── llm_bridge.py               # Layer 2 · Zero-dependency OpenAI-compatible hot-swap client
 │   ├── jepa.py & real_models.py    # Layer 3 · JEPA CEM MPC & 5/5 local foundation model hub
 │   ├── embodiment.py & franka_kinematics.py  # Layer 4 · 7-DOF Franka analytic IK & physics
-│   ├── real_robots.py & real_cameras.py      # Layer 4 · Arm & dual-view real camera drivers
-│   ├── dexterous_hand.py           # Layer 4 · Inspire RH56 / LEAP / Dex3 dexterous hand drivers
-│   ├── desktop_robots.py           # Layer 4 · NVIDIA Microduck / Reachy Mini desktop robot drivers
+│   ├── real_robots.py & real_cameras.py      # Layer 4 · Ch-1 Arm & dual-view real camera drivers
+│   ├── dexterous_hand.py           # Layer 4 · Ch-2 Inspire RH56 / LEAP / Dex3 dexterous hand drivers
+│   ├── desktop_robots.py           # Layer 4 · Ch-3 Pollen/NVIDIA Microduck & Reachy Mini drivers
+│   ├── quadruped_robot.py & terrains.py      # Layer 4 · Ch-4 Unitree Go2/B2 & 6 physics terrains h(x,y)
 │   └── runtime.py & ws_server.py & benchmark_manager.py
-├── jepa_lab/                       # Kinesis-JEPA v2 comparative ablation & training suite
+├── jepa_lab/                       # Kinesis-JEPA v2 comparative ablation & robust training suite
 │   ├── dataset.py                  # Dual-view MuJoCo LIBERO + bidirectional verb dataset builder
-│   ├── models.py                   # M0 Linear / M1 Roll-JEPA / M2 ZT-CTA / M3 Kinesis-JEPA v2
+│   ├── models.py                   # M0 Linear / M1 Roll-JEPA / M2 ZT-CTA / M3 Kinesis-JEPA v2 + Coasting
 │   ├── train_and_eval.py           # 4-model MPS training + pure-visual closed-loop LIBERO eval
-│   └── checkpoints/kinesis_jepa_v2.pt  # Trained production checkpoint (5.93M, MPS 4.06ms)
+│   ├── train_robust_v2.py          # Domain-randomized visual-invariance robust trainer
+│   └── checkpoints/kinesis_jepa_v2.pt  # Promoted robust checkpoint (5.93M, MPS 4.06ms, AUC 0.9976)
 ├── web/                            # HDRI PBR 3D Sim2Real Studio & Online Benchmark Lab UI
 │   ├── index.html & style.css & app.js
-│   ├── renderer3d.js               # Three.js WebGL2 PBR (Franka + DexHand + Microduck)
+│   ├── renderer3d.js               # Three.js WebGL2 PBR (Franka + DexHand + Microduck + Go2 + 6 Terrains)
 │   ├── benchmark_lab.js            # 99-task replay inspector & JEPA v2 ablation probe UI
-│   ├── assets/                     # Franka 3D CAD meshes & real studio HDRI maps
+│   ├── assets/                     # Official Franka, Microduck & Unitree Go2 CAD meshes + HDRI maps
 │   └── vendor/                     # Bundled offline Three.js modules
-├── tools/                          # Standalone 3-channel HIL UDP protocol bridges
-├── benchmarks/                     # Built-in 5-suite & 99-task official MuJoCo benchmark harnesses
+├── tools/                          # 4-channel HIL UDP bridges & Code2Video demo generator
+│   ├── hil_{robot,dexhand,microduck,unitree}_bridge.py
+│   └── code2video/                 # Planner -> Coder -> Visual Critic 1080p demo synthesizer
+├── benchmarks/                     # Official 99-task MuJoCo, Adversarial Stress, Voice Duplex & 5-suite harnesses
 ├── tests/verify_rua.py             # End-to-end automated verification suite
-└── docs/                           # Multi-embodiment specs & visual showcase assets
+└── docs/                           # GitHub Pages homepage (index.html), specs & visual/video assets
 ```
 
 ---
 
 ## 📚 Documentation
 
+- [Project Homepage (`docs/index.html` → GitHub Pages)](https://islinxu.github.io/Kinesis/)
 - [System Architecture (`ARCHITECTURE.md`)](./ARCHITECTURE.md)
-- [Multi-Embodiment Integration Spec: Dexterous Hands × NVIDIA Microduck (`docs/MULTI_EMBODIMENT_DEVICE_SPEC.md`)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
+- [Adversarial & Noisy-Sensor Monte Carlo Stress Report (`benchmarks/ADVERSARIAL_STRESS_REPORT.md`)](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
+- [Full-Duplex Voice Input & Output Verification Report (`benchmarks/VOICE_DUPLEX_REPORT.md`)](./benchmarks/VOICE_DUPLEX_REPORT.md)
 - [Official 99-Task MuJoCo Benchmark Report (`benchmarks/OFFICIAL_BENCHMARK_REPORT.md`)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 - [Kinesis-JEPA v2 Controlled Ablation & Training Report (`benchmarks/JEPA_ABLATION_REPORT.md`)](./benchmarks/JEPA_ABLATION_REPORT.md)
+- [Multi-Embodiment Integration Spec (`docs/MULTI_EMBODIMENT_DEVICE_SPEC.md`)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
 - [Built-in 5-Suite Quantitative Benchmark Report (`benchmarks/BENCHMARK_REPORT.md`)](./benchmarks/BENCHMARK_REPORT.md)
+
+---
+
+## 📝 Citation
+
+If you find **Kinesis** useful in your research or robotics engineering, please consider citing:
+
+```bibtex
+@software{kinesis2026,
+  title   = {Kinesis: Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)},
+  author  = {LinXu},
+  year    = {2026},
+  url     = {https://github.com/isLinXu/Kinesis},
+  license = {Apache-2.0}
+}
+```
 
 ---
 
