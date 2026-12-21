@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.8 · Three policies on 40 LIBERO tasks
+
+Each policy ran from the same two new layouts per task (streams 388 and 389). Sustained success requires the task to remain solved for all ten steps after opening the gripper. These layouts differ from the v3.7 study.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 FusionServo | 50/80 | 44/80 | 5/20 | 10/16 |
+| v3.7 SearchServo | 44/80 | 39/80 | 3/20 | 7/16 |
+| v3.8 Hierarchy | 53/80 | 46/80 | 8/20 | 10/16 |
+
+Hierarchy gained eight sustained successes and lost six against FusionServo. All three net gains on LIBERO-10 came from placing two mugs or loading a basket. Goal lost one overall. With only two layouts per task, neither overall advantage was statistically significant.
+
+[Explore 80 matched starts](https://islinxu.github.io/Kinesis/jepa-v38/index.html) · [Ablations and disturbances](https://islinxu.github.io/Kinesis/jepa-v38/ablation.html) · [Analysis](./benchmarks/JEPA_V38_PAIRED.md) · [Paired CSV](./benchmarks/results/v38_paired/paired.csv)
+
 ### JEPA v3.7 · Three controllers on 40 LIBERO tasks
 
 FusionServo sustained the goal most often (50/80). SearchServo sustained it in 38/80 trials, with half of the 12-trial gap coming from long-horizon tasks. All three used starts 40 and 45. Sustained success requires ten consecutive successful steps with the gripper open.

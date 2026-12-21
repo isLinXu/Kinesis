@@ -379,6 +379,26 @@
         </div>
       </div>
 
+      <article id="jepa-v38" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
+        <h3 data-en="JEPA v3.8 · Three policies on 40 LIBERO tasks" data-zh="JEPA v3.8 · 三种策略在 40 项 LIBERO 任务上的表现">JEPA v3.8 · Three policies on 40 LIBERO tasks</h3>
+        <p data-en="Each policy ran from the same two new layouts per task (streams 388 and 389). Sustained success requires the task to remain solved for all ten steps after opening the gripper. These layouts differ from the v3.7 study." data-zh="每项任务使用两个新布局（随机流 388、389），三种策略共用相同初态。首次达成后开爪，原地保持五步再上撤五步，十步均满足任务条件才算持续成功。本轮起点与 v3.7 原实验不同。">Each policy ran from the same two new layouts per task (streams 388 and 389). Sustained success requires the task to remain solved for all ten steps after opening the gripper. These layouts differ from the v3.7 study.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th data-en="Policy" data-zh="策略">Policy</th><th data-en="First success" data-zh="首次达成">First success</th><th data-en="Sustained" data-zh="持续成功">Sustained</th><th data-en="LIBERO-10 sustained" data-zh="长程持续成功">LIBERO-10 sustained</th><th data-en="Held-out instructions sustained" data-zh="留出指令持续成功">Held-out instructions sustained</th></tr></thead>
+            <tbody>
+              <tr><td>v3.6 FusionServo</td><td>50/80</td><td>44/80</td><td>5/20</td><td>10/16</td></tr>
+              <tr><td>v3.7 SearchServo</td><td>44/80</td><td>39/80</td><td>3/20</td><td>7/16</td></tr>
+              <tr class="highlight"><td>v3.8 Hierarchy</td><td>53/80</td><td>46/80</td><td>8/20</td><td>10/16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-en="Hierarchy gained eight sustained successes and lost six against FusionServo. All three net gains on LIBERO-10 came from placing two mugs or loading a basket. Goal lost one overall. With only two layouts per task, neither overall advantage was statistically significant." data-zh="与 FusionServo 相比，Hierarchy 新增 8 次持续成功，丢失 6 次。长程任务净增的 3 次来自双杯摆放和双物入篮，Goal 净减 1 次。每项任务只有两个布局，整体相对两条基线的优势均未达到统计显著。">Hierarchy gained eight sustained successes and lost six against FusionServo. All three net gains on LIBERO-10 came from placing two mugs or loading a basket. Goal lost one overall. With only two layouts per task, neither overall advantage was statistically significant.</p>
+        <a href="./jepa-v38/index.html" data-en="Explore 80 matched starts ↗" data-zh="查看 80 组配对 ↗">Explore 80 matched starts ↗</a>
+        · <a href="./jepa-v38/ablation.html" data-en="Ablations and disturbances ↗" data-zh="消融与扰动 ↗">Ablations and disturbances ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V38_PAIRED.md" data-en="Analysis ↗" data-zh="对比分析 ↗">Analysis ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/results/v38_paired/paired.csv" data-en="Paired CSV ↗" data-zh="逐回合 CSV ↗">Paired CSV ↗</a>
+      </article>
+
       <article id="jepa-v37" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
         <h3 data-en="JEPA v3.7 · Three controllers on 40 LIBERO tasks" data-zh="JEPA v3.7 · 40 项 LIBERO 任务的三策略对照">JEPA v3.7 · Three controllers on 40 LIBERO tasks</h3>
         <p data-en="FusionServo sustained the goal most often (50/80). SearchServo sustained it in 38/80 trials, with half of the 12-trial gap coming from long-horizon tasks. All three used starts 40 and 45. Sustained success requires ten consecutive successful steps with the gripper open." data-zh="三种策略均使用起点 40、45。FusionServo 的持续成功次数最多（50/80），SearchServo 为 38/80，差距的一半来自长程任务。持续成功要求开爪后连续 10 步达标。">FusionServo sustained the goal most often (50/80). SearchServo sustained it in 38/80 trials, with half of the 12-trial gap coming from long-horizon tasks. All three used starts 40 and 45. Sustained success requires ten consecutive successful steps with the gripper open.</p>

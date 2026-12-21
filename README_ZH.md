@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.8 · 三种策略在 40 项 LIBERO 任务上的表现
+
+每项任务使用两个新布局（随机流 388、389），三种策略共用相同初态。首次达成后开爪，原地保持五步再上撤五步，十步均满足任务条件才算持续成功。本轮起点与 v3.7 原实验不同。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 FusionServo | 50/80 | 44/80 | 5/20 | 10/16 |
+| v3.7 SearchServo | 44/80 | 39/80 | 3/20 | 7/16 |
+| v3.8 Hierarchy | 53/80 | 46/80 | 8/20 | 10/16 |
+
+与 FusionServo 相比，Hierarchy 新增 8 次持续成功，丢失 6 次。长程任务净增的 3 次来自双杯摆放和双物入篮，Goal 净减 1 次。每项任务只有两个布局，整体相对两条基线的优势均未达到统计显著。
+
+[查看 80 组配对](https://islinxu.github.io/Kinesis/jepa-v38/index.html) · [消融与扰动](https://islinxu.github.io/Kinesis/jepa-v38/ablation.html) · [对比分析](./benchmarks/JEPA_V38_PAIRED.md) · [逐回合 CSV](./benchmarks/results/v38_paired/paired.csv)
+
 ### JEPA v3.7 · 40 项 LIBERO 任务的三策略对照
 
 三种策略均使用起点 40、45。FusionServo 的持续成功次数最多（50/80），SearchServo 为 38/80，差距的一半来自长程任务。持续成功要求开爪后连续 10 步达标。
