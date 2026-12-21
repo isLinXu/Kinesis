@@ -583,3 +583,46 @@ must own disjoint suites via `--suites`. A repeated reset stream is a
 replication. Select new streams before testing further changes.
 See the [v3.8 study](benchmarks/JEPA_V38_REPORT.md) and
 [interactive results](benchmarks/results/v38/index.html).
+
+## JEPA v3.9 paired uncertainty study
+
+The simulator uses `Adaptive` in `jepa_lab/v39.py`. Three action-conditioned
+models predict local changes in hand position, object position and finger
+aperture. The low-level planner compares three gains, while the stage planner
+compares advance, dwell and retreat. The paired `no_mpc` arm bypasses both
+new searches and keeps the same learned verifier, time allocation, physical
+constraints, recovery logic and legacy controller. The `no_hard` arm uses
+three separately trained baseline encoders and heads with unchanged rollout
+models. It measures the combined effect of the extra trajectories, weighting,
+jitter and calibration on stage recognition.
+
+Preserve the v3.8 assets, starts, training traces and terminal observations.
+The following commands describe a fresh experiment with an empty v3.9
+output directory and data cache. The seal is exclusive. To resume a sealed
+experiment, run only the blind command with the original inputs. Disjoint
+suites may run concurrently using `--suites`. For another blind experiment,
+assign unused streams and exclude the archived layouts before sealing.
+
+```sh
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v39.py "$shard"
+done
+for shard in 0 1 2
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/mine_v39.py "$shard"
+done
+.venv-bench/bin/python -m jepa_lab.train_v39
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v39.py dev --suites libero_goal libero_10
+.venv-bench/bin/python benchmarks/run_v39.py seal
+VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v39.py blind
+.venv-bench/bin/python benchmarks/summarize_v39.py
+.venv-bench/bin/python benchmarks/report_v39.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+The raw suite logs reference the input manifest by SHA-256. Rebuilding the
+summary requires local training caches and weights. The offline viewer can
+be regenerated from the validated summary and raw logs alone. See the
+[v3.9 study](benchmarks/JEPA_V39_REPORT.md) and
+[interactive results](benchmarks/results/v39/index.html).
