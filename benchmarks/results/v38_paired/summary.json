@@ -1,0 +1,524 @@
+{
+  "all": {
+    "n": 80,
+    "fusion": {
+      "success": 50,
+      "stable": 44,
+      "reached_tasks": 24,
+      "steps": 17721,
+      "retries": 20,
+      "final_predicates": 66,
+      "predicates": 100,
+      "v38_minus": {
+        "success": {
+          "gains": 7,
+          "losses": 4,
+          "pp": 3.75,
+          "task_flip_p": 0.625
+        },
+        "stable": {
+          "gains": 8,
+          "losses": 6,
+          "pp": 2.5,
+          "task_flip_p": 0.828125
+        }
+      }
+    },
+    "v37": {
+      "success": 44,
+      "stable": 39,
+      "reached_tasks": 23,
+      "steps": 19337,
+      "retries": 52,
+      "final_predicates": 56,
+      "predicates": 100,
+      "v38_minus": {
+        "success": {
+          "gains": 13,
+          "losses": 4,
+          "pp": 11.25,
+          "task_flip_p": 0.125
+        },
+        "stable": {
+          "gains": 14,
+          "losses": 7,
+          "pp": 8.75,
+          "task_flip_p": 0.287109375
+        }
+      }
+    },
+    "full": {
+      "success": 53,
+      "stable": 46,
+      "reached_tasks": 24,
+      "steps": 16730,
+      "retries": 16,
+      "final_predicates": 67,
+      "predicates": 100
+    }
+  },
+  "libero_spatial": {
+    "n": 20,
+    "fusion": {
+      "success": 16,
+      "stable": 15,
+      "reached_tasks": 8,
+      "steps": 2892,
+      "retries": 4,
+      "final_predicates": 16,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 1,
+          "losses": 2,
+          "pp": -5.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 1,
+          "losses": 1,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "v37": {
+      "success": 16,
+      "stable": 15,
+      "reached_tasks": 9,
+      "steps": 2867,
+      "retries": 4,
+      "final_predicates": 16,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 1,
+          "losses": 2,
+          "pp": -5.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 2,
+          "losses": 2,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "full": {
+      "success": 15,
+      "stable": 15,
+      "reached_tasks": 8,
+      "steps": 2983,
+      "retries": 4,
+      "final_predicates": 15,
+      "predicates": 20
+    }
+  },
+  "libero_object": {
+    "n": 20,
+    "fusion": {
+      "success": 12,
+      "stable": 12,
+      "reached_tasks": 6,
+      "steps": 3303,
+      "retries": 2,
+      "final_predicates": 12,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "v37": {
+      "success": 11,
+      "stable": 11,
+      "reached_tasks": 6,
+      "steps": 3742,
+      "retries": 12,
+      "final_predicates": 11,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 1,
+          "losses": 0,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 1,
+          "losses": 0,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "full": {
+      "success": 12,
+      "stable": 12,
+      "reached_tasks": 6,
+      "steps": 3382,
+      "retries": 2,
+      "final_predicates": 12,
+      "predicates": 20
+    }
+  },
+  "libero_goal": {
+    "n": 20,
+    "fusion": {
+      "success": 14,
+      "stable": 12,
+      "reached_tasks": 7,
+      "steps": 3942,
+      "retries": 6,
+      "final_predicates": 14,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 4,
+          "losses": 2,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 4,
+          "losses": 5,
+          "pp": -5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "v37": {
+      "success": 14,
+      "stable": 10,
+      "reached_tasks": 6,
+      "steps": 3914,
+      "retries": 6,
+      "final_predicates": 14,
+      "predicates": 20,
+      "v38_minus": {
+        "success": {
+          "gains": 4,
+          "losses": 2,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 6,
+          "losses": 5,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "full": {
+      "success": 16,
+      "stable": 11,
+      "reached_tasks": 6,
+      "steps": 3157,
+      "retries": 1,
+      "final_predicates": 15,
+      "predicates": 20
+    }
+  },
+  "libero_10": {
+    "n": 20,
+    "fusion": {
+      "success": 8,
+      "stable": 5,
+      "reached_tasks": 3,
+      "steps": 7584,
+      "retries": 8,
+      "final_predicates": 24,
+      "predicates": 40,
+      "v38_minus": {
+        "success": {
+          "gains": 2,
+          "losses": 0,
+          "pp": 10.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gains": 3,
+          "losses": 0,
+          "pp": 15.0,
+          "task_flip_p": 0.5
+        }
+      }
+    },
+    "v37": {
+      "success": 3,
+      "stable": 3,
+      "reached_tasks": 2,
+      "steps": 8814,
+      "retries": 30,
+      "final_predicates": 15,
+      "predicates": 40,
+      "v38_minus": {
+        "success": {
+          "gains": 7,
+          "losses": 0,
+          "pp": 35.0,
+          "task_flip_p": 0.125
+        },
+        "stable": {
+          "gains": 5,
+          "losses": 0,
+          "pp": 25.0,
+          "task_flip_p": 0.25
+        }
+      }
+    },
+    "full": {
+      "success": 10,
+      "stable": 8,
+      "reached_tasks": 4,
+      "steps": 7208,
+      "retries": 9,
+      "final_predicates": 25,
+      "predicates": 40
+    }
+  },
+  "388": {
+    "n": 40,
+    "fusion": {
+      "success": 27,
+      "stable": 24,
+      "reached_tasks": 24,
+      "steps": 8604,
+      "retries": 8,
+      "final_predicates": 35,
+      "predicates": 50,
+      "v38_minus": {
+        "success": {
+          "gains": 2,
+          "losses": 3,
+          "pp": -2.5,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 3,
+          "losses": 5,
+          "pp": -5.0,
+          "task_flip_p": 0.7265625
+        }
+      }
+    },
+    "v37": {
+      "success": 24,
+      "stable": 22,
+      "reached_tasks": 22,
+      "steps": 9466,
+      "retries": 21,
+      "final_predicates": 31,
+      "predicates": 50,
+      "v38_minus": {
+        "success": {
+          "gains": 5,
+          "losses": 3,
+          "pp": 5.0,
+          "task_flip_p": 0.7265625
+        },
+        "stable": {
+          "gains": 5,
+          "losses": 5,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "full": {
+      "success": 26,
+      "stable": 22,
+      "reached_tasks": 22,
+      "steps": 8398,
+      "retries": 9,
+      "final_predicates": 34,
+      "predicates": 50
+    }
+  },
+  "389": {
+    "n": 40,
+    "fusion": {
+      "success": 23,
+      "stable": 20,
+      "reached_tasks": 20,
+      "steps": 9117,
+      "retries": 12,
+      "final_predicates": 31,
+      "predicates": 50,
+      "v38_minus": {
+        "success": {
+          "gains": 5,
+          "losses": 1,
+          "pp": 10.0,
+          "task_flip_p": 0.21875
+        },
+        "stable": {
+          "gains": 5,
+          "losses": 1,
+          "pp": 10.0,
+          "task_flip_p": 0.21875
+        }
+      }
+    },
+    "v37": {
+      "success": 20,
+      "stable": 17,
+      "reached_tasks": 17,
+      "steps": 9871,
+      "retries": 31,
+      "final_predicates": 25,
+      "predicates": 50,
+      "v38_minus": {
+        "success": {
+          "gains": 8,
+          "losses": 1,
+          "pp": 17.5,
+          "task_flip_p": 0.0390625
+        },
+        "stable": {
+          "gains": 9,
+          "losses": 2,
+          "pp": 17.5,
+          "task_flip_p": 0.0654296875
+        }
+      }
+    },
+    "full": {
+      "success": 27,
+      "stable": 24,
+      "reached_tasks": 24,
+      "steps": 8332,
+      "retries": 7,
+      "final_predicates": 33,
+      "predicates": 50
+    }
+  },
+  "known": {
+    "n": 64,
+    "fusion": {
+      "success": 39,
+      "stable": 34,
+      "reached_tasks": 19,
+      "steps": 14592,
+      "retries": 19,
+      "final_predicates": 49,
+      "predicates": 78,
+      "v38_minus": {
+        "success": {
+          "gains": 7,
+          "losses": 3,
+          "pp": 6.25,
+          "task_flip_p": 0.4375
+        },
+        "stable": {
+          "gains": 8,
+          "losses": 6,
+          "pp": 3.125,
+          "task_flip_p": 0.828125
+        }
+      }
+    },
+    "v37": {
+      "success": 35,
+      "stable": 32,
+      "reached_tasks": 18,
+      "steps": 15805,
+      "retries": 41,
+      "final_predicates": 44,
+      "predicates": 78,
+      "v38_minus": {
+        "success": {
+          "gains": 11,
+          "losses": 3,
+          "pp": 12.5,
+          "task_flip_p": 0.140625
+        },
+        "stable": {
+          "gains": 10,
+          "losses": 6,
+          "pp": 6.25,
+          "task_flip_p": 0.55078125
+        }
+      }
+    },
+    "full": {
+      "success": 43,
+      "stable": 36,
+      "reached_tasks": 19,
+      "steps": 13529,
+      "retries": 11,
+      "final_predicates": 52,
+      "predicates": 78
+    }
+  },
+  "heldout": {
+    "n": 16,
+    "fusion": {
+      "success": 11,
+      "stable": 10,
+      "reached_tasks": 5,
+      "steps": 3129,
+      "retries": 1,
+      "final_predicates": 17,
+      "predicates": 22,
+      "v38_minus": {
+        "success": {
+          "gains": 0,
+          "losses": 1,
+          "pp": -6.25,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "v37": {
+      "success": 9,
+      "stable": 7,
+      "reached_tasks": 5,
+      "steps": 3532,
+      "retries": 11,
+      "final_predicates": 12,
+      "predicates": 22,
+      "v38_minus": {
+        "success": {
+          "gains": 2,
+          "losses": 1,
+          "pp": 6.25,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gains": 4,
+          "losses": 1,
+          "pp": 18.75,
+          "task_flip_p": 0.5
+        }
+      }
+    },
+    "full": {
+      "success": 10,
+      "stable": 10,
+      "reached_tasks": 5,
+      "steps": 3201,
+      "retries": 5,
+      "final_predicates": 15,
+      "predicates": 22
+    }
+  }
+}
