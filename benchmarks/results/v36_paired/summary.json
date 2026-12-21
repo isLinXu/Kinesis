@@ -1,0 +1,1074 @@
+{
+  "all": {
+    "n": 80,
+    "placement": {
+      "success": 37,
+      "stable": 37,
+      "last": 37,
+      "tasks": 19,
+      "steps": 19758,
+      "retry_episodes": 16,
+      "retries": 30,
+      "stable_after_retry": 4,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 15,
+          "loss": 2,
+          "pp": 16.25,
+          "task_flip_p": 0.02734375
+        },
+        "stable": {
+          "gain": 9,
+          "loss": 4,
+          "pp": 6.25,
+          "task_flip_p": 0.369140625
+        }
+      }
+    },
+    "open": {
+      "success": 36,
+      "stable": 31,
+      "last": 36,
+      "tasks": 17,
+      "steps": 19691,
+      "retry_episodes": 23,
+      "retries": 39,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 1140,
+        "matches": 324,
+        "checks": 49,
+        "corrections": 4,
+        "switches": 21,
+        "waits": 39,
+        "reanchors": 5
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 15,
+          "loss": 1,
+          "pp": 17.5,
+          "task_flip_p": 0.01171875
+        },
+        "stable": {
+          "gain": 13,
+          "loss": 2,
+          "pp": 13.75,
+          "task_flip_p": 0.0322265625
+        }
+      }
+    },
+    "learned": {
+      "success": 47,
+      "stable": 40,
+      "last": 47,
+      "tasks": 23,
+      "steps": 17914,
+      "retry_episodes": 17,
+      "retries": 27,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 1058,
+        "matches": 307,
+        "checks": 41,
+        "corrections": 4,
+        "switches": 21,
+        "waits": 21,
+        "reanchors": 8,
+        "spatial": 74,
+        "associations": 76,
+        "recovered": 0,
+        "stage_retry": 1,
+        "revisit": 1,
+        "risk_hold": 14,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 3.75,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 6,
+          "loss": 4,
+          "pp": 2.5,
+          "task_flip_p": 0.78125
+        }
+      }
+    },
+    "fusion": {
+      "success": 50,
+      "stable": 42,
+      "last": 50,
+      "tasks": 24,
+      "steps": 17739,
+      "retry_episodes": 13,
+      "retries": 19,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 1076,
+        "matches": 300,
+        "checks": 40,
+        "corrections": 2,
+        "switches": 23,
+        "waits": 7,
+        "reanchors": 6,
+        "spatial": 74,
+        "associations": 38,
+        "recovered": 0,
+        "stage_retry": 2,
+        "revisit": 1,
+        "risk_hold": 14,
+        "occluded": 0,
+        "reacquired": 12,
+        "adjusted": 13,
+        "braked": 963,
+        "verified": 33,
+        "redo": 1,
+        "empty_carry": 1,
+        "goal_fused": 16
+      }
+    }
+  },
+  "libero_10": {
+    "n": 20,
+    "placement": {
+      "success": 3,
+      "stable": 3,
+      "last": 3,
+      "tasks": 2,
+      "steps": 8474,
+      "retry_episodes": 8,
+      "retries": 17,
+      "stable_after_retry": 0,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 5,
+          "loss": 1,
+          "pp": 20.0,
+          "task_flip_p": 0.375
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 1,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "open": {
+      "success": 3,
+      "stable": 3,
+      "last": 3,
+      "tasks": 2,
+      "steps": 8452,
+      "retry_episodes": 8,
+      "retries": 18,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 421,
+        "matches": 159,
+        "checks": 28,
+        "corrections": 0,
+        "switches": 19,
+        "waits": 15,
+        "reanchors": 4
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 5,
+          "loss": 1,
+          "pp": 20.0,
+          "task_flip_p": 0.375
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 1,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "learned": {
+      "success": 4,
+      "stable": 4,
+      "last": 4,
+      "tasks": 3,
+      "steps": 8388,
+      "retry_episodes": 8,
+      "retries": 16,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 400,
+        "matches": 155,
+        "checks": 28,
+        "corrections": 2,
+        "switches": 19,
+        "waits": 6,
+        "reanchors": 6,
+        "spatial": 30,
+        "associations": 73,
+        "recovered": 0,
+        "stage_retry": 1,
+        "revisit": 1,
+        "risk_hold": 14,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 15.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 1,
+          "loss": 1,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "fusion": {
+      "success": 7,
+      "stable": 4,
+      "last": 7,
+      "tasks": 3,
+      "steps": 7757,
+      "retry_episodes": 4,
+      "retries": 8,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 403,
+        "matches": 144,
+        "checks": 26,
+        "corrections": 0,
+        "switches": 21,
+        "waits": 1,
+        "reanchors": 5,
+        "spatial": 30,
+        "associations": 35,
+        "recovered": 0,
+        "stage_retry": 2,
+        "revisit": 0,
+        "risk_hold": 10,
+        "occluded": 0,
+        "reacquired": 11,
+        "adjusted": 8,
+        "braked": 64,
+        "verified": 32,
+        "redo": 1,
+        "empty_carry": 1,
+        "goal_fused": 4
+      }
+    }
+  },
+  "libero_goal": {
+    "n": 20,
+    "placement": {
+      "success": 10,
+      "stable": 10,
+      "last": 10,
+      "tasks": 5,
+      "steps": 4760,
+      "retry_episodes": 4,
+      "retries": 7,
+      "stable_after_retry": 2,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 0,
+          "pp": 20.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 1,
+          "loss": 1,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "open": {
+      "success": 10,
+      "stable": 8,
+      "last": 10,
+      "tasks": 4,
+      "steps": 4837,
+      "retry_episodes": 6,
+      "retries": 8,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 235,
+        "matches": 64,
+        "checks": 8,
+        "corrections": 2,
+        "switches": 2,
+        "waits": 9,
+        "reanchors": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 0,
+          "pp": 20.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 3,
+          "loss": 1,
+          "pp": 10.0,
+          "task_flip_p": 0.75
+        }
+      }
+    },
+    "learned": {
+      "success": 14,
+      "stable": 11,
+      "last": 14,
+      "tasks": 6,
+      "steps": 3747,
+      "retry_episodes": 4,
+      "retries": 6,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 192,
+        "matches": 52,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 3,
+        "reanchors": 0,
+        "spatial": 16,
+        "associations": 3,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 0,
+          "loss": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 3,
+          "pp": -5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "fusion": {
+      "success": 14,
+      "stable": 10,
+      "last": 14,
+      "tasks": 6,
+      "steps": 3910,
+      "retry_episodes": 4,
+      "retries": 6,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 205,
+        "matches": 56,
+        "checks": 3,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 3,
+        "reanchors": 0,
+        "spatial": 16,
+        "associations": 3,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 1,
+        "risk_hold": 0,
+        "occluded": 0,
+        "reacquired": 1,
+        "adjusted": 0,
+        "braked": 281,
+        "verified": 1,
+        "redo": 0,
+        "empty_carry": 0,
+        "goal_fused": 4
+      }
+    }
+  },
+  "libero_object": {
+    "n": 20,
+    "placement": {
+      "success": 10,
+      "stable": 10,
+      "last": 10,
+      "tasks": 5,
+      "steps": 3440,
+      "retry_episodes": 4,
+      "retries": 6,
+      "stable_after_retry": 2,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 2,
+          "loss": 0,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 0,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "open": {
+      "success": 10,
+      "stable": 10,
+      "last": 10,
+      "tasks": 5,
+      "steps": 3442,
+      "retry_episodes": 6,
+      "retries": 10,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 231,
+        "matches": 52,
+        "checks": 6,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 2,
+          "loss": 0,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 0,
+          "pp": 10.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "learned": {
+      "success": 12,
+      "stable": 12,
+      "last": 12,
+      "tasks": 6,
+      "steps": 3279,
+      "retry_episodes": 2,
+      "retries": 2,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 254,
+        "matches": 56,
+        "checks": 8,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 2,
+        "spatial": 20,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 0,
+          "loss": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 0,
+          "loss": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "fusion": {
+      "success": 12,
+      "stable": 12,
+      "last": 12,
+      "tasks": 6,
+      "steps": 3278,
+      "retry_episodes": 2,
+      "retries": 2,
+      "stable_after_retry": 2,
+      "counts": {
+        "detections": 256,
+        "matches": 56,
+        "checks": 8,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 1,
+        "spatial": 20,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 4,
+        "occluded": 0,
+        "reacquired": 0,
+        "adjusted": 2,
+        "braked": 0,
+        "verified": 0,
+        "redo": 0,
+        "empty_carry": 0,
+        "goal_fused": 4
+      }
+    }
+  },
+  "libero_spatial": {
+    "n": 20,
+    "placement": {
+      "success": 14,
+      "stable": 14,
+      "last": 14,
+      "tasks": 7,
+      "steps": 3084,
+      "retry_episodes": 0,
+      "retries": 0,
+      "stable_after_retry": 0,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 15.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 4,
+          "loss": 2,
+          "pp": 10.0,
+          "task_flip_p": 0.75
+        }
+      }
+    },
+    "open": {
+      "success": 13,
+      "stable": 10,
+      "last": 13,
+      "tasks": 6,
+      "steps": 2960,
+      "retry_episodes": 3,
+      "retries": 3,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 253,
+        "matches": 49,
+        "checks": 7,
+        "corrections": 2,
+        "switches": 0,
+        "waits": 15,
+        "reanchors": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 0,
+          "pp": 20.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 6,
+          "loss": 0,
+          "pp": 30.0,
+          "task_flip_p": 0.125
+        }
+      }
+    },
+    "learned": {
+      "success": 17,
+      "stable": 13,
+      "last": 17,
+      "tasks": 8,
+      "steps": 2500,
+      "retry_episodes": 3,
+      "retries": 3,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 212,
+        "matches": 44,
+        "checks": 3,
+        "corrections": 2,
+        "switches": 0,
+        "waits": 9,
+        "reanchors": 0,
+        "spatial": 8,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 0,
+          "loss": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 3,
+          "loss": 0,
+          "pp": 15.0,
+          "task_flip_p": 0.25
+        }
+      }
+    },
+    "fusion": {
+      "success": 17,
+      "stable": 16,
+      "last": 17,
+      "tasks": 9,
+      "steps": 2794,
+      "retry_episodes": 3,
+      "retries": 3,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 212,
+        "matches": 44,
+        "checks": 3,
+        "corrections": 2,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 8,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0,
+        "reacquired": 0,
+        "adjusted": 3,
+        "braked": 618,
+        "verified": 0,
+        "redo": 0,
+        "empty_carry": 0,
+        "goal_fused": 4
+      }
+    }
+  },
+  "held_out": {
+    "n": 16,
+    "placement": {
+      "success": 0,
+      "stable": 0,
+      "last": 0,
+      "tasks": 0,
+      "steps": 5040,
+      "retry_episodes": 6,
+      "retries": 13,
+      "stable_after_retry": 0,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 11,
+          "loss": 0,
+          "pp": 68.75,
+          "task_flip_p": 0.03125
+        },
+        "stable": {
+          "gain": 8,
+          "loss": 0,
+          "pp": 50.0,
+          "task_flip_p": 0.0625
+        }
+      }
+    },
+    "open": {
+      "success": 0,
+      "stable": 0,
+      "last": 0,
+      "tasks": 0,
+      "steps": 5040,
+      "retry_episodes": 10,
+      "retries": 20,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 283,
+        "matches": 79,
+        "checks": 15,
+        "corrections": 2,
+        "switches": 5,
+        "waits": 18,
+        "reanchors": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 11,
+          "loss": 0,
+          "pp": 68.75,
+          "task_flip_p": 0.03125
+        },
+        "stable": {
+          "gain": 8,
+          "loss": 0,
+          "pp": 50.0,
+          "task_flip_p": 0.0625
+        }
+      }
+    },
+    "learned": {
+      "success": 11,
+      "stable": 9,
+      "last": 11,
+      "tasks": 6,
+      "steps": 3070,
+      "retry_episodes": 2,
+      "retries": 3,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 215,
+        "matches": 64,
+        "checks": 7,
+        "corrections": 1,
+        "switches": 5,
+        "waits": 0,
+        "reanchors": 2,
+        "spatial": 20,
+        "associations": 27,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 1,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 0,
+          "loss": 0,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        },
+        "stable": {
+          "gain": 1,
+          "loss": 2,
+          "pp": -6.25,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "fusion": {
+      "success": 11,
+      "stable": 8,
+      "last": 11,
+      "tasks": 5,
+      "steps": 3227,
+      "retry_episodes": 0,
+      "retries": 0,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 240,
+        "matches": 72,
+        "checks": 9,
+        "corrections": 0,
+        "switches": 6,
+        "waits": 0,
+        "reanchors": 3,
+        "spatial": 20,
+        "associations": 8,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 5,
+        "occluded": 0,
+        "reacquired": 0,
+        "adjusted": 0,
+        "braked": 232,
+        "verified": 7,
+        "redo": 0,
+        "empty_carry": 0,
+        "goal_fused": 16
+      }
+    }
+  },
+  "known": {
+    "n": 64,
+    "placement": {
+      "success": 37,
+      "stable": 37,
+      "last": 37,
+      "tasks": 19,
+      "steps": 14718,
+      "retry_episodes": 10,
+      "retries": 17,
+      "stable_after_retry": 4,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 2,
+          "pp": 3.125,
+          "task_flip_p": 0.75
+        },
+        "stable": {
+          "gain": 1,
+          "loss": 4,
+          "pp": -4.6875,
+          "task_flip_p": 0.375
+        }
+      }
+    },
+    "open": {
+      "success": 36,
+      "stable": 31,
+      "last": 36,
+      "tasks": 17,
+      "steps": 14651,
+      "retry_episodes": 13,
+      "retries": 19,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 857,
+        "matches": 245,
+        "checks": 34,
+        "corrections": 2,
+        "switches": 16,
+        "waits": 21,
+        "reanchors": 5
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 4.6875,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 5,
+          "loss": 2,
+          "pp": 4.6875,
+          "task_flip_p": 0.53125
+        }
+      }
+    },
+    "learned": {
+      "success": 36,
+      "stable": 31,
+      "last": 36,
+      "tasks": 17,
+      "steps": 14844,
+      "retry_episodes": 15,
+      "retries": 24,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 843,
+        "matches": 243,
+        "checks": 34,
+        "corrections": 3,
+        "switches": 16,
+        "waits": 21,
+        "reanchors": 6,
+        "spatial": 54,
+        "associations": 49,
+        "recovered": 0,
+        "stage_retry": 1,
+        "revisit": 1,
+        "risk_hold": 13,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 4.6875,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 5,
+          "loss": 2,
+          "pp": 4.6875,
+          "task_flip_p": 0.53125
+        }
+      }
+    },
+    "fusion": {
+      "success": 39,
+      "stable": 34,
+      "last": 39,
+      "tasks": 19,
+      "steps": 14512,
+      "retry_episodes": 13,
+      "retries": 19,
+      "stable_after_retry": 4,
+      "counts": {
+        "detections": 836,
+        "matches": 228,
+        "checks": 31,
+        "corrections": 2,
+        "switches": 17,
+        "waits": 7,
+        "reanchors": 3,
+        "spatial": 54,
+        "associations": 30,
+        "recovered": 0,
+        "stage_retry": 2,
+        "revisit": 1,
+        "risk_hold": 9,
+        "occluded": 0,
+        "reacquired": 12,
+        "adjusted": 13,
+        "braked": 731,
+        "verified": 26,
+        "redo": 1,
+        "empty_carry": 1,
+        "goal_fused": 0
+      }
+    }
+  },
+  "multi": {
+    "n": 20,
+    "placement": {
+      "success": 3,
+      "stable": 3,
+      "last": 3,
+      "tasks": 2,
+      "steps": 8274,
+      "retry_episodes": 10,
+      "retries": 21,
+      "stable_after_retry": 0,
+      "counts": {},
+      "fusion_minus": {
+        "success": {
+          "gain": 5,
+          "loss": 1,
+          "pp": 20.0,
+          "task_flip_p": 0.375
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 1,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "open": {
+      "success": 3,
+      "stable": 3,
+      "last": 3,
+      "tasks": 2,
+      "steps": 8252,
+      "retry_episodes": 10,
+      "retries": 20,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 438,
+        "matches": 167,
+        "checks": 28,
+        "corrections": 0,
+        "switches": 21,
+        "waits": 15,
+        "reanchors": 3
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 5,
+          "loss": 1,
+          "pp": 20.0,
+          "task_flip_p": 0.375
+        },
+        "stable": {
+          "gain": 2,
+          "loss": 1,
+          "pp": 5.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "learned": {
+      "success": 4,
+      "stable": 4,
+      "last": 4,
+      "tasks": 3,
+      "steps": 8188,
+      "retry_episodes": 10,
+      "retries": 18,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 418,
+        "matches": 163,
+        "checks": 28,
+        "corrections": 2,
+        "switches": 21,
+        "waits": 6,
+        "reanchors": 5,
+        "spatial": 32,
+        "associations": 76,
+        "recovered": 0,
+        "stage_retry": 1,
+        "revisit": 1,
+        "risk_hold": 14,
+        "occluded": 0
+      },
+      "fusion_minus": {
+        "success": {
+          "gain": 4,
+          "loss": 1,
+          "pp": 15.0,
+          "task_flip_p": 0.5
+        },
+        "stable": {
+          "gain": 1,
+          "loss": 1,
+          "pp": 0.0,
+          "task_flip_p": 1.0
+        }
+      }
+    },
+    "fusion": {
+      "success": 7,
+      "stable": 4,
+      "last": 7,
+      "tasks": 3,
+      "steps": 7557,
+      "retry_episodes": 6,
+      "retries": 10,
+      "stable_after_retry": 0,
+      "counts": {
+        "detections": 434,
+        "matches": 156,
+        "checks": 27,
+        "corrections": 0,
+        "switches": 23,
+        "waits": 4,
+        "reanchors": 4,
+        "spatial": 32,
+        "associations": 38,
+        "recovered": 0,
+        "stage_retry": 2,
+        "revisit": 1,
+        "risk_hold": 10,
+        "occluded": 0,
+        "reacquired": 12,
+        "adjusted": 8,
+        "braked": 78,
+        "verified": 33,
+        "redo": 1,
+        "empty_carry": 1,
+        "goal_fused": 4
+      }
+    }
+  }
+}

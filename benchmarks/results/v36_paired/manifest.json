@@ -1,0 +1,50 @@
+{
+  "starts": [
+    35,
+    36
+  ],
+  "arms": [
+    "placement",
+    "open",
+    "learned",
+    "fusion"
+  ],
+  "budgets": {
+    "libero_spatial": 220,
+    "libero_object": 220,
+    "libero_goal": 360,
+    "libero_10": 460
+  },
+  "holdout": {
+    "libero_spatial": [
+      3,
+      6
+    ],
+    "libero_object": [
+      7,
+      8
+    ],
+    "libero_goal": [
+      6,
+      8
+    ],
+    "libero_10": [
+      7,
+      8
+    ]
+  },
+  "seed": 36000,
+  "settle": 10,
+  "probe": "open 5 then lift 5, all steps required",
+  "primary": "first success",
+  "files": {
+    "paired_v36.py": "e04e9b9bf5451fd22b76f864348846ade21fdcf5cebc51b2afd996661f601c4a",
+    "v34.pt": "daef4bdfc40c325689f7c934337d4ef58a2196cada40c5da197400cc568cf105",
+    "placement_v35.py": "4956babfc8499fe4469d5e98bd7733d60b1077bbcb34689d5646ed8f38f81bc0",
+    "run_v36.py": "9b8005882717c17f6f53da9b82e8cd21262ff5a02faa1280b3efa3acb81d20dd",
+    "manifest.json": "a3e614fa4866aaa0c11a08542df464686aacae61f81a4f516e0c83337948d723",
+    "data_v34.py": "bfe2e73f306918247933a102b5a2153f6349d8609fa1b8ef208a6ed9b150092c",
+    "data_v35.py": "236f62fc258a3966690f7f9f0d22c5816e5173bcdd8b1ca3089627fd947c4b5e",
+    "run_v34.py": "5c6235db0ff2abf59cb06142076a9d8c6f16c4fff9d4fccaef8588b4b501dcb9"
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "task": "libero_10:0",
+    "start": 35,
+    "arm": "learned",
+    "reclose": 0,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 0
+  },
+  {
+    "task": "libero_10:0",
+    "start": 35,
+    "arm": "fusion",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 396,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:0",
+    "start": 35,
+    "arm": "repair",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 399,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:0",
+    "start": 36,
+    "arm": "learned",
+    "reclose": 1,
+    "success": true,
+    "stable": false,
+    "steps": 387,
+    "retries": 0
+  },
+  {
+    "task": "libero_10:0",
+    "start": 36,
+    "arm": "fusion",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 411,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:0",
+    "start": 36,
+    "arm": "repair",
+    "reclose": 1,
+    "success": true,
+    "stable": false,
+    "steps": 410,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:1",
+    "start": 35,
+    "arm": "learned",
+    "reclose": 0,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 0
+  },
+  {
+    "task": "libero_10:1",
+    "start": 35,
+    "arm": "fusion",
+    "reclose": 2,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 3
+  },
+  {
+    "task": "libero_10:1",
+    "start": 35,
+    "arm": "repair",
+    "reclose": 1,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:1",
+    "start": 36,
+    "arm": "learned",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 312,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:1",
+    "start": 36,
+    "arm": "fusion",
+    "reclose": 2,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 2
+  },
+  {
+    "task": "libero_10:1",
+    "start": 36,
+    "arm": "repair",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 312,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:7",
+    "start": 35,
+    "arm": "learned",
+    "reclose": 0,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 0
+  },
+  {
+    "task": "libero_10:7",
+    "start": 35,
+    "arm": "fusion",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 398,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:7",
+    "start": 35,
+    "arm": "repair",
+    "reclose": 1,
+    "success": true,
+    "stable": true,
+    "steps": 396,
+    "retries": 1
+  },
+  {
+    "task": "libero_10:7",
+    "start": 36,
+    "arm": "learned",
+    "reclose": 3,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 2
+  },
+  {
+    "task": "libero_10:7",
+    "start": 36,
+    "arm": "fusion",
+    "reclose": 2,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 2
+  },
+  {
+    "task": "libero_10:7",
+    "start": 36,
+    "arm": "repair",
+    "reclose": 1,
+    "success": false,
+    "stable": false,
+    "steps": 460,
+    "retries": 1
+  }
+]

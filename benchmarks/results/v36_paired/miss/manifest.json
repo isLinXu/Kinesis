@@ -1,0 +1,21 @@
+{
+  "parent": "72f28570b2fd09cc73fc319912773147a40d8fe0806e4f989137df4dac0aa25f",
+  "candidate": "964c7e099ba1e4e536162b43ca261c731ef3e2150b2db4cfe31b6be53e6c271e",
+  "driver": "b9dcbe07655066ab74b8f38fef13e093891c6fda61ee6540df03424b527e7d0c",
+  "code": "28fadf6a15d2d37b45b1ca2f8565ad7a4ffbb3ec053830f21c6f570e70675a08",
+  "starts": [
+    35,
+    36
+  ],
+  "tasks": [
+    0,
+    1,
+    7
+  ],
+  "arms": [
+    "learned",
+    "fusion",
+    "repair"
+  ],
+  "forced": 16
+}
