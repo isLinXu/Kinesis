@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.9 · 三种策略在 40 项 LIBERO 任务上的表现
+
+每项任务使用四个新布局（随机流 396 至 399），三种策略共用相同初态。首次达成后开爪，原地保持五步再上撤五步，十步均满足任务条件才算持续成功。本轮起点与 v3.8 原实验不同。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 FusionServo | 104/160 | 97/160 | 14/40 | 22/32 |
+| v3.8 Hierarchy | 106/160 | 89/160 | 15/40 | 19/32 |
+| v3.9 Adaptive | 110/160 | 90/160 | 17/40 | 19/32 |
+
+与 FusionServo 相比，Adaptive 新增 8 次持续成功，丢失 15 次。与 Hierarchy 相比，新增 13 次，丢失 12 次。Adaptive 在长程任务上持续成功最多（17/40），FusionServo 在全部任务上持续成功最多（97/160）。整体持续成功率与两条基线的差异均未达统计显著。
+
+[查看 160 组配对](https://islinxu.github.io/Kinesis/jepa-v39/index.html) · [消融与扰动](https://islinxu.github.io/Kinesis/jepa-v39/ablation.html) · [对比分析](./benchmarks/JEPA_V39_PAIRED.md) · [逐回合 CSV](./benchmarks/results/v39_paired/paired.csv)
+
 ### JEPA v3.8 · 三种策略在 40 项 LIBERO 任务上的表现
 
 每项任务使用两个新布局（随机流 388、389），三种策略共用相同初态。首次达成后开爪，原地保持五步再上撤五步，十步均满足任务条件才算持续成功。本轮起点与 v3.7 原实验不同。

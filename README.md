@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.9 · Three policies on 40 LIBERO tasks
+
+Each policy ran from the same four new layouts per task (streams 396–399). Sustained success requires the task to remain solved for all ten steps after opening the gripper. These layouts differ from the v3.8 study.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 FusionServo | 104/160 | 97/160 | 14/40 | 22/32 |
+| v3.8 Hierarchy | 106/160 | 89/160 | 15/40 | 19/32 |
+| v3.9 Adaptive | 110/160 | 90/160 | 17/40 | 19/32 |
+
+Adaptive gained 8 sustained successes and lost 15 against FusionServo. Against Hierarchy it gained 13 and lost 12. Adaptive led on LIBERO-10 (17/40), while FusionServo retained the most successes overall (97/160). Neither overall difference in sustained success was statistically significant.
+
+[Explore 160 matched starts](https://islinxu.github.io/Kinesis/jepa-v39/index.html) · [Ablations and disturbances](https://islinxu.github.io/Kinesis/jepa-v39/ablation.html) · [Analysis](./benchmarks/JEPA_V39_PAIRED.md) · [Paired CSV](./benchmarks/results/v39_paired/paired.csv)
+
 ### JEPA v3.8 · Three policies on 40 LIBERO tasks
 
 Each policy ran from the same two new layouts per task (streams 388 and 389). Sustained success requires the task to remain solved for all ten steps after opening the gripper. These layouts differ from the v3.7 study.
