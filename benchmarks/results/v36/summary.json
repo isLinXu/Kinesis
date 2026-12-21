@@ -1,0 +1,1423 @@
+{
+  "lock": "a3e614fa4866aaa0c11a08542df464686aacae61f81a4f516e0c83337948d723",
+  "runtime": [
+    "mps",
+    "3.3.7"
+  ],
+  "files": {
+    "libero_spatial": "ead9084054d0e376527b94606265cbf110aaa221818d9db20f0994eb1da761d6",
+    "libero_object": "32e986db2d33a72b4cc8851992d7d00c530fa409544b4635296887e5c6090a47",
+    "libero_goal": "53c84ede800104576bc4f565fd69bf9f1f0068e2e387e9341940dc1b4933b46e",
+    "libero_10": "2de5ca1ba02daa1b22e557ab2eacc7eea41e19d3b4a7385de9a27a32fe63e58b"
+  },
+  "episodes": 400,
+  "steps": 90934,
+  "post": 2290,
+  "full": {
+    "n": 80,
+    "success": 47,
+    "stable": 39,
+    "steps": 17914,
+    "initial": [
+      3.991435255262664,
+      5.404821466601328
+    ],
+    "destination": 3.221699725953761,
+    "moving": 1590,
+    "motion": [
+      88.92043124098926,
+      30.635549711753793
+    ],
+    "identity": 0.9165536832448007,
+    "reappearance": 0.9440972222222221,
+    "visible_n": 20,
+    "retries": 32,
+    "releases": {
+      "n": 31,
+      "stable": 19,
+      "brier": 0.21072546272792056,
+      "training_prior": 0.2657418842907513,
+      "positive_mean": 0.9450293339304185,
+      "negative_mean": 0.711870185623123
+    },
+    "forced": {
+      "n": 23,
+      "stable": 23,
+      "brier": 0.03400492124800346,
+      "training_prior": 0.047659194604245204,
+      "positive_mean": 0.8596680316858974,
+      "negative_mean": null
+    },
+    "counts": {
+      "associations": 96,
+      "checks": 43,
+      "corrections": 6,
+      "detections": 1069,
+      "matches": 312,
+      "occluded": 0,
+      "reanchors": 8,
+      "recovered": 0,
+      "revisit": 1,
+      "risk_hold": 16,
+      "spatial": 74,
+      "stage_retry": 1,
+      "switches": 20,
+      "waits": 16
+    }
+  },
+  "paired": {
+    "full": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8910,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 756,
+      "motion": [
+        90.13429070619706,
+        25.21378593684931
+      ],
+      "identity": 0.9143810728364477,
+      "reappearance": 0.9444444444444444,
+      "visible_n": 10,
+      "retries": 18,
+      "releases": {
+        "n": 16,
+        "stable": 10,
+        "brier": 0.21732737458198828,
+        "training_prior": 0.258926800238048,
+        "positive_mean": 0.9355980853095425,
+        "negative_mean": 0.7381696261642571
+      },
+      "forced": {
+        "n": 11,
+        "stable": 11,
+        "brier": 0.03192978614235426,
+        "training_prior": 0.04765919460424521,
+        "positive_mean": 0.8656906468272915,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 48,
+        "checks": 21,
+        "corrections": 3,
+        "detections": 540,
+        "matches": 154,
+        "occluded": 0,
+        "reanchors": 5,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 8,
+        "spatial": 36,
+        "stage_retry": 1,
+        "switches": 10,
+        "waits": 8
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1493,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 123,
+        "motion": [
+          83.82839739686318,
+          56.75424429934914
+        ],
+        "identity": 0.9132324081861509,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 2,
+          "stable": 1,
+          "brier": 0.20897773737806802,
+          "training_prior": 0.32934933544931555,
+          "positive_mean": 0.984051024296421,
+          "negative_mean": 0.6462980000975886
+        },
+        "forced": {
+          "n": 4,
+          "stable": 4,
+          "brier": 0.012421013200486237,
+          "training_prior": 0.047659194604245204,
+          "positive_mean": 0.926676267860746,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 15,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 106,
+          "matches": 33,
+          "occluded": 0,
+          "reanchors": 2,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 4,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "no_space": {
+      "n": 40,
+      "success": 19,
+      "stable": 17,
+      "steps": 9751,
+      "initial": [
+        66.55899615733536,
+        5.451342099953283
+      ],
+      "destination": 30.77937103580467,
+      "moving": 775,
+      "motion": [
+        124.0945894272486,
+        32.901964904450615
+      ],
+      "identity": 0.8324596173121901,
+      "reappearance": 0.8340277777777778,
+      "visible_n": 10,
+      "retries": 21,
+      "releases": {
+        "n": 18,
+        "stable": 9,
+        "brier": 0.3750030193459055,
+        "training_prior": 0.32934933544931555,
+        "positive_mean": 0.9316565166521005,
+        "negative_mean": 0.8418897805456211
+      },
+      "forced": {
+        "n": 7,
+        "stable": 7,
+        "brier": 0.03625237155532267,
+        "training_prior": 0.04765919460424521,
+        "positive_mean": 0.8405973035148636,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 39,
+        "checks": 24,
+        "corrections": 3,
+        "detections": 556,
+        "matches": 159,
+        "occluded": 0,
+        "reanchors": 3,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 9,
+        "spatial": 0,
+        "stage_retry": 0,
+        "switches": 10,
+        "waits": 17
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 0,
+        "stable": 0,
+        "steps": 2520,
+        "initial": [
+          296.0709298491607,
+          24.55460185677313
+        ],
+        "destination": 133.50232440878554,
+        "moving": 73,
+        "motion": [
+          494.13934444129035,
+          137.66220254002192
+        ],
+        "identity": 0.4024390243902439,
+        "reappearance": 0.41666666666666663,
+        "visible_n": 2,
+        "retries": 10,
+        "releases": {
+          "n": 4,
+          "stable": 0,
+          "brier": 0.9621790939784739,
+          "training_prior": 0.6110394762943859,
+          "positive_mean": null,
+          "negative_mean": 0.980752104538813
+        },
+        "forced": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 9,
+          "checks": 7,
+          "corrections": 0,
+          "detections": 133,
+          "matches": 38,
+          "occluded": 0,
+          "reanchors": 0,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 1,
+          "spatial": 0,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 8
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 1,
+          "losses": 6,
+          "exact_p": 0.125
+        },
+        "stable": {
+          "gains": 2,
+          "losses": 5,
+          "exact_p": 0.453125
+        }
+      }
+    },
+    "no_memory": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8889,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 724,
+      "motion": [
+        99.0598789554506,
+        26.456421509576078
+      ],
+      "identity": 0.8049955739924274,
+      "reappearance": 0.8598484848484848,
+      "visible_n": 10,
+      "retries": 20,
+      "releases": {
+        "n": 16,
+        "stable": 10,
+        "brier": 0.21732737458198828,
+        "training_prior": 0.258926800238048,
+        "positive_mean": 0.9355980853095425,
+        "negative_mean": 0.7381696261642571
+      },
+      "forced": {
+        "n": 11,
+        "stable": 11,
+        "brier": 0.03192978614235426,
+        "training_prior": 0.04765919460424521,
+        "positive_mean": 0.8656906468272915,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 0,
+        "checks": 20,
+        "corrections": 3,
+        "detections": 532,
+        "matches": 150,
+        "occluded": 0,
+        "reanchors": 4,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 7,
+        "spatial": 36,
+        "stage_retry": 1,
+        "switches": 10,
+        "waits": 8
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1489,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 119,
+        "motion": [
+          89.99931440799288,
+          58.75275168254198
+        ],
+        "identity": 0.8819444444444444,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 2,
+          "stable": 1,
+          "brier": 0.20897773737806802,
+          "training_prior": 0.32934933544931555,
+          "positive_mean": 0.984051024296421,
+          "negative_mean": 0.6462980000975886
+        },
+        "forced": {
+          "n": 4,
+          "stable": 4,
+          "brier": 0.012421013200486237,
+          "training_prior": 0.047659194604245204,
+          "positive_mean": 0.926676267860746,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 0,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 105,
+          "matches": 32,
+          "occluded": 0,
+          "reanchors": 2,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 4,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "no_risk": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8815,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 726,
+      "motion": [
+        92.09164426898913,
+        27.359712800736666
+      ],
+      "identity": 0.914762946737292,
+      "reappearance": 0.9444444444444444,
+      "visible_n": 10,
+      "retries": 18,
+      "releases": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "forced": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 50,
+        "checks": 21,
+        "corrections": 2,
+        "detections": 531,
+        "matches": 154,
+        "occluded": 0,
+        "reanchors": 4,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "spatial": 36,
+        "stage_retry": 1,
+        "switches": 10,
+        "waits": 18
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1446,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 109,
+        "motion": [
+          72.5356674552621,
+          58.257161308450534
+        ],
+        "identity": 0.9442544459644322,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "forced": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 16,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 104,
+          "matches": 32,
+          "occluded": 0,
+          "reanchors": 1,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 0,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 3
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "no_recovery": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8910,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 774,
+      "motion": [
+        91.56993076326012,
+        28.064145648730964
+      ],
+      "identity": 0.9070076551149286,
+      "reappearance": 0.9381944444444444,
+      "visible_n": 10,
+      "retries": 16,
+      "releases": {
+        "n": 16,
+        "stable": 10,
+        "brier": 0.21732737458198828,
+        "training_prior": 0.258926800238048,
+        "positive_mean": 0.9355980853095425,
+        "negative_mean": 0.7381696261642571
+      },
+      "forced": {
+        "n": 11,
+        "stable": 11,
+        "brier": 0.03192978614235426,
+        "training_prior": 0.04765919460424521,
+        "positive_mean": 0.8656906468272915,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 47,
+        "checks": 21,
+        "corrections": 3,
+        "detections": 538,
+        "matches": 153,
+        "occluded": 0,
+        "reanchors": 5,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 8,
+        "spatial": 36,
+        "stage_retry": 0,
+        "switches": 10,
+        "waits": 8
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1493,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 123,
+        "motion": [
+          83.82839739686318,
+          56.75424429934914
+        ],
+        "identity": 0.9132324081861509,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 2,
+          "stable": 1,
+          "brier": 0.20897773737806802,
+          "training_prior": 0.32934933544931555,
+          "positive_mean": 0.984051024296421,
+          "negative_mean": 0.6462980000975886
+        },
+        "forced": {
+          "n": 4,
+          "stable": 4,
+          "brier": 0.012421013200486237,
+          "training_prior": 0.047659194604245204,
+          "positive_mean": 0.926676267860746,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 15,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 106,
+          "matches": 33,
+          "occluded": 0,
+          "reanchors": 2,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 4,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "occlusion": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8890,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 722,
+      "motion": [
+        70.79533381632278,
+        28.805197248701834
+      ],
+      "identity": 0.9118344194858254,
+      "reappearance": 0.98125,
+      "visible_n": 10,
+      "retries": 15,
+      "releases": {
+        "n": 14,
+        "stable": 8,
+        "brier": 0.24892047496958072,
+        "training_prior": 0.28910788675716265,
+        "positive_mean": 0.9224200414068947,
+        "negative_mean": 0.731122872769178
+      },
+      "forced": {
+        "n": 13,
+        "stable": 13,
+        "brier": 0.02616692136043343,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.8862995431475249,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 90,
+        "checks": 21,
+        "corrections": 2,
+        "detections": 518,
+        "matches": 149,
+        "occluded": 180,
+        "reanchors": 4,
+        "recovered": 31,
+        "revisit": 0,
+        "risk_hold": 4,
+        "spatial": 36,
+        "stage_retry": 0,
+        "switches": 10,
+        "waits": 5
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1484,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 113,
+        "motion": [
+          95.7433062940535,
+          56.05724916545261
+        ],
+        "identity": 0.8964912280701754,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 2,
+          "stable": 1,
+          "brier": 0.12581286660897137,
+          "training_prior": 0.32934933544931555,
+          "positive_mean": 0.9829275455010535,
+          "negative_mean": 0.5013324889884199
+        },
+        "forced": {
+          "n": 4,
+          "stable": 4,
+          "brier": 0.008645479222300141,
+          "training_prior": 0.047659194604245204,
+          "positive_mean": 0.9384256077140831,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 23,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 92,
+          "matches": 29,
+          "occluded": 32,
+          "reanchors": 1,
+          "recovered": 7,
+          "revisit": 0,
+          "risk_hold": 0,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 1,
+          "losses": 1,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "occluded_no_memory": {
+      "n": 40,
+      "success": 24,
+      "stable": 20,
+      "steps": 8875,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 672,
+      "motion": [
+        106.79163242477651,
+        24.455287603745553
+      ],
+      "identity": 0.8205637748801559,
+      "reappearance": 0.9166666666666666,
+      "visible_n": 10,
+      "retries": 19,
+      "releases": {
+        "n": 14,
+        "stable": 8,
+        "brier": 0.23458160109152032,
+        "training_prior": 0.28910788675716265,
+        "positive_mean": 0.9238784796767576,
+        "negative_mean": 0.7081546812272737
+      },
+      "forced": {
+        "n": 13,
+        "stable": 13,
+        "brier": 0.02616692136043343,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.8862995431475249,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 0,
+        "checks": 20,
+        "corrections": 1,
+        "detections": 497,
+        "matches": 141,
+        "occluded": 180,
+        "reanchors": 4,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 3,
+        "spatial": 36,
+        "stage_retry": 1,
+        "switches": 10,
+        "waits": 5
+      },
+      "vs": "occlusion",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 5,
+        "steps": 1484,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 113,
+        "motion": [
+          98.45371517641959,
+          54.48480392347989
+        ],
+        "identity": 0.8650000000000001,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 3,
+        "releases": {
+          "n": 2,
+          "stable": 1,
+          "brier": 0.12579528465089376,
+          "training_prior": 0.32934933544931555,
+          "positive_mean": 0.9839904782562577,
+          "negative_mean": 0.5013324889884199
+        },
+        "forced": {
+          "n": 4,
+          "stable": 4,
+          "brier": 0.008645479222300141,
+          "training_prior": 0.047659194604245204,
+          "positive_mean": 0.9384256077140831,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 0,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 91,
+          "matches": 28,
+          "occluded": 32,
+          "reanchors": 1,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 0,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        }
+      }
+    },
+    "delay": {
+      "n": 40,
+      "success": 24,
+      "stable": 18,
+      "steps": 9229,
+      "initial": [
+        4.55989444763357,
+        5.451342099953283
+      ],
+      "destination": 3.2752141104490065,
+      "moving": 875,
+      "motion": [
+        78.07468946026268,
+        33.66394838467355
+      ],
+      "identity": 0.944589627469313,
+      "reappearance": 0.9729166666666667,
+      "visible_n": 10,
+      "retries": 19,
+      "releases": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "forced": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 39,
+        "checks": 21,
+        "corrections": 0,
+        "detections": 516,
+        "matches": 147,
+        "occluded": 0,
+        "reanchors": 4,
+        "recovered": 0,
+        "revisit": 2,
+        "risk_hold": 13,
+        "spatial": 36,
+        "stage_retry": 0,
+        "switches": 10,
+        "waits": 4
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 6,
+        "stable": 4,
+        "steps": 1527,
+        "initial": [
+          9.488308951220692,
+          24.55460185677313
+        ],
+        "destination": 5.983051391227442,
+        "moving": 172,
+        "motion": [
+          56.963149577348325,
+          45.06297833377307
+        ],
+        "identity": 0.94059670781893,
+        "reappearance": 1.0,
+        "visible_n": 2,
+        "retries": 2,
+        "releases": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "forced": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "counts": {
+          "associations": 11,
+          "checks": 3,
+          "corrections": 0,
+          "detections": 101,
+          "matches": 31,
+          "occluded": 0,
+          "reanchors": 1,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 4,
+          "spatial": 10,
+          "stage_retry": 0,
+          "switches": 3,
+          "waits": 0
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 0,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "stable": {
+          "gains": 2,
+          "losses": 4,
+          "exact_p": 0.6875
+        }
+      }
+    },
+    "v35": {
+      "n": 40,
+      "success": 19,
+      "stable": 16,
+      "steps": 9661,
+      "initial": [
+        66.55899615733536,
+        5.451342099953283
+      ],
+      "destination": 30.77937103580467,
+      "moving": 733,
+      "motion": [
+        113.73748324244252,
+        37.20137572899836
+      ],
+      "identity": 0.7545952706609821,
+      "reappearance": 0.7681818181818182,
+      "visible_n": 10,
+      "retries": 21,
+      "releases": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "forced": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "counts": {
+        "checks": 24,
+        "corrections": 1,
+        "detections": 561,
+        "matches": 156,
+        "reanchors": 4,
+        "switches": 10,
+        "waits": 16
+      },
+      "vs": "full",
+      "heldout": {
+        "n": 8,
+        "success": 0,
+        "stable": 0,
+        "steps": 2520,
+        "initial": [
+          296.0709298491607,
+          24.55460185677313
+        ],
+        "destination": 133.50232440878554,
+        "moving": 74,
+        "motion": [
+          466.10787504347144,
+          127.74501817060904
+        ],
+        "identity": 0.4106425702811245,
+        "reappearance": 0.41666666666666663,
+        "visible_n": 2,
+        "retries": 10,
+        "releases": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "forced": {
+          "n": 0,
+          "stable": 0,
+          "brier": null,
+          "training_prior": null,
+          "positive_mean": null,
+          "negative_mean": null
+        },
+        "counts": {
+          "checks": 7,
+          "corrections": 0,
+          "detections": 136,
+          "matches": 38,
+          "reanchors": 0,
+          "switches": 3,
+          "waits": 5
+        }
+      },
+      "differences": {
+        "success": {
+          "gains": 1,
+          "losses": 6,
+          "exact_p": 0.125
+        },
+        "stable": {
+          "gains": 2,
+          "losses": 6,
+          "exact_p": 0.2890625
+        }
+      }
+    }
+  },
+  "known": {
+    "n": 64,
+    "success": 35,
+    "stable": 29,
+    "steps": 14973,
+    "initial": [
+      2.965281293935381,
+      0.13863189649410174
+    ],
+    "destination": 2.673144398493462,
+    "moving": 1340,
+    "motion": [
+      91.9409709251869,
+      25.815387093018327
+    ],
+    "identity": 0.9158567805237283,
+    "reappearance": 0.9301215277777778,
+    "visible_n": 16,
+    "retries": 28,
+    "releases": {
+      "n": 25,
+      "stable": 15,
+      "brier": 0.23175174583605368,
+      "training_prior": 0.2730113072803015,
+      "positive_mean": 0.9355919780934577,
+      "negative_mean": 0.7331052843846445
+    },
+    "forced": {
+      "n": 17,
+      "stable": 17,
+      "brier": 0.041021170398939245,
+      "training_prior": 0.047659194604245204,
+      "positive_mean": 0.8397816845135601,
+      "negative_mean": null
+    },
+    "counts": {
+      "associations": 67,
+      "checks": 36,
+      "corrections": 6,
+      "detections": 857,
+      "matches": 245,
+      "occluded": 0,
+      "reanchors": 5,
+      "recovered": 0,
+      "revisit": 1,
+      "risk_hold": 8,
+      "spatial": 54,
+      "stage_retry": 1,
+      "switches": 14,
+      "waits": 16
+    }
+  },
+  "heldout": {
+    "n": 16,
+    "success": 12,
+    "stable": 10,
+    "steps": 2941,
+    "initial": [
+      7.722904205543693,
+      24.5546017215367
+    ],
+    "destination": 5.216446371263937,
+    "moving": 250,
+    "motion": [
+      72.73033853368989,
+      56.47162134817589
+    ],
+    "identity": 0.9193412941290899,
+    "reappearance": 1.0,
+    "visible_n": 4,
+    "retries": 4,
+    "releases": {
+      "n": 6,
+      "stable": 4,
+      "brier": 0.12311594977736583,
+      "training_prior": 0.23545262183429214,
+      "positive_mean": 0.9804194183190218,
+      "negative_mean": 0.6056946918155158
+    },
+    "forced": {
+      "n": 6,
+      "stable": 6,
+      "brier": 0.014125548653685404,
+      "training_prior": 0.047659194604245204,
+      "positive_mean": 0.9160126820075204,
+      "negative_mean": null
+    },
+    "counts": {
+      "associations": 29,
+      "checks": 7,
+      "corrections": 0,
+      "detections": 212,
+      "matches": 67,
+      "occluded": 0,
+      "reanchors": 3,
+      "recovered": 0,
+      "revisit": 0,
+      "risk_hold": 8,
+      "spatial": 20,
+      "stage_retry": 0,
+      "switches": 6,
+      "waits": 0
+    }
+  },
+  "suites": {
+    "libero_spatial": {
+      "n": 20,
+      "success": 18,
+      "stable": 15,
+      "steps": 2407,
+      "initial": [
+        3.9413629578096887,
+        0.12334078221260517
+      ],
+      "destination": 0.9084739933572464,
+      "moving": 177,
+      "motion": [
+        35.84384371819984,
+        18.69172341439529
+      ],
+      "identity": null,
+      "reappearance": null,
+      "visible_n": 0,
+      "retries": 2,
+      "releases": {
+        "n": 15,
+        "stable": 13,
+        "brier": 0.12965791260608558,
+        "training_prior": 0.12277656549626399,
+        "positive_mean": 0.9643135887855879,
+        "negative_mean": 0.9806319802069305
+      },
+      "forced": {
+        "n": 5,
+        "stable": 5,
+        "brier": 0.00044319976263980653,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.9852068952134628,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 0,
+        "checks": 2,
+        "corrections": 2,
+        "detections": 209,
+        "matches": 44,
+        "occluded": 0,
+        "reanchors": 0,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "spatial": 8,
+        "stage_retry": 0,
+        "switches": 0,
+        "waits": 6
+      }
+    },
+    "libero_object": {
+      "n": 20,
+      "success": 12,
+      "stable": 12,
+      "steps": 3284,
+      "initial": [
+        2.39244207423807,
+        18.009905853234603
+      ],
+      "destination": 1.2298123053701775,
+      "moving": 306,
+      "motion": [
+        43.55774201121787,
+        29.04974608774666
+      ],
+      "identity": null,
+      "reappearance": null,
+      "visible_n": 0,
+      "retries": 2,
+      "releases": {
+        "n": 11,
+        "stable": 3,
+        "brier": 0.2732347349477535,
+        "training_prior": 0.4573903085607112,
+        "positive_mean": 0.8236459476985566,
+        "negative_mean": 0.6003614671474768
+      },
+      "forced": {
+        "n": 9,
+        "stable": 9,
+        "brier": 0.052436182426911594,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.7763764384745948,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 0,
+        "checks": 8,
+        "corrections": 0,
+        "detections": 251,
+        "matches": 56,
+        "occluded": 0,
+        "reanchors": 2,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 8,
+        "spatial": 20,
+        "stage_retry": 0,
+        "switches": 0,
+        "waits": 3
+      }
+    },
+    "libero_goal": {
+      "n": 20,
+      "success": 13,
+      "stable": 8,
+      "steps": 3800,
+      "initial": [
+        3.137922269002527,
+        8.181818293201243
+      ],
+      "destination": 3.9903155708972182,
+      "moving": 329,
+      "motion": [
+        73.89176179258227,
+        20.211231137454277
+      ],
+      "identity": 0.9897260273972603,
+      "reappearance": 1.0,
+      "visible_n": 2,
+      "retries": 6,
+      "releases": {
+        "n": 3,
+        "stable": 3,
+        "brier": 0.00029569277012019257,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.9828476157898797,
+        "negative_mean": null
+      },
+      "forced": {
+        "n": 9,
+        "stable": 9,
+        "brier": 0.034219060894297354,
+        "training_prior": 0.047659194604245204,
+        "positive_mean": 0.8732158118263309,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 3,
+        "checks": 2,
+        "corrections": 0,
+        "detections": 190,
+        "matches": 49,
+        "occluded": 0,
+        "reanchors": 0,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "spatial": 16,
+        "stage_retry": 0,
+        "switches": 2,
+        "waits": 3
+      }
+    },
+    "libero_10": {
+      "n": 20,
+      "success": 4,
+      "stable": 4,
+      "steps": 8423,
+      "initial": [
+        5.285400136944522,
+        0.21567136084910626
+      ],
+      "destination": 4.951517587824908,
+      "moving": 778,
+      "motion": [
+        125.1928877247549,
+        38.384796465639624
+      ],
+      "identity": 0.9084234227834163,
+      "reappearance": 0.9378858024691357,
+      "visible_n": 18,
+      "retries": 22,
+      "releases": {
+        "n": 2,
+        "stable": 0,
+        "brier": 0.7905757463693026,
+        "training_prior": 0.6110394762943859,
+        "positive_mean": null,
+        "negative_mean": 0.8891432649419004
+      },
+      "forced": {
+        "n": 0,
+        "stable": 0,
+        "brier": null,
+        "training_prior": null,
+        "positive_mean": null,
+        "negative_mean": null
+      },
+      "counts": {
+        "associations": 93,
+        "checks": 31,
+        "corrections": 4,
+        "detections": 419,
+        "matches": 163,
+        "occluded": 0,
+        "reanchors": 6,
+        "recovered": 0,
+        "revisit": 1,
+        "risk_hold": 8,
+        "spatial": 30,
+        "stage_retry": 1,
+        "switches": 18,
+        "waits": 4
+      }
+    }
+  }
+}

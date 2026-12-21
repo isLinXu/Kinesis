@@ -438,3 +438,41 @@ starts and a shared adapter for tasks beyond the original eight. After both
 summaries pass validation, run `python -m benchmarks.compare_v35` to rebuild
 the [task-level comparison](benchmarks/results/v35/comparison.csv). Only the
 adapted v3.4 and PlacementServo rollouts share starts across controllers.
+
+## JEPA v3.6 learned spatial perception and release prediction
+
+The [spatial module](jepa_lab/spatial_v36.py) shares one convolutional heatmap
+encoder across calibrated RGB views. The [servo](jepa_lab/v36.py) uses its
+class-conditioned estimates, per-episode appearance memory, a pre-open risk
+model, and bounded recovery on top of OpenServo. The frozen JEPA speed gate
+retains the original front and wrist inputs. Only the evaluator sees simulator
+state, goals and success flags. The v3.5 template bank and the camera-edge
+fallback are shared across all arms.
+
+Use the v3.5 benchmark environment and local artifacts described above. The
+training pipeline expects the original 32 RGB shards in `jepa_lab/data/v35`.
+Use a fresh v3.6 data and results directory for a new study and preserve any
+existing sealed run. The recorded training run used MPS. Training again may
+produce different hashes. The following commands run from the project root.
+
+```sh
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v36.py labels
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v36.py libero_spatial
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v36.py libero_object
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v36.py libero_goal
+.venv-bench/bin/python -m jepa_lab.train_v36 heat
+.venv-bench/bin/python -m jepa_lab.train_v36
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/dev_v36.py
+.venv-bench/bin/python benchmarks/run_v36.py seal
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v36.py blind
+.venv-bench/bin/python benchmarks/summarize_v36.py
+.venv-bench/bin/python benchmarks/report_v36.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+The exclusive seal covers the controller, evaluation logic, new training JSON
+records, checkpoint and inherited core weights. Reuse `blind` for an exact
+resume. Parallel jobs must use disjoint `--suites`. Replaying disclosed start
+indices is a replication. Choose unused indices for a later blind study.
+See the [v3.6 report](benchmarks/JEPA_V36_REPORT.md) and
+[task matrix](benchmarks/results/v36/tasks.csv).

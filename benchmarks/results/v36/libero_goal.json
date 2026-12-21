@@ -1,0 +1,9460 @@
+{
+  "suite": "libero_goal",
+  "lock": "a3e614fa4866aaa0c11a08542df464686aacae61f81a4f516e0c83337948d723",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 36,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 7
+      },
+      "gates": {
+        "intervene": 7,
+        "weak_gain": 3,
+        "best_policy": 1
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        100.94835234471542,
+        26.513263006400148
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 36,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 7
+      },
+      "gates": {
+        "intervene": 7,
+        "weak_gain": 3,
+        "best_policy": 1
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        100.94835234471542,
+        26.513263006400148
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 237,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          41,
+          0,
+          "descend"
+        ],
+        [
+          69,
+          0,
+          "close"
+        ],
+        [
+          80,
+          0,
+          "pull"
+        ],
+        [
+          93,
+          0,
+          "retry"
+        ],
+        [
+          101,
+          0,
+          "approach"
+        ],
+        [
+          103,
+          0,
+          "descend"
+        ],
+        [
+          131,
+          0,
+          "close"
+        ],
+        [
+          142,
+          0,
+          "pull"
+        ],
+        [
+          155,
+          0,
+          "retry"
+        ],
+        [
+          163,
+          0,
+          "approach"
+        ],
+        [
+          167,
+          0,
+          "descend"
+        ],
+        [
+          195,
+          0,
+          "close"
+        ],
+        [
+          206,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 9,
+        "weak_gain": 2,
+        "best_policy": 2
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        64.37691305381388,
+        38.824102908207564
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "a1f858496e771a5a2d810bac0c9564d4dcc57c5c134c97f15366d70fed814b0d",
+      "settled": "35c53200b6087d7e7ff5dce79a15ca68681df322874973006fdbc12560ce09e6",
+      "rgb": "863444ef139c9824f245369697c9227f6260a406b9247834d12808a4581f22c4",
+      "masked": 0,
+      "steps": 212,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          7.919142501566006,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          63,
+          0,
+          "close"
+        ],
+        [
+          74,
+          0,
+          "pull"
+        ],
+        [
+          87,
+          0,
+          "retry"
+        ],
+        [
+          95,
+          0,
+          "approach"
+        ],
+        [
+          96,
+          0,
+          "descend"
+        ],
+        [
+          124,
+          0,
+          "close"
+        ],
+        [
+          135,
+          0,
+          "pull"
+        ],
+        [
+          148,
+          0,
+          "retry"
+        ],
+        [
+          156,
+          0,
+          "approach"
+        ],
+        [
+          157,
+          0,
+          "descend"
+        ],
+        [
+          185,
+          0,
+          "close"
+        ],
+        [
+          196,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 5
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 10,
+      "error": [
+        91.98296029912059,
+        25.66920850639778
+      ]
+    },
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "21ed4d39cb2f6113b94a988ce150a0deeffb09ad2efd436eabfe7c2639984ae7",
+      "settled": "7694d9fb5c6b29035d256e297e3a4899b01598f1ea36b3a4436ca0b552012ee7",
+      "rgb": "d00ab13afb5a30bead20c857c481183ebfcb727c969aa8e9f8f4ee2d27a78435",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.5712376475074386,
+          0.0
+        ]
+      ],
+      "destination": [
+        16.15886812752375
+      ],
+      "trace": [
+        [
+          37,
+          0,
+          "descend"
+        ],
+        [
+          65,
+          0,
+          "close"
+        ],
+        [
+          76,
+          0,
+          "pull"
+        ],
+        [
+          89,
+          0,
+          "retry"
+        ],
+        [
+          97,
+          0,
+          "approach"
+        ],
+        [
+          98,
+          0,
+          "descend"
+        ],
+        [
+          126,
+          0,
+          "close"
+        ],
+        [
+          137,
+          0,
+          "pull"
+        ],
+        [
+          186,
+          0,
+          "retry"
+        ],
+        [
+          194,
+          0,
+          "approach"
+        ],
+        [
+          227,
+          0,
+          "descend"
+        ],
+        [
+          255,
+          0,
+          "close"
+        ],
+        [
+          266,
+          0,
+          "pull"
+        ]
+      ],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 8,
+        "best_policy": 5,
+        "weak_gain": 5,
+        "uncertain": 7
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 55,
+      "error": [
+        46.04929905157185,
+        25.06027077957414
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9953725227830922,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        38.26964647305217,
+        16.396579183058172
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.994126362083463,
+      "initial": [
+        [
+          1.2576866308565289,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          77,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        52.13599551980164,
+        22.6232786658458
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9953725227830922,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        38.26964647305217,
+        16.396579183058172
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        38.26964647305217,
+        16.396579183058172
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9953725227830922,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        38.26964647305217,
+        16.396579183058172
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 18,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9953842049554864,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        49.780025824146165,
+        15.145010497761755
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 18,
+      "steps": 88,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9953842049554864,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        49.780025824146165,
+        15.145010497761755
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.086508871472327,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          36,
+          0,
+          "descend"
+        ],
+        [
+          48,
+          0,
+          "close"
+        ],
+        [
+          59,
+          0,
+          "lift"
+        ],
+        [
+          73,
+          0,
+          "carry"
+        ],
+        [
+          92,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "weak_gain": 1,
+        "best_policy": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        12.939025069047869,
+        14.490584455974314
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "2d1ef0bf38ecb7210e668a056a03fe7ad35e8c1d85ab53d259857aff67ebe1bc",
+      "settled": "6e1739aa5eacb8bbccd7ddee3764a1f03ce823bedb4a478656cf89c0cedf28e1",
+      "rgb": "0a96cd6f01926e58f3303b6fb3fd30c61065146448fdcc47d6935f8b2bb2640e",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.2576866308565289,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.413991149587738
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          77,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        50.6611022253144,
+        19.847762629988985
+      ]
+    },
+    {
+      "task": "libero_goal:1",
+      "instruction": "put the bowl on the stove",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "d2f611e65bef80bea9489d1559bc60cbb4ffe40ead91a5a04f97791af6fa67b3",
+      "settled": "a8364a3337ec94ed7b7fb48305fa81e09a24087ab2a314fe33d4fbbc57f531d0",
+      "rgb": "37e3c57f0a696ac0092744fea510501c07ef1a1a7bc6a40a8da6ed5e933c4133",
+      "masked": 0,
+      "steps": 81,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.996590818164264,
+      "initial": [
+        [
+          2.5016771420331967,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.1502959164861237
+      ],
+      "trace": [
+        [
+          20,
+          0,
+          "descend"
+        ],
+        [
+          32,
+          0,
+          "close"
+        ],
+        [
+          43,
+          0,
+          "lift"
+        ],
+        [
+          55,
+          0,
+          "carry"
+        ],
+        [
+          73,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        39.163540806412016,
+        22.90937531152484
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6294604885096539,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        31.909543082833103,
+        7.235138352876327
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.7040145415938702,
+      "initial": [
+        [
+          3.968353462119511,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          25,
+          0,
+          "close"
+        ],
+        [
+          36,
+          0,
+          "lift"
+        ],
+        [
+          58,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        29.193779135175003,
+        6.49360636016737
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6294604885096539,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        31.909543082833103,
+        7.235138352876327
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        31.96676166772876,
+        7.232987255763841
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6294604885096539,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        31.909543082833103,
+        7.235138352876327
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 18,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6294604885096539,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        37.19135854646621,
+        8.010050107321758
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 18,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6294604885096539,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          80,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        37.19135854646621,
+        8.010050107321758
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 104,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          3.364737249808566,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          15,
+          0,
+          "descend"
+        ],
+        [
+          28,
+          0,
+          "close"
+        ],
+        [
+          39,
+          0,
+          "lift"
+        ],
+        [
+          63,
+          0,
+          "carry"
+        ],
+        [
+          86,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "weak_gain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 11,
+      "error": [
+        30.37152195260895,
+        8.081513605765917
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "416cc859ab90e9f8f6aef74490e059da28b1c464739d9c6e8c050b885f1d726b",
+      "settled": "1c360f3545969a5710ad7029fbcd2bb0b2aa8c29fa7433d1fd96459196507104",
+      "rgb": "1d7ac6372681dc6dbc6166942f2e6d12d2415fdcb0abc23ea9b9fc5419846cb4",
+      "masked": 0,
+      "steps": 83,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          3.968353462119511,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          25,
+          0,
+          "close"
+        ],
+        [
+          36,
+          0,
+          "lift"
+        ],
+        [
+          58,
+          0,
+          "carry"
+        ],
+        [
+          79,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        30.332894269674167,
+        6.7013994095727085
+      ]
+    },
+    {
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "bb181c30900dbe61936b75313ce9436a87936e294e9aa3eb7214ebb9d939a6a2",
+      "settled": "6eb60d75dc3569f18b4a39c29b93d4291006ae36a98bdfbe2e814bd569993cd5",
+      "rgb": "705fc3ec3d2f8db13a214427198741290fa4ff70f759d3a8791bfcebeb15016c",
+      "masked": 0,
+      "steps": 90,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.6652237923952272,
+      "initial": [
+        [
+          7.469927777944975,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.32403380216004457
+      ],
+      "trace": [
+        [
+          15,
+          0,
+          "descend"
+        ],
+        [
+          27,
+          0,
+          "close"
+        ],
+        [
+          38,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          83,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 2,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 8,
+      "error": [
+        18.427314763703862,
+        11.037806569732739
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 2,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.9794520547945206,
+      "reappearance": 1.0,
+      "moving": 61,
+      "error": [
+        47.99752935830657,
+        20.56540500305781
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.2210552361170859,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 2,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.9726027397260274,
+      "reappearance": 1.0,
+      "moving": 61,
+      "error": [
+        47.99752935830842,
+        20.56540500305781
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.821917808219178,
+      "reappearance": 0.6818181818181818,
+      "moving": 61,
+      "error": [
+        47.99716546264098,
+        20.565368939795615
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 2,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.9794520547945206,
+      "reappearance": 1.0,
+      "moving": 61,
+      "error": [
+        47.99746415433704,
+        20.56542011811679
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 2,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.9794520547945206,
+      "reappearance": 1.0,
+      "moving": 61,
+      "error": [
+        47.99752935830657,
+        20.56540500305781
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 3,
+        "recovered": 1,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 9
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 4,
+        "weak_gain": 1
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 1.0,
+      "reappearance": 1.0,
+      "moving": 55,
+      "error": [
+        40.347109069385056,
+        7.39528559389001
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 9
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 4,
+        "weak_gain": 1
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.9921875,
+      "reappearance": 1.0,
+      "moving": 55,
+      "error": [
+        40.346756417271976,
+        7.395230499741619
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.112063666821182,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          32,
+          0,
+          "descend"
+        ],
+        [
+          60,
+          0,
+          "close"
+        ],
+        [
+          71,
+          0,
+          "pull"
+        ],
+        [
+          92,
+          0,
+          "retry"
+        ],
+        [
+          100,
+          0,
+          "approach"
+        ],
+        [
+          101,
+          0,
+          "descend"
+        ],
+        [
+          129,
+          0,
+          "close"
+        ],
+        [
+          140,
+          0,
+          "pull"
+        ],
+        [
+          156,
+          0,
+          "retry"
+        ],
+        [
+          164,
+          0,
+          "approach"
+        ],
+        [
+          165,
+          0,
+          "descend"
+        ],
+        [
+          193,
+          0,
+          "close"
+        ],
+        [
+          204,
+          0,
+          "pull"
+        ],
+        [
+          248,
+          0,
+          "release"
+        ],
+        [
+          255,
+          0,
+          "retract"
+        ],
+        [
+          262,
+          1,
+          "approach"
+        ],
+        [
+          295,
+          1,
+          "descend"
+        ],
+        [
+          323,
+          1,
+          "close"
+        ],
+        [
+          334,
+          1,
+          "lift"
+        ],
+        [
+          347,
+          1,
+          "carry"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 1,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 7,
+        "best_policy": 9,
+        "weak_gain": 3,
+        "ambiguous": 2
+      },
+      "retries": 2,
+      "probes": [],
+      "identity": 1.0,
+      "reappearance": 1.0,
+      "moving": 66,
+      "error": [
+        94.54304600841922,
+        29.31165305132549
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "841bc0980e549df293c9b97e3ef6b8881454d7a1eaf43b853991e04bdc52bc8a",
+      "settled": "3133df0e228aa6c4298982e24a323188e863f12598dde4b1b843ace721db0036",
+      "rgb": "06090d59b14414823276449a8aff4adea0774a8248d6ae275048eccae42b2a16",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          9.88767049556211,
+          0.0
+        ],
+        [
+          1.2210552361170859,
+          0.0
+        ]
+      ],
+      "destination": [
+        11.874863522699684,
+        0.22954187242608198
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          84,
+          0,
+          "retry"
+        ],
+        [
+          92,
+          0,
+          "approach"
+        ],
+        [
+          93,
+          0,
+          "descend"
+        ],
+        [
+          121,
+          0,
+          "close"
+        ],
+        [
+          132,
+          0,
+          "pull"
+        ],
+        [
+          176,
+          0,
+          "release"
+        ],
+        [
+          183,
+          0,
+          "retract"
+        ],
+        [
+          190,
+          1,
+          "approach"
+        ],
+        [
+          223,
+          1,
+          "descend"
+        ],
+        [
+          251,
+          1,
+          "close"
+        ],
+        [
+          262,
+          1,
+          "lift"
+        ],
+        [
+          288,
+          1,
+          "carry"
+        ],
+        [
+          331,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 25,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 18,
+        "best_policy": 5
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 0.8013698630136986,
+      "reappearance": 0.6818181818181818,
+      "moving": 61,
+      "error": [
+        47.997100185662056,
+        20.565338374299444
+      ]
+    },
+    {
+      "task": "libero_goal:3",
+      "instruction": "open the top drawer and put the bowl inside",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "ad86d3933e1e335b3cad5ceacb293d2fdff610bc3590b6f31fcd24d636b03b0d",
+      "settled": "e02274def2bc2aeeefe522e6e7d6208d2c7415115c106040fa41d10b08c7f6a2",
+      "rgb": "17cbcc384725b1cb245a5caf3430e36c2df639a9fd01c87c9e0014d72b2f9163",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          2.566064364492773,
+          0.0
+        ],
+        [
+          1.2544870692651784,
+          0.0
+        ]
+      ],
+      "destination": [
+        16.15886812752375,
+        0.888216057862017
+      ],
+      "trace": [
+        [
+          30,
+          0,
+          "descend"
+        ],
+        [
+          58,
+          0,
+          "close"
+        ],
+        [
+          69,
+          0,
+          "pull"
+        ],
+        [
+          88,
+          0,
+          "retry"
+        ],
+        [
+          96,
+          0,
+          "approach"
+        ],
+        [
+          97,
+          0,
+          "descend"
+        ],
+        [
+          125,
+          0,
+          "close"
+        ],
+        [
+          136,
+          0,
+          "pull"
+        ],
+        [
+          180,
+          0,
+          "release"
+        ],
+        [
+          187,
+          0,
+          "retract"
+        ],
+        [
+          194,
+          1,
+          "approach"
+        ],
+        [
+          227,
+          1,
+          "descend"
+        ],
+        [
+          255,
+          1,
+          "close"
+        ],
+        [
+          266,
+          1,
+          "lift"
+        ],
+        [
+          292,
+          1,
+          "carry"
+        ],
+        [
+          335,
+          1,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 29,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "best_policy": 8,
+        "intervene": 12,
+        "ambiguous": 2,
+        "weak_gain": 1
+      },
+      "retries": 1,
+      "probes": [],
+      "identity": 1.0,
+      "reappearance": 1.0,
+      "moving": 62,
+      "error": [
+        107.40697219647069,
+        10.862171427275273
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9845657318397265,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 13,
+      "error": [
+        62.487205226543544,
+        10.144189207671811
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 114,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.361730124329791,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          110,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9943590799222916,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 17,
+      "error": [
+        115.94178743431151,
+        15.237532594919806
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9845657318397265,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 13,
+      "error": [
+        62.487205226543544,
+        10.144189207671811
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 13,
+      "error": [
+        62.487205226543544,
+        10.144189207671811
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9845657318397265,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 13,
+      "error": [
+        62.487205226543544,
+        10.144189207671811
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 18,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9845657318397265,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 12,
+      "error": [
+        66.71586182772698,
+        22.29110476768652
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 18,
+      "steps": 110,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          107,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9845657318397265,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 12,
+      "error": [
+        66.71586182772698,
+        22.29110476768652
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 138,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.3205397808646802,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          35,
+          0,
+          "descend"
+        ],
+        [
+          47,
+          0,
+          "close"
+        ],
+        [
+          58,
+          0,
+          "lift"
+        ],
+        [
+          84,
+          0,
+          "carry"
+        ],
+        [
+          107,
+          0,
+          "place"
+        ],
+        [
+          133,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 16,
+      "error": [
+        100.3016237265391,
+        27.336952070811687
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "29a867051b51045666c9a97e09486a69321238b2b98e927910b3da1fbabadd13",
+      "settled": "6f900e6ee674ce7d02ac3744da96f34081ab63e22a61a42248cc6826bab704f0",
+      "rgb": "815fe0d67eaee29517082c0132b171fec728ca90462a76fc15eb572e49891b08",
+      "masked": 0,
+      "steps": 114,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          1.361730124329791,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.6525735565379073
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ],
+        [
+          110,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 16,
+      "error": [
+        103.45416149454856,
+        49.800547402500364
+      ]
+    },
+    {
+      "task": "libero_goal:4",
+      "instruction": "put the bowl on top of the cabinet",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "36a7e6e9f5c4611a9a70bb26b26dcc4479a5bc6baf780e16bc7e5e364f4cc4e3",
+      "settled": "dc55844a15d0e0ea5132362309fd24bf2e678eeacab23ef1b82bf67431a25410",
+      "rgb": "39f00fadc509b6ffe05f1b286f058d40e064a8da28ee013c9be0bdbb987e492e",
+      "masked": 0,
+      "steps": 121,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          2.0935731620083784,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.32403380216004457
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          33,
+          0,
+          "close"
+        ],
+        [
+          44,
+          0,
+          "lift"
+        ],
+        [
+          70,
+          0,
+          "carry"
+        ],
+        [
+          92,
+          0,
+          "place"
+        ],
+        [
+          118,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.981851492188107,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 17,
+      "error": [
+        49.61970966101068,
+        18.382484115675314
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        157.58244810352676,
+        17.80533952278544
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.6417907423254106,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        37.77358442821339,
+        12.214766633097527
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        157.58244810352676,
+        17.80533952278544
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        157.58244810352676,
+        17.80533952278544
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        157.58244810352676,
+        17.80533952278544
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 1,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 6
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 42,
+      "error": [
+        20.912135226546884,
+        14.415596596268161
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 6
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 42,
+      "error": [
+        106.3284048051855,
+        14.412410748022698
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.561869487747883,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "d44983c1e478602da5723a2cc71afcfdd2d2880c3a21eb34f6ef52e7a43e2c11",
+      "settled": "1f0b94cdb0a7edb0ed5f477f750e7ec71491f7187b600663a4c6e421b20e12b6",
+      "rgb": "c35f8f22edfcb229cd4a8506ea5a4a03213097af692751bbf5c866518fbfd96a",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.6417907423254106,
+          0.0
+        ]
+      ],
+      "destination": [
+        3.602052782102798
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 45,
+      "error": [
+        37.77358442821339,
+        12.214766633097527
+      ]
+    },
+    {
+      "task": "libero_goal:5",
+      "instruction": "push the plate to the front of the stove",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "9cb1e5f12256e4034ed78fdcd9603bda6554d6de751a952d1bfe93111600c389",
+      "settled": "0fa21fa074b1687cce2ffa6222e24e349cb566533ecbb5533439be5ea67bfdfb",
+      "rgb": "324af249a0edfc377273e801926e9753db5e104088b2f8533f198951db894c3b",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          0.6861617913546293,
+          1.7075472925031877e-06
+        ]
+      ],
+      "destination": [
+        3.175093181065351
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9565644370097025,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        43.32143127913867,
+        90.56018491655925
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          156.76604354469364,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        77.1741603884737
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          67,
+          0,
+          "place"
+        ],
+        [
+          81,
+          0,
+          "release"
+        ],
+        [
+          88,
+          0,
+          "retract"
+        ],
+        [
+          95,
+          0,
+          "done"
+        ]
+      ],
+      "counts": {
+        "detections": 7,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9871813464281477,
+          false
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9565644370097025,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        43.32143127913867,
+        90.56018491655925
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        43.32143127913867,
+        90.56018491655925
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 86,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9565644370097025,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        43.32143127913867,
+        90.56018491655925
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 18,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9748738148622365,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        72.20040248361668,
+        90.53451504587402
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 18,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9748738148622365,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          25,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          75,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "weak_gain": 2,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        72.20040248361668,
+        90.53451504587402
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 105,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          0.6325521461839283,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        4.457947007554022
+      ],
+      "trace": [
+        [
+          39,
+          0,
+          "descend"
+        ],
+        [
+          50,
+          0,
+          "close"
+        ],
+        [
+          61,
+          0,
+          "lift"
+        ],
+        [
+          75,
+          0,
+          "carry"
+        ],
+        [
+          91,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 2,
+        "intervene": 1,
+        "uncertain": 4
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        62.76667945388512,
+        85.82206429677778
+      ]
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "b8575cb8343a3b89b58fbe8e82c2202725576c0c90b5a5f2015a7f0802e13e24",
+      "settled": "f0a5f57fbe745dd94f40222a46d3a67257197f741012c2c7d9338e58b1a67f50",
+      "rgb": "3b848f76e948ea60d6083f42e24fc0ad8868510709a09bca3e5f590df990c527",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          156.76604354469364,
+          90.00000037144002
+        ]
+      ],
+      "destination": [
+        77.1741603884737
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          67,
+          0,
+          "place"
+        ],
+        [
+          81,
+          0,
+          "release"
+        ],
+        [
+          88,
+          0,
+          "retract"
+        ],
+        [
+          95,
+          0,
+          "done"
+        ]
+      ],
+      "counts": {
+        "detections": 7,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "known": false,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "25d7bc537aa0d06fb07f8eeb4ec1a3f551a9345fa1fdfbe9114a27ffefdf7bc5",
+      "settled": "37abaac191667a3029ddf41d16508302fcccef35c04c49c4fbf8d09099c8ae5b",
+      "rgb": "d3582b3508565668ba435a1c1ed5b6f7cf89fee69ad046770c4770a52b3bf8d3",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9749567867300468,
+      "initial": [
+        [
+          1.0479317494314018,
+          90.00000037144001
+        ]
+      ],
+      "destination": [
+        3.6681185178068776
+      ],
+      "trace": [
+        [
+          26,
+          0,
+          "descend"
+        ],
+        [
+          39,
+          0,
+          "close"
+        ],
+        [
+          50,
+          0,
+          "lift"
+        ],
+        [
+          62,
+          0,
+          "carry"
+        ],
+        [
+          76,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "weak_gain": 1,
+        "best_policy": 2,
+        "intervene": 1,
+        "uncertain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        54.9666063317439,
+        89.22964081502823
+      ]
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 2,
+        "recovered": 2,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 6
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 36,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 6
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "2e54294c2a99201976e1de5bbcf86c989e2502c2e70480173a1980434193cedc",
+      "settled": "c67b8a53ebf376ba0f96174406a6ee98f8f51aa4fdd992a8cc58b52e632908e2",
+      "rgb": "30b1efd1162027c9f7ff81863ccad222193c6291b318534d779cd82746499863",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.7813187551952039,
+          0.0
+        ]
+      ],
+      "destination": [
+        1.0854643955860246
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:7",
+      "instruction": "turn on the stove",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "b753f83e870757554b7f4fc8885da09486b41ae83626a4ea733ddd84d035d83b",
+      "settled": "a69ee7b5255cce5067a97778c558e43b3161a635119686a74596bcab87653371",
+      "rgb": "abbc02e601b573daa7b1cee9038a6ad035e68e803bf52920ed6ca61ab1ce1700",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          1.735069794117334,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.9461399730065467
+      ],
+      "trace": [],
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {},
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9734352692265672,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        56.997865497656065,
+        19.983284331422606
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          91.48673575382553,
+          0.0
+        ]
+      ],
+      "destination": [
+        100.51591465522404
+      ],
+      "trace": [
+        [
+          22,
+          0,
+          "descend"
+        ],
+        [
+          50,
+          0,
+          "close"
+        ],
+        [
+          61,
+          0,
+          "lift"
+        ],
+        [
+          75,
+          0,
+          "carry"
+        ],
+        [
+          88,
+          0,
+          "place"
+        ],
+        [
+          103,
+          0,
+          "release"
+        ],
+        [
+          110,
+          0,
+          "retract"
+        ],
+        [
+          117,
+          0,
+          "done"
+        ]
+      ],
+      "counts": {
+        "detections": 23,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "best_policy": 1,
+        "intervene": 4,
+        "ambiguous": 1
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9940956997753254,
+          false
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9734352692265672,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        56.997865497656065,
+        19.983284331422606
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        56.997865497656065,
+        19.983284331422606
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9734352692265672,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        56.997865497656065,
+        19.983284331422606
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 18,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9725375910022377,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        69.96928951838434,
+        11.670885442624993
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 18,
+      "steps": 84,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.9725375910022377,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          21,
+          0,
+          "descend"
+        ],
+        [
+          34,
+          0,
+          "close"
+        ],
+        [
+          45,
+          0,
+          "lift"
+        ],
+        [
+          57,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        69.96928951838434,
+        11.670885442624993
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 94,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          5.41553063155878,
+          0.0
+        ]
+      ],
+      "destination": [
+        4.1939889875464935
+      ],
+      "trace": [
+        [
+          22,
+          0,
+          "descend"
+        ],
+        [
+          35,
+          0,
+          "close"
+        ],
+        [
+          46,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          76,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 2,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        55.50254591431743,
+        13.525395795441563
+      ]
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "b622c372267b2255349ef225caedc5293825422b73ce98dfa57e1c9fbafc0c7f",
+      "settled": "5f08ed0a5f8a78ff1ec42e5c7d49345327027c61eb2d0cf989e0e4cc857403ce",
+      "rgb": "fac69629f5989297335f17879d8b4de380cf12283ec577cdaf5a71171218279e",
+      "masked": 0,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "terminal": null,
+      "initial": [
+        [
+          91.48673575382553,
+          0.0
+        ]
+      ],
+      "destination": [
+        100.51591465522404
+      ],
+      "trace": [
+        [
+          22,
+          0,
+          "descend"
+        ],
+        [
+          50,
+          0,
+          "close"
+        ],
+        [
+          61,
+          0,
+          "lift"
+        ],
+        [
+          75,
+          0,
+          "carry"
+        ],
+        [
+          89,
+          0,
+          "place"
+        ],
+        [
+          104,
+          0,
+          "release"
+        ],
+        [
+          111,
+          0,
+          "retract"
+        ],
+        [
+          118,
+          0,
+          "done"
+        ]
+      ],
+      "counts": {
+        "detections": 24,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "best_policy": 1,
+        "intervene": 2,
+        "ambiguous": 1,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 0,
+      "error": null
+    },
+    {
+      "task": "libero_goal:8",
+      "instruction": "put the bowl on the plate",
+      "known": false,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "7bc3ebed763bde95f99ac7c8c4aece4edecf38d5890f7f453864ce6f8070f2c1",
+      "settled": "6bc0d4fe3d0b9be2a8395d99d156569d6ca48f1d4e239c8b9b08ffad252f8ae6",
+      "rgb": "cfdfb032741c2baaf43ef9144c76cf76835119bd52569bafb39edc0d1b9951b1",
+      "masked": 0,
+      "steps": 89,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          2.3259844879558007,
+          0.0
+        ]
+      ],
+      "destination": [
+        2.2482881665291288
+      ],
+      "trace": [
+        [
+          23,
+          0,
+          "descend"
+        ],
+        [
+          36,
+          0,
+          "close"
+        ],
+        [
+          47,
+          0,
+          "lift"
+        ],
+        [
+          59,
+          0,
+          "carry"
+        ],
+        [
+          72,
+          0,
+          "place"
+        ],
+        [
+          86,
+          0,
+          "release"
+        ]
+      ],
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 2,
+        "uncertain": 2
+      },
+      "retries": 0,
+      "probes": [
+        [
+          0.9821256233418056,
+          true
+        ]
+      ],
+      "identity": null,
+      "reappearance": null,
+      "moving": 9,
+      "error": [
+        57.687705921922344,
+        17.50919574994379
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "full",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8311752767829165,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        20.62263900654556,
+        6.999796256741159
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "no_space",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8296321704147598,
+      "initial": [
+        [
+          5.711118035064668,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 0,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        21.07408295217619,
+        7.52127372879504
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8311752767829165,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        20.62263900654556,
+        6.999796256741159
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "no_risk",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        20.62263900654556,
+        6.999796256741159
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "no_recovery",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8311752767829165,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        20.62263900654556,
+        6.999796256741159
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "occlusion",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 18,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8311752767829165,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 1,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 3,
+      "error": [
+        25.53562816239874,
+        7.253755712580727
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "occluded_no_memory",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 18,
+      "steps": 74,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8311752767829165,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 3
+      },
+      "gates": {
+        "intervene": 3,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 3,
+      "error": [
+        25.53562816239874,
+        7.253755712580727
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "delay",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 82,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          5.972193652806866,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          16,
+          0,
+          "descend"
+        ],
+        [
+          28,
+          0,
+          "close"
+        ],
+        [
+          39,
+          0,
+          "lift"
+        ],
+        [
+          64,
+          0,
+          "carry"
+        ],
+        [
+          78,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 1,
+        "best_policy": 3
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 7,
+      "error": [
+        16.9171132239959,
+        4.02618868634789
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "v35",
+      "init": 44,
+      "seed": 36044,
+      "state": "fbdc6efcd20a77266468cc8191d490f6c530b993ca7d754564d6e8e3227898ac",
+      "settled": "fcab85a0f302be9b17295a611f9059388fd7e9e815002940982a6975459c7730",
+      "rgb": "566221e4227b6afc3601bc7782eb4c8e2d1259532599b0c4730399a3fdd5fcce",
+      "masked": 0,
+      "steps": 74,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "terminal": null,
+      "initial": [
+        [
+          5.711118035064668,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.41409920246566756
+      ],
+      "trace": [
+        [
+          14,
+          0,
+          "descend"
+        ],
+        [
+          26,
+          0,
+          "close"
+        ],
+        [
+          37,
+          0,
+          "lift"
+        ],
+        [
+          60,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 5,
+      "error": [
+        21.07408295217619,
+        7.52127372879504
+      ]
+    },
+    {
+      "task": "libero_goal:9",
+      "instruction": "put the wine bottle on the rack",
+      "known": true,
+      "arm": "full",
+      "init": 49,
+      "seed": 36049,
+      "state": "24d972983366ec904ed16ead844a29f4f6dbc6ad1d633127fbf704eb5e9c648f",
+      "settled": "f521f57fe60076ae012f34bf7171be39440ba5a5ca4398ba43b5b9db01ded23e",
+      "rgb": "17a51c27c552a217706856e12bd130e3ae481ebc4502aee3a9d52789e3c1963f",
+      "masked": 0,
+      "steps": 75,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "terminal": 0.8361629148355065,
+      "initial": [
+        [
+          6.72804769235696,
+          0.0
+        ]
+      ],
+      "destination": [
+        0.2930273318711645
+      ],
+      "trace": [
+        [
+          16,
+          0,
+          "descend"
+        ],
+        [
+          27,
+          0,
+          "close"
+        ],
+        [
+          38,
+          0,
+          "lift"
+        ],
+        [
+          61,
+          0,
+          "carry"
+        ],
+        [
+          71,
+          0,
+          "place"
+        ]
+      ],
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0,
+        "spatial": 1,
+        "associations": 0,
+        "recovered": 0,
+        "stage_retry": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "occluded": 0
+      },
+      "gates": {
+        "intervene": 2,
+        "weak_gain": 1
+      },
+      "retries": 0,
+      "probes": [],
+      "identity": null,
+      "reappearance": null,
+      "moving": 6,
+      "error": [
+        13.941323766355337,
+        10.683394917458967
+      ]
+    }
+  ]
+}
