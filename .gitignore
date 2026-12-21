@@ -33,3 +33,5 @@ tools/code2video/out/
 # Environment secrets
 .env
 .env.local
+jepa_lab/data/v35/
+jepa_lab/data/v36/
