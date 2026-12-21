@@ -1,0 +1,9 @@
+task,v33_fixed,v33_adaptive,v34_full_by_v33_deadline,v34_full,v34_full_stable
+libero_spatial:0,3,2,3,3,2
+libero_spatial:1,1,1,3,3,2
+libero_object:0,0,0,3,3,3
+libero_object:1,0,0,3,3,3
+libero_goal:0,0,0,3,3,3
+libero_goal:2,1,1,3,3,0
+libero_10:0,0,0,3,3,3
+libero_10:1,0,0,0,2,2

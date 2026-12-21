@@ -1,0 +1,513 @@
+{
+  "lock": "c3d81dc0826eb6b20d196c77235ffdf5566c54f4e751c5cefd0cdbca0db88edb",
+  "arms": {
+    "coarse": {
+      "n": 24,
+      "success": 16,
+      "stable": 15,
+      "steps": 5443,
+      "post_steps": 160,
+      "prior_budget_success": 13,
+      "stages": {
+        "lift_without_completion": 1,
+        "success": 16,
+        "drawer_partial": 1,
+        "drawer_no_travel": 1,
+        "contact_without_bilateral_grasp": 1,
+        "multi_object_incomplete": 2,
+        "no_finger_contact": 2
+      },
+      "attempts": 18,
+      "recontacts": 10,
+      "bilateral": 8,
+      "retry_episodes": 11,
+      "successes_with_retry": 5,
+      "gates": {
+        "best_policy": 117,
+        "intervene": 220,
+        "weak_gain": 33,
+        "uncertain": 56,
+        "ambiguous": 27
+      },
+      "localization_n": 30,
+      "localization": {
+        "center_mm": {
+          "mean": 12.129545597546725,
+          "median": 12.115737615121578,
+          "worst": 35.39117647464779
+        },
+        "grasp_mm": {
+          "mean": 12.146008921729951,
+          "median": 12.1178963313805,
+          "worst": 35.391176474647814
+        },
+        "dest_mm": {
+          "mean": 10.241654109124037,
+          "median": 9.616908883134208,
+          "worst": 19.027420085171464
+        },
+        "angle_deg": {
+          "mean": 0.016964816082536117,
+          "median": 0.0,
+          "worst": 0.16964598175190404
+        },
+        "landmarks_mm": {
+          "mean": 12.132725398289358,
+          "median": 12.133210819793083,
+          "worst": 35.391176474646656
+        }
+      },
+      "by_task": {
+        "libero_spatial:0": {
+          "success": 2,
+          "stable": 2
+        },
+        "libero_spatial:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:0": {
+          "success": 1,
+          "stable": 1
+        },
+        "libero_goal:2": {
+          "success": 2,
+          "stable": 1
+        },
+        "libero_10:0": {
+          "success": 1,
+          "stable": 1
+        },
+        "libero_10:1": {
+          "success": 1,
+          "stable": 1
+        }
+      },
+      "by_start": {
+        "34": 5,
+        "43": 6,
+        "48": 5
+      }
+    },
+    "no_retry": {
+      "n": 24,
+      "success": 18,
+      "stable": 13,
+      "steps": 4430,
+      "post_steps": 180,
+      "prior_budget_success": 16,
+      "stages": {
+        "success": 18,
+        "no_finger_contact": 3,
+        "drawer_no_travel": 3
+      },
+      "attempts": 0,
+      "recontacts": 0,
+      "bilateral": 0,
+      "retry_episodes": 0,
+      "successes_with_retry": 0,
+      "gates": {
+        "intervene": 173,
+        "best_policy": 104,
+        "weak_gain": 173,
+        "uncertain": 46,
+        "ambiguous": 24
+      },
+      "localization_n": 30,
+      "localization": {
+        "center_mm": {
+          "mean": 0.8212664632163585,
+          "median": 0.5876961537706196,
+          "worst": 2.1754360058369606
+        },
+        "grasp_mm": {
+          "mean": 0.8115095940361973,
+          "median": 0.5725747241340093,
+          "worst": 2.1754360058369606
+        },
+        "dest_mm": {
+          "mean": 2.4574851343272885,
+          "median": 1.0668878797365147,
+          "worst": 18.976182299634242
+        },
+        "angle_deg": {
+          "mean": 0.03003969589088658,
+          "median": 0.0,
+          "worst": 0.34458453397052585
+        },
+        "landmarks_mm": {
+          "mean": 0.8168549453258904,
+          "median": 0.5876961537722498,
+          "worst": 2.175436005836886
+        }
+      },
+      "by_task": {
+        "libero_spatial:0": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_spatial:1": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_object:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:1": {
+          "success": 1,
+          "stable": 1
+        },
+        "libero_goal:0": {
+          "success": 0,
+          "stable": 0
+        },
+        "libero_goal:2": {
+          "success": 3,
+          "stable": 0
+        },
+        "libero_10:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_10:1": {
+          "success": 2,
+          "stable": 2
+        }
+      },
+      "by_start": {
+        "34": 6,
+        "43": 7,
+        "48": 5
+      }
+    },
+    "no_settle": {
+      "n": 24,
+      "success": 23,
+      "stable": 19,
+      "steps": 3688,
+      "post_steps": 230,
+      "prior_budget_success": 20,
+      "stages": {
+        "success": 23,
+        "no_finger_contact": 1
+      },
+      "attempts": 7,
+      "recontacts": 5,
+      "bilateral": 5,
+      "retry_episodes": 6,
+      "successes_with_retry": 5,
+      "gates": {
+        "intervene": 192,
+        "best_policy": 101,
+        "weak_gain": 38,
+        "uncertain": 47,
+        "ambiguous": 9
+      },
+      "localization_n": 30,
+      "localization": {
+        "center_mm": {
+          "mean": 0.8212664632163585,
+          "median": 0.5876961537706196,
+          "worst": 2.1754360058369606
+        },
+        "grasp_mm": {
+          "mean": 0.8115095940361973,
+          "median": 0.5725747241340093,
+          "worst": 2.1754360058369606
+        },
+        "dest_mm": {
+          "mean": 2.4574851343272885,
+          "median": 1.0668878797365147,
+          "worst": 18.976182299634242
+        },
+        "angle_deg": {
+          "mean": 0.03003969589088658,
+          "median": 0.0,
+          "worst": 0.34458453397052585
+        },
+        "landmarks_mm": {
+          "mean": 0.8168549453258904,
+          "median": 0.5876961537722498,
+          "worst": 2.175436005836886
+        }
+      },
+      "by_task": {
+        "libero_spatial:0": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_spatial:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:2": {
+          "success": 3,
+          "stable": 0
+        },
+        "libero_10:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_10:1": {
+          "success": 2,
+          "stable": 2
+        }
+      },
+      "by_start": {
+        "34": 8,
+        "43": 8,
+        "48": 7
+      }
+    },
+    "no_visual_gate": {
+      "n": 24,
+      "success": 21,
+      "stable": 17,
+      "steps": 4227,
+      "post_steps": 210,
+      "prior_budget_success": 19,
+      "stages": {
+        "success": 21,
+        "multi_object_incomplete": 2,
+        "no_finger_contact": 1
+      },
+      "attempts": 10,
+      "recontacts": 6,
+      "bilateral": 5,
+      "retry_episodes": 7,
+      "successes_with_retry": 5,
+      "gates": {},
+      "localization_n": 30,
+      "localization": {
+        "center_mm": {
+          "mean": 0.8212664632163585,
+          "median": 0.5876961537706196,
+          "worst": 2.1754360058369606
+        },
+        "grasp_mm": {
+          "mean": 0.8115095940361973,
+          "median": 0.5725747241340093,
+          "worst": 2.1754360058369606
+        },
+        "dest_mm": {
+          "mean": 2.4574851343272885,
+          "median": 1.0668878797365147,
+          "worst": 18.976182299634242
+        },
+        "angle_deg": {
+          "mean": 0.03003969589088658,
+          "median": 0.0,
+          "worst": 0.34458453397052585
+        },
+        "landmarks_mm": {
+          "mean": 0.8168549453258904,
+          "median": 0.5876961537722498,
+          "worst": 2.175436005836886
+        }
+      },
+      "by_task": {
+        "libero_spatial:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_spatial:1": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_object:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:2": {
+          "success": 3,
+          "stable": 0
+        },
+        "libero_10:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_10:1": {
+          "success": 0,
+          "stable": 0
+        }
+      },
+      "by_start": {
+        "34": 7,
+        "43": 7,
+        "48": 7
+      }
+    },
+    "full": {
+      "n": 24,
+      "success": 23,
+      "stable": 18,
+      "steps": 3714,
+      "post_steps": 230,
+      "prior_budget_success": 21,
+      "stages": {
+        "success": 23,
+        "no_finger_contact": 1
+      },
+      "attempts": 7,
+      "recontacts": 5,
+      "bilateral": 5,
+      "retry_episodes": 6,
+      "successes_with_retry": 5,
+      "gates": {
+        "intervene": 193,
+        "best_policy": 106,
+        "weak_gain": 37,
+        "uncertain": 48,
+        "ambiguous": 10
+      },
+      "localization_n": 30,
+      "localization": {
+        "center_mm": {
+          "mean": 0.8212664632163585,
+          "median": 0.5876961537706196,
+          "worst": 2.1754360058369606
+        },
+        "grasp_mm": {
+          "mean": 0.8115095940361973,
+          "median": 0.5725747241340093,
+          "worst": 2.1754360058369606
+        },
+        "dest_mm": {
+          "mean": 2.4574851343272885,
+          "median": 1.0668878797365147,
+          "worst": 18.976182299634242
+        },
+        "angle_deg": {
+          "mean": 0.03003969589088658,
+          "median": 0.0,
+          "worst": 0.34458453397052585
+        },
+        "landmarks_mm": {
+          "mean": 0.8168549453258904,
+          "median": 0.5876961537722498,
+          "worst": 2.175436005836886
+        }
+      },
+      "by_task": {
+        "libero_spatial:0": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_spatial:1": {
+          "success": 3,
+          "stable": 2
+        },
+        "libero_object:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_object:1": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_goal:2": {
+          "success": 3,
+          "stable": 0
+        },
+        "libero_10:0": {
+          "success": 3,
+          "stable": 3
+        },
+        "libero_10:1": {
+          "success": 2,
+          "stable": 2
+        }
+      },
+      "by_start": {
+        "34": 8,
+        "43": 8,
+        "48": 7
+      }
+    }
+  },
+  "paired": {
+    "coarse_to_full": {
+      "success": {
+        "0->1": 7,
+        "1->1": 16,
+        "0->0": 1
+      },
+      "stable": {
+        "0->1": 6,
+        "1->1": 12,
+        "1->0": 3,
+        "0->0": 3
+      }
+    },
+    "no_retry_to_full": {
+      "success": {
+        "1->1": 18,
+        "0->1": 5,
+        "0->0": 1
+      },
+      "stable": {
+        "1->1": 13,
+        "0->0": 6,
+        "0->1": 5
+      }
+    },
+    "no_settle_to_full": {
+      "success": {
+        "1->1": 23,
+        "0->0": 1
+      },
+      "stable": {
+        "1->1": 17,
+        "0->1": 1,
+        "1->0": 2,
+        "0->0": 4
+      }
+    },
+    "no_visual_gate_to_full": {
+      "success": {
+        "1->1": 21,
+        "0->1": 2,
+        "0->0": 1
+      },
+      "stable": {
+        "1->1": 15,
+        "1->0": 2,
+        "0->1": 3,
+        "0->0": 4
+      }
+    }
+  }
+}

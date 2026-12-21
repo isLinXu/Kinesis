@@ -376,6 +376,26 @@
         </div>
       </div>
 
+      <article id="jepa-v34" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
+        <h3 data-en="JEPA v3.4 · Can the robot hold the result after release?" data-zh="JEPA v3.4 · 松开夹爪后，任务还能保持成功吗？">JEPA v3.4 · Can the robot hold the result after release?</h3>
+        <p data-en="The full controller reached the goal in 23 of 24 trials. In 18, the goal held through all ten open-gripper steps. Five configurations shared eight known LIBERO tasks and three held-out starts per task." data-zh="完整策略在 24 个回合中有 23 次达成目标，18 次在张开夹爪后连续 10 步保持成功。五种配置使用相同的 8 项已知 LIBERO 任务，每项 3 个留出起点。">The full controller reached the goal in 23 of 24 trials. In 18, the goal held through all ten open-gripper steps. Five configurations shared eight known LIBERO tasks and three held-out starts per task.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th data-en="Configuration" data-zh="配置">Configuration</th><th data-en="First success" data-zh="首次成功">First success</th><th data-en="Sustained" data-zh="持续成功">Sustained</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><td data-en="Full controller" data-zh="完整策略">Full controller</td><td>23/24</td><td>18/24</td></tr>
+              <tr><td data-en="Coarse localization" data-zh="粗定位">Coarse localization</td><td>16/24</td><td>15/24</td></tr>
+              <tr><td data-en="No retries" data-zh="关闭重试">No retries</td><td>18/24</td><td>13/24</td></tr>
+              <tr><td data-en="No release wait" data-zh="取消释放等待">No release wait</td><td>23/24</td><td>19/24</td></tr>
+              <tr><td data-en="No visual speed gate" data-zh="关闭视觉速度门控">No visual speed gate</td><td>21/24</td><td>17/24</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-en="v3.3 recorded 5/24 with fixed gating and 4/24 with adaptive gating. Starts, inputs and budgets changed. Of the v3.4 full runs, 21/24 succeeded within the previous step limits." data-zh="v3.3 固定门控成功 5/24，自适应门控成功 4/24。两版起点、输入和步数上限不同。按旧版步数上限统计，v3.4 完整策略有 21/24 达成目标。">v3.3 recorded 5/24 with fixed gating and 4/24 with adaptive gating. Starts, inputs and budgets changed. Of the v3.4 full runs, 21/24 succeeded within the previous step limits.</p>
+        <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V34_REPORT.md" data-en="Evaluation report ↗" data-zh="评测报告 ↗">Evaluation report ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/results/v34/comparison.csv" data-en="Per-task comparison ↗" data-zh="逐任务对照 ↗">Per-task comparison ↗</a>
+      </article>
+
       <div class="tab-bar">
         <button class="tab-btn active" type="button" data-tab="tab-stress" data-en="🔥 Adversarial Stress Bench (3-Stage)" data-zh="🔥 反刷分混沌压力基准（三阶段）">🔥 Adversarial Stress Bench (3-Stage)</button>
         <button class="tab-btn" type="button" data-tab="tab-mujoco" data-en="🏆 99-Task Official MuJoCo" data-zh="🏆 99 项官方 MuJoCo">🏆 99-Task Official MuJoCo</button>

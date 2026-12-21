@@ -53,6 +53,21 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.4 · Localization and recovery
+
+The full controller reached the LIBERO goal in **23/24** trials and kept it satisfied for ten consecutive open-gripper steps in **18/24**. Five configurations ran on the same eight known tasks and three held-out starts each (120 simulated episodes).
+
+| Controller | First success | Sustained success |
+| --- | ---: | ---: |
+| v3.3 fixed / adaptive | 5/24 · 4/24 | Not measured |
+| v3.4 full | **23/24** | **18/24** |
+| v3.4 coarse localization | 16/24 | 15/24 |
+| v3.4 without retries | 18/24 | 13/24 |
+
+The versions used different starts, inputs and time limits. Counting only successes before the earlier deadlines gives **21/24** for v3.4. This is a timing check on the new trials. Only the comparisons within v3.4 use matched starts.
+
+[Protocol and results](./benchmarks/JEPA_V34_REPORT.md) · [Per-task counts](./benchmarks/results/v34/comparison.csv) · [Interactive project page](https://islinxu.github.io/Kinesis/#jepa-v34)
+
 ### Runtime and research updates
 
 - **Control and vision timing**. Hover over the Studio frequency badge to inspect cycle timing, or read `control_timing` and `control_seq` from `GET /v1/state`. The [architecture guide](./ARCHITECTURE.md) covers camera alignment, Franka feedback and link loss.

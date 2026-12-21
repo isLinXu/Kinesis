@@ -53,6 +53,21 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.4 · 精细定位与重试
+
+完整策略在 **23/24** 个回合首次达成 LIBERO 目标，其中 **18/24** 在张开夹爪后连续 10 步保持成功。五种配置各运行 8 项已知任务，每项使用相同的 3 个留出起点，共 120 个仿真回合。
+
+| 控制策略 | 首次成功 | 持续成功 |
+| --- | ---: | ---: |
+| v3.3 固定门控 / 自适应门控 | 5/24 · 4/24 | 未测量 |
+| v3.4 完整策略 | **23/24** | **18/24** |
+| v3.4 粗定位 | 16/24 | 15/24 |
+| v3.4 关闭重试 | 18/24 | 13/24 |
+
+两版的起点、输入与步数上限均不同。按旧版上限截断 v3.4 的完成时间，仍有 **21/24** 成功。这项统计只检查步数影响，跨版本结果不能当作同起点配对实验。
+
+[评测协议与结果](./benchmarks/JEPA_V34_REPORT.md) · [逐任务对照](./benchmarks/results/v34/comparison.csv) · [项目主页](https://islinxu.github.io/Kinesis/?lang=zh#jepa-v34)
+
 ### 运行时与实验进展
 
 - **控制与视觉同步**。悬停在工作台频率指示器上查看周期和耗时。通过 `GET /v1/state` 读取 `control_timing` 和 `control_seq`。[架构说明](./ARCHITECTURE.md)介绍了相机帧对齐、Franka 反馈和断连处理。

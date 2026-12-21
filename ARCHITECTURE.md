@@ -363,3 +363,34 @@ Keep one writer per arm. The collector skips existing trajectories, and the runn
 resumes from the per-arm JSON files. Archive both datasets and results before
 changing the protocol or rebuilding upstream weights. See the
 [v3.3 evaluation report](benchmarks/JEPA_V33_REPORT.md).
+
+## JEPA v3.4 visual localization and locked LIBERO ablations
+
+Use the local benchmark environment with LIBERO, offline vision and language
+encoders, OpenCV, SciPy, MuJoCo, `v31.pt` and `v33.pt`. The controller receives
+RGB frames, the nine robot proprioceptive values and a language string.
+Each prompt selects an ordered set of learned object slots. The pose estimator
+uses the calibrated training view. The CEM servo replans every control tick.
+During selected phases the frozen JEPA ensemble scores speed alternatives
+from two RGB views with the tactile inputs masked to zero.
+
+To reproduce on a fresh results directory from the repository root, run
+
+```sh
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v34.py
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/augment_v34.py
+.venv-bench/bin/python -m jepa_lab.train_v34
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v34.py --mode dev --arms full
+.venv-bench/bin/python benchmarks/run_v34.py --mode seal
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v34.py --mode blind
+.venv-bench/bin/python benchmarks/summarize_v34.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+The initial run is already sealed. Reuse its manifest for an exact resume or
+archive the full results directory before creating a different run. The seal
+command uses exclusive creation. The runner accepts subsets of arms, with
+one writer per arm. An exact resume needs identical source and weight files.
+A rerun on previously disclosed test states counts as a replication. Use a
+fresh held-out split to evaluate further model changes. See the
+[v3.4 report](benchmarks/JEPA_V34_REPORT.md) for input and metric definitions.
