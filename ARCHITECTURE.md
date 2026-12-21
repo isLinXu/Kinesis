@@ -540,3 +540,46 @@ done
 python3 -m benchmarks.summarize_paired_v37
 python3 -m benchmarks.report_paired_v37 --pages
 ```
+
+## JEPA v3.8 physical consistency and hierarchical planning
+
+[Reset generation](benchmarks/data_v38.py) uses independent seeded LIBERO
+placement sampling. Training-only teachers label locally generated rollouts.
+[Terminal replay](benchmarks/post_v38.py) supplies additional post-release
+labels. The [training pipeline](jepa_lab/train_v38.py) fits an action-conditioned
+transition model, stage verifier and failure classifier, and extracts
+object-relative skill references. [Hierarchy](jepa_lab/v38.py) tracks those
+references with proprioceptive feedback. It uses short learned rollouts for
+speed selection and for stage transitions. The general controller retains
+the v3.7 stack.
+
+Use the existing v3.7 benchmark environment and its exact artifacts.
+The results directory contains the sampled initial states and their seal.
+Archive the complete directory and associated checkpoints before a new
+experiment. For regeneration in a clean workspace, run these commands
+from the repository root.
+
+```sh
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v38.py train "$shard"
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v38.py starts "$shard"
+done
+for shard in 0 1 2
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/post_v38.py "$shard"
+done
+.venv-bench/bin/python -m jepa_lab.train_v38
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v38.py dev --suites libero_10 libero_goal libero_object
+.venv-bench/bin/python benchmarks/run_v38.py seal
+VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v38.py blind
+.venv-bench/bin/python benchmarks/summarize_v38.py
+.venv-bench/bin/python benchmarks/report_v38.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Use the blind command directly for an exact resume. Concurrent processes
+must own disjoint suites via `--suites`. A repeated reset stream is a
+replication. Select new streams before testing further changes.
+See the [v3.8 study](benchmarks/JEPA_V38_REPORT.md) and
+[interactive results](benchmarks/results/v38/index.html).
