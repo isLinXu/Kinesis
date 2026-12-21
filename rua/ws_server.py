@@ -16,6 +16,7 @@ import io
 import json
 import re
 import struct
+import time
 import wave
 from pathlib import Path
 from typing import Any, Dict, Optional, Set, Tuple
@@ -113,8 +114,9 @@ class WebSocketClient:
             try:
                 await asyncio.wait_for(self.writer.drain(), timeout=0.5)
             except asyncio.TimeoutError:
-                # Never let a backpressured WS client stall the 25Hz real-time robot control loop
-                return
+                # drain() timed out after write(). Retrying would grow the transport buffer.
+                self.closed = True
+                self.writer.transport.abort()
 
     async def recv_text(self) -> Optional[str]:
         while not self.closed:
@@ -808,15 +810,16 @@ class RUAWebServer:
         elif mtype == "vision_frame":
             cam_id = str(msg.get("cam_id", "exo"))
             jpeg_b64 = str(msg.get("jpeg_b64", ""))
-            asyncio.create_task(self.runtime.process_vision_frame_async(cam_id, jpeg_b64))
+            asyncio.create_task(self.runtime.process_vision_frame_async(
+                cam_id, jpeg_b64, control_seq=msg.get("control_seq"), batch=msg.get("batch"),
+                stream=id(client), received_at=time.monotonic()))
         elif mtype == "run_grounding":
             cam_id = str(msg.get("cam_id", "exo"))
             prompt = msg.get("prompt")
             res = await self.runtime.run_grounding_async(cam_id, prompt)
             await client.send_json({"type": "grounding_result", "result": res})
         elif mtype == "connect_robot":
-            res = await asyncio.to_thread(
-                self.runtime.hardware.connect,
+            res = await self.runtime.connect_arm(
                 str(msg.get("driver", "sim_franka")),
                 msg.get("params", {}),
             )
@@ -865,6 +868,7 @@ class RUAWebServer:
                 str(msg.get("mode", "sim_webgl")),
                 msg.get("source", 0),
             )
+            self.runtime.reset_vision_sync()
             await client.send_json({"type": "hardware_event", "result": res})
         elif mtype == "load_model":
             mname = str(msg.get("model", ""))
@@ -992,6 +996,7 @@ class RUAWebServer:
             out = await self.runtime.process_vision_frame_async(
                 str(payload.get("cam_id", "exo")),
                 str(payload.get("jpeg_b64", "")),
+                control_seq=payload.get("control_seq"), batch=payload.get("batch"),
             ) or {"ok": False, "note": "Model warming up or busy"}
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
@@ -1085,8 +1090,7 @@ class RUAWebServer:
             return
 
         if path == "/v1/hardware/robot" and method == "POST":
-            out = await asyncio.to_thread(
-                self.runtime.hardware.connect,
+            out = await self.runtime.connect_arm(
                 str(payload.get("driver", "sim_franka")),
                 payload.get("params", payload),
             )
@@ -1171,6 +1175,7 @@ class RUAWebServer:
                 str(payload.get("mode", "sim_webgl")),
                 payload.get("source", 0),
             )
+            self.runtime.reset_vision_sync()
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 

@@ -67,6 +67,7 @@ class JEPAConfig:
     online_learning_rate: float = 0.015
     obstacle_weight: float = 4.5
     smoothness_weight: float = 0.08
+    visual_mpc_weight: float = 0.0
 
 
 @dataclass
@@ -124,6 +125,8 @@ class RUAConfig:
                         cast_val = float(val)
                     else:
                         cast_val = str(val)
+                    if key == "visual_mpc_weight" and not 0 <= cast_val <= 1:
+                        continue
                     setattr(target, key, cast_val)
                 except (ValueError, TypeError):
                     continue

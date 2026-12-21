@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import socket
+import uuid
 import time
 
 
@@ -24,6 +26,20 @@ class FrankaHILController:
         self.gripper = 1.0
         self.estop = False
         self.packets = 0
+        self.last_control = None
+        self.last_seq = 0
+        self.session = uuid.uuid4().hex
+        self.stop_reason = ""
+
+    def stop(self, reason: str) -> None:
+        # HIL only. A physical adapter needs an independent actuator stop here.
+        self.estop = True
+        self.stop_reason = self.stop_reason or reason
+
+    def check_watchdog(self) -> bool:
+        if self.last_control is not None and time.monotonic() - self.last_control >= 0.25:
+            self.stop("control_timeout")
+        return self.estop
 
     def _apply_to_hardware(self, ee_delta, target_q, gripper) -> None:
         # Hook point for real `franky` / `polymetis` / `franka_ros2` execution:
@@ -39,27 +55,52 @@ class FrankaHILController:
     def handle_packet(self, msg: dict) -> dict:
         mtype = msg.get("type", "")
         self.packets += 1
+        self.check_watchdog()
         if mtype == "ping":
             return {
                 "type": "pong",
+                "supports_seq": True,
+                "session": self.session,
+                "frame": "kinesis_table_m",
+                "gripper": self.gripper,
+                "stop_reason": self.stop_reason,
                 "robot": "Franka-FR3-HIL-Bridge",
                 "q": [round(v, 4) for v in self.q],
                 "ee_pos": [round(v, 4) for v in self.ee_pos],
                 "estop": self.estop,
             }
         if mtype == "estop":
-            self.estop = True
+            self.stop("remote_stop")
             return {"type": "estop_ack", "estop": True, "ts": round(time.time(), 3)}
         if mtype == "control":
-            if msg.get("source") != "estop":
-                self.estop = False
-            self._apply_to_hardware(
-                msg.get("ee_delta", [0, 0, 0]),
-                msg.get("target_q", self.q),
-                msg.get("gripper", self.gripper),
-            )
+            seq = msg.get("seq")
+            if msg.get("source") == "estop":
+                self.stop("remote_stop")
+            if self.estop:
+                return {"type": "state", "seq": seq, "estop": True, "reason": self.stop_reason}
+            if type(seq) is not int or seq <= self.last_seq:
+                return {"type": "error", "error": "missing or stale sequence"}
+            if msg.get("session") != self.session:
+                return {"type": "error", "error": "wrong bridge session"}
+            for field, size in (("ee_delta", 3), ("target_q", 7)):
+                values = msg.get(field)
+                if not isinstance(values, list) or len(values) != size or not all(
+                    type(x) in (float, int) and math.isfinite(x) for x in values
+                ):
+                    self.stop("invalid_control")
+                    return {"type": "error", "estop": True, "reason": self.stop_reason}
+            grip = msg.get("gripper")
+            if type(grip) not in (float, int) or not 0 <= grip <= 1:
+                self.stop("invalid_gripper")
+                return {"type": "error", "estop": True, "reason": self.stop_reason}
+            self.last_seq = seq
+            self.last_control = time.monotonic()
+            if msg.get("source") != "feedback_probe":
+                self._apply_to_hardware(msg["ee_delta"], msg["target_q"], grip)
             return {
                 "type": "state",
+                "seq": msg.get("seq"),
+                "session": self.session,
                 "q": [round(v, 4) for v in self.q],
                 "ee_pos": [round(v, 4) for v in self.ee_pos],
                 "gripper": round(self.gripper, 3),
@@ -78,10 +119,15 @@ def main() -> None:
     ctrl = FrankaHILController()
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind((args.host, args.port))
+    sock.settimeout(0.025)
     print(f"[Franka-Bridge] Listening on udp://{args.host}:{args.port} (Ctrl+C to stop)", flush=True)
     try:
         while True:
-            data, addr = sock.recvfrom(4096)
+            try:
+                data, addr = sock.recvfrom(4096)
+            except socket.timeout:
+                ctrl.check_watchdog()
+                continue
             try:
                 msg = json.loads(data.decode("utf-8"))
                 resp = ctrl.handle_packet(msg)

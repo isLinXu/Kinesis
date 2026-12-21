@@ -30,6 +30,8 @@ surprise_threshold = 0.22
 online_learning_rate = 0.015
 obstacle_weight = 4.5
 smoothness_weight = 0.08
+# Optional simulation-only reranking. Range 0 to 1.
+visual_mpc_weight = 0.0
 
 [agent]
 # Mode: "fast" or "planning"
