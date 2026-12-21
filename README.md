@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # 🦾 Kinesis
 
@@ -192,8 +192,8 @@ Evaluated strictly with each suite's native `check_success()` / `info["success"]
 | **Gymnasium-Robotics · `FrankaKitchen-v1`** | 4 subtasks × 5 = 5 eps | `1.0 / 4` | **`4.0 / 4.0` (100%)** | +3.0 subtasks | 7-DOF `mj_jacSite` DLS IK |
 | **Meta-World · MT50** (incl. MT10) | 50 tasks × 3 = 150 eps | 57.3% | **97.3%** (`50/50` solved) | +40.0% | **MT10 `100.0%` (`30/30`)** · `9.3 s` full suite |
 | **robosuite v1.4.1 (Franka Panda)** | 4 tasks × 3 = 12 eps | 41.7% | **91.7%** (`4/4` solved) | +50.0% | `Lift/Stack/Door` 100% · MPS DINOv2 `19–23 ms` |
-| **Official LIBERO (All 4 Suites)** | 40 BDDL tasks | 27.5% | **100.0%** (`40/40`) | +72.5% | `Spatial / Object / Goal / 10` all 10/10 |
-| **Overall Total** | **99 tasks · 247 eps** | `55 / 99` | **`99 / 99` (100% coverage)** | **+44 tasks** | **`239 / 247` eps (`96.8%`) · 93 perfect scores** |
+| **Official LIBERO (strict vision+proprio control)** | 40 BDDL tasks | Legacy state-assisted result excluded | **Rerun required** | — | The new controller rejects BDDL goals and MuJoCo object coordinates |
+| **Overall Total** | **99 tasks · 247 eps** | `55 / 99` | **`99 / 99` (each task succeeded at least once)** | **+44 tasks** | **`239 / 247` eps (`96.8%`) · 93 perfect scores** |
 
 ### 2. Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark (3-Stage Progression)
 
@@ -208,8 +208,8 @@ Evaluated with a **100% byte-for-byte unchanged harness** ([`benchmarks/run_adve
 | **Pillar 3 · Arm ↔ Microduck Collision (`duck_col`)** | `22.0%` (`44%` C/D) | `0.0%` | **`0.0%` (`0/100`)** | **-22.0 pp** | Live Microduck dynamic obstacle in JEPA MPC + step-aside |
 | **Pillar 3 · High-Speed Obs Penetration (`obs_pen`)** | `21.0%` (`72%` D) | `4.0%` | **`0.0%` (`0/100`)** | **-21.0 pp** | Anisotropic velocity-aligned ellipsoid CBF + sideways dodge |
 | **Pillar 3 · Crowded-Zone Overlap (`crowd_ov`)** | `31.0%` (`96%` B) | `0.0%` | **`0.0%` (`0/100`)** | **-31.0 pp** | Two-pass interior free-slot search + `evict_from_zone` |
-| **Pillar 4A · Pure-Visual Grounding-DINO (0 3D Coords)** | `100%` / `83.3%` | `100%` / `83.3%` | **`100%` / `83.3%`** | `0.0 pp` | `1.02 cm` clean / `1.53 cm` corrupted 3D ray-plane err |
-| **Pillar 4B · Pure-Visual JEPA v2 LIBERO (Clean / Corrupt)** | `25.0%` / `0.0%` | `25.0%` / `0.0%` | **`37.5%` / `37.5%`** | **+37.5 pp** | **Matches clean vision (`0.0 pp` drop)** under 20% blackout + $\sigma=18$ noise |
+| **Pillar 4A · Vision-based Grounding-DINO (0 3D Coords)** | `100%` / `83.3%` | `100%` / `83.3%` | **`100%` / `83.3%`** | `0.0 pp` | `1.02 cm` clean / `1.53 cm` corrupted 3D ray-plane err |
+| **Pillar 4B · Vision+Proprio JEPA v2 LIBERO (Clean / Corrupt)** | `25.0%` / `0.0%` | `25.0%` / `0.0%` | **`37.5%` / `37.5%`** | **+37.5 pp** | **Matches clean vision (`0.0 pp` drop)** under 20% blackout + $\sigma=18$ noise |
 
 ### 3. Kinesis-JEPA v2 Controlled 4-Model Ablation & Domain-Randomized Robust Retraining
 
@@ -384,7 +384,7 @@ Kinesis/
 ├── jepa_lab/                       # Kinesis-JEPA v2 comparative ablation & robust training suite
 │   ├── dataset.py                  # Dual-view MuJoCo LIBERO + bidirectional verb dataset builder
 │   ├── models.py                   # M0 Linear / M1 Roll-JEPA / M2 ZT-CTA / M3 Kinesis-JEPA v2 + Coasting
-│   ├── train_and_eval.py           # 4-model MPS training + pure-visual closed-loop LIBERO eval
+│   ├── train_and_eval.py           # 4-model MPS training + vision+proprio closed-loop LIBERO eval
 │   ├── train_robust_v2.py          # Domain-randomized visual-invariance robust trainer
 │   └── checkpoints/kinesis_jepa_v2.pt  # Promoted robust checkpoint (5.93M, MPS 4.06ms, AUC 0.9976)
 ├── web/                            # HDRI PBR 3D Sim2Real Studio & Online Benchmark Lab UI
@@ -435,3 +435,5 @@ If you find **Kinesis** useful in your research or robotics engineering, please 
 ## 📄 License
 
 Released under the [Apache License 2.0](./LICENSE).
+
+

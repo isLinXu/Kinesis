@@ -2,7 +2,7 @@
 
 Executes ANY of the 99 official MuJoCo embodied benchmarks (Gymnasium-Robotics,
 Meta-World MT50, robosuite 1.4.1 Franka Panda, and Official LIBERO 4 suites)
-using the EXACT unified Kinesis 6-DOF SE(3) + Causal BDDL + JEPA CEM MPC policies,
+using vision+proprioception policies with no privileged BDDL or MuJoCo object coordinates,
 streams per-step telemetry and real Dual-View MuJoCo JPEG frames over stdout
 (`@@KINESIS_EVENT@@{...}`), and saves replayable trajectory JSON bundles.
 """
@@ -33,7 +33,7 @@ if LIBERO_REPO.exists() and str(LIBERO_REPO) not in sys.path:
 
 from benchmarks.official.jepa_mpc_policy import UniversalJEPAMPC
 from benchmarks.official.suite_gymnasium_robotics import FrankaKitchenIKController, step_fetch_policy
-from benchmarks.official.suite_libero import LiberoPolicyController
+from benchmarks.official.suite_libero import StrictVisualLiberoPolicyController
 from benchmarks.official.suite_metaworld import _select_metaworld_waypoint
 from benchmarks.official.suite_robosuite import step_robosuite_policy
 
@@ -553,7 +553,7 @@ def run_live_robosuite(task: str, episode: int, size: int, frame_stride: int, pa
 
 
 # ==============================================================================
-# 4. Official LIBERO Live Runner (All 4 Suites · 6-DOF Causal BDDL Controller)
+# 4. Official LIBERO Live Runner (All 4 Suites · strict visual+proprio controller)
 # ==============================================================================
 def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, pace_ms: int) -> Dict[str, Any]:
     _ensure_libero_config()
@@ -581,10 +581,26 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
     env.reset()
     obs = env.set_init_state(init_states[ep_idx])
 
-    jepa = UniversalJEPAMPC(action_scale=0.05, cem_samples=32, cem_elites=6, cem_iters=2, horizon=4)
-    ctrl = LiberoPolicyController(env, jepa)
+    from jepa_lab.dataset import FrozenDINOv2SpatialEncoder, FrozenGroundedTextEncoder, get_device
+    from jepa_lab.models import KinesisJEPAv2
+
+    ckpt_path = ROOT / "jepa_lab" / "checkpoints" / "kinesis_jepa_v2.pt"
+    if not ckpt_path.is_file():
+        raise RuntimeError(f"Missing strict visual policy checkpoint: {ckpt_path}")
+    device = get_device()
+    blob = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    visual_model = KinesisJEPAv2(blob["stats"], num_tasks=16)
+    visual_model.load_state_dict(blob["state_dict"], strict=True)
+    visual_model = visual_model.to(device).eval()
+    ctrl = StrictVisualLiberoPolicyController(
+        visual_model,
+        FrozenDINOv2SpatialEncoder(device=device),
+        FrozenGroundedTextEncoder(),
+        task.language,
+        device,
+    )
     ctrl.reset()
-    subgoal_strs = [f"{op}({a}{', ' + b if b else ''})" for op, a, b in ctrl.subgoals]
+    subgoal_strs = ["strict_visual_policy"]
 
     max_steps = 460 if sname == "libero_10" else (360 if sname == "libero_goal" else 220)
     meta = {
@@ -601,6 +617,8 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
         "episode": ep_idx,
         "max_steps": max_steps,
         "subgoals": subgoal_strs,
+        # Keep the provenance in every replay so the strict input contract is explicit.
+        **ctrl.telemetry_metadata(),
     }
     emit({"type": "bench_start", "meta": meta})
 
