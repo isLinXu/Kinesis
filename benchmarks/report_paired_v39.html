@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JEPA v3.9 · 三策略配对评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;color:#15323b;background:#f3f6f6}
+main{max-width:1170px;margin:auto;padding:38px 18px}small{font-weight:650;color:#41646a}
+h1{font-size:clamp(25px,4vw,40px);margin:12px 0;line-height:1.25}
+a,button{color:#006358;font-weight:600}p{margin:10px 0}nav,#stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+select{padding:9px;font:inherit;background:white;border:1px solid #bbcacc;color:inherit;border-radius:7px}
+article{flex:1 1 230px;padding:16px;border-radius:12px;background:white;border:1px solid #d7e0df}
+article:last-child{background:#e1f3ed}
+b{font-size:23px}i{display:block;margin:4px 0 9px;height:7px;background:#dce7e5}
+i span{display:block;height:100%;background:#627d98}.stable span{background:#087963}
+.wrap{overflow:auto;border-radius:10px}table{width:100%;background:white;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:10px 14px;white-space:nowrap;border-bottom:1px solid #e5ecec}th{background:#163a42;color:white}
+button{font:inherit;font-weight:600;background:none;padding:4px;border:0;cursor:pointer;text-decoration:underline}
+.ok{color:#08715d}.short{color:#9b5100}.details td{white-space:normal;background:#e8f0ed;overflow-wrap:anywhere}
+section{max-width:830px}footer{margin-top:20px;color:#46656a}
+</style>
+<main>
+<small>KINESIS　/　MUJOCO　/　LIBERO 40</small>
+<h1>JEPA v3.9 与两代控制器的配对比较</h1>
+<p>40 项任务，每项使用随机流 396 至 399 各生成一个场景。每行比较同一初态的三次运行。持续成功要求首次达标后开爪保持 5 步、上撤 5 步，十步全部达标。</p>
+<a href="paired.csv">逐起点 CSV</a>　<a href="tasks.csv">逐任务 CSV</a>　<a href="../v39/index.html">原始 680 回合与消融实验</a>　<a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V39_PAIRED.md">评测报告</a>
+<nav>
+<select id="suite" aria-label="套件"><option value="">全部套件</option><option>libero_spatial</option><option>libero_object</option><option>libero_goal</option><option>libero_10</option></select>
+<select id="start" aria-label="起点"><option value="">四组场景</option><option>396</option><option>397</option><option>398</option><option>399</option></select>
+<select id="group" aria-label="指令"><option value="">全部指令</option><option value="known">有专用模板</option><option value="heldout">留出指令</option></select>
+<select id="metric" aria-label="指标"><option value="stable">持续成功</option><option value="success">首次成功</option></select>
+<select id="ref" aria-label="基线"><option value="0">对比 FusionServo</option><option value="1">对比 Hierarchy</option></select>
+<select id="change" aria-label="配对变化"><option value="">全部结果</option><option value="1">新增成功</option><option value="-1">失去成功</option></select>
+</nav>
+<div id="stats"></div><p id="delta"></p>
+<div class="wrap"><table><thead><tr><th>任务与指令</th><th>随机流</th><th>FusionServo</th><th>Hierarchy</th><th>Adaptive</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer>结果后标注主任务步数。点击任务查看阶段轨迹、重试次数与逐步判定。● 表示达标，○ 表示未达标。留出指令未拟合专用模板，开发阶段已接触相关语言结构。此表不包含扰动测试。</footer>
+</main>
+<script>
+const data=/*PAIRS*/[], $=id=>document.getElementById(id), labels=['v3.6 FusionServo','v3.8 Hierarchy','v3.9 Adaptive'];
+function render(){
+ const [suite,start,group,ref,change]=['suite','start','group','ref','change'].map(id=>$(id).value);
+ const metric=$('metric').value, label=metric==='stable'?'持续':'首次';
+ const delta=r=>r.arms[2][metric]-r.arms[ref][metric];
+ const rows=data.filter(r=>(!suite||r.task.split(':')[0]===suite)&&(!start||r.start===Number(start))&&
+   (!group||r.known===(group==='known'))&&(!change||delta(r)===Number(change)));
+ const n=rows.length;
+ $('stats').innerHTML=n?labels.map((name,j)=>'<article><small>'+name+'</small>'+['success','stable'].map((m,i)=>{
+   const k=rows.filter(r=>r.arms[j][m]).length;
+   return '<div>'+(i?'持续':'首次')+' <b>'+k+'/'+n+'</b> · '+(100*k/n).toFixed(2)+'%<i class="'+m+'"><span style="width:'+100*k/n+'%"></span></i></div>'
+ }).join('')+'</article>').join(''):'';
+ $('delta').textContent=n?'相对 '+labels[ref]+'，v3.9 新增 '+rows.filter(r=>delta(r)>0).length+' 个'+label+'成功回合，失去 '+rows.filter(r=>delta(r)<0).length+' 个。':'此组合没有匹配的回合。';
+ $('rows').replaceChildren();
+ for(const r of rows){
+  const row=$('rows').insertRow(),btn=document.createElement('button');
+  btn.textContent=r.task;row.insertCell().append(btn);row.insertCell().textContent=r.start;
+  for(const a of r.arms){
+   const td=row.insertCell();td.className=a.stable?'ok':a.success?'short':'';
+   td.textContent=(a.stable?'持续':a.success?'短暂':'失败')+' · '+a.steps;
+  }
+  const det=$('rows').insertRow(),cell=det.insertCell(),box=document.createElement('section');
+  det.hidden=true;det.className='details';cell.colSpan=5;cell.append(box);box.textContent=r.instruction+" · 种子 "+r.seed;
+  r.arms.forEach((a,j)=>{
+   const p=document.createElement('p');
+   p.textContent=labels[j]+' · 重试 '+a.retries+' 次 · '+(a.post.map(v=>v?'●':'○').join('')||'未触发检查')+
+    ' · 终局子目标 '+a.final.map(v=>v===null?'—':v?'✓':'×').join(' ')+' ｜ '+a.trace.map(([t,k,s])=>t+' #'+(k+1)+' '+s).join(' → ');
+   box.append(p)
+  });
+  btn.setAttribute('aria-expanded','false');
+  btn.onclick=()=>{det.hidden=!det.hidden;btn.setAttribute('aria-expanded',String(!det.hidden))};
+ }
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=render);render()
+</script></html>
