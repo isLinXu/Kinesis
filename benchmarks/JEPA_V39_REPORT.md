@@ -2,6 +2,8 @@
 
 [原始交互报告](https://islinxu.github.io/Kinesis/jepa-v39/ablation.html) · [任务矩阵](results/v39/tasks.csv) · [汇总](results/v39/summary.json) · [封存清单](results/v39/manifest.json) · [复现](../ARCHITECTURE.md#jepa-v39-paired-uncertainty-study) · [三版本配对比较](JEPA_V39_PAIRED.md)
 
+[详细诊断与离线报告](JEPA_V39_DIAGNOSTICS.md)涵盖逐阶段误判、配对翻转与接触匹配分析。
+
 ## 原协议与训练
 
 原实验在 MuJoCo 3.3.7、MPS 上完成四套件各 170 个回合，起点重试次数为零。训练沿用 10,763 个样本，增加 6,582 个样本，分别训练三个基线模型和三个增强模型。新增轨迹采集使用流 391、392，开发使用 394。流 396–399 用于盲测，每条流包含 40 项任务。封存前检查起点与先前布局、训练及开发数据的隔离。
