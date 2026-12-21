@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinesis · 40 项 LIBERO 四策略对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f3;color:#1a3038;font:15px/1.6 system-ui,sans-serif}
+main{max-width:1200px;padding:38px 18px;margin:auto}small{color:#456060;font-weight:650}
+header{font-size:12px;font-weight:700;letter-spacing:.13em;color:#146558}
+h1{font-size:clamp(26px,4vw,39px);line-height:1.18;margin:14px 0}p{margin:8px 0 16px}
+nav,#grid{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+select{background:white;border:1px solid #c0ccc9;padding:9px;color:inherit;border-radius:7px;font:inherit}
+article{background:white;border:1px solid #d8e2dd;border-radius:12px;padding:15px;flex:1 1 215px}
+article:last-child{background:#e1f2e9}
+b{font-size:22px}i{display:block;background:#dfe6e6;margin:3px 0 8px;height:7px}
+i span{display:block;height:100%;background:#718599}.stable span{background:#007462}
+.wrap{overflow:auto;border-radius:10px}table{border-collapse:collapse;background:white;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #dee5e2;padding:10px 13px;text-align:left;white-space:nowrap}th{background:#203c43;color:#fff}
+button{font:inherit;font-weight:600;color:#095b57;cursor:pointer;border:none;background:transparent;padding:3px}
+.detail td{white-space:normal;background:#edf1ed}section{max-width:800px;overflow-wrap:anywhere}
+.good{color:#00725b;font-weight:bold}.warn{color:#a4500c}footer{color:#52666a;margin-top:18px}
+</style>
+<main><header>KINESIS &nbsp; / &nbsp; JEPA 3.6 &nbsp; / &nbsp; LIBERO 40</header>
+<h1>四套控制器，同一起点</h1>
+<p>每项任务使用起点 35、36。持续成功要求首次达标后开爪保持 5 步、上撤 5 步，全程满足任务条件。点击任务名可查看指令、阶段切换与逐步判定。</p>
+<nav><select id="suite" aria-label="套件"><option value="">全部套件</option><option>libero_10</option><option>libero_spatial</option><option>libero_object</option><option>libero_goal</option></select>
+<select id="group" aria-label="分组"><option value="">全部指令</option><option value="novel">留出指令</option><option value="known">有专用模板</option><option value="multi">多子目标</option><option value="retry">优化版发生重试</option></select>
+<select id="ref" aria-label="比较对象"><option value="2">对比原版 v3.6</option><option value="1">对比 OpenServo</option><option value="0">对比 PlacementServo</option></select>
+<select id="change" aria-label="持续结果变化"><option value="">全部结果</option><option value="1">新增持续成功</option><option value="-1">失去持续成功</option></select></nav>
+<div id="grid"></div><p id="diff"></p>
+<div class="wrap"><table><thead><tr><th>任务</th><th>起点</th><th>Placement</th><th>Open</th><th>原版 v3.6</th><th>优化版 v3.6</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer>结果后为主任务步数。重试后成功不一定由重试带来。留出指令未参与专用模板拟合，但开发阶段检查过这些指令。数据均来自仿真。</footer>
+</main>
+<script>
+const rows=/*DATA*/[], $=s=>document.getElementById(s);
+const labels=['v3.5 PlacementServo','v3.5 OpenServo','v3.6 LearnedServo','v3.6 FusionServo'];
+function render(){
+ const [suite,group,ref,change]=['suite','group','ref','change'].map(s=>$(s).value);
+ const delta=r=>r.policies[3].stable-r.policies[ref].stable;
+ const selected=rows.filter(r=>(!suite||r.task.split(':')[0]===suite)&&
+  (!group||({novel:!r.known,known:r.known,multi:r.multi,retry:r.policies[3].retries>0})[group])&&
+  (!change||delta(r)===Number(change)));
+ const n=selected.length;
+ $('grid').innerHTML=n?labels.map((name,j)=>'<article><small>'+name+'</small>'+['success','stable'].map((m,i)=>{
+  const k=selected.filter(r=>r.policies[j][m]).length;
+  return '<div>'+(i?'持续':'首次')+' <b>'+k+'/'+n+'</b> · '+(100*k/n).toFixed(1)+'%<i class="'+m+'"><span style="width:'+100*k/n+'%"></span></i></div>'
+ }).join('')+'</article>').join(''):'';
+ $('diff').textContent=n?'相对 '+labels[ref]+'，优化版新增 '+selected.filter(r=>delta(r)>0).length+' 个持续成功回合，失去 '+selected.filter(r=>delta(r)<0).length+' 个。':'此组合没有匹配的回合。';
+ $('rows').replaceChildren();
+ for(const r of selected){
+  const row=$('rows').insertRow(), btn=document.createElement('button');
+  btn.textContent=r.task;row.insertCell().append(btn);row.insertCell().textContent=r.start;
+  for(const p of r.policies){
+   const cell=row.insertCell();cell.className=p.stable?'good':p.success?'warn':'';
+   cell.textContent=(p.stable?'持续':p.success?'间断':'未达标')+' · '+p.steps;
+  }
+  const det=$('rows').insertRow();det.hidden=true;det.className='detail';
+  const cell=det.insertCell();cell.colSpan=6;
+  const section=document.createElement('section');cell.append(section);section.textContent=r.instruction;
+  r.policies.forEach((p,j)=>{
+   const el=document.createElement('p');
+   el.textContent=labels[j]+' · 重试 '+p.retries+' 次 · '+(p.post.map(x=>x?'●':'○').join('')||'未触发检查')+' ｜ '+p.trace.map(([step,slot,phase])=>step+' #'+(slot+1)+' '+phase).join(' → ');
+   section.append(el);
+  });
+  btn.setAttribute('aria-expanded','false');
+  btn.onclick=()=>{det.hidden=!det.hidden;btn.setAttribute('aria-expanded',String(!det.hidden))};
+ }
+}
+document.querySelectorAll('select').forEach(el=>el.onchange=render);render()
+</script></html>
