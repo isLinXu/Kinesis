@@ -394,3 +394,47 @@ one writer per arm. An exact resume needs identical source and weight files.
 A rerun on previously disclosed test states counts as a replication. Use a
 fresh held-out split to evaluate further model changes. See the
 [v3.4 report](benchmarks/JEPA_V34_REPORT.md) for input and metric definitions.
+
+## JEPA v3.5 open-prompt LIBERO evaluation
+
+The [40-task protocol](jepa_lab/protocol_v35.py) reserves two instructions per
+suite from fitting the RGB templates. [OpenServo](jepa_lab/v35.py) composes
+object slots from the language bank and applies local Grounding DINO detections
+and GrabCut foreground masks. Camera calibration is fixed during training.
+The two external views feed [rigid tracking](jepa_lab/track_v35.py). The
+inherited JEPA velocity gate still uses agent and wrist RGB. The policy receives
+language, images and proprioception. The scorer owns task IDs, the simulator,
+BDDL goal parsing and geometry. It also runs the fixed ten-step release probe.
+
+Use the benchmark environment with the v3.1 and round-two v3.3 checkpoints,
+LIBERO assets and cached vision and language weights, including
+`IDEA-Research/grounding-dino-tiny`. This run used PyTorch 2.14.1,
+Transformers 5.21.0, SciPy 1.18.1, OpenCV 5.1.0.95, MuJoCo 3.3.7 and
+robosuite 1.4.1. The following commands assume a fresh results directory.
+Archive previous checkpoints and results together before retraining.
+
+```sh
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v35.py
+.venv-bench/bin/python -m jepa_lab.train_v35
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v35.py dev --arms full
+.venv-bench/bin/python benchmarks/run_v35.py seal
+# Original runner stops at the known OpenCV boundary on libero_10 task 9.
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v35.py blind
+# Only at the 312-episode boundary, freeze the prefix and complete the last task.
+.venv-bench/bin/python benchmarks/edge_v35.py seal
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/edge_v35.py resume
+.venv-bench/bin/python benchmarks/summarize_v35.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Both seals use exclusive creation. Resume with `blind` before the boundary
+amendment, and with `edge_v35.py resume` once the amendment exists. Use at most one writer per suite with `--suites`. Replaying disclosed
+starts is a replication. For a new blind study, freeze fresh starts in the
+protocol before collecting results. See the [open-prompt report](benchmarks/JEPA_V35_REPORT.md)
+and [paired task outcomes](benchmarks/results/v35/tasks.csv).
+
+The [matched placement study](benchmarks/JEPA_V35_PAIRED.md) uses separate
+starts and a shared adapter for tasks beyond the original eight. After both
+summaries pass validation, run `python -m benchmarks.compare_v35` to rebuild
+the [task-level comparison](benchmarks/results/v35/comparison.csv). Only the
+adapted v3.4 and PlacementServo rollouts share starts across controllers.
