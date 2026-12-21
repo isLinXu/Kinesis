@@ -379,6 +379,27 @@
         </div>
       </div>
 
+      <article id="jepa-v36" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
+        <h3 data-en="JEPA v3.6 · Four controllers on 40 LIBERO tasks" data-zh="JEPA v3.6 · 四种控制器在 40 项 LIBERO 任务上的表现">JEPA v3.6 · Four controllers on 40 LIBERO tasks</h3>
+        <p data-en="FusionServo reached the goal in 50/80 trials (62.5%) and sustained it for ten open-gripper steps in 42/80 (52.5%). All four controllers used the same two starts (35 and 36) on each task, for 320 simulated trials." data-zh="FusionServo 在 80 个回合中首次达标 50 次（62.5%），其中 42 次（52.5%）在张开夹爪后连续 10 步保持达标。四种控制器在每项任务上使用相同起点 35 和 36，共运行 320 个仿真回合。">FusionServo reached the goal in 50/80 trials (62.5%) and sustained it for ten open-gripper steps in 42/80 (52.5%). All four controllers used the same two starts (35 and 36) on each task, for 320 simulated trials.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th data-en="Controller" data-zh="控制器">Controller</th><th data-en="First success" data-zh="首次成功">First success</th><th data-en="Sustained" data-zh="持续成功">Sustained</th><th data-en="Long-horizon sustained" data-zh="长程持续成功">Long-horizon sustained</th><th data-en="Held-out sustained" data-zh="留出指令持续成功">Held-out sustained</th></tr></thead>
+            <tbody>
+              <tr><td>v3.5 PlacementServo</td><td>37/80</td><td>37/80</td><td>3/20</td><td>0/16</td></tr>
+              <tr><td>v3.5 OpenServo</td><td>36/80</td><td>31/80</td><td>3/20</td><td>0/16</td></tr>
+              <tr><td>v3.6 LearnedServo</td><td>47/80</td><td>40/80</td><td>4/20</td><td>9/16</td></tr>
+              <tr class="highlight"><td>v3.6 FusionServo</td><td>50/80</td><td>42/80</td><td>4/20</td><td>8/16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-en="Compared with LearnedServo, FusionServo raised long-horizon first successes from 4 to 7, but both sustained 4/20. Sustained successes on instructions held out from template fitting fell from 9 to 8. In 18 separate forced missed-grasp trials, FusionServo recovered and sustained success in 3/6 cases and LearnedServo in 1/6." data-zh="与 LearnedServo 相比，FusionServo 的长程首次成功从 4 次增至 7 次，持续成功仍为 4/20。模板拟合时留出的指令中，持续成功从 9 次降至 8 次。另有 18 个强制空抓回合，FusionServo 重抓后持续成功 3/6，LearnedServo 为 1/6。">Compared with LearnedServo, FusionServo raised long-horizon first successes from 4 to 7, but both sustained 4/20. Sustained successes on instructions held out from template fitting fell from 9 to 8. In 18 separate forced missed-grasp trials, FusionServo recovered and sustained success in 3/6 cases and LearnedServo in 1/6.</p>
+        <a href="./jepa-v36.html" data-en="Interactive results (中文) ↗" data-zh="交互明细 ↗">Interactive results (中文) ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V36_PAIRED.md" data-en="Paired analysis ↗" data-zh="配对分析 ↗">Paired analysis ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/results/v36_paired/paired.csv" data-en="Per-start CSV ↗" data-zh="逐起点 CSV ↗">Per-start CSV ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V36_REPORT.md" data-en="Original v3.6 study ↗" data-zh="原版 v3.6 实验 ↗">Original v3.6 study ↗</a>
+      </article>
+
       <article id="jepa-v35" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
         <h3 data-en="JEPA v3.5 · 40 LIBERO tasks" data-zh="JEPA v3.5 · 全部 40 项 LIBERO 任务">JEPA v3.5 · 40 LIBERO tasks</h3>
         <p data-en="OpenServo ran 320 simulated trials. The full controller reached the goal in 37 of 80 trials and kept it through ten open-gripper steps in 33. The other 240 tested ablations and disturbances." data-zh="OpenServo 共运行 320 个仿真回合。完整策略在 80 个回合中首次成功 37 次，其中 33 次在张开夹爪后连续 10 步达标。另 240 个回合用于消融和扰动测试。">OpenServo ran 320 simulated trials. The full controller reached the goal in 37 of 80 trials and kept it through ten open-gripper steps in 33. The other 240 tested ablations and disturbances.</p>

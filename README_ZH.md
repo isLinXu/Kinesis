@@ -54,6 +54,21 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.6 · 四种控制器在 40 项 LIBERO 任务上的表现
+
+FusionServo 在 80 个回合中首次达标 50 次（62.5%），其中 42 次（52.5%）在张开夹爪后连续 10 步保持达标。四种控制器在每项任务上使用相同起点 35 和 36，共运行 320 个仿真回合。
+
+| 控制器 | 首次成功 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.5 PlacementServo | 37/80 | 37/80 | 3/20 | 0/16 |
+| v3.5 OpenServo | 36/80 | 31/80 | 3/20 | 0/16 |
+| v3.6 LearnedServo | 47/80 | 40/80 | 4/20 | 9/16 |
+| v3.6 FusionServo | 50/80 | 42/80 | 4/20 | 8/16 |
+
+与 LearnedServo 相比，FusionServo 的长程首次成功从 4 次增至 7 次，持续成功仍为 4/20。模板拟合时留出的指令中，持续成功从 9 次降至 8 次。另有 18 个强制空抓回合，FusionServo 重抓后持续成功 3/6，LearnedServo 为 1/6。
+
+[交互明细](https://islinxu.github.io/Kinesis/jepa-v36.html) · [配对分析](./benchmarks/JEPA_V36_PAIRED.md) · [逐起点 CSV](./benchmarks/results/v36_paired/paired.csv) · [原版 v3.6 实验](./benchmarks/JEPA_V36_REPORT.md)
+
 ### JEPA v3.5 · 全部 40 项 LIBERO 任务
 
 OpenServo 在 **37/80** 个仿真回合首次达标，其中 **33/80** 在张开夹爪后连续 10 步保持成功。另有 240 个消融和扰动回合。三种策略在模板训练留出的指令上均为 0/16。

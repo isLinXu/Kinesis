@@ -54,6 +54,21 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.6 · Four controllers on 40 LIBERO tasks
+
+FusionServo reached the goal in 50/80 trials (62.5%) and sustained it for ten open-gripper steps in 42/80 (52.5%). All four controllers used the same two starts (35 and 36) on each task, for 320 simulated trials.
+
+| Controller | First success | Sustained | Long-horizon sustained | Held-out sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.5 PlacementServo | 37/80 | 37/80 | 3/20 | 0/16 |
+| v3.5 OpenServo | 36/80 | 31/80 | 3/20 | 0/16 |
+| v3.6 LearnedServo | 47/80 | 40/80 | 4/20 | 9/16 |
+| v3.6 FusionServo | 50/80 | 42/80 | 4/20 | 8/16 |
+
+Compared with LearnedServo, FusionServo raised long-horizon first successes from 4 to 7, but both sustained 4/20. Sustained successes on instructions held out from template fitting fell from 9 to 8. In 18 separate forced missed-grasp trials, FusionServo recovered and sustained success in 3/6 cases and LearnedServo in 1/6.
+
+[Interactive results (中文)](https://islinxu.github.io/Kinesis/jepa-v36.html) · [Paired analysis](./benchmarks/JEPA_V36_PAIRED.md) · [Per-start CSV](./benchmarks/results/v36_paired/paired.csv) · [Original v3.6 study](./benchmarks/JEPA_V36_REPORT.md)
+
 ### JEPA v3.5 · 40 LIBERO tasks
 
 OpenServo reached the goal in **37/80** simulated trials and held it for all ten open-gripper steps in **33/80**. The study includes 240 additional ablation and disturbance trials. All three controllers scored 0/16 on instructions held out from template fitting.
