@@ -6,19 +6,20 @@
 
 让机械臂去拿红杯，途中改口让它拿绿瓶。在同一个浏览器窗口里，观察夹爪、腕部相机和任务日志如何响应这次打断。
 
-🌐 [**English**](./README.md) ([`README_EN.md`](./README_EN.md)) &nbsp;|&nbsp; **简体中文** &nbsp;|&nbsp; 🌍 [**项目主页 (GitHub Pages)**](https://islinxu.github.io/Kinesis/?lang=zh) &nbsp;|&nbsp; 🎬 [**1080p 演示视频**](./docs/assets/kinesis_demo.mp4)
+🌐 [**English**](./README.md) ([`README_EN.md`](./README_EN.md)) &nbsp;|&nbsp; **简体中文** &nbsp;|&nbsp; 🌍 [**项目主页 (GitHub Pages)**](https://islinxu.github.io/Kinesis/?lang=zh) &nbsp;|&nbsp; 🤗 [**Hugging Face 模型库 (8)**](https://huggingface.co/gatilin) &nbsp;|&nbsp; 🎬 [**1080p 演示视频**](./docs/assets/kinesis_demo.mp4)
 
 [![Project Page](https://img.shields.io/badge/Project_Page-GitHub_Pages-0EA5E9?style=flat-square&logo=githubpages&logoColor=white)](https://islinxu.github.io/Kinesis/?lang=zh)
+[![Hugging Face Models](https://img.shields.io/badge/Hugging_Face-8_JEPA_Models-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/gatilin)
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-MPS_%7C_CUDA_%7C_CPU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](./rua/real_models.py)
 [![MuJoCo Benchmarks](https://img.shields.io/badge/MuJoCo-99_tasks-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
-[![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_%C2%B7_0.9976_AUC-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
+[![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_%C2%B7_0.9976_AUC-8B5CF6?style=flat-square)](https://huggingface.co/gatilin/Kinesis-JEPA-v2)
 [![Stress Safety](https://img.shields.io/badge/Chaos_Safety_Violations-0.0%25_(0%2F100)-059669?style=flat-square)](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
 [![Voice Duplex](https://img.shields.io/badge/Voice_Duplex_I%2FO-25%2F26_(96.2%25)-14B8A6?style=flat-square)](./benchmarks/VOICE_DUPLEX_REPORT.md)
 [![Multi-Embodiment](https://img.shields.io/badge/4_Channels-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
 
-[演示视频](#demo) · [视觉预览](#-视觉预览) · [核心亮点](#-核心亮点) · [系统架构](#-系统架构) · [定量评测](#-定量评测与消融结果) · [快速开始](#-快速开始) · [四通道真机总线](#-多具身硬件总线与-sim2real-真机) · [JEPA v2 训练](#-kinesis-jepa-v2-对比评测与稳健训练) · [API 速查](#-rest--websocket-接口速查) · [引用](#-引用)
+[演示视频](#demo) · [视觉预览](#-视觉预览) · [核心亮点](#-核心亮点) · [系统架构](#-系统架构) · [定量评测](#-定量评测与消融结果) · [HF 模型库](#-hugging-face-jepa-模型库) · [快速开始](#-快速开始) · [四通道真机总线](#-多具身硬件总线与-sim2real-真机) · [JEPA v2 训练](#-kinesis-jepa-v2-对比评测与稳健训练) · [API 速查](#-rest--websocket-接口速查) · [引用](#-引用)
 
 </div>
 
@@ -86,7 +87,7 @@ OpenServo 在 **37/80** 个仿真回合首次达标，其中 **33/80** 在张开
 
 - **控制与视觉同步**。悬停在工作台频率指示器上查看周期和耗时。通过 `GET /v1/state` 读取 `control_timing` 和 `control_seq`。[架构说明](./ARCHITECTURE.md)介绍了相机帧对齐、Franka 反馈和断连处理。
 - **默认模型**。仓库附带 JEPA v2 权重。仿真中的视觉 MPC 重排默认关闭（`visual_mpc_weight = 0.0`）。视频每秒仿真时间渲染 30 帧，实际控制频率由运行时单独测量。
-- **仿真实验**。从[七域候选模型](./benchmarks/JEPA_V3_REPORT.md)与[动作对比实验](./benchmarks/JEPA_V3_CONTRAST_REPORT.md)到 [v3.1 闭环控制](./benchmarks/JEPA_V31_REPORT.md)、[v3.2 接触反馈](./benchmarks/JEPA_V32_REPORT.md)和 [v3.3 恢复策略](./benchmarks/run_v33.py)。训练数据与实验权重需自行准备。
+- **仿真实验**。从[七域候选模型](./benchmarks/JEPA_V3_REPORT.md)与[动作对比实验](./benchmarks/JEPA_V3_CONTRAST_REPORT.md)到 [v3.1 闭环控制](./benchmarks/JEPA_V31_REPORT.md)、[v3.2 接触反馈](./benchmarks/JEPA_V32_REPORT.md)和 [v3.3 恢复策略](./benchmarks/run_v33.py)。全部 8 套已训练 JEPA 权重（v2、v3、v3.1/v3.2/v3.3 及 M0–M2 消融）已公开托管于 [Hugging Face 模型库](#-hugging-face-jepa-模型库)，原始训练数据需自行准备。
 
 [v3.3 配对评测](./benchmarks/JEPA_V33_REPORT.md)覆盖 8 个任务，每个任务使用 3 个初始状态。固定门控完成 5/24，直接策略完成 3/24。自适应门控开启和关闭恢复时均完成 4/24，逐回合成败也完全相同。[对照数据](./benchmarks/results/v33/paired.csv)
 
@@ -353,6 +354,34 @@ python3 tools/hil_unitree_bridge.py --host 127.0.0.1 --port 9215
 
 ---
 
+## 🤗 Hugging Face JEPA 模型库
+
+全部 8 套已训练的 **Kinesis-JEPA** 模型（旗舰生产版 `v2`、跨本体 7 域 `v3`、闭环控制 `v3.1` / `v3.2` / `v3.3` 以及四模型受控消融 `M0`–`M2`）均已公开托管至 [Hugging Face (`gatilin`)](https://huggingface.co/gatilin)，每个仓库同时提供**原生 PyTorch (`.pt`)** 与 **`Safetensors` (`model.safetensors`)** 双格式权重、`config.json` 与完整 Model Card：
+
+| 模型仓库 | 版本 / 角色 | 参数量 | 一键下载直链 | 核心实测亮点 |
+| :--- | :--- | :---: | :---: | :--- |
+| [**`gatilin/Kinesis-JEPA-v2`**](https://huggingface.co/gatilin/Kinesis-JEPA-v2) | **旗舰生产版 (M3 Robust)** | `5.93M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-v2/resolve/main/kinesis_jepa_v2.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-v2/resolve/main/model.safetensors) | `cos(t+16)=0.9758` · `EffRank=24.95` · `Surprise AUC=0.9976` · 20% 黑帧+噪声下 `0.0 pp` 零掉点（`37.5%` LIBERO SR）；附 `m3_kinesis_jepa_v2_clean.pt` |
+| [**`gatilin/Kinesis-JEPA-v3`**](https://huggingface.co/gatilin/Kinesis-JEPA-v3) | **跨本体 7 域 Sim+Real (v3)** | `11.76M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-v3/resolve/main/v3_contrast.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-v3/resolve/main/model.safetensors) | `78,893` 帧（4 真机 + 3 仿真域）；对比版真机 `EffRank=18.90`、16 步动作辨别胜率 `74.3%`；附 `v3_candidate.pt` 与 `v3_control.pt` |
+| [**`gatilin/Kinesis-JEPA-v3.1`**](https://huggingface.co/gatilin/Kinesis-JEPA-v3.1) | **4-Tick 反馈控制 (v3.1)** | `12.52M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.1/resolve/main/v31.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.1/resolve/main/model.safetensors) | 冻结 `v3_contrast` + `0.76M` `ControlHeads`；4-tick EEF 误差 `3.28 mm` · 开度 MAE `1.48 mm` · 逆动力学夹爪精度 `98.9%` |
+| [**`gatilin/Kinesis-JEPA-v3.2`**](https://huggingface.co/gatilin/Kinesis-JEPA-v3.2) | **触觉 DAgger + 3 头集成 MPC** | `0.33M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.2/resolve/main/v32.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.2/resolve/main/model.safetensors) | 基于冻结 `v3.1` 的触觉残差策略与 3 头集成前向预测；独立配对 LIBERO MPC `4/24 (16.7%)`、接触后抬升 `15/27` |
+| [**`gatilin/Kinesis-JEPA-v3.3`**](https://huggingface.co/gatilin/Kinesis-JEPA-v3.3) | **7 阶段 + 物体动力学 MPC** | `0.46M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.3/resolve/main/v33.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-v3.3/resolve/main/model.safetensors) | 2 轮 DAgger 7 阶段估计 + 接触缩放 3 头物体动力学（固定门控 LIBERO `5/24`）；附 `variants/v33_round1.pt` |
+| [**`gatilin/Kinesis-JEPA-M1-RollJEPA`**](https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA) | 受控消融 (`M1`) | `2.84M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA/resolve/main/m1_roll_jepa.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA/resolve/main/model.safetensors) | `h=4×4` BPTT 无 EMA/VICReg 消融对照（`Surprise AUC=0.9756`、`EffRank=4.48`、LIBERO `12.5%`） |
+| [**`gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA`**](https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA) | 受控消融 (`M2`) | `4.53M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA/resolve/main/m2_open_solved_ztcta.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA/resolve/main/model.safetensors) | ZT-CTA 零模板切空间对齐 + 4-Slot Intent Actor + 单步预测器（`16.7%` 未见反义动词辨别） |
+| [**`gatilin/Kinesis-JEPA-M0-OnlineLinear`**](https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear) | 受控消融 (`M0`) | `0.36M` | [`.pt`](https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear/resolve/main/m0_online_linear.pt) · [`safetensors`](https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear/resolve/main/model.safetensors) | 固定半正交 QR 编码 + 1 步线性视觉转移基线（MPS `1.29 ms` / `775 Hz`） |
+
+```python
+import torch
+from huggingface_hub import hf_hub_download
+from jepa_lab.models import KinesisJEPAv2
+
+ckpt_path = hf_hub_download(repo_id="gatilin/Kinesis-JEPA-v2", filename="kinesis_jepa_v2.pt")
+blob = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+model = KinesisJEPAv2(stats=blob["stats"]).eval()
+model.load_state_dict(blob["state_dict"], strict=True)
+```
+
+---
+
 ## 🧪 Kinesis-JEPA v2 对比评测与稳健训练
 
 如需复现 `M0 / M1 (Roll-JEPA) / M2 (OpenSolved ZT-CTA) / M3 (Kinesis-JEPA v2)` 全套受控消融训练，或运行域随机化抗黑帧稳健重训：
@@ -450,6 +479,7 @@ Kinesis/
 ## 📚 延伸文档
 
 - [项目主页（`docs/index.html` → GitHub Pages）](https://islinxu.github.io/Kinesis/?lang=zh)
+- [Hugging Face JEPA 模型库（`gatilin/Kinesis-JEPA-*`，共 8 个模型）](https://huggingface.co/gatilin)
 - [系统架构设计（`ARCHITECTURE.md`）](./ARCHITECTURE.md)
 - [反刷分与强噪声蒙特卡洛压力评测报告（`benchmarks/ADVERSARIAL_STRESS_REPORT.md`）](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
 - [全双工语音收发闭环验证报告（`benchmarks/VOICE_DUPLEX_REPORT.md`）](./benchmarks/VOICE_DUPLEX_REPORT.md)

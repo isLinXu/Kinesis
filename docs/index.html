@@ -24,6 +24,7 @@
         <a href="#architecture" data-en="Architecture" data-zh="系统架构">Architecture</a>
         <a href="#showcase" data-en="Visual Showcase" data-zh="多具身预览">Visual Showcase</a>
         <a href="#benchmarks" data-en="Benchmarks" data-zh="定量评测">Benchmarks</a>
+        <a href="#models" data-en="HF Models" data-zh="模型库">HF Models</a>
         <a href="#code2video" data-en="Code2Video" data-zh="Code2Video">Code2Video</a>
         <a href="#quickstart" data-en="Quick Start" data-zh="快速开始">Quick Start</a>
         <a href="#citation" data-en="Citation" data-zh="引用">Citation</a>
@@ -56,6 +57,7 @@
         </p>
 
         <div class="badge-strip">
+          <a class="pill-badge" href="#models" style="text-decoration:none;">🤗 Hugging Face <strong>8 JEPA Models</strong></a>
           <span class="pill-badge">Official MuJoCo <strong>99 tasks</strong></span>
           <span class="pill-badge">LIBERO <strong>40 tasks</strong></span>
           <span class="pill-badge">Kinesis-JEPA v2 <strong>246.3 Hz · 0.9976 AUC</strong></span>
@@ -67,6 +69,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://github.com/isLinXu/Kinesis" target="_blank" rel="noopener"
              data-en="★ View on GitHub" data-zh="★ 前往 GitHub 仓库">★ View on GitHub</a>
+          <a class="btn" href="#models" data-en="🤗 Hugging Face Models" data-zh="🤗 Hugging Face 模型库">🤗 Hugging Face Models</a>
           <a class="btn" href="#demo" data-en="▶ Watch Code2Video Demo" data-zh="▶ 观看 Code2Video 演示">▶ Watch Code2Video Demo</a>
           <a class="btn" href="#benchmarks" data-en="📊 Explore Benchmarks" data-zh="📊 查看定量评测">📊 Explore Benchmarks</a>
           <a class="btn" href="#quickstart" data-en="⚡ Quick Start" data-zh="⚡ 一键启动">⚡ Quick Start</a>
@@ -599,12 +602,134 @@
     </div>
   </section>
 
+  <!-- ======================== Hugging Face JEPA Model Zoo ======================== -->
+  <section id="models" class="block">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag" data-en="04 · HUGGING FACE MODEL ZOO" data-zh="04 · HUGGING FACE 模型库">04 · HUGGING FACE MODEL ZOO</div>
+          <h2 data-en="8 Open-Weight Kinesis-JEPA Checkpoints" data-zh="8 套开源 Kinesis-JEPA 世界模型权重">8 Open-Weight Kinesis-JEPA Checkpoints</h2>
+          <p class="section-sub"
+             data-en="All trained world-model generations (flagship v2, cross-embodiment 7-domain v3, closed-loop v3.1–v3.3, and M0–M2 controlled ablations) are hosted on Hugging Face in both native PyTorch (.pt) and Safetensors formats."
+             data-zh="全部已训练的 JEPA 世界模型（旗舰生产版 v2、跨本体 7 域 v3、闭环控制 v3.1–v3.3 及 M0–M2 受控消融）均已开源托管至 Hugging Face，提供原生 PyTorch（.pt）与 Safetensors 双格式一键下载。">
+            All trained world-model generations (flagship v2, cross-embodiment 7-domain v3, closed-loop v3.1–v3.3, and M0–M2 controlled ablations) are hosted on Hugging Face in both native PyTorch (.pt) and Safetensors formats.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="https://huggingface.co/gatilin" target="_blank" rel="noopener"
+           data-en="🤗 Browse All on Hugging Face ↗" data-zh="🤗 前往 Hugging Face 主页 ↗">🤗 Browse All on Hugging Face ↗</a>
+      </div>
+
+      <div class="tab-panel active" style="margin-bottom:20px;">
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-en="Repository" data-zh="模型仓库">Repository</th>
+                <th data-en="Role / Generation" data-zh="版本 / 角色">Role / Generation</th>
+                <th data-en="Params" data-zh="参数量">Params</th>
+                <th data-en="One-Click Download" data-zh="一键下载直链">One-Click Download</th>
+                <th data-en="Verified Highlights" data-zh="实测核心指标">Verified Highlights</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-v2" target="_blank" rel="noopener"><strong>gatilin/Kinesis-JEPA-v2 ↗</strong></a></td>
+                <td><span data-en="Flagship Production (M3 Robust)" data-zh="旗舰生产版 (M3 Robust)">Flagship Production (M3 Robust)</span></td>
+                <td class="mono">5.93M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-v2/resolve/main/kinesis_jepa_v2.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-v2/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="cos(t+16) 0.9758 · EffRank 24.95 · AUC 0.9976 · 0.0 pp blackout drop" data-zh="cos(t+16) 0.9758 · EffRank 24.95 · AUC 0.9976 · 黑帧 0.0 pp 零掉点">cos(t+16) 0.9758 · EffRank 24.95 · AUC 0.9976 · 0.0 pp blackout drop</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-v3" target="_blank" rel="noopener"><strong>gatilin/Kinesis-JEPA-v3 ↗</strong></a></td>
+                <td><span data-en="Cross-Embodiment Sim+Real (v3)" data-zh="跨本体 7 域 Sim+Real (v3)">Cross-Embodiment Sim+Real (v3)</span></td>
+                <td class="mono">11.76M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3/resolve/main/v3_contrast.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="78,893 frames (4 real + 3 sim) · Real EffRank 18.90 · 74.3% action win rate" data-zh="78,893 帧（4 真机+3 仿真域）· 真机 EffRank 18.90 · 16 步辨别 74.3%">78,893 frames (4 real + 3 sim) · Real EffRank 18.90 · 74.3% action win rate</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.1" target="_blank" rel="noopener"><strong>gatilin/Kinesis-JEPA-v3.1 ↗</strong></a></td>
+                <td><span data-en="4-Tick Feedback Control (v3.1)" data-zh="4-Tick 反馈控制 (v3.1)">4-Tick Feedback Control (v3.1)</span></td>
+                <td class="mono">12.52M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.1/resolve/main/v31.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.1/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="Frozen v3_contrast + ControlHeads · 3.28 mm EEF err · 98.9% inverse grip acc" data-zh="冻结 v3_contrast + ControlHeads · 3.28 mm 末端误差 · 98.9% 逆动力学夹爪">Frozen v3_contrast + ControlHeads · 3.28 mm EEF err · 98.9% inverse grip acc</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.2" target="_blank" rel="noopener"><strong>gatilin/Kinesis-JEPA-v3.2 ↗</strong></a></td>
+                <td><span data-en="Contact DAgger &amp; Ensemble MPC" data-zh="触觉 DAgger + 3 头集成 MPC">Contact DAgger &amp; Ensemble MPC</span></td>
+                <td class="mono">0.33M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.2/resolve/main/v32.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.2/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="Tactile residual + 3-head ensemble atop v3.1 · 16.7% paired LIBERO MPC" data-zh="基于冻结 v3.1 的触觉残差与 3 头集成预测 · 配对 LIBERO MPC 16.7%">Tactile residual + 3-head ensemble atop v3.1 · 16.7% paired LIBERO MPC</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.3" target="_blank" rel="noopener"><strong>gatilin/Kinesis-JEPA-v3.3 ↗</strong></a></td>
+                <td><span data-en="7-Phase &amp; Object-Dynamics MPC" data-zh="7 阶段 + 物体动力学 MPC">7-Phase &amp; Object-Dynamics MPC</span></td>
+                <td class="mono">0.46M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.3/resolve/main/v33.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-v3.3/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="2-round DAgger 7-phase + contact-scaled 3-head object dynamics (5/24 LIBERO)" data-zh="2 轮 DAgger 7 阶段估计 + 接触缩放 3 头物体动力学（固定门控 5/24）">2-round DAgger 7-phase + contact-scaled 3-head object dynamics (5/24 LIBERO)</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA" target="_blank" rel="noopener">gatilin/Kinesis-JEPA-M1-RollJEPA ↗</a></td>
+                <td><span data-en="Controlled Ablation (M1)" data-zh="受控消融 (M1)">Controlled Ablation (M1)</span></td>
+                <td class="mono">2.84M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA/resolve/main/m1_roll_jepa.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-M1-RollJEPA/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="h=4×4 BPTT without EMA/VICReg · Surprise AUC 0.9756 · EffRank 4.48" data-zh="h=4×4 BPTT 无 EMA/VICReg 对照 · Surprise AUC 0.9756 · EffRank 4.48">h=4×4 BPTT without EMA/VICReg · Surprise AUC 0.9756 · EffRank 4.48</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA" target="_blank" rel="noopener">gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA ↗</a></td>
+                <td><span data-en="Controlled Ablation (M2)" data-zh="受控消融 (M2)">Controlled Ablation (M2)</span></td>
+                <td class="mono">4.53M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA/resolve/main/m2_open_solved_ztcta.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-M2-OpenSolved-ZTCTA/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="ZT-CTA Centered Tangent Alignment + 4-Slot Actor · 16.7% unseen verb rev" data-zh="ZT-CTA 零模板切空间 + 4-Slot Actor · 16.7% 未见反义动词辨别">ZT-CTA Centered Tangent Alignment + 4-Slot Actor · 16.7% unseen verb rev</span></td>
+              </tr>
+              <tr>
+                <td><a class="mono" href="https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear" target="_blank" rel="noopener">gatilin/Kinesis-JEPA-M0-OnlineLinear ↗</a></td>
+                <td><span data-en="Controlled Ablation (M0)" data-zh="受控消融 (M0)">Controlled Ablation (M0)</span></td>
+                <td class="mono">0.36M</td>
+                <td class="mono"><a href="https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear/resolve/main/m0_online_linear.pt">.pt ↓</a> · <a href="https://huggingface.co/gatilin/Kinesis-JEPA-M0-OnlineLinear/resolve/main/model.safetensors">safetensors ↓</a></td>
+                <td><span data-en="Fixed QR encoder + 1-step linear visual transition baseline (775 Hz MPS)" data-zh="固定 QR 编码 + 1 步线性视觉转移基线（MPS 775 Hz）">Fixed QR encoder + 1-step linear visual transition baseline (775 Hz MPS)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="code-card">
+          <div class="code-head">
+            <span data-en="Load Kinesis-JEPA v2 from Hugging Face (PyTorch)" data-zh="从 Hugging Face 一键加载 Kinesis-JEPA v2 (PyTorch)">Load Kinesis-JEPA v2 from Hugging Face (PyTorch)</span>
+            <button class="copy-btn" type="button" data-copy="code-hf-py">Copy</button>
+          </div>
+          <pre id="code-hf-py" class="code-block">import torch
+from huggingface_hub import hf_hub_download
+from jepa_lab.models import KinesisJEPAv2
+
+ckpt = hf_hub_download("gatilin/Kinesis-JEPA-v2", "kinesis_jepa_v2.pt")
+blob = torch.load(ckpt, map_location="cpu", weights_only=False)
+model = KinesisJEPAv2(stats=blob["stats"]).eval()
+model.load_state_dict(blob["state_dict"], strict=True)</pre>
+        </div>
+        <div class="code-card">
+          <div class="code-head">
+            <span data-en="Download Any Checkpoint via Hugging Face CLI" data-zh="使用 Hugging Face CLI 拉取任意版本权重">Download Any Checkpoint via Hugging Face CLI</span>
+            <button class="copy-btn" type="button" data-copy="code-hf-cli">Copy</button>
+          </div>
+          <pre id="code-hf-cli" class="code-block"># Flagship robust v2 (5.93M)
+hf download gatilin/Kinesis-JEPA-v2 --local-dir jepa_lab/checkpoints/hf_v2
+
+# Cross-embodiment 7-domain v3 + 4-tick control v3.1
+hf download gatilin/Kinesis-JEPA-v3 --local-dir jepa_lab/checkpoints/hf_v3
+hf download gatilin/Kinesis-JEPA-v3.1 --local-dir jepa_lab/checkpoints/hf_v31</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================== Code2Video Pipeline ======================== -->
   <section id="code2video" class="block">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-tag" data-en="04 · CODE2VIDEO REPRODUCIBILITY" data-zh="04 · CODE2VIDEO 程序化视频生成">04 · CODE2VIDEO REPRODUCIBILITY</div>
+          <div class="section-tag" data-en="05 · CODE2VIDEO REPRODUCIBILITY" data-zh="05 · CODE2VIDEO 程序化视频生成">05 · CODE2VIDEO REPRODUCIBILITY</div>
           <h2 data-en="From live capture to the final cut" data-zh="从工作台实录到演示成片">From live capture to the final cut</h2>
           <p class="section-sub" data-en="Both edits share the same four recordings. The workbench reel keeps the full interface. The narrated cut zooms in on the action." data-zh="两支视频使用同一组录屏。工作台版保留完整界面，解说版放大机器人动作和相机视角。">
             Both edits share the same four recordings. The workbench reel keeps the full interface. The narrated cut zooms in on the action.
@@ -647,7 +772,7 @@ python3 -m tools.code2video.pipeline_v3 --crf 18
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-tag" data-en="05 · QUICK START & HARDWARE BUS" data-zh="05 · 快速开始与四通道真机总线">05 · QUICK START &amp; HARDWARE BUS</div>
+          <div class="section-tag" data-en="06 · QUICK START & HARDWARE BUS" data-zh="06 · 快速开始与四通道真机总线">06 · QUICK START &amp; HARDWARE BUS</div>
           <h2 data-en="Launch Locally with Zero Cloud API Keys" data-zh="零云端 API Key，一键本地运行">Launch Locally with Zero Cloud API Keys</h2>
         </div>
       </div>
@@ -693,7 +818,7 @@ python3 tools/hil_unitree_bridge.py --port 9215</pre>
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-tag" data-en="06 · CITATION" data-zh="06 · 学术引用">06 · CITATION</div>
+          <div class="section-tag" data-en="07 · CITATION" data-zh="07 · 学术引用">07 · CITATION</div>
           <h2 data-en="Cite Kinesis" data-zh="引用本项目">Cite Kinesis</h2>
         </div>
       </div>
@@ -721,6 +846,7 @@ python3 tools/hil_unitree_bridge.py --port 9215</pre>
       </div>
       <div class="footer-links">
         <a href="https://github.com/isLinXu/Kinesis" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/gatilin" target="_blank" rel="noopener">Hugging Face (8 Models)</a>
         <a href="https://github.com/isLinXu/Kinesis/blob/main/README.md" target="_blank" rel="noopener">README (EN)</a>
         <a href="https://github.com/isLinXu/Kinesis/blob/main/README_ZH.md" target="_blank" rel="noopener">中文文档</a>
         <a href="https://github.com/isLinXu/Kinesis/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a>
