@@ -1,0 +1,43 @@
+{
+  "1": {
+    "cumulative": {
+      "round": 1,
+      "rows": 3976,
+      "episodes": 40,
+      "failed_correction_frames": 1417,
+      "contacts": [
+        1226,
+        2795,
+        71
+      ],
+      "release_frames": 1745,
+      "positive_release_frames": 167
+    },
+    "successful": 13
+  },
+  "2": {
+    "cumulative": {
+      "round": 2,
+      "rows": 8822,
+      "episodes": 80,
+      "failed_correction_frames": 3362,
+      "contacts": [
+        2801,
+        6154,
+        164
+      ],
+      "release_frames": 3479,
+      "positive_release_frames": 361
+    },
+    "successful": 13
+  },
+  "round1_on_round2": {
+    "windows": 2721,
+    "raw_mm": 217.05907168147056,
+    "filtered_mm": 169.27790296712274,
+    "raw_deg": 33.20313033427158,
+    "filtered_deg": 26.985277718477903,
+    "release_frames": 230,
+    "release_mse": 0.30520033836364746
+  }
+}

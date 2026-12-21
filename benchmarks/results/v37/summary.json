@@ -1,0 +1,2243 @@
+{
+  "sensitivity": {
+    "same_trigger": {
+      "slip": {
+        "n": 31,
+        "success": 6,
+        "stable": 6,
+        "steps": 8941,
+        "retries": 38,
+        "moving": 897,
+        "pose": [
+          80.06846994181645,
+          36.47227525848303
+        ],
+        "unfiltered": [
+          101.27825160345115,
+          40.60915595476134
+        ],
+        "release": {
+          "n": 31,
+          "positive": 5,
+          "brier": 0.33309722664825464,
+          "positive_score": 0.6829363102440602,
+          "negative_score": 0.5906475591966516
+        },
+        "physical": 1331,
+        "contact_mse": [
+          0.14126529138974742,
+          0.13536444416848908
+        ],
+        "decisions": {
+          "n": 9,
+          "positive": 2,
+          "brier": 0.2514037797092015,
+          "positive_score": 0.09577036695554852,
+          "negative_score": 0.11181615700219741
+        },
+        "confusion": [
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "triggered": 31,
+        "success_after_trigger": 6,
+        "stable_after_trigger": 6,
+        "counts": {
+          "active": 24,
+          "associations": 24,
+          "blocked": 16,
+          "checks": 27,
+          "corrected": 43,
+          "corrections": 0,
+          "detections": 501,
+          "fast": 2,
+          "matches": 132,
+          "occluded": 0,
+          "pickup_match": 32,
+          "pickup_search": 36,
+          "pose_updates": 3455,
+          "reanchors": 4,
+          "recovered": 0,
+          "replan": 1,
+          "revisit": 0,
+          "risk_hold": 15,
+          "spatial": 26,
+          "stage_retry": 5,
+          "subgoal_checks": 11,
+          "support_wait": 4,
+          "switches": 7,
+          "waits": 10
+        },
+        "final_predicates": 8,
+        "predicate_count": 36
+      },
+      "slip_no_correct": {
+        "n": 31,
+        "success": 0,
+        "stable": 0,
+        "steps": 9240,
+        "retries": 13,
+        "moving": 690,
+        "pose": [
+          122.8411029009459,
+          28.974982683029847
+        ],
+        "unfiltered": [
+          176.35214645990638,
+          34.00696376224993
+        ],
+        "release": {
+          "n": 34,
+          "positive": 2,
+          "brier": 0.4529791522118709,
+          "positive_score": 0.5120074809567204,
+          "negative_score": 0.6559921257027255
+        },
+        "physical": 1051,
+        "contact_mse": [
+          0.07502647815613987,
+          0.07504033220566225
+        ],
+        "decisions": {
+          "n": 9,
+          "positive": 2,
+          "brier": 0.22086148741173772,
+          "positive_score": 0.11863450706005096,
+          "negative_score": 0.0936406835112193
+        },
+        "confusion": [
+          [
+            6,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "triggered": 31,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 0,
+          "associations": 14,
+          "blocked": 17,
+          "checks": 35,
+          "corrected": 0,
+          "corrections": 0,
+          "detections": 561,
+          "fast": 2,
+          "matches": 147,
+          "occluded": 0,
+          "pickup_match": 0,
+          "pickup_search": 0,
+          "pose_updates": 3143,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 0,
+          "risk_hold": 13,
+          "spatial": 26,
+          "stage_retry": 5,
+          "subgoal_checks": 10,
+          "support_wait": 3,
+          "switches": 6,
+          "waits": 12
+        },
+        "final_predicates": 2,
+        "predicate_count": 36
+      }
+    },
+    "no_reanchor": {
+      "n": 57,
+      "success": 39,
+      "stable": 33,
+      "steps": 10722,
+      "retries": 10,
+      "moving": 1062,
+      "pose": [
+        67.41327205240641,
+        28.332176190715167
+      ],
+      "unfiltered": [
+        85.64234317608391,
+        31.988754968114513
+      ],
+      "release": {
+        "n": 39,
+        "positive": 21,
+        "brier": 0.30693643464193204,
+        "positive_score": 0.7101983390227643,
+        "negative_score": 0.6961848955922607
+      },
+      "physical": 1445,
+      "contact_mse": [
+        0.07320693083122354,
+        0.06977852304998379
+      ],
+      "decisions": {
+        "n": 8,
+        "positive": 4,
+        "brier": 0.4520383612179506,
+        "positive_score": 0.4766623484902084,
+        "negative_score": 0.5006910699139553
+      },
+      "confusion": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 2,
+        "associations": 11,
+        "blocked": 0,
+        "checks": 24,
+        "corrected": 6,
+        "corrections": 0,
+        "detections": 726,
+        "fast": 1,
+        "matches": 186,
+        "occluded": 0,
+        "pickup_match": 0,
+        "pickup_search": 4,
+        "pose_updates": 4762,
+        "reanchors": 3,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 14,
+        "spatial": 44,
+        "stage_retry": 0,
+        "subgoal_checks": 10,
+        "support_wait": 6,
+        "switches": 8,
+        "waits": 5
+      },
+      "final_predicates": 42,
+      "predicate_count": 63
+    }
+  },
+  "files": {
+    "libero_spatial": "69b4176785a8c43066a62ec7623ebf9e0c9963761bfa4047fffdee5d6419c2a4",
+    "libero_object": "10233d671cf805af7e1182fc15929c0b41911b52e89a39b7049a748eeaa8a0f4",
+    "libero_goal": "477174f5bd4c23c2f5d5658c0f911219237401ebf253976ab339f5f17e47f15d",
+    "libero_10": "7e13f95113534de509f0748361b77a0f5fedafdc0c5e18298994b8c61097b157"
+  },
+  "lock": "2fc4e546880c46be21fad872762e152262689d866c1fcdc7beb8875b4f4f5e11",
+  "runtime": [
+    "mps",
+    "3.3.7"
+  ],
+  "episodes": 400,
+  "steps": 98683,
+  "post": 1980,
+  "full": {
+    "n": 80,
+    "success": 44,
+    "stable": 38,
+    "steps": 19025,
+    "retries": 45,
+    "moving": 1256,
+    "pose": [
+      66.37349582049728,
+      27.811840281924745
+    ],
+    "unfiltered": [
+      82.86047587527084,
+      32.00648172152941
+    ],
+    "release": {
+      "n": 62,
+      "positive": 23,
+      "brier": 0.26393222992915,
+      "positive_score": 0.7237951994605687,
+      "negative_score": 0.5430808048300308
+    },
+    "physical": 2658,
+    "contact_mse": [
+      0.056627916579805974,
+      0.07821401633754217
+    ],
+    "decisions": {
+      "n": 27,
+      "positive": 9,
+      "brier": 0.29305079492701347,
+      "positive_score": 0.4242165545810066,
+      "negative_score": 0.20053261957832746
+    },
+    "confusion": [
+      [
+        14,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "triggered": 0,
+    "success_after_trigger": 0,
+    "stable_after_trigger": 0,
+    "counts": {
+      "active": 16,
+      "associations": 90,
+      "blocked": 30,
+      "checks": 47,
+      "corrected": 49,
+      "corrections": 1,
+      "detections": 1107,
+      "fast": 7,
+      "matches": 322,
+      "occluded": 0,
+      "pickup_match": 27,
+      "pickup_search": 36,
+      "pose_updates": 7602,
+      "reanchors": 3,
+      "recovered": 0,
+      "replan": 1,
+      "revisit": 5,
+      "risk_hold": 18,
+      "spatial": 72,
+      "stage_retry": 0,
+      "subgoal_checks": 30,
+      "support_wait": 6,
+      "switches": 23,
+      "waits": 11
+    },
+    "final_predicates": 52,
+    "predicate_count": 100
+  },
+  "paired": {
+    "full": {
+      "n": 40,
+      "success": 24,
+      "stable": 21,
+      "steps": 9340,
+      "retries": 21,
+      "moving": 639,
+      "pose": [
+        70.51108130274707,
+        25.387679396145092
+      ],
+      "unfiltered": [
+        83.77251906058909,
+        29.832923068045112
+      ],
+      "release": {
+        "n": 29,
+        "positive": 11,
+        "brier": 0.26073773655301996,
+        "positive_score": 0.7224164956512412,
+        "negative_score": 0.542447219323677
+      },
+      "physical": 1287,
+      "contact_mse": [
+        0.06071746912802394,
+        0.08740401994017755
+      ],
+      "decisions": {
+        "n": 14,
+        "positive": 5,
+        "brier": 0.24100035497307712,
+        "positive_score": 0.37825165160465984,
+        "negative_score": 0.09303418820254186
+      },
+      "confusion": [
+        [
+          8,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 8,
+        "associations": 38,
+        "blocked": 5,
+        "checks": 22,
+        "corrected": 22,
+        "corrections": 0,
+        "detections": 534,
+        "fast": 2,
+        "matches": 151,
+        "occluded": 0,
+        "pickup_match": 12,
+        "pickup_search": 17,
+        "pose_updates": 3738,
+        "reanchors": 1,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 9,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 15,
+        "support_wait": 3,
+        "switches": 11,
+        "waits": 2
+      },
+      "final_predicates": 29,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 3,
+        "stable": 2,
+        "steps": 4084,
+        "retries": 13,
+        "moving": 228,
+        "pose": [
+          87.28625534470505,
+          33.30856491168274
+        ],
+        "unfiltered": [
+          104.79496781843581,
+          40.38519689568963
+        ],
+        "release": {
+          "n": 15,
+          "positive": 4,
+          "brier": 0.2523764772533526,
+          "positive_score": 0.5193287075376352,
+          "negative_score": 0.44328980123348105
+        },
+        "physical": 588,
+        "contact_mse": [
+          0.03381472908613585,
+          0.07109954637534431
+        ],
+        "decisions": {
+          "n": 13,
+          "positive": 5,
+          "brier": 0.2595388437063851,
+          "positive_score": 0.37825165160465984,
+          "negative_score": 0.10465871819003039
+        },
+        "confusion": [
+          [
+            7,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 6,
+          "associations": 37,
+          "blocked": 5,
+          "checks": 14,
+          "corrected": 16,
+          "corrections": 0,
+          "detections": 191,
+          "fast": 2,
+          "matches": 70,
+          "occluded": 0,
+          "pickup_match": 8,
+          "pickup_search": 12,
+          "pose_updates": 1600,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 1,
+          "risk_hold": 5,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 13,
+          "support_wait": 3,
+          "switches": 10,
+          "waits": 2
+        },
+        "final_predicates": 8,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        },
+        "stable": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "v36": {
+      "n": 40,
+      "success": 26,
+      "stable": 22,
+      "steps": 8664,
+      "retries": 10,
+      "moving": 595,
+      "pose": [
+        81.15741256848536,
+        29.570050241531476
+      ],
+      "unfiltered": [
+        81.15741256848536,
+        29.570050241531476
+      ],
+      "release": {
+        "n": 31,
+        "positive": 13,
+        "brier": 0.36096221966103287,
+        "positive_score": 0.5409360829857192,
+        "negative_score": 0.4899528385413297
+      },
+      "physical": 0,
+      "contact_mse": null,
+      "decisions": {
+        "n": 0,
+        "positive": 0,
+        "brier": null,
+        "positive_score": null,
+        "negative_score": null
+      },
+      "confusion": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "associations": 37,
+        "checks": 22,
+        "corrections": 1,
+        "detections": 544,
+        "matches": 159,
+        "occluded": 0,
+        "reanchors": 2,
+        "recovered": 0,
+        "revisit": 0,
+        "risk_hold": 9,
+        "spatial": 36,
+        "stage_retry": 0,
+        "switches": 11,
+        "waits": 0
+      },
+      "final_predicates": 32,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 3,
+        "stable": 3,
+        "steps": 3989,
+        "retries": 6,
+        "moving": 233,
+        "pose": [
+          91.47809856794873,
+          35.51989148781532
+        ],
+        "unfiltered": [
+          91.47809856794873,
+          35.51989148781532
+        ],
+        "release": {
+          "n": 18,
+          "positive": 6,
+          "brier": 0.4271486824785911,
+          "positive_score": 0.070330456012154,
+          "negative_score": 0.36492434670004403
+        },
+        "physical": 0,
+        "contact_mse": null,
+        "decisions": {
+          "n": 0,
+          "positive": 0,
+          "brier": null,
+          "positive_score": null,
+          "negative_score": null
+        },
+        "confusion": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "associations": 36,
+          "checks": 15,
+          "corrections": 1,
+          "detections": 205,
+          "matches": 81,
+          "occluded": 0,
+          "reanchors": 1,
+          "recovered": 0,
+          "revisit": 0,
+          "risk_hold": 5,
+          "spatial": 15,
+          "stage_retry": 0,
+          "switches": 10,
+          "waits": 0
+        },
+        "final_predicates": 9,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 3,
+          "lost": 1,
+          "p": 0.625
+        },
+        "stable": {
+          "gained": 3,
+          "lost": 2,
+          "p": 1.0
+        }
+      }
+    },
+    "no_pose": {
+      "n": 40,
+      "success": 25,
+      "stable": 22,
+      "steps": 9372,
+      "retries": 23,
+      "moving": 638,
+      "pose": [
+        75.8497517647119,
+        33.490648744436605
+      ],
+      "unfiltered": [
+        75.44951207512236,
+        33.490648744436605
+      ],
+      "release": {
+        "n": 30,
+        "positive": 14,
+        "brier": 0.22554762481558333,
+        "positive_score": 0.7150470308201669,
+        "negative_score": 0.5187123642018928
+      },
+      "physical": 1319,
+      "contact_mse": [
+        0.06521319552198121,
+        0.08740213138337088
+      ],
+      "decisions": {
+        "n": 13,
+        "positive": 6,
+        "brier": 0.2485366044045549,
+        "positive_score": 0.38708279585504596,
+        "negative_score": 0.01080556327471898
+      },
+      "confusion": [
+        [
+          7,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 9,
+        "associations": 39,
+        "blocked": 5,
+        "checks": 20,
+        "corrected": 24,
+        "corrections": 0,
+        "detections": 523,
+        "fast": 2,
+        "matches": 149,
+        "occluded": 0,
+        "pickup_match": 14,
+        "pickup_search": 19,
+        "pose_updates": 0,
+        "reanchors": 2,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 12,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 14,
+        "support_wait": 6,
+        "switches": 11,
+        "waits": 2
+      },
+      "final_predicates": 30,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 3,
+        "stable": 3,
+        "steps": 4182,
+        "retries": 15,
+        "moving": 222,
+        "pose": [
+          86.69803464045597,
+          47.59645484170854
+        ],
+        "unfiltered": [
+          85.7949758606482,
+          47.59645484170854
+        ],
+        "release": {
+          "n": 16,
+          "positive": 6,
+          "brier": 0.25446422068110547,
+          "positive_score": 0.5418511872767777,
+          "negative_score": 0.44890085464142304
+        },
+        "physical": 615,
+        "contact_mse": [
+          0.036351360538190484,
+          0.06568397590972733
+        ],
+        "decisions": {
+          "n": 12,
+          "positive": 6,
+          "brier": 0.2692479879849283,
+          "positive_score": 0.38708279585504596,
+          "negative_score": 0.012600165770066543
+        },
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 7,
+          "associations": 38,
+          "blocked": 5,
+          "checks": 13,
+          "corrected": 18,
+          "corrections": 0,
+          "detections": 186,
+          "fast": 2,
+          "matches": 71,
+          "occluded": 0,
+          "pickup_match": 10,
+          "pickup_search": 14,
+          "pose_updates": 0,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 1,
+          "risk_hold": 4,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 12,
+          "support_wait": 1,
+          "switches": 10,
+          "waits": 2
+        },
+        "final_predicates": 8,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "stable": {
+          "gained": 2,
+          "lost": 1,
+          "p": 1.0
+        }
+      }
+    },
+    "no_support": {
+      "n": 40,
+      "success": 25,
+      "stable": 21,
+      "steps": 8992,
+      "retries": 21,
+      "moving": 607,
+      "pose": [
+        70.61518008911993,
+        26.2206782157811
+      ],
+      "unfiltered": [
+        82.25586229551752,
+        30.857844586840393
+      ],
+      "release": {
+        "n": 31,
+        "positive": 14,
+        "brier": 0.37473672404792396,
+        "positive_score": 0.7944283631016225,
+        "negative_score": 0.6703981666984691
+      },
+      "physical": 1250,
+      "contact_mse": [
+        0.06512109993917957,
+        0.09374865977552882
+      ],
+      "decisions": {
+        "n": 14,
+        "positive": 5,
+        "brier": 0.2410003570611309,
+        "positive_score": 0.37825165160465984,
+        "negative_score": 0.093050738224273
+      },
+      "confusion": [
+        [
+          8,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 8,
+        "associations": 38,
+        "blocked": 5,
+        "checks": 21,
+        "corrected": 22,
+        "corrections": 0,
+        "detections": 521,
+        "fast": 2,
+        "matches": 149,
+        "occluded": 0,
+        "pickup_match": 12,
+        "pickup_search": 17,
+        "pose_updates": 3424,
+        "reanchors": 3,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 15,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 15,
+        "support_wait": 0,
+        "switches": 11,
+        "waits": 5
+      },
+      "final_predicates": 30,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 3,
+        "stable": 2,
+        "steps": 4084,
+        "retries": 13,
+        "moving": 225,
+        "pose": [
+          84.4061942887854,
+          32.09828744050502
+        ],
+        "unfiltered": [
+          100.54595159126177,
+          39.44675235049632
+        ],
+        "release": {
+          "n": 15,
+          "positive": 4,
+          "brier": 0.5098205721255753,
+          "positive_score": 0.49994434642441654,
+          "negative_score": 0.6086754767930344
+        },
+        "physical": 585,
+        "contact_mse": [
+          0.03373683996006066,
+          0.07143305291493032
+        ],
+        "decisions": {
+          "n": 13,
+          "positive": 5,
+          "brier": 0.2595388438150562,
+          "positive_score": 0.37825165160465984,
+          "negative_score": 0.10466069852197504
+        },
+        "confusion": [
+          [
+            7,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 6,
+          "associations": 37,
+          "blocked": 5,
+          "checks": 14,
+          "corrected": 16,
+          "corrections": 0,
+          "detections": 191,
+          "fast": 2,
+          "matches": 70,
+          "occluded": 0,
+          "pickup_match": 8,
+          "pickup_search": 12,
+          "pose_updates": 1580,
+          "reanchors": 2,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 1,
+          "risk_hold": 8,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 13,
+          "support_wait": 0,
+          "switches": 10,
+          "waits": 2
+        },
+        "final_predicates": 8,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "stable": {
+          "gained": 2,
+          "lost": 2,
+          "p": 1.0
+        }
+      }
+    },
+    "no_plan": {
+      "n": 40,
+      "success": 24,
+      "stable": 21,
+      "steps": 9340,
+      "retries": 24,
+      "moving": 639,
+      "pose": [
+        70.51108130274707,
+        25.387679396145092
+      ],
+      "unfiltered": [
+        83.77251906058909,
+        29.832923068045112
+      ],
+      "release": {
+        "n": 29,
+        "positive": 11,
+        "brier": 0.2604152493797692,
+        "positive_score": 0.7224164956512412,
+        "negative_score": 0.541974236275841
+      },
+      "physical": 1309,
+      "contact_mse": [
+        0.05960511517922737,
+        0.08519773690201388
+      ],
+      "decisions": {
+        "n": 13,
+        "positive": 5,
+        "brier": 0.25953884371375163,
+        "positive_score": 0.37825165160465984,
+        "negative_score": 0.1046588784696488
+      },
+      "confusion": [
+        [
+          7,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 9,
+        "associations": 42,
+        "blocked": 0,
+        "checks": 22,
+        "corrected": 25,
+        "corrections": 0,
+        "detections": 533,
+        "fast": 0,
+        "matches": 151,
+        "occluded": 0,
+        "pickup_match": 14,
+        "pickup_search": 19,
+        "pose_updates": 3725,
+        "reanchors": 1,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 9,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 0,
+        "support_wait": 3,
+        "switches": 10,
+        "waits": 2
+      },
+      "final_predicates": 29,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 3,
+        "stable": 2,
+        "steps": 4084,
+        "retries": 16,
+        "moving": 228,
+        "pose": [
+          87.28625534470505,
+          33.30856491168274
+        ],
+        "unfiltered": [
+          104.79496781843581,
+          40.38519689568963
+        ],
+        "release": {
+          "n": 15,
+          "positive": 4,
+          "brier": 0.2517530020517343,
+          "positive_score": 0.5193287075376352,
+          "negative_score": 0.44251582897338565
+        },
+        "physical": 610,
+        "contact_mse": [
+          0.03239798967949133,
+          0.06695311018103302
+        ],
+        "decisions": {
+          "n": 12,
+          "positive": 5,
+          "brier": 0.2811670805698914,
+          "positive_score": 0.37825165160465984,
+          "negative_score": 0.11960472563636526
+        },
+        "confusion": [
+          [
+            6,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 7,
+          "associations": 41,
+          "blocked": 0,
+          "checks": 14,
+          "corrected": 19,
+          "corrections": 0,
+          "detections": 190,
+          "fast": 0,
+          "matches": 70,
+          "occluded": 0,
+          "pickup_match": 10,
+          "pickup_search": 14,
+          "pose_updates": 1587,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 1,
+          "risk_hold": 5,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 0,
+          "support_wait": 3,
+          "switches": 9,
+          "waits": 2
+        },
+        "final_predicates": 8,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        },
+        "stable": {
+          "gained": 0,
+          "lost": 0,
+          "p": 1.0
+        }
+      }
+    },
+    "no_correct": {
+      "n": 40,
+      "success": 25,
+      "stable": 21,
+      "steps": 8817,
+      "retries": 8,
+      "moving": 605,
+      "pose": [
+        62.430384011706096,
+        20.456185584933724
+      ],
+      "unfiltered": [
+        78.7249274930275,
+        25.328653231997187
+      ],
+      "release": {
+        "n": 30,
+        "positive": 13,
+        "brier": 0.29044340824283543,
+        "positive_score": 0.6701657119095958,
+        "negative_score": 0.6003062615426018
+      },
+      "physical": 1186,
+      "contact_mse": [
+        0.056250783724298134,
+        0.09874331735718311
+      ],
+      "decisions": {
+        "n": 13,
+        "positive": 6,
+        "brier": 0.20366472008160333,
+        "positive_score": 0.5070064823181989,
+        "negative_score": 0.026407475607803526
+      },
+      "confusion": [
+        [
+          7,
+          0
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 0,
+        "associations": 34,
+        "blocked": 2,
+        "checks": 22,
+        "corrected": 0,
+        "corrections": 0,
+        "detections": 543,
+        "fast": 1,
+        "matches": 157,
+        "occluded": 0,
+        "pickup_match": 0,
+        "pickup_search": 0,
+        "pose_updates": 3596,
+        "reanchors": 1,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 2,
+        "risk_hold": 7,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 14,
+        "support_wait": 3,
+        "switches": 11,
+        "waits": 2
+      },
+      "final_predicates": 31,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 4,
+        "stable": 2,
+        "steps": 3760,
+        "retries": 4,
+        "moving": 205,
+        "pose": [
+          64.59246511420749,
+          19.221471981909193
+        ],
+        "unfiltered": [
+          88.28599179476204,
+          28.289304898591528
+        ],
+        "release": {
+          "n": 16,
+          "positive": 6,
+          "brier": 0.3087653074951164,
+          "positive_score": 0.4738146054686054,
+          "negative_score": 0.5319799610943126
+        },
+        "physical": 524,
+        "contact_mse": [
+          0.023783389289238076,
+          0.09289624907415331
+        ],
+        "decisions": {
+          "n": 12,
+          "positive": 6,
+          "brier": 0.22063678008837959,
+          "positive_score": 0.5070064823181989,
+          "negative_score": 0.03080863204953251
+        },
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 0,
+          "associations": 33,
+          "blocked": 2,
+          "checks": 14,
+          "corrected": 0,
+          "corrections": 0,
+          "detections": 199,
+          "fast": 0,
+          "matches": 76,
+          "occluded": 0,
+          "pickup_match": 0,
+          "pickup_search": 0,
+          "pose_updates": 1520,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 2,
+          "risk_hold": 3,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 12,
+          "support_wait": 3,
+          "switches": 10,
+          "waits": 0
+        },
+        "final_predicates": 10,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 1,
+          "lost": 0,
+          "p": 1.0
+        },
+        "stable": {
+          "gained": 1,
+          "lost": 1,
+          "p": 1.0
+        }
+      }
+    },
+    "delay": {
+      "n": 40,
+      "success": 21,
+      "stable": 18,
+      "steps": 9702,
+      "retries": 21,
+      "moving": 531,
+      "pose": [
+        60.00101376583703,
+        21.561712916432235
+      ],
+      "unfiltered": [
+        72.57603306297679,
+        26.400818693295196
+      ],
+      "release": {
+        "n": 0,
+        "positive": 0,
+        "brier": null,
+        "positive_score": null,
+        "negative_score": null
+      },
+      "physical": 1359,
+      "contact_mse": [
+        0.09772311372066675,
+        0.08606865897189703
+      ],
+      "decisions": {
+        "n": 13,
+        "positive": 4,
+        "brier": 0.1832886025911599,
+        "positive_score": 0.5877929334067642,
+        "negative_score": 0.17776288343784516
+      },
+      "confusion": [
+        [
+          7,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 4,
+        "associations": 34,
+        "blocked": 30,
+        "checks": 21,
+        "corrected": 22,
+        "corrections": 1,
+        "detections": 520,
+        "fast": 2,
+        "matches": 154,
+        "occluded": 0,
+        "pickup_match": 10,
+        "pickup_search": 16,
+        "pose_updates": 3919,
+        "reanchors": 1,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 2,
+        "risk_hold": 3,
+        "spatial": 36,
+        "stage_retry": 0,
+        "subgoal_checks": 14,
+        "support_wait": 3,
+        "switches": 11,
+        "waits": 2
+      },
+      "final_predicates": 25,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 2,
+        "stable": 1,
+        "steps": 4239,
+        "retries": 13,
+        "moving": 151,
+        "pose": [
+          75.50223401681271,
+          15.389523422480554
+        ],
+        "unfiltered": [
+          93.98257874091078,
+          22.85201095614772
+        ],
+        "release": {
+          "n": 0,
+          "positive": 0,
+          "brier": null,
+          "positive_score": null,
+          "negative_score": null
+        },
+        "physical": 613,
+        "contact_mse": [
+          0.09864078537370782,
+          0.08650220818072879
+        ],
+        "decisions": {
+          "n": 12,
+          "positive": 4,
+          "brier": 0.19856265280691454,
+          "positive_score": 0.5877929334067642,
+          "negative_score": 0.19998306255004414
+        },
+        "confusion": [
+          [
+            6,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "triggered": 0,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 2,
+          "associations": 33,
+          "blocked": 25,
+          "checks": 14,
+          "corrected": 16,
+          "corrections": 0,
+          "detections": 189,
+          "fast": 2,
+          "matches": 75,
+          "occluded": 0,
+          "pickup_match": 7,
+          "pickup_search": 12,
+          "pose_updates": 1593,
+          "reanchors": 0,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 2,
+          "risk_hold": 3,
+          "spatial": 15,
+          "stage_retry": 0,
+          "subgoal_checks": 12,
+          "support_wait": 3,
+          "switches": 10,
+          "waits": 2
+        },
+        "final_predicates": 6,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 1,
+          "lost": 4,
+          "p": 0.375
+        },
+        "stable": {
+          "gained": 1,
+          "lost": 4,
+          "p": 0.375
+        }
+      }
+    },
+    "slip": {
+      "n": 40,
+      "success": 7,
+      "stable": 7,
+      "steps": 12236,
+      "retries": 54,
+      "moving": 1045,
+      "pose": [
+        81.81322179550119,
+        34.88190164993981
+      ],
+      "unfiltered": [
+        102.70100082943773,
+        39.416583498351144
+      ],
+      "release": {
+        "n": 37,
+        "positive": 5,
+        "brier": 0.297521109519388,
+        "positive_score": 0.6829363102440602,
+        "negative_score": 0.5307226990141324
+      },
+      "physical": 1755,
+      "contact_mse": [
+        0.11688255751933188,
+        0.12348888076255571
+      ],
+      "decisions": {
+        "n": 16,
+        "positive": 3,
+        "brier": 0.2043665263902198,
+        "positive_score": 0.06388771273971845,
+        "negative_score": 0.06853408878846377
+      },
+      "confusion": [
+        [
+          12,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "triggered": 37,
+      "success_after_trigger": 6,
+      "stable_after_trigger": 6,
+      "counts": {
+        "active": 32,
+        "associations": 54,
+        "blocked": 39,
+        "checks": 33,
+        "corrected": 60,
+        "corrections": 0,
+        "detections": 619,
+        "fast": 5,
+        "matches": 177,
+        "occluded": 0,
+        "pickup_match": 43,
+        "pickup_search": 50,
+        "pose_updates": 4453,
+        "reanchors": 5,
+        "recovered": 0,
+        "replan": 1,
+        "revisit": 1,
+        "risk_hold": 17,
+        "spatial": 36,
+        "stage_retry": 5,
+        "subgoal_checks": 18,
+        "support_wait": 4,
+        "switches": 12,
+        "waits": 12
+      },
+      "final_predicates": 11,
+      "predicate_count": 50,
+      "versus": "full",
+      "long": {
+        "n": 10,
+        "success": 0,
+        "stable": 0,
+        "steps": 4600,
+        "retries": 22,
+        "moving": 303,
+        "pose": [
+          95.35279911798933,
+          38.75863970395789
+        ],
+        "unfiltered": [
+          117.85959129115821,
+          45.56981273642677
+        ],
+        "release": {
+          "n": 17,
+          "positive": 1,
+          "brier": 0.2073036435160393,
+          "positive_score": 0.6226410488234058,
+          "negative_score": 0.410782041450863
+        },
+        "physical": 725,
+        "contact_mse": [
+          0.09651355091344843,
+          0.09383659152445095
+        ],
+        "decisions": {
+          "n": 15,
+          "positive": 3,
+          "brier": 0.2179909614084419,
+          "positive_score": 0.06388771273971845,
+          "negative_score": 0.07424247786346112
+        },
+        "confusion": [
+          [
+            11,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "triggered": 10,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 9,
+          "associations": 53,
+          "blocked": 24,
+          "checks": 17,
+          "corrected": 30,
+          "corrections": 0,
+          "detections": 213,
+          "fast": 5,
+          "matches": 83,
+          "occluded": 0,
+          "pickup_match": 16,
+          "pickup_search": 21,
+          "pose_updates": 1788,
+          "reanchors": 3,
+          "recovered": 0,
+          "replan": 1,
+          "revisit": 1,
+          "risk_hold": 4,
+          "spatial": 15,
+          "stage_retry": 5,
+          "subgoal_checks": 16,
+          "support_wait": 4,
+          "switches": 11,
+          "waits": 4
+        },
+        "final_predicates": 4,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 0,
+          "lost": 17,
+          "p": 1.52587890625e-05
+        },
+        "stable": {
+          "gained": 1,
+          "lost": 15,
+          "p": 0.000518798828125
+        }
+      }
+    },
+    "slip_no_correct": {
+      "n": 40,
+      "success": 1,
+      "stable": 1,
+      "steps": 12535,
+      "retries": 18,
+      "moving": 846,
+      "pose": [
+        115.1319752834909,
+        26.001377096234503
+      ],
+      "unfiltered": [
+        165.59846642282196,
+        31.318453825181074
+      ],
+      "release": {
+        "n": 43,
+        "positive": 4,
+        "brier": 0.41586976759532224,
+        "positive_score": 0.43441898038711035,
+        "negative_score": 0.62057481477677
+      },
+      "physical": 1415,
+      "contact_mse": [
+        0.060528233534247466,
+        0.0812241481857086
+      ],
+      "decisions": {
+        "n": 16,
+        "positive": 5,
+        "brier": 0.19167619234915476,
+        "positive_score": 0.4415433896007016,
+        "negative_score": 0.09017680005807595
+      },
+      "confusion": [
+        [
+          10,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "triggered": 37,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 0,
+        "associations": 41,
+        "blocked": 18,
+        "checks": 44,
+        "corrected": 0,
+        "corrections": 0,
+        "detections": 705,
+        "fast": 5,
+        "matches": 201,
+        "occluded": 0,
+        "pickup_match": 0,
+        "pickup_search": 0,
+        "pose_updates": 4089,
+        "reanchors": 1,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 16,
+        "spatial": 36,
+        "stage_retry": 7,
+        "subgoal_checks": 17,
+        "support_wait": 3,
+        "switches": 11,
+        "waits": 21
+      },
+      "final_predicates": 6,
+      "predicate_count": 50,
+      "versus": "slip",
+      "long": {
+        "n": 10,
+        "success": 0,
+        "stable": 0,
+        "steps": 4600,
+        "retries": 14,
+        "moving": 301,
+        "pose": [
+          133.85701775495795,
+          26.56875339703217
+        ],
+        "unfiltered": [
+          178.70169299377633,
+          33.937771350104825
+        ],
+        "release": {
+          "n": 16,
+          "positive": 4,
+          "brier": 0.29779527945644335,
+          "positive_score": 0.43441898038711035,
+          "negative_score": 0.4780635993476112
+        },
+        "physical": 608,
+        "contact_mse": [
+          0.02569788980443171,
+          0.03652334317697742
+        ],
+        "decisions": {
+          "n": 15,
+          "positive": 5,
+          "brier": 0.20445460517239358,
+          "positive_score": 0.4415433896007016,
+          "negative_score": 0.09919440445521294
+        },
+        "confusion": [
+          [
+            9,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "triggered": 10,
+        "success_after_trigger": 0,
+        "stable_after_trigger": 0,
+        "counts": {
+          "active": 0,
+          "associations": 40,
+          "blocked": 3,
+          "checks": 16,
+          "corrected": 0,
+          "corrections": 0,
+          "detections": 203,
+          "fast": 4,
+          "matches": 85,
+          "occluded": 0,
+          "pickup_match": 0,
+          "pickup_search": 0,
+          "pose_updates": 1619,
+          "reanchors": 1,
+          "recovered": 0,
+          "replan": 0,
+          "revisit": 1,
+          "risk_hold": 5,
+          "spatial": 15,
+          "stage_retry": 7,
+          "subgoal_checks": 15,
+          "support_wait": 0,
+          "switches": 10,
+          "waits": 4
+        },
+        "final_predicates": 5,
+        "predicate_count": 20
+      },
+      "differences": {
+        "success": {
+          "gained": 0,
+          "lost": 6,
+          "p": 0.03125
+        },
+        "stable": {
+          "gained": 0,
+          "lost": 6,
+          "p": 0.03125
+        }
+      }
+    }
+  },
+  "known": {
+    "n": 64,
+    "success": 34,
+    "stable": 30,
+    "steps": 15573,
+    "retries": 37,
+    "moving": 1064,
+    "pose": [
+      67.97849888933303,
+      22.41011070519329
+    ],
+    "unfiltered": [
+      84.84199476431603,
+      26.621986677531595
+    ],
+    "release": {
+      "n": 50,
+      "positive": 20,
+      "brier": 0.2829840423519941,
+      "positive_score": 0.7145706511951524,
+      "negative_score": 0.5861559799003531
+    },
+    "physical": 2114,
+    "contact_mse": [
+      0.05306484851404628,
+      0.07276026809249386
+    ],
+    "decisions": {
+      "n": 20,
+      "positive": 7,
+      "brier": 0.29564622638347277,
+      "positive_score": 0.5453817071393132,
+      "negative_score": 0.27758384652734036
+    },
+    "confusion": [
+      [
+        9,
+        4
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "triggered": 0,
+    "success_after_trigger": 0,
+    "stable_after_trigger": 0,
+    "counts": {
+      "active": 13,
+      "associations": 56,
+      "blocked": 9,
+      "checks": 38,
+      "corrected": 35,
+      "corrections": 1,
+      "detections": 878,
+      "fast": 2,
+      "matches": 253,
+      "occluded": 0,
+      "pickup_match": 20,
+      "pickup_search": 28,
+      "pose_updates": 6031,
+      "reanchors": 3,
+      "recovered": 0,
+      "replan": 0,
+      "revisit": 4,
+      "risk_hold": 14,
+      "spatial": 52,
+      "stage_retry": 0,
+      "subgoal_checks": 22,
+      "support_wait": 6,
+      "switches": 16,
+      "waits": 7
+    },
+    "final_predicates": 39,
+    "predicate_count": 78
+  },
+  "heldout": {
+    "n": 16,
+    "success": 10,
+    "stable": 8,
+    "steps": 3452,
+    "retries": 8,
+    "moving": 192,
+    "pose": [
+      57.47910381403244,
+      57.74642501964488
+    ],
+    "unfiltered": [
+      71.87955869847876,
+      61.845558423683904
+    ],
+    "release": {
+      "n": 12,
+      "positive": 3,
+      "brier": 0.1845496781672995,
+      "positive_score": 0.7852921878966775,
+      "negative_score": 0.39949688792895643
+    },
+    "physical": 544,
+    "contact_mse": [
+      0.07047410387946776,
+      0.09940744242216001
+    ],
+    "decisions": {
+      "n": 7,
+      "positive": 2,
+      "brier": 0.28563527647998704,
+      "positive_score": 0.0001385206269333139,
+      "negative_score": 0.00019942951089386074
+    },
+    "confusion": [
+      [
+        5,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "triggered": 0,
+    "success_after_trigger": 0,
+    "stable_after_trigger": 0,
+    "counts": {
+      "active": 3,
+      "associations": 34,
+      "blocked": 21,
+      "checks": 9,
+      "corrected": 14,
+      "corrections": 0,
+      "detections": 229,
+      "fast": 5,
+      "matches": 69,
+      "occluded": 0,
+      "pickup_match": 7,
+      "pickup_search": 8,
+      "pose_updates": 1571,
+      "reanchors": 0,
+      "recovered": 0,
+      "replan": 1,
+      "revisit": 1,
+      "risk_hold": 4,
+      "spatial": 20,
+      "stage_retry": 0,
+      "subgoal_checks": 8,
+      "support_wait": 0,
+      "switches": 7,
+      "waits": 4
+    },
+    "final_predicates": 13,
+    "predicate_count": 22
+  },
+  "suites": {
+    "libero_spatial": {
+      "n": 20,
+      "success": 16,
+      "stable": 15,
+      "steps": 2870,
+      "retries": 1,
+      "moving": 249,
+      "pose": [
+        64.00757528772061,
+        14.652939075216592
+      ],
+      "unfiltered": [
+        72.92599182327793,
+        19.851832729740995
+      ],
+      "release": {
+        "n": 16,
+        "positive": 12,
+        "brier": 0.18289098474039817,
+        "positive_score": 0.8054739549246183,
+        "negative_score": 0.734057655296821
+      },
+      "physical": 465,
+      "contact_mse": [
+        0.10061818791333334,
+        0.06601871497656918
+      ],
+      "decisions": {
+        "n": 0,
+        "positive": 0,
+        "brier": null,
+        "positive_score": null,
+        "negative_score": null
+      },
+      "confusion": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 0,
+        "associations": 0,
+        "blocked": 0,
+        "checks": 4,
+        "corrected": 1,
+        "corrections": 1,
+        "detections": 224,
+        "fast": 0,
+        "matches": 47,
+        "occluded": 0,
+        "pickup_match": 0,
+        "pickup_search": 0,
+        "pose_updates": 1426,
+        "reanchors": 0,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 0,
+        "risk_hold": 0,
+        "spatial": 6,
+        "stage_retry": 0,
+        "subgoal_checks": 0,
+        "support_wait": 0,
+        "switches": 0,
+        "waits": 0
+      },
+      "final_predicates": 16,
+      "predicate_count": 20
+    },
+    "libero_object": {
+      "n": 20,
+      "success": 10,
+      "stable": 10,
+      "steps": 3725,
+      "retries": 10,
+      "moving": 294,
+      "pose": [
+        49.406678354881144,
+        26.40364873081757
+      ],
+      "unfiltered": [
+        68.08568531929416,
+        28.189291585987046
+      ],
+      "release": {
+        "n": 8,
+        "positive": 0,
+        "brier": 0.5194309562987172,
+        "positive_score": null,
+        "negative_score": 0.7162676300401039
+      },
+      "physical": 563,
+      "contact_mse": [
+        0.05815684943770911,
+        0.06840383777580127
+      ],
+      "decisions": {
+        "n": 0,
+        "positive": 0,
+        "brier": null,
+        "positive_score": null,
+        "negative_score": null
+      },
+      "confusion": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 4,
+        "associations": 0,
+        "blocked": 0,
+        "checks": 8,
+        "corrected": 10,
+        "corrections": 0,
+        "detections": 253,
+        "fast": 0,
+        "matches": 56,
+        "occluded": 0,
+        "pickup_match": 8,
+        "pickup_search": 10,
+        "pose_updates": 1684,
+        "reanchors": 0,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 0,
+        "risk_hold": 1,
+        "spatial": 20,
+        "stage_retry": 0,
+        "subgoal_checks": 0,
+        "support_wait": 2,
+        "switches": 0,
+        "waits": 0
+      },
+      "final_predicates": 10,
+      "predicate_count": 20
+    },
+    "libero_goal": {
+      "n": 20,
+      "success": 14,
+      "stable": 10,
+      "steps": 3942,
+      "retries": 6,
+      "moving": 249,
+      "pose": [
+        56.03030521115851,
+        22.196796436158866
+      ],
+      "unfiltered": [
+        68.88317935920281,
+        26.938672338751505
+      ],
+      "release": {
+        "n": 5,
+        "positive": 3,
+        "brier": 0.15486714748683303,
+        "positive_score": 0.8020988666917167,
+        "negative_score": 0.5491043116289638
+      },
+      "physical": 395,
+      "contact_mse": [
+        0.07097535875916883,
+        0.14173941957924802
+      ],
+      "decisions": {
+        "n": 1,
+        "positive": 0,
+        "brier": 1.440073672770892e-09,
+        "positive_score": null,
+        "negative_score": 3.794830263359472e-05
+      },
+      "confusion": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 0,
+        "associations": 3,
+        "blocked": 0,
+        "checks": 4,
+        "corrected": 2,
+        "corrections": 0,
+        "detections": 198,
+        "fast": 1,
+        "matches": 58,
+        "occluded": 0,
+        "pickup_match": 0,
+        "pickup_search": 0,
+        "pose_updates": 1174,
+        "reanchors": 0,
+        "recovered": 0,
+        "replan": 0,
+        "revisit": 1,
+        "risk_hold": 8,
+        "spatial": 16,
+        "stage_retry": 0,
+        "subgoal_checks": 3,
+        "support_wait": 0,
+        "switches": 2,
+        "waits": 3
+      },
+      "final_predicates": 13,
+      "predicate_count": 20
+    },
+    "libero_10": {
+      "n": 20,
+      "success": 4,
+      "stable": 3,
+      "steps": 8488,
+      "retries": 28,
+      "moving": 464,
+      "pose": [
+        83.94421351290652,
+        38.77891061401859
+      ],
+      "unfiltered": [
+        105.05405730825431,
+        43.66735679721143
+      ],
+      "release": {
+        "n": 33,
+        "positive": 8,
+        "brier": 0.2578108821799099,
+        "positive_score": 0.5719131910528136,
+        "negative_score": 0.4566228441442064
+      },
+      "physical": 1235,
+      "contact_mse": [
+        0.034778924652730685,
+        0.06696009842874762
+      ],
+      "decisions": {
+        "n": 26,
+        "positive": 9,
+        "brier": 0.3043219792918958,
+        "positive_score": 0.4242165545810066,
+        "negative_score": 0.21232642377101535
+      },
+      "confusion": [
+        [
+          13,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "triggered": 0,
+      "success_after_trigger": 0,
+      "stable_after_trigger": 0,
+      "counts": {
+        "active": 12,
+        "associations": 87,
+        "blocked": 30,
+        "checks": 31,
+        "corrected": 36,
+        "corrections": 0,
+        "detections": 432,
+        "fast": 6,
+        "matches": 161,
+        "occluded": 0,
+        "pickup_match": 19,
+        "pickup_search": 26,
+        "pose_updates": 3318,
+        "reanchors": 3,
+        "recovered": 0,
+        "replan": 1,
+        "revisit": 4,
+        "risk_hold": 9,
+        "spatial": 30,
+        "stage_retry": 0,
+        "subgoal_checks": 27,
+        "support_wait": 4,
+        "switches": 21,
+        "waits": 8
+      },
+      "final_predicates": 13,
+      "predicate_count": 40
+    }
+  }
+}

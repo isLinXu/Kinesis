@@ -1,0 +1,145 @@
+{
+  "files": {
+    "run_v35.py": "7f8a4d25772ad5733ccd26310f584d570cf5ad2a669875d091abae2d58cdb110",
+    "v31.pt": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+    "v33.pt": "38b8982a8b91697c7030c5fcea74f56fa353958830dc3aa8e962ff4a57e516f1",
+    "v35.pt": "4f2c0a78d0f34067ff8f1d33b02f2c9a1c4f7db418b706e42d72598db73cd131",
+    "model.safetensors": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+    "config.json": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "preprocessor_config.json": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+    "protocol_v35.py": "48dbf8ff4b774c304e14a6d801c0d8c4e6893d7f2d1846825284233bd980204e",
+    "v35.py": "d851c3b8940332cf4e4190c4b135424440d4fdf9b069c351d778b4e5decd5e91",
+    "ground_v35.py": "fad0068619b3b6ee6fba455e1f37b8d817f43378d1824cfcc194d8ebd4bad01b",
+    "track_v35.py": "0423df47eb2c267be6742afd660da385902ff2ce8cb9abf8890cca3b2feab12e",
+    "train_v35.py": "0f0a160955468971493a1e87f147a8d3eaac1fd76f8c580e5f9db230fef21990",
+    "v34.py": "8b14e69918551f0687ec7c30bcf64bbe033ea40890e50622c12f35dcc923a464",
+    "v33.py": "6cb7afcd6092099b8ef4f34abda7cc683b4e066e5cc914474c306511055c639d",
+    "v32.py": "da31548af4e24f567a898f3fb5b0916f09d58ad64cbfbde71bf3450fb0dba001",
+    "v31.py": "93e0343ddd67dd2ffe38c499494cdea53a4c7d0ea63b7892b23bd9b680fcad50",
+    "spatial_v34.py": "749b9d3ffcb39a9c6c7fd71de36bc451fe87d36f2ef1c03480b293e3c57df41e",
+    "dataset.py": "1d77ea7868ec01ae14b628c44b29326b3194b6f7658eeed9889f5e6208566827",
+    "models_v3.py": "ff33371a30caa925e5a11d6336b4705f722befb944aeacd3650de09f00f72143",
+    "collect_v32.py": "626fd1b6d190a4424d5732327b77722f6bb1d890ea865a9a91898baf1154ab36",
+    "data_v34.py": "bfe2e73f306918247933a102b5a2153f6349d8609fa1b8ef208a6ed9b150092c",
+    "data_v35.py": "236f62fc258a3966690f7f9f0d22c5816e5173bcdd8b1ca3089627fd947c4b5e",
+    "run_v34.py": "5c6235db0ff2abf59cb06142076a9d8c6f16c4fff9d4fccaef8588b4b501dcb9",
+    "jepa_mpc_policy.py": "9c6b828dafd8317ad0c3b1a9e98e354d0ab9e103d84ea2beebe4bf0175e6289b",
+    "suite_libero.py": "9ae0945c5c020847b525b854f41be65e7ee8e9c92cb671a8be20cda018da0a78",
+    "run_v36.py": "9b8005882717c17f6f53da9b82e8cd21262ff5a02faa1280b3efa3acb81d20dd",
+    "v36.pt": "97175f960ae08dca260212f99359dec7fb20ae0ecffd4b1e7582bed41bd0b2ad",
+    "edge_v35.py": "632b9476cf48276604dd3c5674cce06c9f7938b7dd592b450778b597aef8f599",
+    "data_v36.py": "da9cfcddb9f19562c8db18865925c95493cabfd023931849de8981014eb81d81",
+    "protocol_v36.py": "a37c7dd9e8acc12e3de9245ebf533179c295f034f1cb0f78076d585b0f5884e2",
+    "v36.py": "a73f98a1fdb63222897adccc9bb65570510672437bab2bc6c3d6103bfc770284",
+    "spatial_v36.py": "961f326bfbbd572a25baa00134a3f8a9cbb034467d7fc5e64473299e15d07c80",
+    "train_v36.py": "ade4ef1cbd105d3228c7e9ca5e4c2c4b7491951af445590cf5ccfa803a4f2381",
+    "run_v37.py": "03aba19d3778c4effd1724c468d0c2daa49cb90217a14e7ede85eb43f22976bf",
+    "v37_r1.pt": "d59b644313de9a6f741e043db0729f75369fc8e7ba71c0d462a43e676062032f",
+    "v37_r2.pt": "3ada0c8ce934f0f78fcfb4b1c32bd6b768750ac90873e2648974370584f420f6",
+    "data_v37.py": "a58acada31a183ec21dcfe7ef8957844bb77658308547bce3e2b9a852d5f9fbb",
+    "features_v37.py": "ae817137832881e764d0d10e9a8084623cd914d9f500a10407bec36d41ca5511",
+    "protocol_v37.py": "70d540ae2c8145cffd9e8990324f68246016700d4e77903ddf8b0c9505f48cc7",
+    "net_v37.py": "2cd9a23efc8f0b551a3b859b39de202cc742ccd2da1ec628fd38343721570d6e",
+    "regrasp_v37.py": "15e2ec46c80d3a177aa000030a8b9aff44d3ffb7e51ba472112650e136cc4de5",
+    "train_v37.py": "cd9c5e89d42f6c58756ab0ce17bd6e4c7f9c553b4d9cb476a966079a331b9ec3",
+    "v37.py": "ae2592819085084005b9bcb94f1160363945af284165ef748e68ad44b44ed2d9"
+  },
+  "training": {
+    "r1_libero_10_0.json": "1ee667bc3b6381c2af44163e47e089e93133079df8a9cd4e30574c97638a5c7a",
+    "r2_libero_10_0.json": "0cd40e1a5f471c67170d3fb778b6eb580f08053c11a83496f438355e2834c8f1",
+    "r1_libero_10_1.json": "c823e7dec57548f857cf0a5c04585c9845e92171f886f5d9e349616f6a263f53",
+    "r2_libero_10_1.json": "fccb11258ee69508fd70b739623b014972b7a6b8d91970f10f9a8bcf1da2fe4e",
+    "r1_libero_10_2.json": "a1d17fd85b98691ab18fef3980b846d33d22b1beec52f3f810a08e2aa8b03e8a",
+    "r2_libero_10_2.json": "8680c65b6217ca23e3ad77ea3b2acdf0ac03bbc61ba5b98da67a01c372050b29",
+    "r1_libero_10_3.json": "5c95bec4e8b04b433018d2e719efefd1c4dac71b1a50e30dc929ffb634e7da54",
+    "r2_libero_10_3.json": "0d24b25849ebeacd38d53f4bfb0a0bfe6e604691bb019c6696e9692604600ef7",
+    "r1_libero_10_4.json": "defcf9d4a7f20cea8709432d5f691e83e1d3fd5e7b55aec38f1496c3936cc51e",
+    "r2_libero_10_4.json": "fcc6e9a2588c84991ff1326e6b07044ae5e9473a7814b5297627013760fc5f51",
+    "r1_libero_10_5.json": "955b422ecadae53c9da7b38d39679f530764cd8b8589ec0cf158ef498e28419d",
+    "r2_libero_10_5.json": "1f6c9b80bac6d2288e0cbc83a16b935c8af261306b7a5bf461e306c3fbd5cd4e",
+    "r1_libero_10_6.json": "068fcb14d14f1cd1f630faa31bfb7c2de71237613ec367fb64f28234eae669c2",
+    "r2_libero_10_6.json": "76fc8957517e13ad36d72e57191d82b540b7bcaa9aaf9fb8f9bdd7eb1231a958",
+    "r1_libero_10_9.json": "d735a080ecbe6c137a0b6d22dc80c98f8f2e4edddc24f6fdc642ea35b1c5d39c",
+    "r2_libero_10_9.json": "d30e1fe2489bf9f9c8bcda2376707b17a9c7dc7b6b8683f415d96c526fb22096",
+    "r1_libero_spatial_0.json": "385dd97d7d8cec44f1857da10234e6a0cc7b7d91e86618dd0796e3e4d59ab784",
+    "r2_libero_spatial_0.json": "ecddc430c928fd382e743d745c08d5ccbf41d1c2fe19bfcb5d50bcbfee6f120a",
+    "r1_libero_spatial_5.json": "40660af9215585c1b73acd62787485d5a76c871deeb459c60db3009641a8c127",
+    "r2_libero_spatial_5.json": "e752a99ac4dd858d5745be62bf1f1465708ae83692cffb29afba853f9620e85e",
+    "r1_libero_spatial_8.json": "cef2ed110e3c6b9f40301f35699c1ebe4ecce74f1c44a54145ecf1844fbef281",
+    "r2_libero_spatial_8.json": "147b9225e2f8db1d5e275de62f5ad9a4829e92034eec93512756f705eb5d5aaf",
+    "r1_libero_spatial_9.json": "9cbb8c919d3cc5413fa34acc78c439b0e9da21af8f93bfc99126ae66588c2c6e",
+    "r2_libero_spatial_9.json": "3623c2438d09f4693dd095b2655d7a60a380df9f16b32e2ce4ca3821decb7791",
+    "r1_libero_object_0.json": "b13aa77b970e9ecb64bfa0335ef60fe1bf6d5d562a2e4b1f6c25165fdb33ed08",
+    "r2_libero_object_0.json": "f13006ee711cc057bc1a1823e98cca1c7e5002418e0bfa35c2be34a0d952e838",
+    "r1_libero_object_1.json": "d17ee71ddb655d40996bad48ad1e4e7d131f6c97c2af4155aac7e897fb7cb09f",
+    "r2_libero_object_1.json": "5efe08b5cd2f64945f86d334498f6798c388ba84e98c164d10cd90a341351f06",
+    "r1_libero_object_3.json": "05b0d700c00cded9c687e531a6735bcc7a63be81df45fa94488d052593e9c784",
+    "r2_libero_object_3.json": "e1702b02ffd702e3a0a1a93f7d76be42142f993339d7e62b97aeb97fe2e052ef",
+    "r1_libero_object_5.json": "238019fe6e39f812be4f06d5c5b04a22fff012e3831a9c8cad93a4a8d75a0724",
+    "r2_libero_object_5.json": "31b5cb9d971be0f94e062677ab15bf63070738ca36a84c20c1fed61a692dc52c",
+    "r1_libero_goal_1.json": "0dcf67f405c2012ffebf29f487e938b9db182281246ba500d2366a6ef46a8eeb",
+    "r2_libero_goal_1.json": "f8e0b960ee89bfb1334e231992a6839ba7d9d056c030580fa62f8ed8777e38ab",
+    "r1_libero_goal_2.json": "4300f3ce6ba870c6075b5f70aa913ce45b45f367dd8aedc8c8aa7310ed940aaf",
+    "r2_libero_goal_2.json": "d7a0f54e018be384e1695122b60b32f433c50692bf4401f9849d2ee70cfc037c",
+    "r1_libero_goal_4.json": "20c27b3f21cffe1cefcacd8db36d1dc8dd2d7196171effd78eccbd7a32159bf9",
+    "r2_libero_goal_4.json": "2185856bcae359ed748691d3d9d72f52c56dca7473129ae10b0a65f2b98b8f84",
+    "r1_libero_goal_9.json": "a126b7e91b63fb51e70935850bac9c7381976e8ee10a0118fb00db1e91297e41",
+    "r2_libero_goal_9.json": "56223d58abfb8c9a349dbbb28acc4ac02bedfc768fb6ed94a145138c6db3aa0e"
+  },
+  "rounds": [
+    [
+      0,
+      4
+    ],
+    [
+      1,
+      5
+    ]
+  ],
+  "dev": 23,
+  "blind": [
+    40,
+    45
+  ],
+  "arms": [
+    "full",
+    "v36",
+    "no_pose",
+    "no_support",
+    "no_plan",
+    "no_correct",
+    "delay",
+    "slip",
+    "slip_no_correct"
+  ],
+  "holdout": {
+    "libero_spatial": [
+      3,
+      6
+    ],
+    "libero_object": [
+      7,
+      8
+    ],
+    "libero_goal": [
+      6,
+      8
+    ],
+    "libero_10": [
+      7,
+      8
+    ]
+  },
+  "budgets": {
+    "libero_spatial": 220,
+    "libero_object": 220,
+    "libero_goal": 360,
+    "libero_10": 460
+  },
+  "paired": 40,
+  "primary": "first success",
+  "secondary": "ten consecutive successes during open and retreat",
+  "delay": 2,
+  "slip": "open for eight ticks starting at age 3 of first reached carry"
+}
