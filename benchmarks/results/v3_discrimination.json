@@ -1,0 +1,566 @@
+{
+  "control": {
+    "overall": {
+      "1": {
+        "n": 4984,
+        "recorded_cos": -0.014413069933652878,
+        "shifted_cos": -0.014553599990904331,
+        "displacement_win_rate": 0.5072231292724609,
+        "state_win_rate": 0.5571829676628113
+      },
+      "4": {
+        "n": 4984,
+        "recorded_cos": 0.019222797825932503,
+        "shifted_cos": 0.008461159653961658,
+        "displacement_win_rate": 0.6029293537139893,
+        "state_win_rate": 0.6274077296257019
+      },
+      "16": {
+        "n": 4984,
+        "recorded_cos": 0.0333540178835392,
+        "shifted_cos": 0.014117171987891197,
+        "displacement_win_rate": 0.7024478316307068,
+        "state_win_rate": 0.682584285736084
+      }
+    },
+    "domains": {
+      "real_droid_franka": {
+        "1": {
+          "n": 1221,
+          "recorded_cos": -0.01529640145599842,
+          "shifted_cos": -0.015650570392608643,
+          "displacement_win_rate": 0.4954954981803894,
+          "state_win_rate": 0.5618345737457275
+        },
+        "4": {
+          "n": 1221,
+          "recorded_cos": 0.025896398350596428,
+          "shifted_cos": 0.024196075275540352,
+          "displacement_win_rate": 0.5028665065765381,
+          "state_win_rate": 0.5339885354042053
+        },
+        "16": {
+          "n": 1221,
+          "recorded_cos": 0.04420974850654602,
+          "shifted_cos": 0.0402706079185009,
+          "displacement_win_rate": 0.5356265306472778,
+          "state_win_rate": 0.5364455580711365
+        }
+      },
+      "real_austin_buds": {
+        "1": {
+          "n": 1089,
+          "recorded_cos": 0.010211888700723648,
+          "shifted_cos": 0.010323598049581051,
+          "displacement_win_rate": 0.4931129515171051,
+          "state_win_rate": 0.5583103895187378
+        },
+        "4": {
+          "n": 1089,
+          "recorded_cos": 0.026671722531318665,
+          "shifted_cos": 0.009248659946024418,
+          "displacement_win_rate": 0.6694214940071106,
+          "state_win_rate": 0.7235996127128601
+        },
+        "16": {
+          "n": 1089,
+          "recorded_cos": 0.03450072184205055,
+          "shifted_cos": 0.004287469666451216,
+          "displacement_win_rate": 0.8181818127632141,
+          "state_win_rate": 0.8264462947845459
+        }
+      },
+      "real_utokyo_xarm": {
+        "1": {
+          "n": 389,
+          "recorded_cos": -0.10924924910068512,
+          "shifted_cos": -0.10902858525514603,
+          "displacement_win_rate": 0.47814908623695374,
+          "state_win_rate": 0.5809768438339233
+        },
+        "4": {
+          "n": 389,
+          "recorded_cos": 0.04409312456846237,
+          "shifted_cos": 0.01690664328634739,
+          "displacement_win_rate": 0.6940873861312866,
+          "state_win_rate": 0.7866324186325073
+        },
+        "16": {
+          "n": 389,
+          "recorded_cos": 0.13376931846141815,
+          "shifted_cos": 0.08714534342288971,
+          "displacement_win_rate": 0.7943444848060608,
+          "state_win_rate": 0.8508997559547424
+        }
+      },
+      "real_taco_play": {
+        "1": {
+          "n": 775,
+          "recorded_cos": -0.01094170194119215,
+          "shifted_cos": -0.011068056337535381,
+          "displacement_win_rate": 0.5212903022766113,
+          "state_win_rate": 0.526451587677002
+        },
+        "4": {
+          "n": 775,
+          "recorded_cos": 0.00846923142671585,
+          "shifted_cos": 0.006521111354231834,
+          "displacement_win_rate": 0.522580623626709,
+          "state_win_rate": 0.514838695526123
+        },
+        "16": {
+          "n": 775,
+          "recorded_cos": 0.003014743560925126,
+          "shifted_cos": -0.0026799323968589306,
+          "displacement_win_rate": 0.633548378944397,
+          "state_win_rate": 0.5290322303771973
+        }
+      },
+      "sim_libero_human": {
+        "1": {
+          "n": 584,
+          "recorded_cos": 0.003512459574267268,
+          "shifted_cos": 0.0031714136712253094,
+          "displacement_win_rate": 0.5222602486610413,
+          "state_win_rate": 0.5496575236320496
+        },
+        "4": {
+          "n": 584,
+          "recorded_cos": 0.016411535441875458,
+          "shifted_cos": -0.0005549678462557495,
+          "displacement_win_rate": 0.676369845867157,
+          "state_win_rate": 0.7208904027938843
+        },
+        "16": {
+          "n": 584,
+          "recorded_cos": 0.026249375194311142,
+          "shifted_cos": -0.0047410898841917515,
+          "displacement_win_rate": 0.8321917653083801,
+          "state_win_rate": 0.8030821681022644
+        }
+      },
+      "sim_metaworld_mt50": {
+        "1": {
+          "n": 372,
+          "recorded_cos": -0.03397778421640396,
+          "shifted_cos": -0.03446417301893234,
+          "displacement_win_rate": 0.5322580933570862,
+          "state_win_rate": 0.5322580933570862
+        },
+        "4": {
+          "n": 372,
+          "recorded_cos": -0.022429173812270164,
+          "shifted_cos": -0.028136109933257103,
+          "displacement_win_rate": 0.6155914068222046,
+          "state_win_rate": 0.5188171863555908
+        },
+        "16": {
+          "n": 372,
+          "recorded_cos": -0.03691522777080536,
+          "shifted_cos": -0.04303521662950516,
+          "displacement_win_rate": 0.698924720287323,
+          "state_win_rate": 0.5430107712745667
+        }
+      },
+      "sim_libero_kinesis": {
+        "1": {
+          "n": 554,
+          "recorded_cos": -0.004895920865237713,
+          "shifted_cos": -0.00489126006141305,
+          "displacement_win_rate": 0.5288808941841125,
+          "state_win_rate": 0.5956678986549377
+        },
+        "4": {
+          "n": 554,
+          "recorded_cos": 0.018384210765361786,
+          "shifted_cos": 0.0030964098405092955,
+          "displacement_win_rate": 0.6552346348762512,
+          "state_win_rate": 0.6642599105834961
+        },
+        "16": {
+          "n": 554,
+          "recorded_cos": 0.033781908452510834,
+          "shifted_cos": 0.0062740580178797245,
+          "displacement_win_rate": 0.7400721907615662,
+          "state_win_rate": 0.7851985692977905
+        }
+      }
+    }
+  },
+  "contrast": {
+    "overall": {
+      "1": {
+        "n": 4984,
+        "recorded_cos": 0.007723870221525431,
+        "shifted_cos": 0.005588700994849205,
+        "displacement_win_rate": 0.5264847278594971,
+        "state_win_rate": 0.5260834693908691
+      },
+      "4": {
+        "n": 4984,
+        "recorded_cos": 0.08228050917387009,
+        "shifted_cos": 0.02513713389635086,
+        "displacement_win_rate": 0.6372391581535339,
+        "state_win_rate": 0.6450642347335815
+      },
+      "16": {
+        "n": 4984,
+        "recorded_cos": 0.1535399854183197,
+        "shifted_cos": 0.04195505008101463,
+        "displacement_win_rate": 0.742977499961853,
+        "state_win_rate": 0.6888041496276855
+      }
+    },
+    "domains": {
+      "real_droid_franka": {
+        "1": {
+          "n": 1221,
+          "recorded_cos": -0.0033320861402899027,
+          "shifted_cos": -0.002769254380837083,
+          "displacement_win_rate": 0.4709254801273346,
+          "state_win_rate": 0.5061424970626831
+        },
+        "4": {
+          "n": 1221,
+          "recorded_cos": 0.029638666659593582,
+          "shifted_cos": 0.02564973756670952,
+          "displacement_win_rate": 0.5135135054588318,
+          "state_win_rate": 0.5544635653495789
+        },
+        "16": {
+          "n": 1221,
+          "recorded_cos": 0.054857589304447174,
+          "shifted_cos": 0.04117508977651596,
+          "displacement_win_rate": 0.5536445379257202,
+          "state_win_rate": 0.5528255701065063
+        }
+      },
+      "real_austin_buds": {
+        "1": {
+          "n": 1089,
+          "recorded_cos": 0.01584600657224655,
+          "shifted_cos": 0.01440596766769886,
+          "displacement_win_rate": 0.5197429060935974,
+          "state_win_rate": 0.5270890593528748
+        },
+        "4": {
+          "n": 1089,
+          "recorded_cos": 0.09250830858945847,
+          "shifted_cos": 0.034003496170043945,
+          "displacement_win_rate": 0.6611570119857788,
+          "state_win_rate": 0.6703397631645203
+        },
+        "16": {
+          "n": 1089,
+          "recorded_cos": 0.18108585476875305,
+          "shifted_cos": 0.055729836225509644,
+          "displacement_win_rate": 0.8163452744483948,
+          "state_win_rate": 0.774104654788971
+        }
+      },
+      "real_utokyo_xarm": {
+        "1": {
+          "n": 389,
+          "recorded_cos": -0.005714970640838146,
+          "shifted_cos": -0.010106095112860203,
+          "displacement_win_rate": 0.5732647776603699,
+          "state_win_rate": 0.5372750759124756
+        },
+        "4": {
+          "n": 389,
+          "recorded_cos": 0.1324983835220337,
+          "shifted_cos": 0.048193883150815964,
+          "displacement_win_rate": 0.7455012798309326,
+          "state_win_rate": 0.7506426572799683
+        },
+        "16": {
+          "n": 389,
+          "recorded_cos": 0.25522544980049133,
+          "shifted_cos": 0.091643787920475,
+          "displacement_win_rate": 0.8560411334037781,
+          "state_win_rate": 0.8277634978294373
+        }
+      },
+      "real_taco_play": {
+        "1": {
+          "n": 775,
+          "recorded_cos": 0.018278058618307114,
+          "shifted_cos": 0.017752856016159058,
+          "displacement_win_rate": 0.5006451606750488,
+          "state_win_rate": 0.5212903022766113
+        },
+        "4": {
+          "n": 775,
+          "recorded_cos": 0.03978613391518593,
+          "shifted_cos": 0.027170490473508835,
+          "displacement_win_rate": 0.5677419304847717,
+          "state_win_rate": 0.5664516091346741
+        },
+        "16": {
+          "n": 775,
+          "recorded_cos": 0.06850539892911911,
+          "shifted_cos": 0.033825214952230453,
+          "displacement_win_rate": 0.6683871150016785,
+          "state_win_rate": 0.5483871102333069
+        }
+      },
+      "sim_libero_human": {
+        "1": {
+          "n": 584,
+          "recorded_cos": 0.013826507143676281,
+          "shifted_cos": 0.008656881749629974,
+          "displacement_win_rate": 0.568493127822876,
+          "state_win_rate": 0.5273972749710083
+        },
+        "4": {
+          "n": 584,
+          "recorded_cos": 0.14242170751094818,
+          "shifted_cos": -0.0057672737166285515,
+          "displacement_win_rate": 0.7482876777648926,
+          "state_win_rate": 0.7602739930152893
+        },
+        "16": {
+          "n": 584,
+          "recorded_cos": 0.2611424922943115,
+          "shifted_cos": -0.007636525202542543,
+          "displacement_win_rate": 0.8938356041908264,
+          "state_win_rate": 0.8818492889404297
+        }
+      },
+      "sim_metaworld_mt50": {
+        "1": {
+          "n": 372,
+          "recorded_cos": -0.0007176338112913072,
+          "shifted_cos": -0.002804182469844818,
+          "displacement_win_rate": 0.5537634491920471,
+          "state_win_rate": 0.5268816947937012
+        },
+        "4": {
+          "n": 372,
+          "recorded_cos": 0.07095860689878464,
+          "shifted_cos": 0.011328489519655704,
+          "displacement_win_rate": 0.7016128897666931,
+          "state_win_rate": 0.6102150678634644
+        },
+        "16": {
+          "n": 372,
+          "recorded_cos": 0.1364879012107849,
+          "shifted_cos": 0.024668889120221138,
+          "displacement_win_rate": 0.801075279712677,
+          "state_win_rate": 0.5994623899459839
+        }
+      },
+      "sim_libero_kinesis": {
+        "1": {
+          "n": 554,
+          "recorded_cos": 0.0100322300568223,
+          "shifted_cos": 0.003082296112552285,
+          "displacement_win_rate": 0.6028881072998047,
+          "state_win_rate": 0.5649819374084473
+        },
+        "4": {
+          "n": 554,
+          "recorded_cos": 0.14658606052398682,
+          "shifted_cos": 0.029394717887043953,
+          "displacement_win_rate": 0.7238267064094543,
+          "state_win_rate": 0.7328519821166992
+        },
+        "16": {
+          "n": 554,
+          "recorded_cos": 0.26246294379234314,
+          "shifted_cos": 0.05696449428796768,
+          "displacement_win_rate": 0.8429602980613708,
+          "state_win_rate": 0.7761732935905457
+        }
+      }
+    }
+  },
+  "candidate": {
+    "overall": {
+      "1": {
+        "n": 4984,
+        "recorded_cos": -0.0066689602099359035,
+        "shifted_cos": -0.006559744011610746,
+        "displacement_win_rate": 0.5004012584686279,
+        "state_win_rate": 0.5487560033798218
+      },
+      "4": {
+        "n": 4984,
+        "recorded_cos": 0.01940096542239189,
+        "shifted_cos": 0.011943046003580093,
+        "displacement_win_rate": 0.569622814655304,
+        "state_win_rate": 0.5694221258163452
+      },
+      "16": {
+        "n": 4984,
+        "recorded_cos": 0.03607764467597008,
+        "shifted_cos": 0.021814920008182526,
+        "displacement_win_rate": 0.6254012584686279,
+        "state_win_rate": 0.6145666241645813
+      }
+    },
+    "domains": {
+      "real_droid_franka": {
+        "1": {
+          "n": 1221,
+          "recorded_cos": -0.012805920094251633,
+          "shifted_cos": -0.012503424659371376,
+          "displacement_win_rate": 0.4954954981803894,
+          "state_win_rate": 0.5151515007019043
+        },
+        "4": {
+          "n": 1221,
+          "recorded_cos": 0.012728424742817879,
+          "shifted_cos": 0.011596862226724625,
+          "displacement_win_rate": 0.5217035412788391,
+          "state_win_rate": 0.534807562828064
+        },
+        "16": {
+          "n": 1221,
+          "recorded_cos": 0.021555623039603233,
+          "shifted_cos": 0.021542321890592575,
+          "displacement_win_rate": 0.4905814826488495,
+          "state_win_rate": 0.5487305521965027
+        }
+      },
+      "real_austin_buds": {
+        "1": {
+          "n": 1089,
+          "recorded_cos": 0.006545062642544508,
+          "shifted_cos": 0.006451641675084829,
+          "displacement_win_rate": 0.510560154914856,
+          "state_win_rate": 0.5592286586761475
+        },
+        "4": {
+          "n": 1089,
+          "recorded_cos": 0.021815557032823563,
+          "shifted_cos": 0.012072685174643993,
+          "displacement_win_rate": 0.5886133909225464,
+          "state_win_rate": 0.5785123705863953
+        },
+        "16": {
+          "n": 1089,
+          "recorded_cos": 0.03343415632843971,
+          "shifted_cos": 0.015562067739665508,
+          "displacement_win_rate": 0.6841138601303101,
+          "state_win_rate": 0.6170799136161804
+        }
+      },
+      "real_utokyo_xarm": {
+        "1": {
+          "n": 389,
+          "recorded_cos": -0.037904974073171616,
+          "shifted_cos": -0.03817443922162056,
+          "displacement_win_rate": 0.49357327818870544,
+          "state_win_rate": 0.6143959164619446
+        },
+        "4": {
+          "n": 389,
+          "recorded_cos": 0.03859138861298561,
+          "shifted_cos": 0.019420668482780457,
+          "displacement_win_rate": 0.6426734924316406,
+          "state_win_rate": 0.6863753199577332
+        },
+        "16": {
+          "n": 389,
+          "recorded_cos": 0.09175200015306473,
+          "shifted_cos": 0.05516808480024338,
+          "displacement_win_rate": 0.7455012798309326,
+          "state_win_rate": 0.7429305911064148
+        }
+      },
+      "real_taco_play": {
+        "1": {
+          "n": 775,
+          "recorded_cos": -0.0002879425883293152,
+          "shifted_cos": -5.754716767114587e-05,
+          "displacement_win_rate": 0.49419355392456055,
+          "state_win_rate": 0.526451587677002
+        },
+        "4": {
+          "n": 775,
+          "recorded_cos": 0.010910184122622013,
+          "shifted_cos": 0.010149636305868626,
+          "displacement_win_rate": 0.5212903022766113,
+          "state_win_rate": 0.5354838967323303
+        },
+        "16": {
+          "n": 775,
+          "recorded_cos": 0.012166460044682026,
+          "shifted_cos": 0.010007532313466072,
+          "displacement_win_rate": 0.5574193596839905,
+          "state_win_rate": 0.5380645394325256
+        }
+      },
+      "sim_libero_human": {
+        "1": {
+          "n": 584,
+          "recorded_cos": 0.001482806634157896,
+          "shifted_cos": 0.0014235605485737324,
+          "displacement_win_rate": 0.5,
+          "state_win_rate": 0.5753424763679504
+        },
+        "4": {
+          "n": 584,
+          "recorded_cos": 0.028513725847005844,
+          "shifted_cos": 0.015571806579828262,
+          "displacement_win_rate": 0.5787671208381653,
+          "state_win_rate": 0.6130136847496033
+        },
+        "16": {
+          "n": 584,
+          "recorded_cos": 0.06243521720170975,
+          "shifted_cos": 0.03102496825158596,
+          "displacement_win_rate": 0.7431507110595703,
+          "state_win_rate": 0.7568492889404297
+        }
+      },
+      "sim_metaworld_mt50": {
+        "1": {
+          "n": 372,
+          "recorded_cos": -0.019819874316453934,
+          "shifted_cos": -0.021282309666275978,
+          "displacement_win_rate": 0.5215053558349609,
+          "state_win_rate": 0.5456989407539368
+        },
+        "4": {
+          "n": 372,
+          "recorded_cos": 0.0009113347623497248,
+          "shifted_cos": -0.005981109570711851,
+          "displacement_win_rate": 0.5967742204666138,
+          "state_win_rate": 0.524193525314331
+        },
+        "16": {
+          "n": 372,
+          "recorded_cos": 0.004935938864946365,
+          "shifted_cos": -0.0032815251033753157,
+          "displacement_win_rate": 0.6317204236984253,
+          "state_win_rate": 0.524193525314331
+        }
+      },
+      "sim_libero_kinesis": {
+        "1": {
+          "n": 554,
+          "recorded_cos": -0.005874405615031719,
+          "shifted_cos": -0.004463539458811283,
+          "displacement_win_rate": 0.4909747242927551,
+          "state_win_rate": 0.5613718628883362
+        },
+        "4": {
+          "n": 554,
+          "recorded_cos": 0.03057289496064186,
+          "shifted_cos": 0.01791994646191597,
+          "displacement_win_rate": 0.6263538002967834,
+          "state_win_rate": 0.577617347240448
+        },
+        "16": {
+          "n": 554,
+          "recorded_cos": 0.060763370245695114,
+          "shifted_cos": 0.034948065876960754,
+          "displacement_win_rate": 0.6895306706428528,
+          "state_win_rate": 0.6823104619979858
+        }
+      }
+    }
+  }
+}

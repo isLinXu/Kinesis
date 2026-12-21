@@ -1,0 +1,107 @@
+{
+  "model": "m3_kinesis_jepa_v2.pt",
+  "weights": "052782c8f0ea7b1707e8ce5d7e9c6c153b9dac427b2ae1b5078fd3ba0b032eaf",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "domain_id": null,
+  "image_size": 128,
+  "execute": 4,
+  "episodes": [
+    {
+      "task": "libero_spatial:0",
+      "init": 3,
+      "seed": 100,
+      "success": false,
+      "steps": 185,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.43108,
+      "seconds": 31.09,
+      "in_local_train": true,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "task": "libero_spatial:0",
+      "init": 9,
+      "seed": 101,
+      "success": false,
+      "steps": 185,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.5253,
+      "seconds": 16.79,
+      "in_local_train": false,
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "task": "libero_object:0",
+      "init": 3,
+      "seed": 100,
+      "success": false,
+      "steps": 185,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.31681,
+      "seconds": 12.75,
+      "in_local_train": true,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "task": "libero_object:0",
+      "init": 9,
+      "seed": 101,
+      "success": true,
+      "steps": 128,
+      "termination": "success",
+      "max_eef_disp_m": 0.33149,
+      "seconds": 10.93,
+      "in_local_train": false,
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "task": "libero_goal:0",
+      "init": 3,
+      "seed": 100,
+      "success": false,
+      "steps": 185,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.32383,
+      "seconds": 14.84,
+      "in_local_train": true,
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "task": "libero_goal:0",
+      "init": 9,
+      "seed": 101,
+      "success": false,
+      "steps": 185,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.31057,
+      "seconds": 13.01,
+      "in_local_train": false,
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "task": "libero_10:0",
+      "init": 3,
+      "seed": 100,
+      "success": false,
+      "steps": 220,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.34083,
+      "seconds": 16.66,
+      "in_local_train": true,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "task": "libero_10:0",
+      "init": 9,
+      "seed": 101,
+      "success": false,
+      "steps": 220,
+      "termination": "step_limit",
+      "max_eef_disp_m": 0.24596,
+      "seconds": 17.62,
+      "in_local_train": false,
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    }
+  ]
+}

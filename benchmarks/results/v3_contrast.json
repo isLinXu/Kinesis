@@ -1,0 +1,252 @@
+{
+  "base": "v3_candidate.pt",
+  "seed": 72,
+  "args": {
+    "epochs": 4,
+    "steps": 24,
+    "batch": 48,
+    "threads": 2,
+    "device": "cpu",
+    "contrast": 1.0,
+    "spread": 1.5
+  },
+  "training": {
+    "stage": "contrast",
+    "epochs": 4,
+    "steps_per_epoch": 24,
+    "train_wall_s": 283.6,
+    "final_loss": 3.0333,
+    "loss_curve": [
+      3.3088,
+      3.121,
+      3.0876,
+      3.0333
+    ],
+    "auxiliary": [
+      {
+        "contrast": 0.6803995221853256,
+        "spread": 0.41215384006500244
+      },
+      {
+        "contrast": 0.6260067224502563,
+        "spread": 0.3158329265813033
+      },
+      {
+        "contrast": 0.6159212092558543,
+        "spread": 0.28178304930528003
+      },
+      {
+        "contrast": 0.6098382497827212,
+        "spread": 0.2624502573162317
+      }
+    ]
+  },
+  "evaluation": {
+    "per_domain": {
+      "real_droid_franka": {
+        "is_real": true,
+        "robot": "Franka Panda (DROID)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9793,
+          "t+4": 0.9453,
+          "t+8": 0.921,
+          "t+12": 0.9016,
+          "t+16": 0.8736
+        },
+        "effective_rank": 23.28,
+        "effective_rank_ood": 37.01,
+        "val_action_mae": 0.1869,
+        "val_action_mae_step1": 0.1851,
+        "surprise_auc": 0.751,
+        "surprise_auc_teleport": 1.0,
+        "surprise_auc_slip": 0.502
+      },
+      "real_austin_buds": {
+        "is_real": true,
+        "robot": "Franka Panda (Austin BUDS)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9465,
+          "t+4": 0.903,
+          "t+8": 0.8612,
+          "t+12": 0.818,
+          "t+16": 0.7862
+        },
+        "effective_rank": 16.49,
+        "effective_rank_ood": 27.42,
+        "val_action_mae": 0.257,
+        "val_action_mae_step1": 0.2524,
+        "surprise_auc": 0.7508,
+        "surprise_auc_teleport": 0.9994,
+        "surprise_auc_slip": 0.5021
+      },
+      "real_utokyo_xarm": {
+        "is_real": true,
+        "robot": "xArm (UTokyo)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.956,
+          "t+4": 0.8967,
+          "t+8": 0.8387,
+          "t+12": 0.7876,
+          "t+16": 0.75
+        },
+        "effective_rank": 17.09,
+        "effective_rank_ood": 34.16,
+        "val_action_mae": 0.1436,
+        "val_action_mae_step1": 0.1064,
+        "surprise_auc": 0.7501,
+        "surprise_auc_teleport": 0.9975,
+        "surprise_auc_slip": 0.5027
+      },
+      "real_taco_play": {
+        "is_real": true,
+        "robot": "Franka Panda (Taco Play)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9823,
+          "t+4": 0.9537,
+          "t+8": 0.9333,
+          "t+12": 0.9136,
+          "t+16": 0.8898
+        },
+        "effective_rank": 18.73,
+        "effective_rank_ood": 32.95,
+        "val_action_mae": 0.2206,
+        "val_action_mae_step1": 0.2119,
+        "surprise_auc": 0.7502,
+        "surprise_auc_teleport": 0.999,
+        "surprise_auc_slip": 0.5015
+      },
+      "sim_libero_human": {
+        "is_real": false,
+        "robot": "Franka Panda (LIBERO 40)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9906,
+          "t+4": 0.9795,
+          "t+8": 0.9594,
+          "t+12": 0.9376,
+          "t+16": 0.9114
+        },
+        "effective_rank": 8.78,
+        "effective_rank_ood": 14.0,
+        "val_action_mae": 0.2501,
+        "val_action_mae_step1": 0.2597,
+        "surprise_auc": 0.7527,
+        "surprise_auc_teleport": 1.0,
+        "surprise_auc_slip": 0.5053
+      },
+      "sim_metaworld_mt50": {
+        "is_real": false,
+        "robot": "Sawyer (Meta-World)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9962,
+          "t+4": 0.993,
+          "t+8": 0.9858,
+          "t+12": 0.9769,
+          "t+16": 0.9667
+        },
+        "effective_rank": 12.35,
+        "effective_rank_ood": 39.69,
+        "val_action_mae": 0.593,
+        "val_action_mae_step1": 0.6623,
+        "surprise_auc": 0.7522,
+        "surprise_auc_teleport": 0.9998,
+        "surprise_auc_slip": 0.5046
+      },
+      "sim_libero_kinesis": {
+        "is_real": false,
+        "robot": "Franka Panda (LIBERO MPC)",
+        "val_windows": 128,
+        "rollout_cos": {
+          "t+1": 0.9898,
+          "t+4": 0.9788,
+          "t+8": 0.9558,
+          "t+12": 0.9317,
+          "t+16": 0.9061
+        },
+        "effective_rank": 8.93,
+        "effective_rank_ood": 13.47,
+        "val_action_mae": 0.2578,
+        "val_action_mae_step1": 0.2864,
+        "surprise_auc": 0.7584,
+        "surprise_auc_teleport": 1.0,
+        "surprise_auc_slip": 0.5167
+      }
+    },
+    "real_robot_avg": {
+      "domains": 4,
+      "cos_t16": 0.8249,
+      "effective_rank": 18.9,
+      "surprise_auc": 0.7505,
+      "val_action_mae": 0.202
+    },
+    "sim_avg": {
+      "domains": 3,
+      "cos_t16": 0.9281,
+      "effective_rank": 10.02,
+      "surprise_auc": 0.7544,
+      "val_action_mae": 0.367
+    },
+    "verb_reversal_acc_pct": 0.0,
+    "verb_antisym_rate_pct": 0.0,
+    "verb_unseen_cos": 0.2734,
+    "verb_mutual_cos": 0.8298,
+    "infer_ms": 27.69,
+    "max_hz": 36.1,
+    "action_control": {
+      "real_droid_franka": {
+        "n": 1221,
+        "persistence": 0.9036872982978821,
+        "recorded": 0.8739067912101746,
+        "shifted": 0.8715872168540955,
+        "win_rate": 0.5528255701065063
+      },
+      "real_austin_buds": {
+        "n": 1089,
+        "persistence": 0.8056262135505676,
+        "recorded": 0.7871049642562866,
+        "shifted": 0.7599050402641296,
+        "win_rate": 0.774104654788971
+      },
+      "real_utokyo_xarm": {
+        "n": 389,
+        "persistence": 0.7428283095359802,
+        "recorded": 0.7441502809524536,
+        "shifted": 0.7066179513931274,
+        "win_rate": 0.8277634978294373
+      },
+      "real_taco_play": {
+        "n": 775,
+        "persistence": 0.9156718850135803,
+        "recorded": 0.8867648839950562,
+        "shifted": 0.8820629119873047,
+        "win_rate": 0.5483871102333069
+      },
+      "sim_libero_human": {
+        "n": 584,
+        "persistence": 0.9327554702758789,
+        "recorded": 0.9144558906555176,
+        "shifted": 0.8781113028526306,
+        "win_rate": 0.8818492889404297
+      },
+      "sim_metaworld_mt50": {
+        "n": 372,
+        "persistence": 0.9875755906105042,
+        "recorded": 0.9678029417991638,
+        "shifted": 0.9627914428710938,
+        "win_rate": 0.5994623899459839
+      },
+      "sim_libero_kinesis": {
+        "n": 554,
+        "persistence": 0.9281045794487,
+        "recorded": 0.9064485430717468,
+        "shifted": 0.8641510605812073,
+        "win_rate": 0.7761732935905457
+      }
+    }
+  }
+}

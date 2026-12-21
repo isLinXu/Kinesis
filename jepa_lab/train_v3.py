@@ -84,6 +84,7 @@ class MultiDomainCorpus:
         pro_chunks: List[torch.Tensor] = []
         act_chunks: List[torch.Tensor] = []
         ep_texts: List[torch.Tensor] = []
+        episode_ends = []
 
         # Per-domain train & val window indices: [global_t, ep_idx, domain_id, dt_float, is_real]
         self.train_windows_by_dom: Dict[int, List[Tuple[int, int, int, float, int]]] = defaultdict(list)
@@ -148,8 +149,10 @@ class MultiDomainCorpus:
                         self.val_windows_by_dom[did].append((global_offset + t_loc, ep_global_idx, did, dt_val, is_real))
 
                 global_offset += T
+                episode_ends.append(global_offset)
                 ep_global_idx += 1
 
+        self.episode_ends = torch.tensor(episode_ends, dtype=torch.long)
         self.all_vis = torch.cat(vis_chunks, dim=0)   # [N_tot, 896] fp16
         self.all_pro = torch.cat(pro_chunks, dim=0)   # [N_tot, 16] fp32
         self.all_act = torch.cat(act_chunks, dim=0)   # [N_tot, 7] fp32
@@ -221,15 +224,18 @@ class MultiDomainCorpus:
         B = len(t_idx)
         offsets = torch.arange(HORIZON, dtype=torch.long).unsqueeze(0)  # [1, 16]
         seq_idx = t_idx.unsqueeze(1) + offsets  # [B, 16]
-        # Next action chunk (clamped safely to max buffer index)
-        max_idx = self.all_act.shape[0] - 1
-        next_idx = (t_idx.unsqueeze(1) + HORIZON + offsets).clamp(max=max_idx)
+        # The second chunk can extend beyond this episode. Never train on its neighbour.
+        next_idx = seq_idx + HORIZON
+        ends = self.episode_ends[ep_idx, None]
+        valid = next_idx < ends
+        next_idx = torch.minimum(next_idx, ends - 1)
 
         return {
             "vis_t": self.all_vis[t_idx].float().to(device),
             "pro_t": self.all_pro[t_idx].to(device),
             "act_seq": self.all_act[seq_idx].to(device),
             "act_next": self.all_act[next_idx].to(device),
+            "act_next_valid": valid.to(device),
             "vis_k1": self.all_vis[t_idx + 1].float().to(device),
             "pro_k1": self.all_pro[t_idx + 1].to(device),
             "vis_k4": self.all_vis[t_idx + 4].float().to(device),
@@ -311,6 +317,9 @@ def run_training_stage(
     w_vicreg: float,
     ema_decay: float = 0.99,
     seed: int = 42,
+    w_contrast: float = 0.0,
+    w_spread: float = 0.0,
+    monitor_auxiliary: bool = False,
 ) -> Dict[str, Any]:
     rng = np.random.default_rng(seed)
     torch.manual_seed(seed)
@@ -325,6 +334,7 @@ def run_training_stage(
 
     t0 = time.perf_counter()
     loss_curve: List[float] = []
+    extra_curve = []
     print(f"\n[TrainV3] === {stage_name} | epochs={epochs} × {steps_per_epoch} steps (B={batch_size}, lr={lr}) ===", flush=True)
 
     for ep in range(epochs):
@@ -332,6 +342,7 @@ def run_training_stage(
         ep_act = 0.0
         ep_dyn = 0.0
         ep_verb = 0.0
+        ep_contrast = ep_spread = 0.
 
         for _ in range(steps_per_epoch):
             batch = corpus.sample_balanced_batch(rng, batch_size, domain_weights, device)
@@ -405,7 +416,10 @@ def run_training_stage(
 
             # Weight early steps slightly higher for crisp closed-loop H_exec=4 accuracy
             step_w = torch.linspace(1.35, 0.75, HORIZON, device=device).view(1, HORIZON, 1)
-            loss_act = (F.l1_loss(a_hat_t, aseq, reduction="none") * step_w).mean() + 0.45 * F.l1_loss(a_hat_f, anext)
+            mask = batch["act_next_valid"]
+            next_error = (a_hat_f - anext).abs().mean(dim=-1)
+            future_loss = (next_error * mask).sum() / mask.sum().clamp_min(1)
+            loss_act = (F.l1_loss(a_hat_t, aseq, reduction="none") * step_w).mean() + 0.45 * future_loss
 
             loss = (
                 w_action * loss_act
@@ -415,6 +429,19 @@ def run_training_stage(
                 + w_vicreg * loss_var
             )
 
+            if w_contrast or w_spread or monitor_auxiliary:
+                from jepa_lab.contrast_v3 import contrast_terms, spread_loss
+                # Also draw negatives and dropout masks in the zero-weight control
+                # so subsequent augmentations use the same random stream.
+                if w_contrast or monitor_auxiliary:
+                    nce = contrast_terms(model, z_t, batch, aseq, rollout,
+                                         {1: z_tgt1, 4: z_tgt4, 16: z_tgt16})
+                    loss = loss + w_contrast * nce
+                    ep_contrast += nce.detach().item()
+                if w_spread or monitor_auxiliary:
+                    spread = .5 * (spread_loss(z_t, did) + spread_loss(z_f_online, did))
+                    loss = loss + w_spread * spread
+                    ep_spread += spread.detach().item()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             opt.step()
@@ -428,6 +455,8 @@ def run_training_stage(
 
         avg_loss = ep_loss / steps_per_epoch
         loss_curve.append(round(avg_loss, 4))
+        if w_contrast or w_spread or monitor_auxiliary:
+            extra_curve.append(dict(contrast=ep_contrast/steps_per_epoch, spread=ep_spread/steps_per_epoch))
         if (ep + 1) % max(1, epochs // 5) == 0 or ep == 0:
             elapsed = time.perf_counter() - t0
             print(
@@ -445,6 +474,7 @@ def run_training_stage(
         "train_wall_s": round(time.perf_counter() - t0, 1),
         "final_loss": loss_curve[-1],
         "loss_curve": loss_curve,
+        "auxiliary": extra_curve,
     }
 
 
