@@ -476,3 +476,67 @@ resume. Parallel jobs must use disjoint `--suites`. Replaying disclosed start
 indices is a replication. Choose unused indices for a later blind study.
 See the [v3.6 report](benchmarks/JEPA_V36_REPORT.md) and
 [task matrix](benchmarks/results/v36/tasks.csv).
+
+## JEPA v3.7 dynamic manipulation and recovery
+
+The [feature extractor](jepa_lab/features_v37.py) consumes the existing RGB
+tracker, language, commanded phase and proprioception. A [multi-head
+model](jepa_lab/net_v37.py) learns residual translation and rotation, predicts
+finger and support contact, estimates bottom clearance relative to the
+destination, scores subgoal completion and stability, and proposes a bounded
+grasp correction. The [controller](jepa_lab/v37.py) reserves time for later
+operations. A [post-loss search](jepa_lab/regrasp_v37.py) uses the v3.6
+heatmaps to choose a pickup near the estimated loss position. The simulator
+provides supervision only during data collection and metrics during evaluation.
+
+Use the v3.6 benchmark environment, checkpoints and training records. The
+protocol uses two training rounds, each split into four disjoint shards. The
+second round depends on the first checkpoint. Run the commands below from
+the repository root in a fresh experiment directory layout. Preserve existing
+artifacts and results before training. Resuming the frozen evaluation only
+requires the blind command with the original seal and identical artifacts.
+
+```sh
+for round in 1 2
+do
+    for shard in 0 1 2 3
+    do
+        MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v37.py "$round" "$shard"
+    done
+    .venv-bench/bin/python -m jepa_lab.train_v37 "$round"
+done
+.venv-bench/bin/python benchmarks/diagnose_v37.py
+.venv-bench/bin/python benchmarks/run_v37.py seal
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v37.py blind
+.venv-bench/bin/python benchmarks/summarize_v37.py
+.venv-bench/bin/python benchmarks/report_v37.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Use one writer per suite with `--suites`. Replaying the disclosed indices is
+a replication. Before another blind study, audit remaining starts and change
+the split. See the [evaluation report](benchmarks/JEPA_V37_REPORT.md) and
+[interactive comparison](benchmarks/results/v37/index.html).
+
+### Matched v3.6 controls for the v3.7 study
+
+The [supplement](benchmarks/paired_v37.py) reuses the 80 SearchServo runs
+and the 40 LearnedServo controls at start 40. It runs LearnedServo at 45
+and FusionServo at 40 and 45 through the same v3.6 evaluation path. The
+strategy constructor changes for FusionServo. The evaluator, seeds, budgets,
+release probe and logged input hashes stay fixed. The supplement has its
+own manifest and result directory. The original 400 rows remain untouched.
+
+The seal and rollout commands need the frozen local checkpoints and training
+records. Use them only for a fresh replication. The last two commands can
+rebuild the comparison and Pages files from the published records with the
+Python standard library.
+
+```sh
+.venv-bench/bin/python -m benchmarks.paired_v37 seal
+for shard in 0 1 2 3; do
+    MUJOCO_GL=glfw .venv-bench/bin/python -m benchmarks.paired_v37 "$shard"
+done
+python3 -m benchmarks.summarize_paired_v37
+python3 -m benchmarks.report_paired_v37 --pages
+```
