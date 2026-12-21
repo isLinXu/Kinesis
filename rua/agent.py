@@ -314,6 +314,9 @@ class DualSpeedAgent:
     ) -> None:
         self.cfg = cfg
         self.env = env
+        self.on_arm_stop: Callable[[], None] = lambda: None
+        self.hardware_fault: Callable[[], str] = lambda: ""
+        self.awaiting_arm_resume = False
         self.jepa = jepa
         self.memory = memory
         self.llm = llm_bridge
@@ -1090,6 +1093,8 @@ class DualSpeedAgent:
 
     def fast_direct_nudge(self, text: str) -> Optional[str]:
         """System-1 fast directional nudge or release, guarded by JEPA Pre-Execution Safety Gate."""
+        if self.hardware_fault() or self.awaiting_arm_resume:
+            return "机械臂保护中，未执行微调。请检查硬件连接和暂停状态。"
         t0 = time.perf_counter()
         low = text.lower()
 
@@ -1134,6 +1139,7 @@ class DualSpeedAgent:
         t0 = time.perf_counter()
         if estop:
             self.env.emergency_stop(keep_grip=True)
+            self.on_arm_stop()
         if self.active_task is not None:
             self.suspended_task = self.active_task
             self.suspended_queue = list(self.task_queue)
@@ -1146,6 +1152,10 @@ class DualSpeedAgent:
         self.memory.record_event("barge_in", f"中断挂起：{reason}", self.env.sim_time)
 
     def resume_suspended(self) -> Tuple[bool, str]:
+        if self.hardware_fault():
+            return False, "硬件保护已锁定，请检查网桥并重新连接设备。"
+        was_waiting = self.awaiting_arm_resume
+        self.awaiting_arm_resume = False
         self.env.clear_estop()
         if self.suspended_task is not None:
             self.active_task = self.suspended_task
@@ -1155,6 +1165,8 @@ class DualSpeedAgent:
             self._log_slow("RESUME", f"断点恢复执行：{self.active_task.description}")
             self.memory.record_event("skill", f"恢复任务：{self.active_task.description}", self.env.sim_time)
             return True, f"已解除安全保持，继续执行：{self.active_task.description}。"
+        if was_waiting:
+            return True, "已确认机械臂连接，开始同步状态。"
         return False, "当前没有暂停的任务，机械臂已解除急停并待命。"
 
     # ------------------------------------------------------------------
@@ -1815,6 +1827,8 @@ class DualSpeedAgent:
 
     async def plan_and_dispatch(self, user_text: str, is_redirect: bool = False) -> Dict[str, Any]:
         """Slow-loop planning: uses OpenAI-compatible VLM if configured, else unified multi-embodiment planner."""
+        if self.hardware_fault() or self.awaiting_arm_resume:
+            return {"ok": False, "skills": [], "reply": "机械臂保护中，请检查硬件连接和暂停状态。"}
         self.env.clear_estop()
         self.pre_attend_target = None
         self.nudge_target = None

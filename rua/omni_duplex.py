@@ -593,6 +593,8 @@ class OmniDuplexEngine:
             held_obj = self.env.objects.get(held) if held else None
             hold_note = f"（安全握持「{held_obj.name_zh}」防跌落）" if held_obj is not None else ""
             reply = f"已立即联动全设备安全急停{hold_note}，说「继续」即可断点恢复。"
+            if self.agent.hardware_fault():
+                reply = "已锁定机械臂控制并请求停止。请检查设备，复位网桥后重新连接。"
             ms = (time.perf_counter() - t0) * 1000.0
             self.last_latency_ms = ms
             self._append_dialogue("rua", reply, "FAST·ESTOP", ms)

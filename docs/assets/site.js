@@ -88,11 +88,11 @@
     if (chapterBar) chapterBar.style.display = isWb ? "none" : "";
     if (metaLabel) {
       const en = isWb
-        ? "kinesis_workbench_demo.mp4 · 1920×1080 @ 30fps · 38s · Uncut Live Recorded 3D Studio & /#benchmarks Reel"
-        : "kinesis_demo.mp4 · 1920×1080 @ 30fps · 78s · Real Live 3D Studio + GPU Code2Video v2 + Voiceover";
+        ? "kinesis_workbench_demo.mp4 · 1920×1080 @ 30fps · 49s · Recorded 3D Studio & /#benchmarks Reel"
+        : "kinesis_demo.mp4 · 1920×1080 @ 30fps · 56s · Simulation capture + Code2Video v3 + Voiceover";
       const zh = isWb
-        ? "kinesis_workbench_demo.mp4 · 1920×1080 @ 30fps · 38秒 · 纯实景 3D 工作室与 /#benchmarks 录制合集"
-        : "kinesis_demo.mp4 · 1920×1080 @ 30fps · 78秒 · 实景工作台录屏 + GPU Code2Video v2 动效 + 英文配音";
+        ? "kinesis_workbench_demo.mp4 · 1920×1080 @ 30fps · 49秒 · 仿真 3D 工作室与 /#benchmarks 录制合集"
+        : "kinesis_demo.mp4 · 1920×1080 @ 30fps · 56秒 · 仿真工作台录屏 + Code2Video v3 动效 + 英文配音";
       metaLabel.setAttribute("data-en", en);
       metaLabel.setAttribute("data-zh", zh);
       metaLabel.textContent = (root.getAttribute("data-lang") === "zh") ? zh : en;

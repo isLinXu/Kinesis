@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 
 from .config import JEPAConfig
+from .world_mpc import rerank
 
 CANONICAL_OBJECTS = [
     "red_mug",
@@ -50,6 +51,7 @@ class JEPAStepMetrics:
     surprise_spike: bool = False
     raw_spike: bool = False
     online_loss: float = 0.0
+    visual_mpc: dict = field(default_factory=dict)
     update_steps: int = 0
     latent_norm: float = 0.0
     trajectory_score: float = 100.0
@@ -71,6 +73,7 @@ class JEPAStepMetrics:
             "surprise_spike": self.surprise_spike,
             "online_loss": round(self.online_loss, 5),
             "update_steps": self.update_steps,
+            "visual_mpc": self.visual_mpc,
             "latent_norm": round(self.latent_norm, 3),
             "trajectory_score": round(self.trajectory_score, 1),
             "collision_risk": round(self.collision_risk, 3),
@@ -97,6 +100,7 @@ class ActionConditionedJEPA:
 
     def __init__(self, cfg: JEPAConfig, seed: int = 42) -> None:
         self.cfg = cfg
+        self.world_hint = None
         self.latent_dim = cfg.latent_dim
         self.rng = np.random.default_rng(seed)
 
@@ -448,7 +452,8 @@ class ActionConditionedJEPA:
         final_z_trajs = np.zeros((K, H + 1, self.latent_dim), dtype=np.float64)
         final_coll_pen = np.zeros(K, dtype=np.float64)
 
-        for _ in range(iters):
+        self.metrics.visual_mpc = {"applied": False, "changed": False}
+        for iteration in range(iters):
             noise = self.rng.normal(0.0, 1.0, size=(K, H, self.ACTION_DIM))
             samples = mean[None, :, :] + noise * std[None, :, :]
             # Always include zero-noise mean + upward vault & lateral dodge proposals when obstacles are active
@@ -555,6 +560,11 @@ class ActionConditionedJEPA:
 
             total_cost = stage_latent_cost + terminal_latent_cost + probe_stage_cost + probe_term_cost + coll_cost + bound_cost + smooth_cost + jerk_cost
 
+            if (iteration == iters - 1 and self.world_hint is not None
+                    and obs["robot"].get("state_source") == "simulation"):
+                total_cost, self.metrics.visual_mpc = rerank(
+                    self.world_hint, samples, total_cost, coll_cost, bound_cost, ee_curr,
+                    ee_goal, dt, self.cfg.visual_mpc_weight, elites_n)
             elite_idx = np.argsort(total_cost)[:elites_n]
             elite_samples = samples[elite_idx]
             mean = 0.72 * np.mean(elite_samples, axis=0) + 0.28 * mean

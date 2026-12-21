@@ -1,0 +1,1415 @@
+{
+  "stage": "adapt",
+  "domains": {
+    "real_droid_franka": {
+      "n": 1221,
+      "persistence": 0.9669655561447144,
+      "recorded": 0.964249312877655,
+      "shuffled": 0.9641545414924622
+    },
+    "real_austin_buds": {
+      "n": 1089,
+      "persistence": 0.9627304673194885,
+      "recorded": 0.9589502811431885,
+      "shuffled": 0.9583596587181091
+    },
+    "real_utokyo_xarm": {
+      "n": 389,
+      "persistence": 0.9581595659255981,
+      "recorded": 0.9576602578163147,
+      "shuffled": 0.955929160118103
+    },
+    "real_taco_play": {
+      "n": 775,
+      "persistence": 0.9714990258216858,
+      "recorded": 0.9694468379020691,
+      "shuffled": 0.9692259430885315
+    },
+    "sim_libero_human": {
+      "n": 584,
+      "persistence": 0.9798832535743713,
+      "recorded": 0.9786250591278076,
+      "shuffled": 0.977814257144928
+    },
+    "sim_metaworld_mt50": {
+      "n": 372,
+      "persistence": 0.9955798983573914,
+      "recorded": 0.9939261078834534,
+      "shuffled": 0.9938175082206726
+    },
+    "sim_libero_kinesis": {
+      "n": 554,
+      "persistence": 0.9775784015655518,
+      "recorded": 0.9753047823905945,
+      "shuffled": 0.9744522571563721
+    }
+  },
+  "fusion_checked": true,
+  "mpc": {
+    "retreat_vetoes": 3,
+    "cases": 147,
+    "applied": 82,
+    "changed": 35,
+    "mean_baseline_mm": 13.555534734971143,
+    "mean_assisted_mm": 13.992455457444025
+  },
+  "probes": [
+    {
+      "index": 0,
+      "baseline_mm": 18.628543028903543,
+      "assisted_mm": 18.628543028903543,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 3,
+      "baseline_mm": 16.22064934745232,
+      "assisted_mm": 16.22064934745232,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 6,
+      "baseline_mm": 19.851103222956688,
+      "assisted_mm": 19.851103222956688,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 10,
+      "baseline_mm": 14.105490030942455,
+      "assisted_mm": 14.105490030942455,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 13,
+      "baseline_mm": 10.510576767585059,
+      "assisted_mm": 10.510576767585059,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 17,
+      "baseline_mm": -3.3156183654814293,
+      "assisted_mm": -3.3156183654814293,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 20,
+      "baseline_mm": 9.7331635793865,
+      "assisted_mm": 9.7331635793865,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 24,
+      "baseline_mm": 13.636560088776035,
+      "assisted_mm": 13.636560088776035,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.77,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 27,
+      "baseline_mm": 14.993381858662252,
+      "assisted_mm": 14.993381858662252,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 9.85,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 31,
+      "baseline_mm": 20.421869827592907,
+      "assisted_mm": 20.421869827592907,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 34,
+      "baseline_mm": 15.952175696479081,
+      "assisted_mm": 15.952175696479081,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 10.01,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 38,
+      "baseline_mm": 8.465719827189744,
+      "assisted_mm": 8.465719827189744,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 36.73,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 41,
+      "baseline_mm": 13.088124031114589,
+      "assisted_mm": 13.088124031114589,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 33.09,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 45,
+      "baseline_mm": 18.182579791266363,
+      "assisted_mm": 18.182579791266363,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 48,
+      "baseline_mm": 15.986982110937603,
+      "assisted_mm": 15.986982110937603,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.58,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 52,
+      "baseline_mm": 16.350132021113435,
+      "assisted_mm": 16.350132021113435,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 55,
+      "baseline_mm": 20.640359592226265,
+      "assisted_mm": 20.19050163833497,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.43,
+      "candidates": 2,
+      "base_cost_delta": 0.006528144459543861
+    },
+    {
+      "index": 59,
+      "baseline_mm": 13.171581584374813,
+      "assisted_mm": 19.378440660539162,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 5.76,
+      "candidates": 2,
+      "base_cost_delta": 0.007301157378588774
+    },
+    {
+      "index": 62,
+      "baseline_mm": 15.312826908542881,
+      "assisted_mm": 15.312826908542881,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.1,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 66,
+      "baseline_mm": 15.092588358285836,
+      "assisted_mm": 20.170143641387682,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.09,
+      "candidates": 2,
+      "base_cost_delta": 0.0031058266666605383
+    },
+    {
+      "index": 73,
+      "baseline_mm": 17.03438953026137,
+      "assisted_mm": 12.889092703470869,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 30.64,
+      "candidates": 2,
+      "base_cost_delta": 0.001311961798955763
+    },
+    {
+      "index": 76,
+      "baseline_mm": 16.52300136615051,
+      "assisted_mm": 16.428526736401633,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.72,
+      "candidates": 5,
+      "base_cost_delta": 0.0034817819673306216
+    },
+    {
+      "index": 79,
+      "baseline_mm": 14.647816131890728,
+      "assisted_mm": 14.647816131890728,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.78,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 83,
+      "baseline_mm": 4.552099443937085,
+      "assisted_mm": 4.552099443937085,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 84.02,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 86,
+      "baseline_mm": 10.522204580504042,
+      "assisted_mm": 10.522204580504042,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 90,
+      "baseline_mm": 19.873139191758593,
+      "assisted_mm": 19.873139191758593,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 93,
+      "baseline_mm": 16.737135117772667,
+      "assisted_mm": 16.737135117772667,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 20.63,
+      "candidates": 4,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 97,
+      "baseline_mm": 19.304659981493057,
+      "assisted_mm": 5.4481709395559355,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.4,
+      "candidates": 2,
+      "base_cost_delta": 0.0050878047594759
+    },
+    {
+      "index": 100,
+      "baseline_mm": 14.05276846359596,
+      "assisted_mm": 4.8808882539457255,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.43,
+      "candidates": 2,
+      "base_cost_delta": 0.006891991332990288
+    },
+    {
+      "index": 104,
+      "baseline_mm": -1.0626376513976077,
+      "assisted_mm": -1.0626376513976077,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 23.37,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 107,
+      "baseline_mm": 18.970529867270102,
+      "assisted_mm": 11.089175821560756,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.24,
+      "candidates": 3,
+      "base_cost_delta": 0.0004970425931369316
+    },
+    {
+      "index": 111,
+      "baseline_mm": 10.809372594598438,
+      "assisted_mm": 10.809372594598438,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 16.0,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 114,
+      "baseline_mm": 3.67120081744321,
+      "assisted_mm": 3.67120081744321,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 118,
+      "baseline_mm": 15.559150337674119,
+      "assisted_mm": 18.205338812546046,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 28.39,
+      "candidates": 2,
+      "base_cost_delta": 0.00038928692172202073
+    },
+    {
+      "index": 121,
+      "baseline_mm": 16.99982475133112,
+      "assisted_mm": 16.99982475133112,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 128,
+      "baseline_mm": 7.54921064157435,
+      "assisted_mm": 15.444129438315441,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 61.02,
+      "candidates": 2,
+      "base_cost_delta": 0.0052280819344677765
+    },
+    {
+      "index": 132,
+      "baseline_mm": 11.438089844778482,
+      "assisted_mm": 11.438089844778482,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 135,
+      "baseline_mm": 11.807977545441245,
+      "assisted_mm": 10.580848056530701,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 25.3,
+      "candidates": 2,
+      "base_cost_delta": 0.01084682742186538
+    },
+    {
+      "index": 139,
+      "baseline_mm": 9.80342714769325,
+      "assisted_mm": 19.755035946816157,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 83.12,
+      "candidates": 3,
+      "base_cost_delta": 0.0046842696118882254
+    },
+    {
+      "index": 142,
+      "baseline_mm": 20.224363308050414,
+      "assisted_mm": 20.224363308050414,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 146,
+      "baseline_mm": 19.46547188329792,
+      "assisted_mm": 19.46547188329792,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 149,
+      "baseline_mm": 11.154413319114125,
+      "assisted_mm": 11.154413319114125,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 14.94,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 153,
+      "baseline_mm": 19.139480396083265,
+      "assisted_mm": 14.464998471841572,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.29,
+      "candidates": 2,
+      "base_cost_delta": 0.013364114483709832
+    },
+    {
+      "index": 156,
+      "baseline_mm": 12.840394443979914,
+      "assisted_mm": 12.840394443979914,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.39,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 159,
+      "baseline_mm": 13.121071014446567,
+      "assisted_mm": 13.121071014446567,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 163,
+      "baseline_mm": 15.904595283289746,
+      "assisted_mm": 15.904595283289746,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 166,
+      "baseline_mm": 18.78123981923216,
+      "assisted_mm": 18.78123981923216,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.75,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 170,
+      "baseline_mm": 14.345371885766623,
+      "assisted_mm": 14.345371885766623,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 29.04,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 173,
+      "baseline_mm": 20.25962529799091,
+      "assisted_mm": 20.25962529799091,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.17,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 177,
+      "baseline_mm": 13.522240881502611,
+      "assisted_mm": 13.522240881502611,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 180,
+      "baseline_mm": 18.199603310304138,
+      "assisted_mm": 13.517685806005305,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 10.43,
+      "candidates": 2,
+      "base_cost_delta": 0.004907869227497308
+    },
+    {
+      "index": 187,
+      "baseline_mm": 10.184196944151083,
+      "assisted_mm": 15.083451293788839,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.23,
+      "candidates": 4,
+      "base_cost_delta": 0.001185970547433468
+    },
+    {
+      "index": 191,
+      "baseline_mm": 11.808476467234541,
+      "assisted_mm": 14.593707858466226,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.21,
+      "candidates": 5,
+      "base_cost_delta": 0.008417991227963384
+    },
+    {
+      "index": 194,
+      "baseline_mm": 14.849422738174745,
+      "assisted_mm": 14.849422738174745,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 198,
+      "baseline_mm": 7.54787919469127,
+      "assisted_mm": 7.54787919469127,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 18.11,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 201,
+      "baseline_mm": 15.352863214563223,
+      "assisted_mm": 16.336043747067595,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.71,
+      "candidates": 3,
+      "base_cost_delta": 0.006851657503341824
+    },
+    {
+      "index": 205,
+      "baseline_mm": 18.60596244941065,
+      "assisted_mm": 18.898318663052553,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.0,
+      "candidates": 3,
+      "base_cost_delta": 0.0018265773230071725
+    },
+    {
+      "index": 208,
+      "baseline_mm": 18.203364845587515,
+      "assisted_mm": 18.203364845587515,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 212,
+      "baseline_mm": 20.55228980589316,
+      "assisted_mm": 20.55228980589316,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 215,
+      "baseline_mm": 18.501580192912314,
+      "assisted_mm": 18.501580192912314,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 16.25,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 219,
+      "baseline_mm": 17.38295968477824,
+      "assisted_mm": 17.38295968477824,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 222,
+      "baseline_mm": 14.688496078248486,
+      "assisted_mm": 14.688496078248486,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 226,
+      "baseline_mm": 6.703404450328188,
+      "assisted_mm": 6.703404450328188,
+      "applied": true,
+      "changed": false,
+      "veto": "retreat",
+      "model": "kinesis_jepa_v3",
+      "age_ms": 5.48,
+      "candidates": 2
+    },
+    {
+      "index": 229,
+      "baseline_mm": 0.058111247245959397,
+      "assisted_mm": 8.927867284210079,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.29,
+      "candidates": 4,
+      "base_cost_delta": 0.0026315983996779146
+    },
+    {
+      "index": 233,
+      "baseline_mm": 20.180456370950672,
+      "assisted_mm": 14.539777526529019,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.72,
+      "candidates": 2,
+      "base_cost_delta": 0.006922477074858213
+    },
+    {
+      "index": 236,
+      "baseline_mm": -7.292558045762412,
+      "assisted_mm": -7.292558045762412,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 25.31,
+      "candidates": 5,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 239,
+      "baseline_mm": -15.269320162919156,
+      "assisted_mm": 1.8016627699870593,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 5.45,
+      "candidates": 3,
+      "base_cost_delta": 0.0014595953065604794
+    },
+    {
+      "index": 253,
+      "baseline_mm": 17.590246510703995,
+      "assisted_mm": 17.590246510703995,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 257,
+      "baseline_mm": 10.665837594940546,
+      "assisted_mm": 10.665837594940546,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 260,
+      "baseline_mm": 13.970568698003866,
+      "assisted_mm": 13.970568698003866,
+      "applied": true,
+      "changed": false,
+      "veto": "retreat",
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.34,
+      "candidates": 2
+    },
+    {
+      "index": 264,
+      "baseline_mm": 8.792776123537905,
+      "assisted_mm": 8.792776123537905,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 267,
+      "baseline_mm": 6.277598649972918,
+      "assisted_mm": 6.277598649972918,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 278,
+      "baseline_mm": 18.824572092284264,
+      "assisted_mm": 18.824572092284264,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.81,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 281,
+      "baseline_mm": 18.472529504638278,
+      "assisted_mm": 18.472529504638278,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 21.95,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 285,
+      "baseline_mm": 11.05465528222574,
+      "assisted_mm": 11.05465528222574,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.43,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 288,
+      "baseline_mm": 6.952822617913509,
+      "assisted_mm": 6.952822617913509,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 292,
+      "baseline_mm": 13.78874617404529,
+      "assisted_mm": 11.867877945176339,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 22.77,
+      "candidates": 3,
+      "base_cost_delta": 0.007346048438281794
+    },
+    {
+      "index": 306,
+      "baseline_mm": 5.626535894879075,
+      "assisted_mm": 5.626535894879075,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 16.4,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 309,
+      "baseline_mm": 8.911896585846375,
+      "assisted_mm": 11.733076972028384,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.45,
+      "candidates": 2,
+      "base_cost_delta": 0.005705787027909748
+    },
+    {
+      "index": 313,
+      "baseline_mm": 18.652398620577895,
+      "assisted_mm": 18.652398620577895,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 316,
+      "baseline_mm": -9.877359729369362,
+      "assisted_mm": -9.877359729369362,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 319,
+      "baseline_mm": 14.227337574676563,
+      "assisted_mm": 18.751391257870328,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 9.13,
+      "candidates": 4,
+      "base_cost_delta": 0.002081446849322821
+    },
+    {
+      "index": 323,
+      "baseline_mm": 19.734464170340722,
+      "assisted_mm": 19.734464170340722,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 326,
+      "baseline_mm": 20.163667460459195,
+      "assisted_mm": 20.163667460459195,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 330,
+      "baseline_mm": 14.886308609921656,
+      "assisted_mm": 14.886308609921656,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.84,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 333,
+      "baseline_mm": 11.752145860726815,
+      "assisted_mm": 15.865730108779118,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 11.5,
+      "candidates": 2,
+      "base_cost_delta": 0.007621047472547771
+    },
+    {
+      "index": 337,
+      "baseline_mm": 19.666212470779097,
+      "assisted_mm": 19.666212470779097,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 340,
+      "baseline_mm": 10.348175850920876,
+      "assisted_mm": 10.445706587081604,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 6.74,
+      "candidates": 6,
+      "base_cost_delta": 0.0035394379461097247
+    },
+    {
+      "index": 344,
+      "baseline_mm": 19.895133017159672,
+      "assisted_mm": 19.895133017159672,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 14.31,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 347,
+      "baseline_mm": 17.406593763053994,
+      "assisted_mm": 17.406593763053994,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 18.56,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 351,
+      "baseline_mm": 6.590197533740835,
+      "assisted_mm": 6.590197533740835,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 354,
+      "baseline_mm": 20.51333704575886,
+      "assisted_mm": 20.51333704575886,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 358,
+      "baseline_mm": 19.01850139271234,
+      "assisted_mm": 19.01850139271234,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 361,
+      "baseline_mm": 6.383177894412201,
+      "assisted_mm": 6.383177894412201,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 365,
+      "baseline_mm": 12.797659404744492,
+      "assisted_mm": 13.83813980566291,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.59,
+      "candidates": 4,
+      "base_cost_delta": 0.003272786473585365
+    },
+    {
+      "index": 368,
+      "baseline_mm": 5.284261677240911,
+      "assisted_mm": 5.284261677240911,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 372,
+      "baseline_mm": 3.626800062097604,
+      "assisted_mm": 3.626800062097604,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 375,
+      "baseline_mm": 14.658586290379652,
+      "assisted_mm": 14.658586290379652,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.82,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 379,
+      "baseline_mm": 15.390418844184433,
+      "assisted_mm": 15.390418844184433,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.1,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 382,
+      "baseline_mm": 16.898790424390576,
+      "assisted_mm": 16.898790424390576,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 386,
+      "baseline_mm": 2.48179459212218,
+      "assisted_mm": 2.48179459212218,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.91,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 389,
+      "baseline_mm": 14.387664822316077,
+      "assisted_mm": 14.387664822316077,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.24,
+      "candidates": 6,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 393,
+      "baseline_mm": 16.74532016022158,
+      "assisted_mm": 16.74532016022158,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 396,
+      "baseline_mm": 18.219207400667944,
+      "assisted_mm": 18.219207400667944,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 399,
+      "baseline_mm": 18.158018217155888,
+      "assisted_mm": 18.158018217155888,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 403,
+      "baseline_mm": 13.701086367985386,
+      "assisted_mm": 13.701086367985386,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.94,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 406,
+      "baseline_mm": 19.264053344174553,
+      "assisted_mm": 19.264053344174553,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 5.8,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 410,
+      "baseline_mm": 15.21847841954893,
+      "assisted_mm": 15.21847841954893,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 12.5,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 413,
+      "baseline_mm": 15.64740081487126,
+      "assisted_mm": 15.64740081487126,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.69,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 417,
+      "baseline_mm": 16.11656247629538,
+      "assisted_mm": 16.813928375559104,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.83,
+      "candidates": 2,
+      "base_cost_delta": 0.004166929326892055
+    },
+    {
+      "index": 420,
+      "baseline_mm": 7.135668879070939,
+      "assisted_mm": 17.08433995912592,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.25,
+      "candidates": 3,
+      "base_cost_delta": 0.002909051406087937
+    },
+    {
+      "index": 424,
+      "baseline_mm": 14.378911458277965,
+      "assisted_mm": 20.563517555245852,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.17,
+      "candidates": 2,
+      "base_cost_delta": 0.007657538931842178
+    },
+    {
+      "index": 427,
+      "baseline_mm": 18.520553394129863,
+      "assisted_mm": 18.520553394129863,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 431,
+      "baseline_mm": 13.058482377955594,
+      "assisted_mm": 11.747680069491201,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 32.9,
+      "candidates": 2,
+      "base_cost_delta": 0.007105355668147739
+    },
+    {
+      "index": 434,
+      "baseline_mm": 12.266422007966806,
+      "assisted_mm": 12.266422007966806,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 24.12,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 438,
+      "baseline_mm": 16.72474069611421,
+      "assisted_mm": 16.72474069611421,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 441,
+      "baseline_mm": 15.394646621843311,
+      "assisted_mm": 15.394646621843311,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 448,
+      "baseline_mm": 10.94505627069077,
+      "assisted_mm": 18.643710619032902,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 7.62,
+      "candidates": 3,
+      "base_cost_delta": 0.0007395760528075002
+    },
+    {
+      "index": 452,
+      "baseline_mm": 18.625908918122434,
+      "assisted_mm": 18.625908918122434,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 455,
+      "baseline_mm": 18.299907972961936,
+      "assisted_mm": 18.299907972961936,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 459,
+      "baseline_mm": 5.275106417769737,
+      "assisted_mm": 17.678088186155406,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 25.39,
+      "candidates": 3,
+      "base_cost_delta": 0.00021461516004206427
+    },
+    {
+      "index": 462,
+      "baseline_mm": 13.350168981863419,
+      "assisted_mm": 13.350168981863419,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 8.4,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 466,
+      "baseline_mm": 8.560761866977293,
+      "assisted_mm": 12.735350712415457,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.34,
+      "candidates": 3,
+      "base_cost_delta": 0.0045641296864459835
+    },
+    {
+      "index": 469,
+      "baseline_mm": 9.287910180003314,
+      "assisted_mm": 9.287910180003314,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 473,
+      "baseline_mm": 20.191154669811333,
+      "assisted_mm": 20.191154669811333,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 476,
+      "baseline_mm": 17.478840519803306,
+      "assisted_mm": 17.478840519803306,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 51.43,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 479,
+      "baseline_mm": 12.377746035628052,
+      "assisted_mm": 12.377746035628052,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 31.77,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 483,
+      "baseline_mm": 14.18051006076826,
+      "assisted_mm": 14.18051006076826,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 486,
+      "baseline_mm": 13.44577793785618,
+      "assisted_mm": 13.44577793785618,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 490,
+      "baseline_mm": 19.82059655723495,
+      "assisted_mm": 19.82059655723495,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 493,
+      "baseline_mm": 14.162651636987544,
+      "assisted_mm": 14.162651636987544,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 497,
+      "baseline_mm": 14.24125945577434,
+      "assisted_mm": 14.24125945577434,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 500,
+      "baseline_mm": 15.189473025239126,
+      "assisted_mm": 15.189473025239126,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.53,
+      "candidates": 3,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 504,
+      "baseline_mm": 15.505634186258387,
+      "assisted_mm": 15.505634186258387,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 4.5,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 507,
+      "baseline_mm": 19.854696868340042,
+      "assisted_mm": 19.854696868340042,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 511,
+      "baseline_mm": 18.49391600767733,
+      "assisted_mm": 18.49391600767733,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 514,
+      "baseline_mm": 18.702144396641195,
+      "assisted_mm": 17.60313222724022,
+      "applied": true,
+      "changed": true,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.41,
+      "candidates": 2,
+      "base_cost_delta": 0.011976953456368067
+    },
+    {
+      "index": 518,
+      "baseline_mm": 19.78236185272192,
+      "assisted_mm": 19.78236185272192,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.0,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 521,
+      "baseline_mm": 12.89192185611568,
+      "assisted_mm": 12.89192185611568,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 525,
+      "baseline_mm": 16.9557068296981,
+      "assisted_mm": 16.9557068296981,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 528,
+      "baseline_mm": 16.916074285723003,
+      "assisted_mm": 16.916074285723003,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.69,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    },
+    {
+      "index": 535,
+      "baseline_mm": 1.2142584422757396,
+      "assisted_mm": 1.2142584422757396,
+      "applied": true,
+      "changed": false,
+      "veto": "retreat",
+      "model": "kinesis_jepa_v3",
+      "age_ms": 3.59,
+      "candidates": 2
+    },
+    {
+      "index": 539,
+      "baseline_mm": 11.961910875404048,
+      "assisted_mm": 11.961910875404048,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 542,
+      "baseline_mm": 18.546519249703465,
+      "assisted_mm": 18.546519249703465,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 546,
+      "baseline_mm": 17.783556100986086,
+      "assisted_mm": 17.783556100986086,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 549,
+      "baseline_mm": 13.370736144820441,
+      "assisted_mm": 13.370736144820441,
+      "applied": false,
+      "changed": false
+    },
+    {
+      "index": 553,
+      "baseline_mm": 4.049127087657638,
+      "assisted_mm": 4.049127087657638,
+      "applied": true,
+      "changed": false,
+      "model": "kinesis_jepa_v3",
+      "age_ms": 30.25,
+      "candidates": 2,
+      "base_cost_delta": 0.0
+    }
+  ]
+}

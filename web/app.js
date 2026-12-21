@@ -712,7 +712,23 @@ function updateHUD(st) {
   const omni = st.omni;
   const mem = st.memory;
 
-  $('pill-hz').textContent = `${st.control_hz.toFixed(1)} Hz`;
+  const hzPill = $('pill-hz');
+  hzPill.textContent = `${st.control_hz.toFixed(1)} Hz`;
+  const timing = st.control_timing;
+  if (timing) {
+    const describe = s => s ? [s.p50, s.p95, s.p99, s.p100].join(' / ') + ' ms' : '采样中';
+    hzPill.title = [
+      `目标 ${timing.target_hz} Hz · 预算 ${timing.budget_ms} ms`,
+      'P50 / P95 / P99 / 最大值',
+      '实际周期 ' + describe(timing.period_ms),
+      '工作耗时 ' + describe(timing.work_ms),
+      `工作超时 ${timing.work_overruns} / ${timing.samples} 次`,
+    ].join('\n');
+  }
+  const assist = jepa.visual_mpc;
+  $('pill-jepa').title = assist?.applied
+    ? `上次规划 · ${assist.model} · 比较 ${assist.candidates} 条轨迹 · ${assist.changed ? '已改选' : '保留原轨迹'} · 观测年龄 ${assist.age_ms} ms`
+    : '上次规划未使用视觉辅助排序';
   $('pill-jepa').textContent = `JEPA 分: ${jepa.trajectory_score.toFixed(0)}`;
 
   // Real local PyTorch MPS Models Pill + Hardware Pill
@@ -722,6 +738,15 @@ function updateHUD(st) {
     const readyCount = Object.values(ms).filter((m) => m.status === 'ready').length;
     const dino = ms.dinov2_jepa;
     const pMod = $('pill-models');
+    const sync = st.models.vision_sync;
+    const pair = sync?.last_pair;
+    pMod.title = pair ? [
+      `JEPA 双视角 · ${sync.fresh ? '有效' : '已过期'} · 控制帧 #${pair.seq}`,
+      `本体来源 ${pair.source} · 状态年龄 ${pair.age_ms} ms`,
+      `视角时差 ${pair.view_skew_ms} ms · 状态时差 ${pair.state_lag_ms} ms`,
+      `指令至状态 ${pair.command_to_state_ms} ms · 动作回放 ${pair.steps} 步`,
+      pair.clocks.join(' / '),
+    ].join('\n') : 'JEPA 等待同步观测 · ' + (sync?.status || '初始化');
     if (readyCount > 0) {
       pMod.textContent = `真实模型 ${readyCount}/${totalCount} (${dino.device.toUpperCase()} ${dino.inference_ms || 0}ms)`;
       pMod.className = 'pill pill-ok';
@@ -738,15 +763,30 @@ function updateHUD(st) {
   if (st.hardware && st.hardware.robot) {
     const hw = st.hardware.robot;
     const pHw = $('pill-robot-hw');
-    if (hw.active_mode === 'sim_franka') {
+    if (hw.fault) {
+      pHw.textContent = 'HW: 保护锁定';
+      pHw.className = 'pill pill-warn';
+      $('robot-hw-status').textContent = '已禁止发送运动指令 · ' + hw.fault + ' · 请检查设备，复位网桥后重新连接';
+    } else if (hw.active_mode === 'sim_franka') {
+      if (pHw.classList.contains('pill-warn')) $('robot-hw-status').textContent = '仿真模式';
       pHw.textContent = 'HW: SIM-Franka';
       pHw.className = 'pill pill-neutral';
     } else {
-      pHw.textContent = `HW: ${hw.active_mode} (${hw.driver?.last_rtt_ms ?? 0}ms)`;
-      pHw.className = hw.connected ? 'pill pill-ok' : 'pill pill-warn';
-    }
-    if (hw.active_mode !== 'sim_franka' && hw.driver) {
-      $('robot-hw-status').textContent = `✓ 真机在线: ${hw.active_mode} | RTT ${hw.driver.last_rtt_ms}ms | 已发包 ${hw.driver.commands_sent} | 限速 ${hw.safety_max_speed_mps} m/s`;
+      const fb = hw.driver?.feedback;
+      const label = {fresh: '反馈正常', stale: '反馈过期', offline: '离线', waiting: '等待反馈', unverified: '序号未验证'};
+      const status = !hw.connected ? '离线' : (label[fb?.state] || '已连接');
+      pHw.textContent = `HW: ${hw.active_mode} · ${status}`;
+      pHw.className = hw.connected && (!fb || fb.state === 'fresh') ? 'pill pill-ok' : 'pill pill-warn';
+      const source = emb.robot.state_source === 'franka_feedback' ? '网桥反馈' : '仿真状态';
+      const parts = [status, source, '最近 RTT ' + hw.driver?.last_rtt_ms + ' ms', '已发包 ' + hw.driver?.commands_sent,
+        '限速 ' + hw.safety_max_speed_mps + ' m/s'];
+      if (emb.robot.estop) parts.unshift('已暂停，确认后继续');
+      if (fb) {
+        if (fb.age_ms != null) parts.push('距上次反馈 ' + fb.age_ms + ' ms');
+        if (fb.max_joint_error_rad != null) parts.push('最近最大关节偏差 ' + fb.max_joint_error_rad + ' rad');
+        parts.push('连续丢失 ' + fb.consecutive_misses, '累计超时 ' + fb.timeouts);
+      }
+      $('robot-hw-status').textContent = parts.join(' | ');
     }
   }
 
@@ -1152,6 +1192,7 @@ function populateConfigForm(cfg) {
   $('cfg-llm-model').value = cfg.llm.model;
   $('cfg-llm-key').value = '';
   if ($('cfg-llm-vision')) $('cfg-llm-vision').checked = cfg.llm.multimodal_vision !== false;
+  $('cfg-visual-mpc').value = cfg.jepa.visual_mpc_weight ?? 0;
   $('cfg-jepa-k').value = cfg.jepa.cem_samples;
   $('cfg-jepa-h').value = cfg.jepa.horizon;
   $('cfg-jepa-tau').value = cfg.jepa.surprise_threshold;
@@ -1359,6 +1400,7 @@ $('btn-save-config').addEventListener('click', () => {
       model: $('cfg-llm-model').value.trim(),
     },
     jepa: {
+      visual_mpc_weight: Math.min(1, Math.max(0, Number($('cfg-visual-mpc').value) || 0)),
       cem_samples: parseInt($('cfg-jepa-k').value, 10) || 64,
       horizon: parseInt($('cfg-jepa-h').value, 10) || 8,
       surprise_threshold: parseFloat($('cfg-jepa-tau').value) || 0.22,
@@ -1394,7 +1436,7 @@ $('btn-preset-local')?.addEventListener('click', () => {
 });
 
 // Periodic live vision frame streaming -> REAL facebook/dinov2-small on M3 Max MPS!
-let streamToggleCam = 0;
+let visionBatch = 0;
 function startVisionStreamLoop() {
   if (visionStreamTimer) clearInterval(visionStreamTimer);
   visionStreamTimer = setInterval(() => {
@@ -1402,13 +1444,14 @@ function startVisionStreamLoop() {
     if (!ws || ws.readyState !== WebSocket.OPEN || !latestState) return;
     const dinoStatus = latestState.models?.models?.dinov2_jepa?.status;
     if (dinoStatus !== 'ready') return;
-    const camId = streamToggleCam % 2 === 0 ? 'exo' : 'wrist';
-    streamToggleCam += 1;
-    const jpeg = renderer.captureCameraJpeg(camId, 0.72);
-    if (jpeg) {
-      sendWS({ type: 'vision_frame', cam_id: camId, jpeg_b64: jpeg });
+    const batch = ++visionBatch;
+    const control_seq = renderer.renderedControlSeq;
+    if (control_seq == null || ws.bufferedAmount > 256 * 1024) return;
+    for (const camId of ['exo', 'wrist']) {
+      const jpeg = renderer.captureCameraJpeg(camId, 0.72);
+      if (jpeg) sendWS({ type: 'vision_frame', cam_id: camId, jpeg_b64: jpeg, control_seq, batch });
     }
-  }, 420);
+  }, 320);
 }
 
 // Trigger REAL IDEA-Research/grounding-dino-tiny detection on Exo camera

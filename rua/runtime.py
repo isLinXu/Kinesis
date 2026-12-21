@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
-from typing import Any, Callable, Coroutine, Dict, List, Optional, Set
+from typing import Any, Callable, Coroutine, Dict, List, Optional
 
 from .agent import SKILLS_SCHEMA, DualSpeedAgent
 from .config import RUAConfig, load_config
+from .control_timing import ControlTiming
 from .desktop_robots import DesktopRobotManager
 from .dexterous_hand import DexterousHandManager
 from .embodiment import ActionCommand, SimTabletopAdapter
@@ -18,8 +20,36 @@ from .omni_duplex import OmniDuplexEngine
 from .quadruped_robot import UnitreeQuadrupedManager
 from .real_cameras import RealCameraManager
 from .real_models import RealModelHub
-from .real_robots import HardwareRobotManager
+from .real_robots import FrankaUDPBridgeAdapter, HardwareRobotManager
+from .vision_sync import VisionSync
 from .terrains import TerrainEnvironmentManager
+
+
+Frame = Dict[str, Any]
+Subscriber = Callable[[Frame], Coroutine[Any, Any, None]]
+
+
+class _StateStream:
+    """One in-flight send and one replaceable state per subscriber."""
+
+    def __init__(self) -> None:
+        self.pending: Optional[Frame] = None
+        self.task: Optional[asyncio.Task[None]] = None
+
+    def offer(self, frame: Frame) -> None:
+        # State is replaceable. Speech chunks and interrupts are one-shot events.
+        if self.pending is not None:
+            old = self.pending["audio_out"]
+            new = frame["audio_out"]
+            if not new["cancel_tts"] and (old["cancel_tts"] or old["tts_items"]):
+                audio = {
+                    **new,
+                    "cancel_tts": old["cancel_tts"],
+                    "cancel_gen_id": old["cancel_gen_id"],
+                    "tts_items": old["tts_items"] + new["tts_items"],
+                }
+                frame = {**frame, "audio_out": audio}
+        self.pending = frame
 
 
 class RUARuntime:
@@ -35,6 +65,9 @@ class RUARuntime:
         self.models = RealModelHub()
         self.cameras = RealCameraManager()
         self.hardware = HardwareRobotManager()
+        self._connecting_arm: Optional[asyncio.Lock] = None
+        self.agent.on_arm_stop = self._stop_arm
+        self.agent.hardware_fault = lambda: self.hardware.fault
         self.dexhand = DexterousHandManager()
         self.terrain = TerrainEnvironmentManager("optical_lab")
         self.desktop_robot = DesktopRobotManager()
@@ -72,7 +105,8 @@ class RUARuntime:
         self._detect_busy: bool = False
         self._last_cmd_vec: List[float] = [0.0, 0.0, 0.0, 0.0]
         self._active_demo: str = ""
-        self._subscribers: Set[Callable[[Dict[str, Any]], Coroutine[Any, Any, None]]] = set()
+        self._subscribers: Dict[Subscriber, _StateStream] = {}
+        self.timing = ControlTiming(max(10, min(60, int(self.cfg.server.control_hz))))
         self._tick_count: int = 0
         self._actual_hz: float = float(self.cfg.server.control_hz)
         self._last_hz_ts: float = time.perf_counter()
@@ -84,16 +118,35 @@ class RUARuntime:
         self.memory.record_observation(init_obs, self.jepa.metrics.to_dict(), "", force=True)
         self.memory.record_event("system", "Kinesis 四层具身引擎初始化完成（Franka 7-DOF + DINOv2/JEPA + Omni 全双工）", 0.0)
 
-    def subscribe(self, cb: Callable[[Dict[str, Any]], Coroutine[Any, Any, None]]) -> None:
-        self._subscribers.add(cb)
+    def subscribe(self, cb: Subscriber) -> None:
+        self._subscribers.setdefault(cb, _StateStream())
 
-    def unsubscribe(self, cb: Callable[[Dict[str, Any]], Coroutine[Any, Any, None]]) -> None:
-        self._subscribers.discard(cb)
+    def unsubscribe(self, cb: Subscriber) -> None:
+        stream = self._subscribers.pop(cb, None)
+        if stream and stream.task and stream.task is not asyncio.current_task():
+            stream.task.cancel()
+
+    def _publish(self, frame: Frame) -> None:
+        for cb, stream in self._subscribers.items():
+            stream.offer(frame)
+            if stream.task is None or stream.task.done():
+                stream.task = asyncio.create_task(self._deliver(cb, stream))
+
+    async def _deliver(self, cb: Subscriber, stream: _StateStream) -> None:
+        try:
+            while stream.pending is not None and self._subscribers.get(cb) is stream:
+                frame, stream.pending = stream.pending, None
+                await cb(frame)
+        except Exception:
+            logging.getLogger(__name__).exception("Removing failed state subscriber")
+            if self._subscribers.get(cb) is stream:
+                self.unsubscribe(cb)
 
     def reset_all(self) -> Dict[str, Any]:
         if self._demo_task and not self._demo_task.done():
             self._demo_task.cancel()
         self._active_demo = ""
+        self.reset_vision_sync()
         self.env.reset()
         self.jepa = ActionConditionedJEPA(self.cfg.jepa)
         self.agent.jepa = self.jepa
@@ -104,7 +157,9 @@ class RUARuntime:
         self.dexhand.reset()
         self.desktop_robot.reset()
         self.quadruped.reset()
-        init_obs = self.env.get_observation()
+        if self.hardware.fault or self.agent.awaiting_arm_resume:
+            self._hold_on_fault()
+        init_obs = self._arm_observation()
         self.jepa.observe_and_learn(init_obs)
         self.memory.record_observation(init_obs, self.jepa.metrics.to_dict(), "", force=True)
         self.memory.record_event("system", "工作空间与 JEPA 世界模型已重置", 0.0)
@@ -114,6 +169,7 @@ class RUARuntime:
         """Switch active multi-terrain simulation environment and adapt all mobile embodiments."""
         res = self.terrain.set_environment(env_id)
         if res.get("ok"):
+            self.reset_vision_sync()
             self.quadruped.on_environment_changed()
             self.desktop_robot.on_environment_changed(self.terrain)
             sp = self.terrain.spec
@@ -182,33 +238,109 @@ class RUARuntime:
                 )
         return res
 
+    async def connect_arm(self, driver_id: str, params: Dict[str, Any]) -> Dict[str, Any]:
+        """Swap drivers between ticks. A pending handshake must never inherit motion."""
+        if self._connecting_arm is None:
+            self._connecting_arm = asyncio.Lock()
+        async with self._connecting_arm:
+            self.reset_vision_sync()
+            current = self.hardware
+            if current.driver or self.agent.active_task or self.agent.nudge_target is not None:
+                self.agent.suspend_active("切换机械臂", estop=True)
+            current.disconnect()
+            if driver_id == "sim_franka":
+                self.agent.awaiting_arm_resume = False
+                return current.connect(driver_id, params)
+            current.trip("connecting")
+            self._hold_on_fault()
+            candidate = HardwareRobotManager()
+            candidate.safety.max_speed_mps = current.safety.max_speed_mps
+            result = await asyncio.to_thread(candidate.connect, driver_id, params)
+            if not self._running:
+                candidate.disconnect()
+                return {"ok": False, "error": "Runtime stopped"}
+            if result.get("ok"):
+                self.hardware = candidate
+                self.agent.awaiting_arm_resume = True
+                # Require explicit resume after switching to a hardware controller.
+                self.env.emergency_stop(keep_grip=True)
+            else:
+                current.fault = result.get("error") or "connection_failed"
+            return result
+
+    def reset_vision_sync(self) -> None:
+        self.models.vision_sync = VisionSync()
+
+    def _stop_arm(self) -> None:
+        self.reset_vision_sync()
+        if self.hardware.driver is not None and not self.agent.awaiting_arm_resume:
+            self.hardware.trip("operator_stop")
+
+    def _hold_on_fault(self) -> None:
+        if not self.env.estop_active or self.agent.active_task is not None:
+            self.agent.suspend_active("硬件保护：" + self.hardware.fault, estop=True)
+
+    def _arm_observation(self) -> Dict[str, Any]:
+        return self.hardware.estimate(self.env.get_observation())
+
     def step_once(self, dt: float = 0.04) -> Dict[str, Any]:
         """Advance the complete 4-layer RUA closed loop by one control step."""
-        obs = self.env.get_observation()
-        cmd: ActionCommand = self.agent.tick(obs, dt)
+        driver = self.hardware.driver
+        priming = False
+        if self.hardware.check_link() or self.agent.awaiting_arm_resume:
+            self._hold_on_fault()
+        # Establish a matched state before allowing motion from a table-frame bridge.
+        elif (isinstance(driver, FrankaUDPBridgeAdapter) and driver.table_frame
+              and driver.commands_sent == 0 and not self.env.estop_active):
+            priming = True
+            initial = driver.last_telemetry
+            command_at = time.monotonic()
+            self.hardware.dispatch_step(ActionCommand(source="feedback_probe"), initial["q"], initial["gripper"], dt)
+            if self.hardware.fault:
+                self._hold_on_fault()
+        obs = self._arm_observation()
+        arm = obs["robot"]
+        if arm["state_source"] == "franka_feedback" and not self.env.estop_active:
+            # Align the twin before the next IK solve and agent phase checks.
+            self.env.ee_pos = list(arm["ee_pos"])
+            self.env.ee_vel = list(arm["ee_vel"])
+            self.env.gripper = arm["gripper"]
+        self.jepa.world_hint = (self.models.vision_sync.hint
+                                if driver is None and self.cfg.jepa.visual_mpc_weight > 0 else None)
+        cmd = ActionCommand() if priming else self.agent.tick(obs, dt)
+        if not priming:
+            command_at = time.monotonic()
         next_obs = self.env.step(cmd, dt)
         self._last_cmd_vec = [cmd.dx, cmd.dy, cmd.dz, cmd.gripper_cmd]
 
         # Mirror safe clamped commands to real physical robot driver when connected!
         if self.env.estop_active:
-            self.hardware.emergency_stop()
-        elif self.hardware.driver is not None and self.hardware.driver.connected:
+            if driver is not None and driver.commands_sent and not self.hardware.fault:
+                self.hardware.trip("operator_stop")
+        elif not priming and driver is not None and driver is self.hardware.driver:
+            command_at = time.monotonic()
             self.hardware.dispatch_step(cmd, self.env.joint_angles, self.env.gripper, dt)
+        if self.hardware.fault:
+            self._hold_on_fault()
+            next_obs = self.env.get_observation()
+        next_obs = self.hardware.estimate(next_obs)
+        self._record_vision_state(next_obs["robot"], cmd, dt, driver, command_at)
 
         # Advance multi-embodiment channels: Dexterous Hand + Desktop Robot (NVIDIA Microduck)
         held_obj = None
         if self.env.held_object_id and self.env.held_object_id in self.env.objects:
             held_obj = self.env.objects[self.env.held_object_id].to_dict()
-        self.dexhand.step(dt, arm_gripper=self.env.gripper, held_object=held_obj, arm_estop=self.env.estop_active)
+        self.dexhand.step(dt, arm_gripper=next_obs["robot"]["gripper"], held_object=held_obj, arm_estop=self.env.estop_active)
         self.desktop_robot.step(
             dt,
             scene_objects=self.env.objects,
-            arm_ee_pos=self.env.ee_pos,
+            arm_ee_pos=next_obs["robot"]["ee_pos"],
             arm_estop=self.env.estop_active,
         )
         self.quadruped.step(dt, arm_estop=self.env.estop_active)
 
-        self.jepa.observe_and_learn(next_obs, self._last_cmd_vec)
+        if not self.hardware.fault:
+            self.jepa.observe_and_learn(next_obs, self._last_cmd_vec)
         self.memory.record_observation(
             next_obs,
             self.jepa.metrics.to_dict(),
@@ -218,19 +350,58 @@ class RUARuntime:
         self._tick_count += 1
         return next_obs
 
-    async def process_vision_frame_async(self, cam_id: str, b64_jpeg: str) -> Optional[Dict[str, Any]]:
-        """Ingest live camera frame (Sim2Real or Real WebCam) and encode via real DINOv2 on MPS."""
-        raw = self.cameras.ingest_jpeg_b64(cam_id, b64_jpeg)
+    def _record_vision_state(self, arm, cmd, dt, driver, command_at):
+        sync = self.models.vision_sync
+        source = arm["state_source"]
+        if arm["estop"] or source not in ("simulation", "franka_feedback"):
+            if sync.history:
+                self.reset_vision_sync()
+            return
+        at = time.monotonic()
+        if source == "franka_feedback":
+            at = driver.feedback_at
+            cmd = driver.clamp_action(cmd, dt)
+        if sync.history and (sync.history[-1].source != source or
+                             not 0 < at - sync.history[-1].at <= sync.MAX_GAP):
+            self.reset_vision_sync()
+            sync = self.models.vision_sync
+        rotation = (self.env.kin.forward_kinematics(arm["joint_angles"])["tcp_rot"]
+                    if source == "franka_feedback" else self.env.tcp_rotation)
+        sync.mpc_dt = dt if source == "simulation" and self.cfg.jepa.visual_mpc_weight > 0 else None
+        sync.record(self._tick_count + 1, at, arm, rotation, cmd, command_at)
+
+    async def process_vision_frame_async(self, cam_id: str, b64_jpeg: str, *,
+                                         control_seq=None, batch=None, stream=None,
+                                         received_at=None) -> Optional[Dict[str, Any]]:
+        """Resolve the capture against control history before scheduling inference."""
+        at = time.monotonic() if received_at is None else received_at
+        slot_mode = self.cameras.slots.get(cam_id, {}).get("mode", "sim_webgl")
+        if slot_mode in ("opencv", "realsense"):
+            raw, at = self.cameras.timed_frame(cam_id)
+            clock = "camera_read"
+        else:
+            raw = self.cameras.ingest_jpeg_b64(cam_id, b64_jpeg)
+            clock = "receive"
         if raw is None or self._vision_busy.get(cam_id, False):
             return None
         if self.models.models_status["dinov2_jepa"]["status"] != "ready":
             return None
+        sync = self.models.vision_sync
+        seq = control_seq if slot_mode == "sim_webgl" else None
+        if seq is not None:
+            clock = "rendered_control"
+        capture = sync.capture(at, clock, seq, batch, stream)
         self._vision_busy[cam_id] = True
         try:
-            res = await asyncio.to_thread(self.models.encode_vision_jepa, cam_id, raw, self._last_cmd_vec)
-            # If real physical camera is active on this slot, fuse real DINOv2 visual surprise!
-            slot_mode = self.cameras.slots.get(cam_id, {}).get("mode", "sim_webgl")
-            if res and slot_mode != "sim_webgl":
+            res = await asyncio.to_thread(self.models.encode_vision_jepa, cam_id, raw,
+                                          self._last_cmd_vec, sync, capture)
+            if sync is not self.models.vision_sync:
+                return None
+            # Multi-step error accumulates. The existing trigger is one-step only.
+            if (res and res.get("jepa_paired") and res["sync"]["steps"] == 1
+                    and res["sync"]["source"] == "franka_feedback"
+                    and time.monotonic() - capture.sample.at <= sync.MAX_GAP and
+                    all(self.cameras.slots[k]["mode"] != "sim_webgl" for k in ("exo", "wrist"))):
                 vs = float(res["visual_surprise"])
                 if vs > self.cfg.jepa.surprise_threshold * 1.15:
                     self.jepa.metrics.surprise = max(self.jepa.metrics.surprise, vs)
@@ -322,9 +493,13 @@ class RUARuntime:
             if self.omni._vlm_cancel_event is cancel_ev:
                 self.omni._vlm_cancel_event = None
 
-    def build_state_frame(self) -> Dict[str, Any]:
-        tts_out = self.omni.drain_tts_events()
-        emb_obs = self.env.get_observation()
+    def build_state_frame(self, *, broadcast: bool = False) -> Dict[str, Any]:
+        # HTTP reads and new-client snapshots must not consume broadcast events.
+        tts_out = self.omni.drain_tts_events() if broadcast else {
+            "cancel_tts": False, "cancel_gen_id": 0,
+            "active_gen_id": self.omni.tts_generation_id, "tts_items": [],
+        }
+        emb_obs = self._arm_observation()
         emb_obs["dexhand"] = self.dexhand.get_state()
         emb_obs["desktop_robot"] = self.desktop_robot.get_state()
         emb_obs["quadruped"] = self.quadruped.get_state()
@@ -332,7 +507,9 @@ class RUARuntime:
         return {
             "type": "state",
             "server_time": round(time.time(), 3),
+            "control_seq": self._tick_count,
             "control_hz": round(self._actual_hz, 1),
+            "control_timing": self.timing.snapshot(),
             "active_demo": self._active_demo,
             "embodiment": emb_obs,
             "jepa": self.jepa.metrics.to_dict(),
@@ -360,11 +537,20 @@ class RUARuntime:
                 preload_whisper=True,
                 preload_earlybird=True,
             )
+        self._last_hz_ts = time.perf_counter()
+        self._last_hz_ticks = self._tick_count
+        self.timing = ControlTiming(max(10, min(60, int(self.cfg.server.control_hz))))
         self._running = True
         self._loop_task = asyncio.create_task(self._control_loop())
 
     async def stop(self) -> None:
         self._running = False
+        self.reset_vision_sync()
+        sends = [stream.task for stream in self._subscribers.values() if stream.task]
+        for cb in list(self._subscribers):
+            self.unsubscribe(cb)
+        if sends:
+            await asyncio.gather(*sends, return_exceptions=True)
         self.cameras.close()
         self.hardware.disconnect()
         self.dexhand.disconnect()
@@ -384,6 +570,7 @@ class RUARuntime:
             t0 = time.perf_counter()
             hz = max(10, min(60, int(self.cfg.server.control_hz)))
             dt = 1.0 / hz
+            self.timing.begin(t0, hz)
 
             self.step_once(dt)
 
@@ -394,17 +581,10 @@ class RUARuntime:
                 self._last_hz_ticks = self._tick_count
 
             if self._subscribers:
-                frame = self.build_state_frame()
-                dead = []
-                for cb in list(self._subscribers):
-                    try:
-                        await cb(frame)
-                    except Exception:
-                        dead.append(cb)
-                for cb in dead:
-                    self._subscribers.discard(cb)
+                self._publish(self.build_state_frame(broadcast=True))
 
             elapsed = time.perf_counter() - t0
+            self.timing.finish(elapsed)
             await asyncio.sleep(max(0.004, dt - elapsed))
 
     # ------------------------------------------------------------------

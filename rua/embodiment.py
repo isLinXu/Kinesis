@@ -303,6 +303,7 @@ class SimTabletopAdapter(RobotAdapter):
     def _solve_ik(self, iters: int = 6) -> None:
         """Solve exact 7-DOF Franka Emika Panda IK matching panda.xml visual meshes."""
         q, fk = self.kin.solve_ik(self.ee_pos, wrist_tilt=self.wrist_tilt, iters=iters)
+        self.tcp_rotation = fk["tcp_rot"]
         self.joint_angles = [round(float(v), 5) for v in q]
         self.wrist_cam_pos = [round(float(v), 4) for v in fk["wrist_cam_pos"]]
 

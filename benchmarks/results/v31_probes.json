@@ -1,0 +1,40 @@
+{
+  "all": {
+    "windows": 1265,
+    "hold": {
+      "eef_mm": 39.683258056640625,
+      "aperture_mm": 3.3881173133850098
+    },
+    "recorded": {
+      "eef_mm": 3.281597137451172,
+      "aperture_mm": 1.4761077165603638
+    },
+    "shifted": {
+      "eef_mm": 52.21009063720703,
+      "aperture_mm": 12.619382858276367
+    },
+    "zero_latent_delta": {
+      "eef_mm": 7.594604969024658,
+      "aperture_mm": 2.9191508293151855
+    }
+  },
+  "command_switch": {
+    "windows": 55,
+    "hold": {
+      "eef_mm": 17.635868072509766,
+      "aperture_mm": 4.263684272766113
+    },
+    "recorded": {
+      "eef_mm": 2.9591455459594727,
+      "aperture_mm": 1.917046070098877
+    },
+    "shifted": {
+      "eef_mm": 34.92156982421875,
+      "aperture_mm": 12.783064842224121
+    },
+    "zero_latent_delta": {
+      "eef_mm": 6.051182270050049,
+      "aperture_mm": 2.963369131088257
+    }
+  }
+}

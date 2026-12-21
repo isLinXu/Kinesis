@@ -1,0 +1,128 @@
+{
+  "v2": {
+    "all": {
+      "n": 8,
+      "successes": 1,
+      "steps": 1493,
+      "mean_peak_eef_m": 0.35323,
+      "termination": {
+        "step_limit": 7,
+        "success": 1
+      }
+    },
+    "paired_v2": {
+      "n": 8,
+      "successes": 1,
+      "steps": 1493,
+      "mean_peak_eef_m": 0.35323,
+      "termination": {
+        "step_limit": 7,
+        "success": 1
+      }
+    },
+    "by_init": {
+      "3": {
+        "n": 4,
+        "successes": 0,
+        "steps": 775,
+        "mean_peak_eef_m": 0.35314,
+        "termination": {
+          "step_limit": 4
+        }
+      },
+      "9": {
+        "n": 4,
+        "successes": 1,
+        "steps": 718,
+        "mean_peak_eef_m": 0.35333,
+        "termination": {
+          "step_limit": 3,
+          "success": 1
+        }
+      }
+    }
+  },
+  "before": {
+    "all": {
+      "n": 16,
+      "successes": 0,
+      "steps": 3100,
+      "mean_peak_eef_m": 0.15272,
+      "termination": {
+        "step_limit": 16
+      }
+    },
+    "paired_v2": {
+      "n": 8,
+      "successes": 0,
+      "steps": 1550,
+      "mean_peak_eef_m": 0.16876,
+      "termination": {
+        "step_limit": 8
+      }
+    },
+    "by_init": {
+      "3": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "mean_peak_eef_m": 0.14776,
+        "termination": {
+          "step_limit": 8
+        }
+      },
+      "9": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "mean_peak_eef_m": 0.15768,
+        "termination": {
+          "step_limit": 8
+        }
+      }
+    }
+  },
+  "after": {
+    "all": {
+      "n": 16,
+      "successes": 0,
+      "steps": 3100,
+      "mean_peak_eef_m": 0.17318,
+      "termination": {
+        "step_limit": 16
+      }
+    },
+    "paired_v2": {
+      "n": 8,
+      "successes": 0,
+      "steps": 1550,
+      "mean_peak_eef_m": 0.2051,
+      "termination": {
+        "step_limit": 8
+      }
+    },
+    "by_init": {
+      "3": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "mean_peak_eef_m": 0.17336,
+        "termination": {
+          "step_limit": 8
+        }
+      },
+      "9": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "mean_peak_eef_m": 0.173,
+        "termination": {
+          "step_limit": 8
+        }
+      }
+    }
+  },
+  "paired_before_after": {
+    "0->0": 16
+  }
+}

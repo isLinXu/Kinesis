@@ -21,7 +21,8 @@ import time
 from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
-from .embodiment import ActionCommand
+from .embodiment import ActionCommand, SimTabletopAdapter
+from .franka_kinematics import Q_MIN, Q_MAX
 
 try:
     import serial  # type: ignore
@@ -107,23 +108,87 @@ class FrankaUDPBridgeAdapter(PhysicalRobotDriver):
         self.port = int(port)
         self._sock: Optional[socket.socket] = None
 
+        self._supports_seq = False
+        self.table_frame = False
+        self.session = None
+        self.velocity = [0.0] * 3
+        self._feedback_at: Optional[float] = None
+        self._joint_error: Optional[float] = None
+        self._misses = 0
+        self._timeouts = 0
+
+    def status(self) -> Dict[str, Any]:
+        age = None if self._feedback_at is None else (time.monotonic() - self._feedback_at) * 1000
+        if not self.connected:
+            state = "offline"
+        elif self._misses or (age is not None and age > 250):
+            state = "stale"
+        elif age is None:
+            state = "waiting"
+        else:
+            state = "fresh" if self._supports_seq else "unverified"
+        return {**super().status(), "feedback": {
+            "state": state, "age_ms": None if age is None else round(age, 2),
+            "consecutive_misses": self._misses, "timeouts": self._timeouts,
+            "sequence_supported": self._supports_seq,
+            "max_joint_error_rad": self._joint_error,
+        }}
+
+    @property
+    def feedback_at(self) -> Optional[float]:
+        return self._feedback_at
+
+    @staticmethod
+    def _validate_state(reply: Dict[str, Any], table_frame: bool) -> None:
+        for key, size in (("q", 7), ("ee_pos", 3)):
+            values = reply.get(key)
+            if not isinstance(values, list) or len(values) != size or not all(
+                type(v) in (float, int) and math.isfinite(v) for v in values
+            ):
+                raise ValueError(f"Invalid Franka {key}")
+        if table_frame:
+            grip = reply.get("gripper")
+            if type(grip) not in (float, int) or not 0 <= grip <= 1:
+                raise ValueError("Invalid Franka gripper")
+            if reply.get("estop") is not False:
+                raise ValueError("Missing Franka stop status")
+            bounds = (SimTabletopAdapter.TABLE_X_BOUNDS, SimTabletopAdapter.TABLE_Y_BOUNDS,
+                      SimTabletopAdapter.EE_Z_BOUNDS)
+            if any(not lo <= x <= hi for x, (lo, hi) in zip(reply["ee_pos"], bounds)):
+                raise ValueError("Franka position outside tabletop workspace")
+            if any(not lo <= q <= hi for q, lo, hi in zip(reply["q"], Q_MIN, Q_MAX)):
+                raise ValueError("Franka joint outside limits")
+
     def connect(self) -> Dict[str, Any]:
         try:
             self._sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            self._sock.connect((self.host, self.port))
             self._sock.settimeout(0.25)
             t0 = time.perf_counter()
             ping = json.dumps({"type": "ping", "ts": time.time()}).encode("utf-8")
-            self._sock.sendto(ping, (self.host, self.port))
-            data, _ = self._sock.recvfrom(4096)
+            self._sock.send(ping)
+            data = self._sock.recv(4096)
             resp = json.loads(data.decode("utf-8"))
             self.last_rtt_ms = (time.perf_counter() - t0) * 1000.0
+            if resp.get("type") != "pong":
+                raise ValueError("Expected Franka pong")
+            if resp.get("estop"):
+                raise ValueError("Bridge stop latched: " + str(resp.get("stop_reason", "estop")))
+            self.session = resp.get("session")
+            self._supports_seq = resp.get("supports_seq") is True
+            self.table_frame = self._supports_seq and resp.get("frame") == "kinesis_table_m"
+            if self.table_frame:
+                self._validate_state(resp, True)
+            self.velocity = [0.0] * 3
+            self._feedback_at = self._joint_error = None
+            self._misses = self._timeouts = 0
             self.connected = True
             self.last_error = ""
             self.last_telemetry = resp
             return {"ok": True, "status": self.status(), "handshake": resp}
         except Exception as exc:
-            self.connected = False
-            self.last_error = f"UDP {self.host}:{self.port} unreachable ({exc}). Run: python3 tools/hil_robot_bridge.py"
+            self.disconnect()
+            self.last_error = f"UDP {self.host}:{self.port} connection failed ({exc})"
             return {"ok": False, "error": self.last_error}
 
     def send_command(self, cmd: ActionCommand, target_q: List[float], gripper: float, dt: float) -> Optional[Dict[str, Any]]:
@@ -138,25 +203,58 @@ class FrankaUDPBridgeAdapter(PhysicalRobotDriver):
             "gripper": round(gripper, 4),
             "source": safe_cmd.source,
         }
+        if self.session is not None:
+            payload["session"] = self.session
+        if self._supports_seq:
+            payload["seq"] = self.commands_sent + 1
         try:
             t0 = time.perf_counter()
             self._sock.settimeout(0.02)
-            self._sock.sendto(json.dumps(payload).encode("utf-8"), (self.host, self.port))
+            self._sock.send(json.dumps(payload).encode("utf-8"))
             self.commands_sent += 1
-            data, _ = self._sock.recvfrom(4096)
+            while True:
+                remaining = 0.02 - (time.perf_counter() - t0)
+                if remaining <= 0:
+                    raise socket.timeout()
+                self._sock.settimeout(remaining)
+                reply = json.loads(self._sock.recv(4096))
+                # A delayed reply or stop acknowledgement may precede this state.
+                if reply.get("estop") is True:
+                    raise ValueError("Bridge stopped: " + str(reply.get("reason", "estop")))
+                if reply.get("type") != "state":
+                    continue
+                if self.session is not None and reply.get("session") != self.session:
+                    continue
+                if self._supports_seq and (type(reply.get("seq")) is not int or reply["seq"] != payload["seq"]):
+                    continue
+                break
+            self._validate_state(reply, self.table_frame)
+            if self.table_frame:
+                elapsed = time.monotonic() - self._feedback_at if self._feedback_at is not None else 0
+                if 0.001 <= elapsed <= 0.25:
+                    self.velocity = [round((x - prev) / elapsed, 5)
+                                     for x, prev in zip(reply["ee_pos"], self.last_telemetry["ee_pos"])]
+                else:
+                    self.velocity = [0.0] * 3
+            self._joint_error = round(max(abs(q - ref) for q, ref in zip(reply["q"], payload["target_q"])), 6)
             self.last_rtt_ms = (time.perf_counter() - t0) * 1000.0
-            self.last_telemetry = json.loads(data.decode("utf-8"))
-            return self.last_telemetry
+            self._feedback_at = time.monotonic()
+            self._misses = 0
+            self.last_error = ""
+            self.last_telemetry = reply
+            return reply
         except socket.timeout:
-            return self.last_telemetry
+            self._timeouts += 1
+            self.last_error = "Franka state timeout"
         except Exception as exc:
             self.last_error = str(exc)
-            return None
+        self._misses += 1
+        return None
 
     def send_estop(self) -> Dict[str, Any]:
         if self._sock is not None:
             try:
-                self._sock.sendto(json.dumps({"type": "estop", "keep_grip": True}).encode("utf-8"), (self.host, self.port))
+                self._sock.send(json.dumps({"type": "estop", "keep_grip": True}).encode("utf-8"))
             except Exception:
                 pass
         return {"ok": True, "estop_sent": True}
@@ -314,6 +412,39 @@ class HardwareRobotManager:
         self.active_mode: str = "sim_franka"
         self.driver: Optional[PhysicalRobotDriver] = None
         self.safety = SafetyFenceConfig()
+        self.fault = ""
+
+    def trip(self, reason: str) -> None:
+        if not self.fault:
+            self.fault = reason
+            self.emergency_stop()
+
+    def check_link(self) -> str:
+        drv = self.driver
+        if drv is not None and not drv.connected:
+            self.trip("driver_disconnected")
+        elif isinstance(drv, FrankaUDPBridgeAdapter) and drv.status()["feedback"]["state"] == "stale":
+            self.trip(drv.last_error or "feedback_timeout")
+        return self.fault
+
+    def estimate(self, observation: Dict[str, Any]) -> Dict[str, Any]:
+        """Overlay measured arm fields only. Scene objects remain simulated."""
+        drv = self.driver
+        robot = dict(observation["robot"])
+        source = "simulation" if drv is None else "mirror"
+        if self.fault:
+            source = "unavailable"
+            robot.update(estop=True, ee_vel=[0.0] * 3)
+        elif isinstance(drv, FrankaUDPBridgeAdapter) and drv.table_frame:
+            if drv.status()["feedback"]["state"] == "fresh":
+                tel = drv.last_telemetry
+                robot.update(ee_pos=list(tel["ee_pos"]), joint_angles=list(tel["q"]),
+                             gripper=tel["gripper"], ee_vel=list(drv.velocity))
+                source = "franka_feedback"
+            else:
+                source = "waiting"
+        robot["state_source"] = source
+        return {**observation, "robot": robot}
 
     def scan_hardware(self) -> Dict[str, Any]:
         serial_ports = sorted(glob.glob("/dev/cu.usb*") + glob.glob("/dev/tty.usb*") + glob.glob("/dev/ttyACM*"))
@@ -335,6 +466,7 @@ class HardwareRobotManager:
             self.safety.max_speed_mps = max(0.03, min(0.45, float(params["max_speed_mps"])))
 
         if driver_id == "sim_franka":
+            self.fault = ""
             self.active_mode = "sim_franka"
             return {"ok": True, "mode": self.active_mode}
 
@@ -362,6 +494,7 @@ class HardwareRobotManager:
         res = drv.connect()
         if res.get("ok"):
             self.driver = drv
+            self.fault = ""
             self.active_mode = driver_id
             return {"ok": True, "mode": self.active_mode, "driver": drv.status()}
         self.active_mode = "sim_franka"
@@ -369,14 +502,20 @@ class HardwareRobotManager:
 
     def disconnect(self) -> None:
         if self.driver is not None:
+            if isinstance(self.driver, FrankaUDPBridgeAdapter) and self.driver.commands_sent and not self.fault:
+                self.emergency_stop()
             self.driver.disconnect()
             self.driver = None
         self.active_mode = "sim_franka"
 
     def dispatch_step(self, cmd: ActionCommand, target_q: List[float], gripper: float, dt: float) -> Optional[Dict[str, Any]]:
-        if self.driver is None or not self.driver.connected:
+        drv = self.driver
+        if self.check_link() or drv is None:
             return None
-        return self.driver.send_command(cmd, target_q, gripper, dt)
+        result = drv.send_command(cmd, target_q, gripper, dt)
+        if result is None:
+            self.trip(drv.last_error or "missing_feedback")
+        return result
 
     def emergency_stop(self) -> None:
         if self.driver is not None and self.driver.connected:
@@ -385,6 +524,7 @@ class HardwareRobotManager:
     def snapshot(self) -> Dict[str, Any]:
         return {
             "active_mode": self.active_mode,
+            "fault": self.fault,
             "connected": self.driver.connected if self.driver else True,
             "safety_max_speed_mps": self.safety.max_speed_mps,
             "driver": self.driver.status() if self.driver else {"driver": "sim_franka", "connected": True},

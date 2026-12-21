@@ -33,6 +33,7 @@ class _OpenCVWorker:
         self._stop = threading.Event()
         self._lock = threading.Lock()
         self._latest_jpeg: Optional[bytes] = None
+        self._captured_at = 0.0
         self._fps: float = 0.0
         self._error: str = ""
         self._connected: bool = False
@@ -55,6 +56,7 @@ class _OpenCVWorker:
         try:
             while not self._stop.is_set():
                 ok, frame = cap.read()
+                captured_at = time.monotonic()
                 if not ok or frame is None:
                     time.sleep(0.03)
                     continue
@@ -62,6 +64,7 @@ class _OpenCVWorker:
                 if ok_enc:
                     with self._lock:
                         self._latest_jpeg = buf.tobytes()
+                        self._captured_at = captured_at
                 frames += 1
                 dt = time.perf_counter() - t_start
                 if dt >= 1.0:
@@ -72,6 +75,10 @@ class _OpenCVWorker:
         finally:
             cap.release()
             self._connected = False
+
+    def timed_frame(self):
+        with self._lock:
+            return self._latest_jpeg, self._captured_at
 
     def latest_jpeg(self) -> Optional[bytes]:
         with self._lock:
@@ -96,6 +103,7 @@ class _RealSenseWorker:
         self._stop = threading.Event()
         self._lock = threading.Lock()
         self._latest_jpeg: Optional[bytes] = None
+        self._captured_at = 0.0
         self._latest_depth_m: float = 0.0
         self._connected: bool = False
         self._error: str = ""
@@ -117,6 +125,7 @@ class _RealSenseWorker:
             self._connected = True
             while not self._stop.is_set():
                 frames = pipeline.wait_for_frames(timeout_ms=1000)
+                captured_at = time.monotonic()
                 aligned = align.process(frames)
                 c_frame = aligned.get_color_frame()
                 d_frame = aligned.get_depth_frame()
@@ -132,12 +141,17 @@ class _RealSenseWorker:
                 if ok:
                     with self._lock:
                         self._latest_jpeg = buf.tobytes()
+                        self._captured_at = captured_at
                         self._latest_depth_m = round(center_d, 3)
             pipeline.stop()
         except Exception as exc:
             self._error = str(exc)[:160]
         finally:
             self._connected = False
+
+    def timed_frame(self):
+        with self._lock:
+            return self._latest_jpeg, self._captured_at
 
     def latest_jpeg(self) -> Optional[bytes]:
         with self._lock:
@@ -230,6 +244,10 @@ class RealCameraManager:
             return raw
         except Exception:
             return None
+
+    def timed_frame(self, cam_id: str):
+        worker = self._workers.get(cam_id)
+        return worker.timed_frame() if worker else (None, 0.0)
 
     def get_latest_jpeg(self, cam_id: str) -> Optional[bytes]:
         worker = self._workers.get(cam_id)

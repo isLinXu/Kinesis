@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kinesis Code2Video v2 — GPU Vector & Canvas Motion Studio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #050814;
+      color: #f8fafc;
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: "Menlo", "SF Mono", monospace; }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(ellipse 75% 60% at 82% 16%, rgba(56,189,248,0.16), transparent 65%),
+                  radial-gradient(ellipse 65% 55% at 15% 88%, rgba(129,140,248,0.15), transparent 65%),
+                  linear-gradient(180deg, #050814 0%, #091022 100%);
+    }
+    #bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      padding: 54px 74px 66px;
+    }
+    .scene.active { display: block; }
+
+    /* Shared header chrome */
+    .hdr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .chapter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      border: 1.5px solid rgba(56,189,248,0.55);
+      background: rgba(56,189,248,0.14);
+      color: #7dd3fc;
+    }
+    .chapter-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .brand-tag {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+    }
+    .scene-title {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #f8fafc;
+    }
+    .scene-sub {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 500;
+      color: #94a3b8;
+    }
+    .accent-rule {
+      height: 2px;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8 45%, rgba(52,211,153,0.4) 85%, transparent);
+      transform-origin: left center;
+    }
+    .glass {
+      background: rgba(13, 21, 40, 0.82);
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 22px;
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+      position: relative;
+      overflow: hidden;
+    }
+    .glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56,189,248,0.7), transparent);
+    }
+
+    /* ---------------- SCENE 1: HERO ---------------- */
+    #s-hero {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 80px;
+    }
+    #s-hero.active { display: flex; }
+    .hero-badge {
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(56,189,248,0.5);
+      background: rgba(14,165,233,0.14);
+      color: #7dd3fc;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 26px;
+    }
+    .hero-logo {
+      font-size: 142px;
+      font-weight: 900;
+      line-height: 1.0;
+      background: linear-gradient(115deg, #ffffff 10%, #7dd3fc 52%, #a5b4fc 80%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 12px 42px rgba(56,189,248,0.34));
+    }
+    .hero-bar {
+      width: 480px;
+      height: 5px;
+      border-radius: 99px;
+      margin: 22px auto 26px;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #34d399);
+    }
+    .hero-tagline {
+      font-size: 36px;
+      font-weight: 600;
+      color: #e2e8f0;
+      max-width: 1200px;
+      letter-spacing: -0.015em;
+    }
+    .hero-subline {
+      margin-top: 14px;
+      font-size: 22px;
+      color: #94a3b8;
+      max-width: 1120px;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 390px);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .kpi-pill {
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: rgba(13, 21, 40, 0.85);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      text-align: left;
+      position: relative;
+    }
+    .kpi-pill .kv {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    .kpi-pill .kl {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .kpi-pill .ks {
+      margin-top: 4px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    /* ---------------- SCENE 2: ARCH FLOW SVG ---------------- */
+    #arch-svg-wrap {
+      width: 1772px;
+      height: 786px;
+    }
+
+    /* ---------------- SCENE 3: JEPA MANIFOLD ---------------- */
+    .jepa-layout {
+      display: grid;
+      grid-template-columns: 1120px 628px;
+      gap: 24px;
+      height: 786px;
+    }
+    .jepa-canvas-box {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-kicker {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    #jepa-canvas {
+      width: 1076px;
+      height: 620px;
+      border-radius: 14px;
+      background: #060a16;
+      border: 1px solid rgba(148,163,184,0.16);
+    }
+    .jepa-footer-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .mini-stat {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148,163,184,0.18);
+    }
+    .mini-stat .ms-l { font-size: 12px; color: #94a3b8; }
+    .mini-stat .ms-v { font-size: 22px; font-weight: 800; margin-top: 3px; }
+    .blackout-panel {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #blackout-canvas {
+      width: 580px;
+      height: 410px;
+      border-radius: 14px;
+      background: #060a16;
+      border: 1px solid rgba(52,211,153,0.28);
+    }
+    .zero-drop-banner {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.12));
+      border: 1.5px solid rgba(52,211,153,0.48);
+    }
+
+    /* ---------------- SCENE 4: BENCHMARKS ARENA ---------------- */
+    .bench-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      height: 786px;
+    }
+    .bench-col {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .big-num {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.05;
+      margin-top: 4px;
+    }
+    .big-sub {
+      font-size: 16px;
+      color: #94a3b8;
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+    .bar-item { margin-bottom: 16px; }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      height: 14px;
+      border-radius: 99px;
+      background: rgba(30, 41, 59, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .bar-base {
+      position: absolute;
+      top: 0; left: 0; height: 100%;
+      background: rgba(251, 113, 133, 0.45);
+      border-radius: 99px;
+    }
+    .shield-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .shield {
+      padding: 14px 10px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1.5px solid rgba(52, 211, 153, 0.42);
+      text-align: center;
+    }
+    .shield .sv { font-size: 30px; font-weight: 900; color: #34d399; }
+    .shield .so { font-size: 13px; color: #fb7185; text-decoration: line-through; }
+    .shield .sl { font-size: 13px; color: #cbd5e1; margin-top: 4px; font-weight: 600; }
+
+    /* ---------------- SCENE 5: OUTRO ---------------- */
+    #s-outro {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #s-outro.active { display: flex; }
+    .term-card {
+      width: 1180px;
+      margin-top: 38px;
+      border-radius: 22px;
+      background: rgba(8, 13, 27, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72);
+      text-align: left;
+      overflow: hidden;
+    }
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .tdot { width: 13px; height: 13px; border-radius: 50%; }
+    .term-body {
+      padding: 28px 34px;
+      font-size: 22px;
+      line-height: 1.95;
+      min-height: 270px;
+    }
+    .outro-pills {
+      display: flex;
+      gap: 20px;
+      margin-top: 36px;
+    }
+    .opill {
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 1.5px solid;
+    }
+  </style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+
+  <!-- ==================== M1: HERO COLD OPEN ==================== -->
+  <section id="s-hero" class="scene">
+    <div id="hero-badge" class="hero-badge mono">OPEN-SOURCE EMBODIED AI FRAMEWORK  ·  APACHE 2.0</div>
+    <div id="hero-logo" class="hero-logo">KINESIS</div>
+    <div id="hero-bar" class="hero-bar"></div>
+    <div id="hero-tag" class="hero-tagline">Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)</div>
+    <div id="hero-sub" class="hero-subline">
+      Zero-Cloud-Key Local Runtime · Earlybird-29M + DeepSeek V4.1-Flash · 246 Hz JEPA v2 · 4-Channel Hardware Bus × 6 Physics Terrains
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi-pill" id="hk-0" style="border-color:rgba(52,211,153,0.45);">
+        <div class="kv" style="color:#34d399;">99 / 99</div>
+        <div class="kl">Official MuJoCo Tasks</div>
+        <div class="ks mono">96.8% across 247 eps · LIBERO 40/40</div>
+      </div>
+      <div class="kpi-pill" id="hk-1" style="border-color:rgba(167,139,250,0.45);">
+        <div class="kv" style="color:#a78bfa;">246.3 Hz</div>
+        <div class="kl">Kinesis-JEPA v2 MPS</div>
+        <div class="ks mono">0.9976 AUC · 0.0 pp Blackout Drop</div>
+      </div>
+      <div class="kpi-pill" id="hk-2" style="border-color:rgba(56,189,248,0.45);">
+        <div class="kv" style="color:#38bdf8;">0.0%</div>
+        <div class="kl">Chaos Safety Violations</div>
+        <div class="ks mono">0/100 Collisions, Penetrations &amp; Overlaps</div>
+      </div>
+      <div class="kpi-pill" id="hk-3" style="border-color:rgba(245,158,11,0.45);">
+        <div class="kv" style="color:#f59e0b;">4 Ch × 6 Worlds</div>
+        <div class="kl">Multi-Embodiment Bus</div>
+        <div class="ks mono">Arm · DexHand · Microduck · Unitree Go2</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== M2: LIVE ANIMATED 4-LAYER ARCHITECTURE ==================== -->
+  <section id="s-arch" class="scene">
+    <div class="hdr-top">
+      <div class="chapter-pill mono" style="border-color:rgba(129,140,248,0.6);background:rgba(129,140,248,0.16);color:#a5b4fc;">
+        <span class="dot"></span>CODE2VIDEO · SYSTEM ARCHITECTURE
+      </div>
+      <div class="brand-tag mono">KINESIS · RUA v2</div>
+    </div>
+    <div class="scene-title">4-Layer Closed-Loop Full-Duplex Signal Architecture</div>
+    <div class="scene-sub">Real-time streaming voice arbitration, dual-speed planning, 246 Hz latent MPC, and sub-20 ms hardware E-Stop bypass</div>
+    <div id="arch-rule" class="accent-rule"></div>
+
+    <div id="arch-svg-wrap">
+      <svg id="arch-svg" viewBox="0 0 1772 786" width="1772" height="786" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" /><stop offset="100%" stop-color="#818cf8" />
+          </linearGradient>
+          <linearGradient id="gRose" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fb7185" /><stop offset="100%" stop-color="#f43f5e" />
+          </linearGradient>
+          <linearGradient id="gEmer" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#34d399" /><stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- Left Closed-Loop Feedback Rail -->
+        <path id="path-fb" d="M 190 690 C 86 690, 86 110, 190 110" fill="none" stroke="url(#gEmer)" stroke-width="4" stroke-dasharray="10 8" opacity="0.72" />
+        <text x="58" y="405" fill="#34d399" font-size="15" font-weight="700" class="mono" transform="rotate(-90 58 405)" text-anchor="middle">25 Hz CLOSED-LOOP SENSORY STATE o_t &amp; SURPRISE E_t</text>
+
+        <!-- Right <20ms E-Stop Bypass Rail -->
+        <path id="path-estop" d="M 1582 110 C 1692 110, 1692 690, 1582 690" fill="none" stroke="url(#gRose)" stroke-width="5" opacity="0.45" />
+        <text x="1720" y="405" fill="#fb7185" font-size="15" font-weight="800" class="mono" transform="rotate(90 1720 405)" text-anchor="middle">SYNCHRONIZED 4-CHANNEL E-STOP BYPASS (&lt;20 ms SLA · 0.043 ms ABORT)</text>
+
+        <!-- Vertical Forward Conduits -->
+        <path id="path-12" d="M 886 184 L 886 226" stroke="#38bdf8" stroke-width="4" />
+        <path id="path-23" d="M 886 368 L 886 410" stroke="#818cf8" stroke-width="4" />
+        <path id="path-34" d="M 886 552 L 886 594" stroke="#a78bfa" stroke-width="4" />
+
+        <!-- LAYER I -->
+        <g id="node-l1">
+          <rect x="190" y="34" width="1392" height="150" rx="20" fill="#0d162c" stroke="#38bdf8" stroke-width="2.5" />
+          <rect x="214" y="54" width="175" height="28" rx="14" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.2" />
+          <text x="301" y="73" fill="#7dd3fc" font-size="13" font-weight="700" class="mono" text-anchor="middle">LAYER I · FULL-DUPLEX</text>
+          <text x="408" y="74" fill="#f8fafc" font-size="24" font-weight="800">Omni Streaming Voice I/O &amp; Multimodal Intent Arbiter</text>
+          <text x="1554" y="73" fill="#34d399" font-size="15" font-weight="700" class="mono" text-anchor="end">25/26 (96.2%) · 0.36 ms WS Cancel</text>
+
+          <rect x="214" y="96" width="420" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(56,189,248,0.35)" />
+          <text x="232" y="123" fill="#e2e8f0" font-size="16" font-weight="700">Earlybird-29M (80ms) + Faster-Whisper</text>
+          <text x="232" y="148" fill="#94a3b8" font-size="14" class="mono">320ms Pre-Roll Adaptive VAD · Self-Echo Guard</text>
+
+          <rect x="656" y="96" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(251,113,133,0.4)" />
+          <text x="674" y="123" fill="#e2e8f0" font-size="16" font-weight="700">Negation-Safe Turn-Taking Arbiter</text>
+          <text x="674" y="148" fill="#94a3b8" font-size="14" class="mono">HARD_STOP | BARGE_IN | READ_ONLY_QA | MULTI</text>
+
+          <rect x="1118" y="96" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(52,211,153,0.4)" />
+          <text x="1136" y="123" fill="#e2e8f0" font-size="16" font-weight="700">DeepSeek V4.1-Flash SSE + 16 kHz TTS</text>
+          <text x="1136" y="148" fill="#94a3b8" font-size="14" class="mono">Dual-View VQA · Live Mid-Stream Barge-In Abort</text>
+        </g>
+
+        <!-- LAYER II -->
+        <g id="node-l2">
+          <rect x="190" y="218" width="1392" height="150" rx="20" fill="#0d162c" stroke="#818cf8" stroke-width="2.5" />
+          <rect x="214" y="238" width="175" height="28" rx="14" fill="rgba(129,140,248,0.22)" stroke="#818cf8" stroke-width="1.2" />
+          <text x="301" y="257" fill="#c7d2fe" font-size="13" font-weight="700" class="mono" text-anchor="middle">LAYER II · DUAL-SPEED</text>
+          <text x="408" y="258" fill="#f8fafc" font-size="24" font-weight="800">System 1 Fast Reflexes &amp; System 2 Spatial Grounding</text>
+          <text x="1554" y="257" fill="#7dd3fc" font-size="15" font-weight="700" class="mono" text-anchor="end">Noisy SR 91.7% (+56.7 pp) · 0% Crash</text>
+
+          <rect x="214" y="280" width="420" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(129,140,248,0.35)" />
+          <text x="232" y="307" fill="#e2e8f0" font-size="16" font-weight="700">System 1 Reflex (&lt;50 ms)</text>
+          <text x="232" y="332" fill="#94a3b8" font-size="14" class="mono">3D Kalman Tracker · Ellipsoid CBF · Duck Yield</text>
+
+          <rect x="656" y="280" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(129,140,248,0.35)" />
+          <text x="674" y="307" fill="#e2e8f0" font-size="16" font-weight="700">System 2 Grounder &amp; Verify-Recover</text>
+          <text x="674" y="332" fill="#94a3b8" font-size="14" class="mono">Crowded-Zone Eviction · HTN / DeepSeek V4.1</text>
+
+          <rect x="1118" y="280" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(129,140,248,0.35)" />
+          <text x="1136" y="307" fill="#e2e8f0" font-size="16" font-weight="700">Active Embodied Memory M_t</text>
+          <text x="1136" y="332" fill="#94a3b8" font-size="14" class="mono">3D Object Ledger · Distilled Safety Priors</text>
+        </g>
+
+        <!-- LAYER III -->
+        <g id="node-l3">
+          <rect x="190" y="402" width="1392" height="150" rx="20" fill="#0d162c" stroke="#a78bfa" stroke-width="2.5" />
+          <rect x="214" y="422" width="175" height="28" rx="14" fill="rgba(167,139,250,0.22)" stroke="#a78bfa" stroke-width="1.2" />
+          <text x="301" y="441" fill="#ddd6fe" font-size="13" font-weight="700" class="mono" text-anchor="middle">LAYER III · JEPA v2</text>
+          <text x="408" y="442" fill="#f8fafc" font-size="24" font-weight="800">Kinesis-JEPA v2 World Model &amp; 5/5 On-Device Model Hub</text>
+          <text x="1554" y="441" fill="#c4b5fd" font-size="15" font-weight="700" class="mono" text-anchor="end">4.06 ms (246.3 Hz) · AUC 0.9976</text>
+
+          <rect x="214" y="464" width="420" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(167,139,250,0.35)" />
+          <text x="232" y="491" fill="#e2e8f0" font-size="16" font-weight="700">EMA + Full-Rank VICReg + Roll-BPTT 4×4</text>
+          <text x="232" y="516" fill="#94a3b8" font-size="14" class="mono">EffRank 24.95 (5.6× M1) · cos(t+16)=0.9758</text>
+
+          <rect x="656" y="464" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(167,139,250,0.35)" />
+          <text x="674" y="491" fill="#e2e8f0" font-size="16" font-weight="700">ZT-CTA Tangents + Latent Coasting</text>
+          <text x="674" y="516" fill="#94a3b8" font-size="14" class="mono">Verb Rev 58.3% · 0.0 pp Blackout Degradation</text>
+
+          <rect x="1118" y="464" width="440" height="68" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(167,139,250,0.35)" />
+          <text x="1136" y="491" fill="#e2e8f0" font-size="16" font-weight="700">SE(3) CEM MPC + Local Vision Hub</text>
+          <text x="1136" y="516" fill="#94a3b8" font-size="14" class="mono">DINOv2 (43 FPS) · Grounding-DINO (1.02 cm)</text>
+        </g>
+
+        <!-- LAYER IV -->
+        <g id="node-l4">
+          <rect x="190" y="586" width="1392" height="164" rx="20" fill="#0d162c" stroke="#34d399" stroke-width="2.5" />
+          <rect x="214" y="606" width="175" height="28" rx="14" fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="1.2" />
+          <text x="301" y="625" fill="#6ee7b7" font-size="13" font-weight="700" class="mono" text-anchor="middle">LAYER IV · 4-CH DAL</text>
+          <text x="408" y="626" fill="#f8fafc" font-size="24" font-weight="800">4-Channel Multi-Embodiment Bus &amp; 6 Physics Terrains</text>
+          <text x="1554" y="625" fill="#34d399" font-size="15" font-weight="700" class="mono" text-anchor="end">50 Hz HIL UDP · 0.097 ms RTT</text>
+
+          <rect x="214" y="650" width="322" height="78" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(56,189,248,0.4)" />
+          <text x="230" y="680" fill="#7dd3fc" font-size="15" font-weight="800" class="mono">CH-1 · ROBOTIC ARMS</text>
+          <text x="230" y="707" fill="#cbd5e1" font-size="14">Franka 7-DOF · SO-100 · UR5e (:9100)</text>
+
+          <rect x="554" y="650" width="322" height="78" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(167,139,250,0.4)" />
+          <text x="570" y="680" fill="#c4b5fd" font-size="15" font-weight="800" class="mono">CH-2 · DEXHANDS</text>
+          <text x="570" y="707" fill="#cbd5e1" font-size="14">Inspire · LEAP 16-DOF · Dex3 (:9205)</text>
+
+          <rect x="894" y="650" width="322" height="78" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(245,158,11,0.45)" />
+          <text x="910" y="680" fill="#fcd34d" font-size="15" font-weight="800" class="mono">CH-3 · MICRODUCK 15-DOF</text>
+          <text x="910" y="707" fill="#cbd5e1" font-size="14">Pollen/NVIDIA CAD · 4 Colors (:9200)</text>
+
+          <rect x="1234" y="650" width="324" height="78" rx="12" fill="rgba(15,23,42,0.9)" stroke="rgba(52,211,153,0.45)" />
+          <text x="1250" y="680" fill="#6ee7b7" font-size="15" font-weight="800" class="mono">CH-4 · UNITREE GO2 + 6 WORLDS</text>
+          <text x="1250" y="707" fill="#cbd5e1" font-size="14">12-DOF SDK2 (:9215) · h(x,y) Terrains</text>
+        </g>
+
+        <!-- Animated Data Packets & E-Stop Shockwave (driven by JS each frame!) -->
+        <g id="arch-particles" filter="url(#glow)"></g>
+        <g id="estop-banner" opacity="0">
+          <rect x="1325" y="366" width="310" height="44" rx="22" fill="#e11d48" stroke="#fda4af" stroke-width="2" />
+          <text x="1480" y="394" fill="#ffffff" font-size="16" font-weight="800" class="mono" text-anchor="middle">⚡ E-STOP BYPASS · 0.043 ms</text>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== M3: INSIDE JEPA v2 LATENT MANIFOLD ==================== -->
+  <section id="s-jepa" class="scene">
+    <div class="hdr-top">
+      <div class="chapter-pill mono" style="border-color:rgba(167,139,250,0.6);background:rgba(167,139,250,0.16);color:#ddd6fe;">
+        <span class="dot"></span>CODE2VIDEO · WORLD MODEL MECHANICS
+      </div>
+      <div class="brand-tag mono">KINESIS-JEPA v2 · 5.93M · 246.3 Hz MPS</div>
+    </div>
+    <div class="scene-title">Inside Kinesis-JEPA v2: Full-Rank Latent Space &amp; Blackout Coasting</div>
+    <div class="scene-sub">Preventing Roll-JEPA rank collapse while surviving 20% camera blackout + σ=18 noise with 0.0 pp LIBERO degradation</div>
+    <div id="jepa-rule" class="accent-rule"></div>
+
+    <div class="jepa-layout">
+      <div class="glass jepa-canvas-box">
+        <div class="card-kicker mono" style="color:#c4b5fd;">LIVE LATENT MANIFOLD SIMULATION · ROLL-JEPA COLLAPSE VS. KINESIS-JEPA v2 FULL-RANK + ZT-CTA TANGENTS</div>
+        <canvas id="jepa-canvas" width="1076" height="620"></canvas>
+        <div class="jepa-footer-stats">
+          <div class="mini-stat"><div class="ms-l mono">16-STEP COSINE</div><div class="ms-v" style="color:#34d399;">0.9758</div></div>
+          <div class="mini-stat"><div class="ms-l mono">EFFECTIVE RANK</div><div class="ms-v" style="color:#a78bfa;">24.95 <span style="font-size:14px;color:#94a3b8;">(5.6× M1)</span></div></div>
+          <div class="mini-stat"><div class="ms-l mono">SURPRISE ROC-AUC</div><div class="ms-v" style="color:#38bdf8;">0.9976</div></div>
+          <div class="mini-stat"><div class="ms-l mono">VERB REVERSAL</div><div class="ms-v" style="color:#f59e0b;">58.3%</div></div>
+        </div>
+      </div>
+
+      <div class="glass blackout-panel">
+        <div>
+          <div class="card-kicker mono" style="color:#34d399;">PILLAR 4B · REAL-TIME BLACKOUT &amp; NOISE RESILIENCE</div>
+          <canvas id="blackout-canvas" width="580" height="410"></canvas>
+        </div>
+        <div class="zero-drop-banner">
+          <div class="mono" style="font-size:13px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;">DOMAIN-RANDOMIZED ROBUST CHECKPOINT (STRICT=TRUE)</div>
+          <div style="font-size:32px;font-weight:900;color:#f8fafc;margin-top:6px;">0.0 pp Drop Under Blackout</div>
+          <div class="mono" style="font-size:15px;color:#cbd5e1;margin-top:8px;">
+            Clean LIBERO: <strong style="color:#34d399;">37.5%</strong> &nbsp;|&nbsp; Corrupted (20% Blackout + σ=18): <strong style="color:#34d399;">37.5%</strong><br/>
+            Mean Surprise: 0.5110 → <strong style="color:#7dd3fc;">0.2748 (-46.2%)</strong> · Val MAE <strong style="color:#7dd3fc;">-24.5%</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== M4: QUANTITATIVE BENCHMARK ARENA ==================== -->
+  <section id="s-bench" class="scene">
+    <div class="hdr-top">
+      <div class="chapter-pill mono" style="border-color:rgba(52,211,153,0.6);background:rgba(16,185,129,0.16);color:#6ee7b7;">
+        <span class="dot"></span>CODE2VIDEO · QUANTITATIVE VERIFICATION
+      </div>
+      <div class="brand-tag mono">UNCHANGED HARNESS · ZERO SYNTHETIC SCORES</div>
+    </div>
+    <div class="scene-title">99-Task MuJoCo, Adversarial Chaos &amp; DeepSeek V4.1-Flash Fusion</div>
+    <div class="scene-sub">End-to-end verification across official physics simulators, 100-round chaos stress, and live multimodal voice I/O</div>
+    <div id="bench-rule" class="accent-rule"></div>
+
+    <div class="bench-grid">
+      <!-- Col 1: Official 99-Task MuJoCo -->
+      <div class="glass bench-col">
+        <div>
+          <div class="card-kicker mono" style="color:#34d399;">01 · OFFICIAL MUJOCO SUITES</div>
+          <div class="big-num" style="color:#34d399;" id="cnt-mujoco">99 / 99</div>
+          <div class="big-sub mono">239/247 episodes (96.8%) · 93 perfect scores</div>
+          <div id="bars-mujoco"></div>
+        </div>
+        <div class="mono" style="font-size:13px;color:#94a3b8;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);">
+          Strictly judged by native simulator check_success()
+        </div>
+      </div>
+
+      <!-- Col 2: Adversarial & Noisy-Sensor Stress Bench -->
+      <div class="glass bench-col">
+        <div>
+          <div class="card-kicker mono" style="color:#38bdf8;">02 · ADVERSARIAL STRESS (3-STAGE)</div>
+          <div class="big-num" style="color:#38bdf8;" id="cnt-noisy">91.7%</div>
+          <div class="big-sub mono">Noisy Sensor SR (+56.7 pp) · 0% KeyError Crash</div>
+          <div id="bars-stress"></div>
+          <div class="shield-grid">
+            <div class="shield"><div class="so mono">22.0%</div><div class="sv">0.0%</div><div class="sl">Arm↔Duck<br/>Collision</div></div>
+            <div class="shield"><div class="so mono">21.0%</div><div class="sv">0.0%</div><div class="sl">Fast-Obs<br/>Penetration</div></div>
+            <div class="shield"><div class="so mono">31.0%</div><div class="sv">0.0%</div><div class="sl">Crowded<br/>Overlap</div></div>
+          </div>
+        </div>
+        <div class="mono" style="font-size:13px;color:#94a3b8;padding-top:12px;border-top:1px solid rgba(148,163,184,0.16);">
+          0 / 100 violations across 100 extreme chaos rounds
+        </div>
+      </div>
+
+      <!-- Col 3: Full-Duplex Voice + DeepSeek V4.1-Flash -->
+      <div class="glass bench-col">
+        <div>
+          <div class="card-kicker mono" style="color:#a78bfa;">03 · VOICE DUPLEX + DEEPSEEK V4.1</div>
+          <div class="big-num" style="color:#a78bfa;" id="cnt-voice">96.2%</div>
+          <div class="big-sub mono">25/26 Live /ws Voice I/O · 6/6 DeepSeek Multimodal</div>
+          <div id="bars-duplex"></div>
+        </div>
+        <div style="padding:14px 16px;border-radius:14px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.42);">
+          <div class="mono" style="font-size:13px;font-weight:700;color:#ddd6fe;">LIVE DEEPSEEK V4.1-FLASH VERIFIED</div>
+          <div style="font-size:15px;color:#e2e8f0;margin-top:5px;">
+            32 OOD Colloquial: <strong style="color:#34d399;">25.0% → 62.5% (2.5×)</strong><br/>
+            Dual-View SSE Abort: <strong style="color:#38bdf8;">0.043 ms</strong> · 0% Fragile Drop
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== M5: OUTRO ==================== -->
+  <section id="s-outro" class="scene">
+    <div id="outro-logo" class="hero-logo" style="font-size:112px;">KINESIS</div>
+    <div style="font-size:30px;font-weight:600;color:#cbd5e1;margin-top:12px;">
+      Real-Time Full-Duplex World-Model Robot-Using Agent
+    </div>
+    <div class="term-card">
+      <div class="term-head">
+        <span class="tdot" style="background:#fb7185;"></span>
+        <span class="tdot" style="background:#fbbf24;"></span>
+        <span class="tdot" style="background:#34d399;"></span>
+        <span class="mono" style="font-size:15px;color:#94a3b8;margin-left:10px;">quickstart — bash (zero cloud API keys required)</span>
+      </div>
+      <div id="term-body" class="term-body mono"></div>
+    </div>
+    <div class="outro-pills mono" id="outro-pills">
+      <div class="opill" style="color:#7dd3fc;border-color:#38bdf8;background:rgba(56,189,248,0.14);">github.com/isLinXu/Kinesis</div>
+      <div class="opill" style="color:#c4b5fd;border-color:#a78bfa;background:rgba(167,139,250,0.14);">islinxu.github.io/Kinesis</div>
+      <div class="opill" style="color:#6ee7b7;border-color:#34d399;background:rgba(52,211,153,0.14);">Apache License 2.0</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const clamp = (x, a=0, b=1) => Math.max(a, Math.min(b, x));
+  const easeOut = (t, t0, t1) => {
+    const x = clamp((t - t0) / Math.max(1e-5, t1 - t0));
+    return 1 - Math.pow(1 - x, 3);
+  };
+  const easeOutBack = (t, t0, t1) => {
+    const x = clamp((t - t0) / Math.max(1e-5, t1 - t0));
+    const c1 = 1.45, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  };
+
+  // Ambient optical-grid + particle kinematics background
+  const bg = document.getElementById('bg-canvas');
+  const bctx = bg.getContext('2d');
+  function drawBackdrop(t, accent) {
+    bctx.clearRect(0, 0, 1920, 1080);
+    // Subtle coordinate grid
+    bctx.strokeStyle = 'rgba(148,163,184,0.05)';
+    bctx.lineWidth = 1;
+    const offX = (t * 14) % 64;
+    for (let x = offX; x < 1920; x += 64) {
+      bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, 1080); bctx.stroke();
+    }
+    for (let y = 0; y < 1080; y += 64) {
+      bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(1920, y); bctx.stroke();
+    }
+    // Floating luminous orbital nodes
+    for (let i = 0; i < 22; i++) {
+      const x = ((i * 193 + t * (16 + (i % 5) * 6)) % 2020) - 50;
+      const y = ((i * 131) % 980) + 50 + Math.sin(t * 0.9 + i) * 22;
+      const r = 1.8 + (i % 3) * 1.1;
+      bctx.fillStyle = accent;
+      bctx.globalAlpha = 0.22 + 0.14 * Math.sin(t * 2 + i);
+      bctx.beginPath(); bctx.arc(x, y, r, 0, Math.PI * 2); bctx.fill();
+    }
+    bctx.globalAlpha = 1.0;
+  }
+
+  // Hero background orbital robotic splines
+  function drawHeroOrbits(t) {
+    bctx.save();
+    bctx.translate(960, 410);
+    const rings = [
+      { rx: 690, ry: 215, col: '#38bdf8', spd: 0.42, w: 2 },
+      { rx: 540, ry: 165, col: '#818cf8', spd: -0.34, w: 1.8 },
+      { rx: 820, ry: 270, col: '#34d399', spd: 0.22, w: 1.2 },
+    ];
+    for (const r of rings) {
+      bctx.strokeStyle = r.col;
+      bctx.globalAlpha = 0.20;
+      bctx.lineWidth = r.w;
+      bctx.beginPath();
+      bctx.ellipse(0, 0, r.rx, r.ry, 0, 0, Math.PI * 2);
+      bctx.stroke();
+      const ang = t * r.spd;
+      const px = Math.cos(ang) * r.rx, py = Math.sin(ang) * r.ry;
+      bctx.globalAlpha = 0.85;
+      bctx.fillStyle = r.col;
+      bctx.beginPath(); bctx.arc(px, py, 6, 0, Math.PI * 2); bctx.fill();
+    }
+    bctx.restore();
+    bctx.globalAlpha = 1.0;
+  }
+
+  // M2: Animate glowing signal packets on SVG Bezier conduits
+  function renderArch(t) {
+    document.getElementById('arch-rule').style.transform = `scaleX(${easeOut(t, 0.05, 0.7)})`;
+    ['node-l1', 'node-l2', 'node-l3', 'node-l4'].forEach((id, i) => {
+      const k = easeOut(t, 0.12 + i * 0.28, 0.72 + i * 0.28);
+      const el = document.getElementById(id);
+      el.style.opacity = k;
+      el.setAttribute('transform', `translate(0, ${(1 - k) * 26})`);
+    });
+
+    const g = document.getElementById('arch-particles');
+    let html = '';
+    // Forward downward data packets
+    const segs = [
+      { y0: 184, y1: 218, col: '#38bdf8' },
+      { y0: 368, y1: 402, col: '#818cf8' },
+      { y0: 552, y1: 586, col: '#a78bfa' },
+    ];
+    for (let s = 0; s < segs.length; s++) {
+      const u = (t * 1.45 + s * 0.33) % 1;
+      const py = segs[s].y0 + (segs[s].y1 - segs[s].y0) * u;
+      html += `<circle cx="886" cy="${py.toFixed(1)}" r="7" fill="${segs[s].col}" />`;
+    }
+    // Left closed-loop feedback packets moving upward along cubic curve
+    const fbPath = document.getElementById('path-fb');
+    const fbLen = fbPath.getTotalLength();
+    for (let k = 0; k < 4; k++) {
+      const u = (t * 0.32 + k * 0.25) % 1;
+      const pt = fbPath.getPointAtLength(fbLen * u);
+      html += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="7.5" fill="#34d399" />`;
+    }
+    // Right E-Stop bypass shockwave starting at t=4.0s!
+    const estopPath = document.getElementById('path-estop');
+    const esLen = estopPath.getTotalLength();
+    const banner = document.getElementById('estop-banner');
+    if (t >= 3.8) {
+      const kE = easeOut(t, 3.8, 4.4);
+      estopPath.setAttribute('opacity', (0.45 + 0.55 * kE).toFixed(2));
+      estopPath.setAttribute('stroke-width', (5 + 3.5 * Math.sin(t * 9) * 0.5 + 2).toFixed(1));
+      banner.setAttribute('opacity', kE.toFixed(2));
+      for (let k = 0; k < 3; k++) {
+        const u = ((t - 3.8) * 0.85 + k * 0.33) % 1;
+        const pt = estopPath.getPointAtLength(esLen * u);
+        html += `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="10" fill="#fb7185" />`;
+      }
+    } else {
+      estopPath.setAttribute('opacity', '0.35');
+      banner.setAttribute('opacity', '0');
+    }
+    g.innerHTML = html;
+  }
+
+  // M3: Live JEPA v2 Latent Manifold + Blackout Coasting Simulation
+  function renderJepa(t) {
+    document.getElementById('jepa-rule').style.transform = `scaleX(${easeOut(t, 0.05, 0.7)})`;
+    const jc = document.getElementById('jepa-canvas');
+    const ctx = jc.getContext('2d');
+    ctx.clearRect(0, 0, jc.width, jc.height);
+
+    // Split line
+    ctx.strokeStyle = 'rgba(148,163,184,0.18)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(460, 26); ctx.lineTo(460, 594); ctx.stroke();
+
+    // LEFT: M1 Roll-JEPA (No EMA) collapsing to low rank!
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '700 17px Menlo';
+    ctx.fillText('M1 · Roll-JEPA (No EMA)', 28, 44);
+    ctx.fillStyle = '#fb7185';
+    ctx.font = '700 15px Menlo';
+    const collapse = clamp(t / 3.8);
+    const effM1 = (18.0 - 13.52 * easeOut(t, 0.2, 3.8)).toFixed(2);
+    ctx.fillText(`EffRank: ${effM1}  (Rank Collapse!)`, 28, 70);
+
+    const cx1 = 230, cy1 = 335;
+    ctx.strokeStyle = 'rgba(251,191,36,0.18)';
+    ctx.beginPath(); ctx.arc(cx1, cy1, 155, 0, Math.PI * 2); ctx.stroke();
+    for (let i = 0; i < 64; i++) {
+      const ang = i * 0.618 * Math.PI * 2 + t * 0.45;
+      const rad = 35 + (i % 7) * 18;
+      const x0 = Math.cos(ang) * rad;
+      const y0 = Math.sin(ang) * rad;
+      // Collapse Y axis into a thin diagonal line!
+      const sx = x0 * (1 - 0.12 * collapse);
+      const sy = y0 * (1 - 0.88 * collapse) + x0 * 0.28 * collapse;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(251,191,36,0.82)' : 'rgba(251,113,133,0.75)';
+      ctx.beginPath(); ctx.arc(cx1 + sx, cy1 + sy, 4.2, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '500 14px Menlo';
+    ctx.fillText('Without EMA + VICReg, embeddings', 28, 565);
+    ctx.fillText('collapse onto a 4.48-D subspace.', 28, 588);
+
+    // RIGHT: M3 Kinesis-JEPA v2 Full-Rank Manifold + 16-step Rollout + ZT-CTA Opposite Verbs
+    ctx.fillStyle = '#34d399';
+    ctx.font = '700 17px Menlo';
+    ctx.fillText('M3 · Kinesis-JEPA v2 Robust (EMA + VICReg + ZT-CTA)', 490, 44);
+    ctx.fillStyle = '#7dd3fc';
+    ctx.font = '700 15px Menlo';
+    ctx.fillText('EffRank: 24.95 (0 Dead Dims)  ·  16-Step Rollout cos=0.9758', 490, 70);
+
+    const cx2 = 768, cy2 = 335;
+    for (const rr of [75, 135, 195]) {
+      ctx.strokeStyle = 'rgba(56,189,248,0.14)';
+      ctx.beginPath(); ctx.arc(cx2, cy2, rr, 0, Math.PI * 2); ctx.stroke();
+    }
+    // Full-rank rotating isotropic manifold points
+    for (let i = 0; i < 84; i++) {
+      const phi = Math.acos(1 - 2 * ((i + 0.5) / 84));
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i + t * 0.55;
+      const x3 = Math.sin(phi) * Math.cos(theta);
+      const y3 = Math.cos(phi);
+      const z3 = Math.sin(phi) * Math.sin(theta);
+      const px = cx2 + x3 * 185;
+      const py = cy2 + y3 * 175;
+      const depth = 0.45 + 0.55 * ((z3 + 1) * 0.5);
+      ctx.fillStyle = i % 3 === 0 ? `rgba(56,189,248,${depth.toFixed(2)})` : (i % 3 === 1 ? `rgba(167,139,250,${depth.toFixed(2)})` : `rgba(52,211,153,${depth.toFixed(2)})`);
+      ctx.beginPath(); ctx.arc(px, py, 2.8 + depth * 2.4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Animated 16-step Roll-BPTT latent trajectory arc (z_t -> z_{t+16})
+    const rollProg = easeOut(t, 0.8, 4.8);
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    const steps = 16;
+    for (let s = 0; s <= Math.floor(steps * rollProg); s++) {
+      const u = s / steps;
+      const rx = cx2 - 125 + 245 * u;
+      const ry = cy2 + 78 - 148 * u - Math.sin(u * Math.PI) * 58;
+      if (s === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
+    }
+    ctx.stroke();
+    // Node dots along rollout
+    for (let s = 0; s <= Math.floor(steps * rollProg); s += 4) {
+      const u = s / steps;
+      const rx = cx2 - 125 + 245 * u;
+      const ry = cy2 + 78 - 148 * u - Math.sin(u * Math.PI) * 58;
+      ctx.fillStyle = s === 16 ? '#34d399' : '#e0f2fe';
+      ctx.beginPath(); ctx.arc(rx, ry, s === 16 ? 8 : 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Animated ZT-CTA opposite-verb tangent vectors (pick <-> place)
+    const vProg = easeOut(t, 3.6, 5.2);
+    if (vProg > 0.02) {
+      const drawArrow = (x0, y0, dx, dy, col, lbl) => {
+        const x1 = x0 + dx * vProg, y1 = y0 + dy * vProg;
+        ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        const a = Math.atan2(dy, dx);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - 14 * Math.cos(a - 0.4), y1 - 14 * Math.sin(a - 0.4));
+        ctx.lineTo(x1 - 14 * Math.cos(a + 0.4), y1 - 14 * Math.sin(a + 0.4));
+        ctx.closePath(); ctx.fill();
+        ctx.font = '700 14px Menlo';
+        ctx.fillText(lbl, x1 + (dx > 0 ? 12 : -154), y1 + (dx > 0 ? -6 : 16));
+      };
+      drawArrow(cx2, cy2 + 12, 132, -88, '#34d399', '+m("pick up")');
+      drawArrow(cx2, cy2 + 12, -132, 88, '#f59e0b', '-m("put down")');
+    }
+
+    // RIGHT PANEL: Simulated 20% Camera Blackout + Latent Coasting Waveform
+    const bc = document.getElementById('blackout-canvas');
+    const b2 = bc.getContext('2d');
+    b2.clearRect(0, 0, bc.width, bc.height);
+
+    // Top half: dual-camera status frames flashing BLACKOUT during t in [2.6, 4.4] and [6.4, 7.8]
+    const inBlackout = (t >= 2.6 && t <= 4.4) || (t >= 6.4 && t <= 7.8);
+    const drawCamBox = (x, title, isBlk) => {
+      b2.fillStyle = isBlk ? '#09090b' : '#13203b';
+      b2.strokeStyle = isBlk ? '#fb7185' : '#38bdf8';
+      b2.lineWidth = 2;
+      b2.fillRect(x, 18, 260, 128);
+      b2.strokeRect(x, 18, 260, 128);
+      b2.fillStyle = isBlk ? '#fb7185' : '#7dd3fc';
+      b2.font = '700 13px Menlo';
+      b2.fillText(title, x + 12, 38);
+      if (isBlk) {
+        b2.fillStyle = '#fb7185';
+        b2.font = '800 20px Menlo';
+        b2.fillText('CAMERA BLACKOUT', x + 36, 92);
+        b2.font = '600 12px Menlo';
+        b2.fillStyle = '#fda4af';
+        b2.fillText('LATENT COASTING ACTIVE', x + 48, 118);
+      } else {
+        // Stylized live dual-view table scene lines + mild sensor noise dots
+        b2.strokeStyle = 'rgba(56,189,248,0.55)';
+        b2.strokeRect(x + 36, 56, 188, 66);
+        b2.fillStyle = '#ef4444'; b2.beginPath(); b2.arc(x + 95, 88, 12, 0, Math.PI * 2); b2.fill();
+        b2.fillStyle = '#3b82f6'; b2.fillRect(x + 148, 76, 24, 24);
+        b2.fillStyle = '#34d399'; b2.font = '700 12px Menlo';
+        b2.fillText('DINOv2 LIVE LOCK', x + 132, 38);
+      }
+    };
+    drawCamBox(20, 'EXO CAM', inBlackout);
+    drawCamBox(300, 'WRIST CAM', inBlackout);
+
+    // Bottom half: Live Surprise E_t waveform + Coasting Trajectory Tracking
+    b2.strokeStyle = 'rgba(148,163,184,0.22)';
+    b2.strokeRect(20, 168, 540, 224);
+    b2.fillStyle = '#94a3b8';
+    b2.font = '700 13px Menlo';
+    b2.fillText('LIVE VISUAL SURPRISE E_t  &  LATENT COASTING BRIDGE', 34, 190);
+
+    // Highlight blackout shaded regions on waveform
+    const xOf = (sec) => 30 + (sec / 10.0) * 520;
+    for (const [b0, b1] of [[2.6, 4.4], [6.4, 7.8]]) {
+      b2.fillStyle = 'rgba(251,113,133,0.16)';
+      b2.fillRect(xOf(b0), 204, xOf(b1) - xOf(b0), 174);
+    }
+    // Threshold line
+    b2.strokeStyle = 'rgba(251,113,133,0.6)';
+    b2.setLineDash([6, 5]);
+    b2.beginPath(); b2.moveTo(30, 266); b2.lineTo(550, 266); b2.stroke();
+    b2.setLineDash([]);
+
+    // Raw noisy surprise spike (rose) vs Coasting-stabilized latent tracking (cyan)
+    const drawCurve = (fn, col, w) => {
+      b2.strokeStyle = col; b2.lineWidth = w; b2.beginPath();
+      const maxX = Math.min(10.0, t + 0.05);
+      for (let s = 0; s <= maxX; s += 0.08) {
+        const px = xOf(s), py = fn(s);
+        if (s === 0) b2.moveTo(px, py); else b2.lineTo(px, py);
+      }
+      b2.stroke();
+    };
+    drawCurve((s) => {
+      const blk = (s >= 2.6 && s <= 4.4) || (s >= 6.4 && s <= 7.8);
+      return blk ? 222 + Math.sin(s * 24) * 8 : 344 + Math.sin(s * 9) * 10;
+    }, '#fb7185', 2.6);
+    drawCurve((s) => 348 + Math.sin(s * 4.5) * 7, '#34d399', 3.4);
+
+    b2.font = '700 12px Menlo';
+    b2.fillStyle = '#fb7185'; b2.fillText('— Raw Surprise E_t (Blackout)', 32, 378);
+    b2.fillStyle = '#34d399'; b2.fillText('— Latent Coasting (Stable)', 316, 378);
+  }
+
+  // M4: Quantitative Benchmark Arena
+  function renderBench(t) {
+    document.getElementById('bench-rule').style.transform = `scaleX(${easeOut(t, 0.05, 0.7)})`;
+    const k1 = easeOut(t, 0.2, 1.8);
+    const k2 = easeOut(t, 1.0, 2.8);
+    const k3 = easeOut(t, 1.8, 3.6);
+    document.getElementById('cnt-mujoco').textContent = `${Math.round(99 * k1)} / 99`;
+    document.getElementById('cnt-noisy').textContent = `${(35.0 + 56.7 * k2).toFixed(1)}%`;
+    document.getElementById('cnt-voice').textContent = `${(96.2 * k3).toFixed(1)}%`;
+
+    const buildBars = (elId, rows, prog) => {
+      document.getElementById(elId).innerHTML = rows.map(r => `
+        <div class="bar-item">
+          <div class="bar-top">
+            <span style="color:#e2e8f0;">${r.name}</span>
+            <span class="mono" style="color:${r.col};">${r.lbl}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${(r.val * prog).toFixed(1)}%;background:${r.grad};"></div>
+            ${r.base != null ? `<div class="bar-base" style="width:${(r.base * prog).toFixed(1)}%;"></div>` : ''}
+          </div>
+        </div>
+      `).join('');
+    };
+
+    buildBars('bars-mujoco', [
+      { name: 'Official LIBERO (40 BDDL)', val: 100, base: 27.5, lbl: '40/40 (100%)', col: '#34d399', grad: 'linear-gradient(90deg,#10b981,#34d399)' },
+      { name: 'FrankaKitchen-v1', val: 100, base: 25.0, lbl: '4.0/4.0 (100%)', col: '#34d399', grad: 'linear-gradient(90deg,#10b981,#34d399)' },
+      { name: 'Meta-World MT50 (150 eps)', val: 97.3, base: 57.3, lbl: '50/50 (97.3%)', col: '#38bdf8', grad: 'linear-gradient(90deg,#0284c7,#38bdf8)' },
+      { name: 'Gymnasium Fetch (40 eps)', val: 92.5, base: 87.5, lbl: '37/40 (92.5%)', col: '#38bdf8', grad: 'linear-gradient(90deg,#0284c7,#38bdf8)' },
+      { name: 'robosuite v1.4.1 Panda', val: 91.7, base: 41.7, lbl: '4/4 (91.7%)', col: '#a78bfa', grad: 'linear-gradient(90deg,#7c3aed,#a78bfa)' },
+    ], k1);
+
+    buildBars('bars-stress', [
+      { name: 'Pillar 1 · Noisy Sensor (σ=1.5–3.5cm)', val: 91.7, base: 35.0, lbl: '35% → 91.7%', col: '#34d399', grad: 'linear-gradient(90deg,#10b981,#34d399)' },
+      { name: 'Pillar 3 · 100-Round Chaos Strict', val: 71.0, base: 33.0, lbl: '33% → 71.0%', col: '#38bdf8', grad: 'linear-gradient(90deg,#0284c7,#38bdf8)' },
+      { name: 'Pillar 4B · JEPA Corrupted LIBERO', val: 37.5, base: 0.0, lbl: '0% → 37.5%', col: '#a78bfa', grad: 'linear-gradient(90deg,#7c3aed,#a78bfa)' },
+    ], k2);
+
+    buildBars('bars-duplex', [
+      { name: 'Voice Duplex Live /ws Suite', val: 96.2, base: null, lbl: '25/26 (96.2%)', col: '#34d399', grad: 'linear-gradient(90deg,#10b981,#34d399)' },
+      { name: 'DeepSeek V4.1 Multimodal Duplex', val: 100.0, base: null, lbl: '6/6 (100%)', col: '#a78bfa', grad: 'linear-gradient(90deg,#7c3aed,#a78bfa)' },
+      { name: '32 OOD Colloquial (DeepSeek vs Local)', val: 62.5, base: 25.0, lbl: '25% → 62.5%', col: '#38bdf8', grad: 'linear-gradient(90deg,#0284c7,#38bdf8)' },
+      { name: 'RUA Agent 18-Scenario Regression', val: 100.0, base: null, lbl: '18/18 (100%)', col: '#34d399', grad: 'linear-gradient(90deg,#10b981,#34d399)' },
+    ], k3);
+  }
+
+  // M5: Editorial Outro Terminal Typing
+  function renderOutro(t) {
+    const kL = easeOut(t, 0.0, 0.9);
+    document.getElementById('outro-logo').style.opacity = kL;
+    document.getElementById('outro-logo').style.transform = `translateY(${(1 - kL) * 24}px)`;
+    const lines = [
+      { text: '$ git clone https://github.com/isLinXu/Kinesis.git && cd Kinesis', t0: 0.5, col: '#38bdf8' },
+      { text: '$ pip install -r requirements.txt && ./run.sh', t0: 1.2, col: '#34d399' },
+      { text: '# 3D Embodied Studio:    http://127.0.0.1:8790', t0: 2.0, col: '#94a3b8' },
+      { text: '# 99-Task MuJoCo Lab:    http://127.0.0.1:8790/#benchmarks', t0: 2.5, col: '#94a3b8' },
+      { text: '# Code2Video Pipeline:   python3 -m tools.code2video.pipeline_v2', t0: 3.0, col: '#c4b5fd' },
+    ];
+    document.getElementById('term-body').innerHTML = lines.map(ln => {
+      const p = clamp((t - ln.t0) / 0.7);
+      if (p <= 0) return '';
+      const n = Math.round(ln.text.length * p);
+      const cur = (p > 0.04 && p < 0.98) ? '▋' : '';
+      return `<div style="color:${ln.col};">${ln.text.slice(0, n)}${cur}</div>`;
+    }).join('');
+    const kp = easeOut(t, 2.2, 3.2);
+    const pills = document.getElementById('outro-pills');
+    pills.style.opacity = kp;
+    pills.style.transform = `translateY(${(1 - kp) * 18}px)`;
+  }
+
+  // Deterministic frame entry point called by Playwright Coder
+  window.__renderScene = function(sceneId, t) {
+    document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+    const accents = { hero: '#38bdf8', arch_flow: '#818cf8', jepa_manifold: '#a78bfa', benchmarks_arena: '#34d399', outro: '#38bdf8' };
+    drawBackdrop(t, accents[sceneId] || '#38bdf8');
+
+    if (sceneId === 'hero') {
+      document.getElementById('s-hero').classList.add('active');
+      drawHeroOrbits(t);
+      const kl = easeOut(t, 0.1, 1.0);
+      const logo = document.getElementById('hero-logo');
+      logo.style.opacity = kl;
+      logo.style.letterSpacing = `${(0.24 - 0.18 * kl).toFixed(3)}em`;
+      logo.style.transform = `translateY(${(1 - kl) * 28}px)`;
+      document.getElementById('hero-badge').style.opacity = easeOut(t, 0.0, 0.6);
+      document.getElementById('hero-bar').style.transform = `scaleX(${easeOut(t, 0.45, 1.15)})`;
+      document.getElementById('hero-tag').style.opacity = easeOut(t, 0.6, 1.35);
+      document.getElementById('hero-sub').style.opacity = easeOut(t, 0.9, 1.65);
+      for (let i = 0; i < 4; i++) {
+        const kk = easeOutBack(t, 1.25 + i * 0.22, 1.95 + i * 0.22);
+        const el = document.getElementById(`hk-${i}`);
+        el.style.opacity = clamp(kk * 1.2);
+        el.style.transform = `translateY(${(1 - kk) * 32}px) scale(${0.92 + 0.08 * kk})`;
+      }
+    } else if (sceneId === 'arch_flow') {
+      document.getElementById('s-arch').classList.add('active');
+      renderArch(t);
+    } else if (sceneId === 'jepa_manifold') {
+      document.getElementById('s-jepa').classList.add('active');
+      renderJepa(t);
+    } else if (sceneId === 'benchmarks_arena') {
+      document.getElementById('s-bench').classList.add('active');
+      renderBench(t);
+    } else if (sceneId === 'outro') {
+      document.getElementById('s-outro').classList.add('active');
+      renderOutro(t);
+    }
+  };
+})();
+</script>
+</body>
+</html>

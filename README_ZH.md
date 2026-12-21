@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # 🦾 Kinesis
 
-### Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)
+### 语音交互、机器人控制与仿真评测工作台
 
-**面向连续物理时空、全双工语音协同与多具身真机部署的一体化实时世界模型机器人智能体**
+让机械臂去拿红杯，途中改口让它拿绿瓶。在同一个浏览器窗口里，观察夹爪、腕部相机和任务日志如何响应这次打断。
 
 🌐 [**English**](./README.md) ([`README_EN.md`](./README_EN.md)) &nbsp;|&nbsp; **简体中文** &nbsp;|&nbsp; 🌍 [**项目主页 (GitHub Pages)**](https://islinxu.github.io/Kinesis/?lang=zh) &nbsp;|&nbsp; 🎬 [**1080p 演示视频**](./docs/assets/kinesis_demo.mp4)
 
@@ -12,43 +12,53 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-MPS_%7C_CUDA_%7C_CPU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](./rua/real_models.py)
-[![MuJoCo Benchmarks](https://img.shields.io/badge/Official_MuJoCo-99%2F99_(100%25)-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
+[![MuJoCo Benchmarks](https://img.shields.io/badge/MuJoCo-99_tasks-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_%C2%B7_0.9976_AUC-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
 [![Stress Safety](https://img.shields.io/badge/Chaos_Safety_Violations-0.0%25_(0%2F100)-059669?style=flat-square)](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
 [![Voice Duplex](https://img.shields.io/badge/Voice_Duplex_I%2FO-25%2F26_(96.2%25)-14B8A6?style=flat-square)](./benchmarks/VOICE_DUPLEX_REPORT.md)
 [![Multi-Embodiment](https://img.shields.io/badge/4_Channels-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
 
-[演示视频](#-演示视频code2video) · [视觉预览](#-视觉预览) · [核心亮点](#-核心亮点) · [系统架构](#-系统架构) · [定量评测](#-定量评测与消融结果) · [快速开始](#-快速开始) · [四通道真机总线](#-多具身硬件总线与-sim2real-真机) · [JEPA v2 训练](#-kinesis-jepa-v2-对比评测与稳健训练) · [API 速查](#-rest--websocket-接口速查) · [引用](#-引用)
+[演示视频](#demo) · [视觉预览](#-视觉预览) · [核心亮点](#-核心亮点) · [系统架构](#-系统架构) · [定量评测](#-定量评测与消融结果) · [快速开始](#-快速开始) · [四通道真机总线](#-多具身硬件总线与-sim2real-真机) · [JEPA v2 训练](#-kinesis-jepa-v2-对比评测与稳健训练) · [API 速查](#-rest--websocket-接口速查) · [引用](#-引用)
 
 </div>
 
 ---
 
-**Kinesis** 是一套开箱即用、零云端 API Key 依赖的 **实时全双工世界模型具身机器人智能体（Robot-Using Agent, RUA）** 系统。它在单一轻量运行时内自动热加载 **5/5 本地基础模型**，无缝融合：
+Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置云端 API 密钥。首次启动会下载模型。安装后运行 `./run.sh`，在[工作台](http://127.0.0.1:8790/)选择 **② 半途打断** 或 **④ 物理扰动**。
 
-- **🎙️ Omni 全双工语音收发闭环（`25/26 = 96.2%`）** — 集成 16.8 MB 4-bit **Earlybird-29M**（80 ms 预测式流式 ASR）、**Faster-Whisper**、320 ms 预缓冲自适应 VAD、自播报声学回声抑制、否定词防误停门控与本地 16 kHz 流式 TTS，实现 `0.36 ms` WS 打断取消、`< 20 ms` 句中急停与零中断并发问答。
-- **🧠 稳健版 Kinesis-JEPA v2 视觉-动作世界模型（MPS `246.3 Hz`）** — 统一 **EMA Target + Full-Rank VICReg**（有效秩 `24.95`，无 EMA Roll-JEPA 的 **5.6×**）、**Roll-JEPA $4\times 4$ 时间分解 BPTT**、**OpenSolved ZT-CTA** 未见反义动词切空间（`58.3%`）、**`0.9976` 惊奇度 ROC-AUC** 与 **Latent Coasting** 黑帧滑行自保（20% 相机黑帧 + $\sigma=18$ 噪声 + 随机遮挡下较干净视觉 **`0.0 pp`** 零掉点）。
-- **⚡ 双速具身智能体与 3D 时空记忆** — `< 50 ms` System 1 反射环（3D 卡尔曼目标跟踪、速度对齐各向异性椭球 CBF、Microduck 双向让位协同、易碎品防滑护栏）+ 异步 System 2 语义接地、满区占坑自动腾挪、后置验真恢复与持久化 3D 物体轨迹账本。
-- **🤖 四通道多具身真机硬件总线 × 6 大真实物理地形** — 同步在线、并发指令与四通道全局硬件急停，覆盖 **7-DOF 机械臂** × **5 指灵巧手** × **15-DOF Pollen/NVIDIA Microduck** × **12-DOF 宇树 Unitree Go2 / B2 机器狗**，并在 **6 大解析同步真实地形高度场 $h(x,y)$** 间一键切换。
-- **📊 写实 3D PBR 工作室 & 99 项官方 MuJoCo 在线评测台** — 直接在浏览器（`/#benchmarks`）内实时执行、逐帧回放、3D 轨迹检视与 JEPA v2 切空间探针测试。
+<a id="demo"></a>
 
----
-
-## 🎬 演示视频（Code2Video v2 + 真实工作台录屏）
+## 🎬 工作台演示
 
 <p align="center">
   <a href="https://islinxu.github.io/Kinesis/?lang=zh#demo">
-    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v2 与实景工作台演示预览" width="92%" />
+    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v3 与仿真工作台演示预览" width="92%" />
   </a>
   <br />
   <sub>
     <b>前往 <a href="https://islinxu.github.io/Kinesis/?lang=zh#demo">项目主页</a> 在线观看与章节跳转</b> ·
-    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>完整 Code2Video v2 演示片（78 秒 · 1080p · 配音版）</b></a> &nbsp;|&nbsp;
-    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>纯实景 3D 工作台与评测台录屏（38 秒 · 1080p）</b></a>
+    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>完整 Code2Video v3 演示片（56 秒 · 1080p · 配音版）</b></a> &nbsp;|&nbsp;
+    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>仿真 3D 工作台与评测台录屏（49 秒 · 1080p）</b></a>
     <br />
-    <i>融合 <b>Apple Metal WebGL2 实机录制的 3D 工作台与 <code>/#benchmarks</code> 操作画面</b>（Franka JEPA 实时绕障、语音打断改目标、零穿模灵巧手、Microduck 四配色、宇树 Go2 六大地形、LIBERO 轨迹回放）与 <b>GPU HTML5/SVG/Canvas 程序化动效</b>，可执行 <code>python3 -m tools.code2video.record_workbench &amp;&amp; python3 -m tools.code2video.pipeline_v2</code> 一键复现。</i>
+    <i>机械臂按仿真控制步逐帧录制，其他机器人操作和评测台缓存轨迹回放采用实时录屏。</i>
   </sub>
 </p>
+
+| 主片时间 | 看点 |
+| --- | --- |
+| 00:04 | 模拟语音打断、改抓绿瓶、腕部相机回放 |
+| 00:15.5 | 红杯移位，动态障碍进入机械臂运动路径 |
+| 00:27 | DexHand 手势、Microduck、Go2 地形切换 |
+| 00:42 | 评测台回放已保存的双视角视频与三维轨迹 |
+
+[中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
+
+### 运行时与实验进展
+
+- **控制与视觉同步**。悬停在工作台频率指示器上查看周期和耗时。通过 `GET /v1/state` 读取 `control_timing` 和 `control_seq`。[架构说明](./ARCHITECTURE.md)介绍了相机帧对齐、Franka 反馈和断连处理。
+- **默认模型**。仓库附带 JEPA v2 权重。仿真中的视觉 MPC 重排默认关闭（`visual_mpc_weight = 0.0`）。视频每秒仿真时间渲染 30 帧，实际控制频率由运行时单独测量。
+- **仿真实验**。从[七域候选模型](./benchmarks/JEPA_V3_REPORT.md)与[动作对比实验](./benchmarks/JEPA_V3_CONTRAST_REPORT.md)到 [v3.1 闭环控制](./benchmarks/JEPA_V31_REPORT.md)、[v3.2 接触反馈](./benchmarks/JEPA_V32_REPORT.md)和 [v3.3 恢复策略](./benchmarks/run_v33.py)。训练数据与实验权重需自行准备。
+
 
 ---
 
@@ -111,7 +121,7 @@
 | **🛡️ 抗噪声感知与混沌安全** | **3D 卡尔曼目标跟踪** + **速度对齐各向异性椭球 CBF** + **Microduck 双向让位** + **满区自动腾挪**：传感器强噪声成功率 **`35.0% → 91.7%`**（丢帧崩溃 `0.0%`）；百轮混沌压力测试中碰撞、穿模、重叠放置全部降至 **`0.0%` (`0/100`)** | [`rua/agent.py`](./rua/agent.py)<br/>[`rua/grounding.py`](./rua/grounding.py)<br/>[`rua/memory.py`](./rua/memory.py) |
 | **⚡ 本地五大基础模型中心** | 零云端 API Key 全本地自动热加载 **5/5 模型**：`DINOv2-small`（MPS `43.5 FPS`）+ `Kinesis-JEPA v2`（`246 Hz`）+ `Grounding-DINO-tiny`（172M，`1.02 cm` 反投影误差）+ `Earlybird-29M`（4-bit）+ `Faster-Whisper-tiny`（int8），支持 `/v1/config` 热切外部 OpenAI 兼容 VLM/LLM | [`rua/real_models.py`](./rua/real_models.py)<br/>[`rua/llm_bridge.py`](./rua/llm_bridge.py) |
 | **🤖 四通道硬件总线 × 6 大地形** | 向后兼容的四通道 DAL，支持并发控制、四端同步硬件急停与 6 大解析高度场地形 $h(x,y)$：<br/>• **Ch-1 机械臂**：Franka Panda/FR3 UDP (`:9100`) · LeRobot SO-100 串口 · UR3e/5e TCP<br/>• **Ch-2 灵巧手**：Inspire RH56 Modbus-RTU · LEAP 16-DOF Dynamixel 2.0 · Unitree Dex3 (`:9205`)<br/>• **Ch-3 桌面双足**：**Pollen / NVIDIA Microduck (15-DOF)** UDP & Feetech STS3215 (`:9200`) · Reachy Mini<br/>• **Ch-4 四足机器狗**：**宇树 Unitree Go2 (12-DOF)** & **B2** SDK2/DDS-UDP (`:9215`) | [`rua/real_robots.py`](./rua/real_robots.py)<br/>[`rua/dexterous_hand.py`](./rua/dexterous_hand.py)<br/>[`rua/desktop_robots.py`](./rua/desktop_robots.py)<br/>[`rua/quadruped_robot.py`](./rua/quadruped_robot.py)<br/>[`rua/terrains.py`](./rua/terrains.py) |
-| **📷 Sim2Real 双视角与 99 项评测** | WebGL2 实拍 HDRI + 13.4 万面 Franka CAD + 同步双视角摄像头，一键切入 WebRTC / OpenCV USB·RTSP / RealSense D435i，以及 **99/99 官方 MuJoCo 任务全通（`96.8%` 回合）** 在线可视化回放台 | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
+| **📷 Sim2Real 双视角与 99 项评测** | WebGL2 实拍 HDRI + 13.4 万面 Franka CAD + 同步双视角摄像头，一键切入 WebRTC / OpenCV USB·RTSP / RealSense D435i，以及 **99 项 MuJoCo 任务** 在线可视化回放台 | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
 
 ---
 
@@ -193,7 +203,8 @@ flowchart TB
 | **Meta-World · MT50**（含 MT10） | 50 任务 × 3 = 150 回合 | 57.3% | **97.3%** (`50/50` 过) | +40.0% | **MT10 `100.0%` (`30/30`)** · 全套 `9.3 s` |
 | **robosuite v1.4.1 (Franka Panda)** | 4 任务 × 3 = 12 回合 | 41.7% | **91.7%** (`4/4` 过) | +50.0% | `Lift/Stack/Door` 100% · MPS DINOv2 `19–23 ms` |
 | **Official LIBERO（严格视觉+本体状态控制）** | 40 BDDL 任务 | 旧版状态辅助结果不适用 | **待重新评测** | — | 新控制器拒绝读取 BDDL 目标和 MuJoCo 物体坐标 |
-| **全量汇总** | **99 任务 · 247 回合** | `55 / 99` | **`99 / 99` (100% 任务至少成功 1 次)** | **+44 任务** | **239 / 247 回合 (`96.8%`) · 93 项满分** |
+
+> 历史汇总包含使用仿真状态的 LIBERO 控制器。严格视觉与本体状态协议下的 40 项任务尚待复测，因此暂不汇总整体成功率。
 
 ### 2. 反刷分与强噪声蒙特卡洛压力基准（三阶段验收对比）
 
@@ -328,16 +339,18 @@ python3 jepa_lab/train_robust_v2.py --epochs=45
 
 ---
 
-## 🎬 Code2Video v2 与实景工作台录屏流水线
+## 🎬 Code2Video v3 与仿真工作台录屏流水线
 
-一键复现真实 3D 工作台录屏、GPU 动效渲染、英文配音与最终 1080p 演示成片：
+在 macOS 上安装 Google Chrome 和 Daniel 英文语音，准备至少三条评测轨迹缓存，安装项目依赖后运行以下命令。
 
 ```bash
 # 1. 通过 Chrome Metal WebGL2 + CDP 实机录制 4 段 3D 工作台与 /#benchmarks 演示片段
+python3 -m pip install playwright imageio-ffmpeg scipy
 python3 -m tools.code2video.record_workbench
 
-# 2. 渲染 GPU HTML5/SVG/Canvas 动效 + 旁白配音 + 闪避立体声配乐并无缝混剪输出
-python3 -m tools.code2video.pipeline_v2 --crf 20
+# 2. 剪辑录屏并混合英文旁白（macOS，Daniel 语音）
+python3 -m tools.code2video.pipeline_v3 --crf 18
+python3 -m tools.code2video.check_motion docs/assets/kinesis_workbench_demo.mp4
 ```
 
 ---

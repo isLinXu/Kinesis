@@ -1,0 +1,1203 @@
+{
+  "checkpoint": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "domain": 4,
+  "horizon": 4,
+  "candidates": 9,
+  "diagnostics": "finger_and_pad",
+  "episodes": [
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 133,
+      "success": true,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.04591995170420048,
+          "contact_steps": 91,
+          "grasp_steps": 88,
+          "first_contact": 41,
+          "first_grasp": 43,
+          "lift_m": 0.2745352756106374,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "success",
+      "stage": "success",
+      "plans": 34,
+      "changes": 0,
+      "close_steps": 95,
+      "full_chunks": 33,
+      "mean_errors_mm": [
+        4.890788302432294,
+        0.8991073224354874
+      ],
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 117,
+      "success": true,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.05087974058151007,
+          "contact_steps": 75,
+          "grasp_steps": 72,
+          "first_contact": 41,
+          "first_grasp": 43,
+          "lift_m": 0.26439655657574557,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "success",
+      "stage": "success",
+      "plans": 30,
+      "changes": 6,
+      "close_steps": 82,
+      "full_chunks": 29,
+      "mean_errors_mm": [
+        3.6023231163010774,
+        1.0745197470332015
+      ],
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.03438908244628473,
+          "contact_steps": 132,
+          "grasp_steps": 92,
+          "first_contact": 37,
+          "first_grasp": 43,
+          "lift_m": 0.2707005546490946,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 109,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        9.255691911043275,
+        1.730906336730265
+      ],
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.042391505312262594,
+          "contact_steps": 114,
+          "grasp_steps": 93,
+          "first_contact": 39,
+          "first_grasp": 43,
+          "lift_m": 0.2579460692086626,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 31,
+      "close_steps": 108,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.163360060708921,
+        1.8091892783084642
+      ],
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 163,
+      "success": true,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.03783455531167673,
+          "contact_steps": 85,
+          "grasp_steps": 82,
+          "first_contact": 50,
+          "first_grasp": 54,
+          "lift_m": 0.26404965451490514,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "success",
+      "stage": "success",
+      "plans": 41,
+      "changes": 0,
+      "close_steps": 101,
+      "full_chunks": 40,
+      "mean_errors_mm": [
+        6.233934486226644,
+        2.0813578448724
+      ],
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.044030480423006266,
+          "contact_steps": 127,
+          "grasp_steps": 120,
+          "first_contact": 52,
+          "first_grasp": 56,
+          "lift_m": 0.24868314396654423,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 23,
+      "close_steps": 136,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        5.463029464210748,
+        1.6188803989359217
+      ],
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.060196747155883225,
+          "contact_steps": 121,
+          "grasp_steps": 83,
+          "first_contact": 47,
+          "first_grasp": 52,
+          "lift_m": 0.25867863098392085,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 104,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.604303938063348,
+        1.747025834882389
+      ],
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "akita_black_bowl_1",
+          "drawer": false,
+          "prefix": "akita_black_bowl_1",
+          "start": 0.97,
+          "min_distance_m": 0.07739468369723013,
+          "contact_steps": 1,
+          "grasp_steps": 0,
+          "first_contact": 52,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "contact_without_bilateral_grasp",
+      "plans": 47,
+      "changes": 34,
+      "close_steps": 88,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.685404760590957,
+        3.0963483630962996
+      ],
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.015,
+          "min_distance_m": 0.04559774774620797,
+          "contact_steps": 5,
+          "grasp_steps": 0,
+          "first_contact": 31,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "contact_without_bilateral_grasp",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 152,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.162480035533561,
+        36.40079465897187
+      ],
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.015,
+          "min_distance_m": 0.0468303232120693,
+          "contact_steps": 9,
+          "grasp_steps": 0,
+          "first_contact": 32,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "contact_without_bilateral_grasp",
+      "plans": 47,
+      "changes": 29,
+      "close_steps": 152,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.055236712482798,
+        36.235478747150175
+      ],
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.015,
+          "min_distance_m": 0.0589584736061926,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 150,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        8.162623553526709,
+        35.77810331531193
+      ],
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.015,
+          "min_distance_m": 0.06993986329709705,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 47,
+      "changes": 26,
+      "close_steps": 151,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.25969177058331,
+        36.17158102924409
+      ],
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.0,
+          "min_distance_m": 0.03357693795630632,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 144,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        8.245058771496153,
+        19.900979180617824
+      ],
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.0,
+          "min_distance_m": 0.035060324755797415,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 47,
+      "changes": 32,
+      "close_steps": 149,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        9.821943546463128,
+        20.344973298842493
+      ],
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.0,
+          "min_distance_m": 0.03149775567175789,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 146,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.984669402029122,
+        20.454789349890273
+      ],
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.0,
+          "min_distance_m": 0.008096511835495942,
+          "contact_steps": 88,
+          "grasp_steps": 88,
+          "first_contact": 43,
+          "first_grasp": 43,
+          "lift_m": 0.4652849163724877,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 27,
+      "close_steps": 110,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        10.605763852768375,
+        3.737367001240668
+      ],
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wooden_cabinet_1_middle_region",
+          "drawer": true,
+          "prefix": "wooden_cabinet_1_cabinet_middle",
+          "start": 0.0,
+          "min_distance_m": 0.021459231006028718,
+          "contact_steps": 19,
+          "grasp_steps": 3,
+          "first_contact": 152,
+          "first_grasp": 161,
+          "lift_m": 0.0,
+          "travel_m": 0.008158860057895595
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "drawer_no_travel",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 71,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        10.396012159459213,
+        5.087275799546067
+      ],
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wooden_cabinet_1_middle_region",
+          "drawer": true,
+          "prefix": "wooden_cabinet_1_cabinet_middle",
+          "start": 0.0,
+          "min_distance_m": 0.08137277301599992,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "drawer_no_travel",
+      "plans": 47,
+      "changes": 23,
+      "close_steps": 68,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        11.748272649761613,
+        6.73729960260022
+      ],
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wooden_cabinet_1_middle_region",
+          "drawer": true,
+          "prefix": "wooden_cabinet_1_cabinet_middle",
+          "start": 0.0,
+          "min_distance_m": 0.02960691728426511,
+          "contact_steps": 46,
+          "grasp_steps": 0,
+          "first_contact": 89,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.011930329735634512
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "drawer_partial",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 66,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        12.187556996334182,
+        4.506390177361343
+      ],
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wooden_cabinet_1_middle_region",
+          "drawer": true,
+          "prefix": "wooden_cabinet_1_cabinet_middle",
+          "start": 0.0,
+          "min_distance_m": 0.01692100692960708,
+          "contact_steps": 57,
+          "grasp_steps": 12,
+          "first_contact": 94,
+          "first_grasp": 111,
+          "lift_m": 0.0,
+          "travel_m": 0.0465168760764797
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "drawer_partial",
+      "plans": 47,
+      "changes": 25,
+      "close_steps": 73,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        10.757792351322006,
+        5.0076930935535096
+      ],
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wine_bottle_1",
+          "drawer": false,
+          "prefix": "wine_bottle_1",
+          "start": 0.97,
+          "min_distance_m": 0.12454789356964703,
+          "contact_steps": 160,
+          "grasp_steps": 160,
+          "first_contact": 26,
+          "first_grasp": 26,
+          "lift_m": 0.24678148696812374,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 168,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        8.187524496031035,
+        3.480700047119804
+      ],
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wine_bottle_1",
+          "drawer": false,
+          "prefix": "wine_bottle_1",
+          "start": 0.97,
+          "min_distance_m": 0.12528339411420736,
+          "contact_steps": 158,
+          "grasp_steps": 157,
+          "first_contact": 28,
+          "first_grasp": 28,
+          "lift_m": 0.2290591985161783,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 31,
+      "close_steps": 164,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.709412491353958,
+        3.9603004900171705
+      ],
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wine_bottle_1",
+          "drawer": false,
+          "prefix": "wine_bottle_1",
+          "start": 0.97,
+          "min_distance_m": 0.1257501036224727,
+          "contact_steps": 162,
+          "grasp_steps": 157,
+          "first_contact": 24,
+          "first_grasp": 28,
+          "lift_m": 0.23389159722183916,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 0,
+      "close_steps": 166,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.785588453533938,
+        4.047549228467371
+      ],
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 185,
+      "success": false,
+      "targets": [
+        {
+          "name": "wine_bottle_1",
+          "drawer": false,
+          "prefix": "wine_bottle_1",
+          "start": 0.97,
+          "min_distance_m": 0.1258714756311862,
+          "contact_steps": 162,
+          "grasp_steps": 157,
+          "first_contact": 23,
+          "first_grasp": 27,
+          "lift_m": 0.22891070026678983,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "lift_without_completion",
+      "plans": 47,
+      "changes": 35,
+      "close_steps": 166,
+      "full_chunks": 46,
+      "mean_errors_mm": [
+        7.096292357385645,
+        4.245630556555546
+      ],
+      "task": "libero_goal:2",
+      "instruction": "put the wine bottle on top of the cabinet"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.45999999999999996,
+          "min_distance_m": 0.04983828805898874,
+          "contact_steps": 5,
+          "grasp_steps": 0,
+          "first_contact": 30,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "tomato_sauce_1",
+          "drawer": false,
+          "prefix": "tomato_sauce_1",
+          "start": 0.48,
+          "min_distance_m": 0.22587118659795713,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "contact_without_bilateral_grasp",
+      "plans": 55,
+      "changes": 0,
+      "close_steps": 190,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        8.613206960514866,
+        36.09994487328963
+      ],
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.45999999999999996,
+          "min_distance_m": 0.059183576758139955,
+          "contact_steps": 5,
+          "grasp_steps": 0,
+          "first_contact": 30,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "tomato_sauce_1",
+          "drawer": false,
+          "prefix": "tomato_sauce_1",
+          "start": 0.48,
+          "min_distance_m": 0.20923944163722835,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "contact_without_bilateral_grasp",
+      "plans": 55,
+      "changes": 43,
+      "close_steps": 189,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        8.364429809576409,
+        35.585733943364836
+      ],
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.45999999999999996,
+          "min_distance_m": 0.061538429253915714,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "tomato_sauce_1",
+          "drawer": false,
+          "prefix": "tomato_sauce_1",
+          "start": 0.48,
+          "min_distance_m": 0.23175955889171293,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 0,
+      "close_steps": 187,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        8.56491418301382,
+        36.18615601550449
+      ],
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "alphabet_soup_1",
+          "drawer": false,
+          "prefix": "alphabet_soup_1",
+          "start": 0.45999999999999996,
+          "min_distance_m": 0.05477563535211606,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "tomato_sauce_1",
+          "drawer": false,
+          "prefix": "tomato_sauce_1",
+          "start": 0.48,
+          "min_distance_m": 0.21861730628565473,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 42,
+      "close_steps": 190,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        7.369388404979625,
+        36.14745979959314
+      ],
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": false,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.445,
+          "min_distance_m": 0.09444549273718715,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "butter_1",
+          "drawer": false,
+          "prefix": "butter_1",
+          "start": 0.44,
+          "min_distance_m": 0.2259124199955212,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 0,
+      "close_steps": 183,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        7.345666053747251,
+        19.846507331187073
+      ],
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket"
+    },
+    {
+      "init": 3,
+      "seed": 100,
+      "mpc": true,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.445,
+          "min_distance_m": 0.09941378198990755,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "butter_1",
+          "drawer": false,
+          "prefix": "butter_1",
+          "start": 0.44,
+          "min_distance_m": 0.20616666944473072,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 45,
+      "close_steps": 185,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        7.666648667178709,
+        20.011423917656597
+      ],
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": false,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.445,
+          "min_distance_m": 0.06806489410320105,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "butter_1",
+          "drawer": false,
+          "prefix": "butter_1",
+          "start": 0.44,
+          "min_distance_m": 0.2566558347929611,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 0,
+      "close_steps": 182,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        6.415248492901975,
+        19.839444434778258
+      ],
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket"
+    },
+    {
+      "init": 9,
+      "seed": 101,
+      "mpc": true,
+      "steps": 220,
+      "success": false,
+      "targets": [
+        {
+          "name": "cream_cheese_1",
+          "drawer": false,
+          "prefix": "cream_cheese_1",
+          "start": 0.445,
+          "min_distance_m": 0.07167581927191104,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        },
+        {
+          "name": "butter_1",
+          "drawer": false,
+          "prefix": "butter_1",
+          "start": 0.44,
+          "min_distance_m": 0.23457294394172482,
+          "contact_steps": 0,
+          "grasp_steps": 0,
+          "first_contact": null,
+          "first_grasp": null,
+          "lift_m": 0.0,
+          "travel_m": 0.0
+        }
+      ],
+      "termination": "step_limit",
+      "stage": "no_finger_contact",
+      "plans": 55,
+      "changes": 46,
+      "close_steps": 179,
+      "full_chunks": 55,
+      "mean_errors_mm": [
+        6.532935508188199,
+        19.73950056867166
+      ],
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket"
+    }
+  ]
+}

@@ -2447,6 +2447,7 @@ export class PhotorealEmbodiedRenderer {
       this._blitCameraWithPostFX(this.wristCanvas, 'wrist', this.wristCamera, 0, srcY, subPxW, subPxH);
     }
 
+    this.renderedControlSeq = this.state?.control_seq;
     // Restore full viewport & main scene state
     this.scene.overrideMaterial = null;
     this.scene.background = prevBg;

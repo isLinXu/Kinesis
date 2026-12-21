@@ -25,6 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
 
 from rua.config import load_config
 from rua.runtime import RUARuntime
@@ -203,6 +204,10 @@ async def test_http_and_websocket_server() -> None:
             "WebSocket streaming live 25Hz 'state' frame with embodiment + JEPA telemetry",
         )
 
+        timing = state_frame["control_timing"]
+        assert_true(timing["samples"] > 0 and timing["work_ms"]["p99"] >= 0,
+                    "WebSocket publishes completed control-loop timings")
+
         # Send masked WebSocket command frame
         cmd_bytes = json.dumps({"type": "final_transcript", "text": "把蓝色方块放到A区托盘", "source": "ws_test"}).encode("utf-8")
         mask = b"\x12\x34\x56\x78"
@@ -232,49 +237,8 @@ async def test_http_and_websocket_server() -> None:
 
 
 async def test_real_models_and_hil_hardware() -> None:
-    print("\n5) Testing Real Hardware-in-the-Loop Franka UDP Bridge & Real PyTorch Model Hub...")
-    import socket, threading
-    from tools.hil_robot_bridge import FrankaHILController
-    from rua.real_robots import HardwareRobotManager
-    from rua.embodiment import ActionCommand
-
-    # Start in-process UDP HIL Franka bridge on an ephemeral port
-    ctrl = FrankaHILController()
-    udp_sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    udp_sock.bind(("127.0.0.1", 0))
-    hil_port = udp_sock.getsockname()[1]
-    stop_flag = threading.Event()
-
-    def serve_udp() -> None:
-        udp_sock.settimeout(0.1)
-        while not stop_flag.is_set():
-            try:
-                data, addr = udp_sock.recvfrom(4096)
-                resp = ctrl.handle_packet(json.loads(data.decode("utf-8")))
-                udp_sock.sendto(json.dumps(resp).encode("utf-8"), addr)
-            except socket.timeout:
-                continue
-            except OSError:
-                break
-
-    th = threading.Thread(target=serve_udp, daemon=True)
-    th.start()
-    try:
-        hw = HardwareRobotManager()
-        conn = hw.connect("franka_udp_bridge", {"host": "127.0.0.1", "port": hil_port, "max_speed_mps": 0.15})
-        assert_true(conn["ok"] and hw.driver.connected, f"Franka UDP HIL bridge connected (RTT {hw.driver.last_rtt_ms:.2f} ms)")
-        tel = hw.dispatch_step(ActionCommand(dx=0.05, dy=0.0, dz=0.0, source="jepa_mpc"), [0.0, -0.3, 0.0, -2.2, 0.0, 1.9, 0.78], 0.8, dt=0.04)
-        assert_true(tel is not None and tel.get("packets", 0) >= 2, f"Real-time control packet acknowledged (packets={tel.get('packets')})")
-        # Verify safety speed clamp limited dx=0.05 -> <= 0.006m at 0.15m/s * 0.04s!
-        assert_true(ctrl.ee_pos[0] <= 0.007, f"Physical safety velocity clamp enforced (actual dx={ctrl.ee_pos[0]:.4f}m <= 0.006m)")
-        hw.emergency_stop()
-        await asyncio.sleep(0.05)
-        assert_true(ctrl.estop is True, "Hardware E-Stop latched on external Franka controller")
-        hw.disconnect()
-    finally:
-        stop_flag.set()
-        udp_sock.close()
-
+    from franka_hil import test_franka_udp_hil
+    await test_franka_udp_hil()
     # Verify Real PyTorch MPS Models if running in torch environment
     from rua.real_models import HAS_TORCH, RealModelHub
     if HAS_TORCH:

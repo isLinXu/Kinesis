@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import io
+import os
 import tempfile
 import threading
 import time
@@ -28,6 +29,9 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
+
+from .vision_sync import VisionSync
+from .world_mpc import linearize
 
 try:
     from PIL import Image
@@ -161,9 +165,7 @@ class RealModelHub:
         self._whisper = None
         self._jepa_v2 = None
         self._jepa_v2_meta: Dict[str, Any] = {}
-        self._latest_cam_448: Dict[str, np.ndarray] = {}
-        self._last_jepa_v2_z: Optional[Any] = None
-        self._last_jepa_v2_pred: Optional[Any] = None
+        self.vision_sync = VisionSync()
         self._pos_xy_16: Optional[Tuple[Any, Any]] = None
 
         # Live deployment metadata
@@ -318,6 +320,8 @@ class RealModelHub:
             ckpt_dir = Path(__file__).resolve().parent.parent / "jepa_lab" / "checkpoints"
             if ckpt_path:
                 path = Path(ckpt_path)
+            elif (profile := os.environ.get("KINESIS_JEPA_PROFILE")) in ("v3_candidate", "v3_contrast"):
+                path = ckpt_dir / f"{profile}.pt"
             elif (ckpt_dir / "kinesis_jepa_v3.pt").is_file():
                 path = ckpt_dir / "kinesis_jepa_v3.pt"
             else:
@@ -328,7 +332,7 @@ class RealModelHub:
                 st["error"] = "Checkpoint not trained yet (run jepa_lab/train_v3.py or train_and_eval.py)"
                 return st
 
-            blob = torch.load(path, map_location="cpu", weights_only=False)
+            blob = torch.load(path, map_location="cpu", weights_only=path.name in {"v3_candidate.pt", "v3_contrast.pt"})
             if blob.get("version") == "v3" or blob.get("model_key") == "kinesis_jepa_v3":
                 from jepa_lab.models_v3 import KinesisJEPAv3
 
@@ -355,6 +359,8 @@ class RealModelHub:
                 ev = self._jepa_v2_meta
                 real_avg = ev.get("real_robot_avg") or {}
                 st["model_id"] = "kinesis/jepa-v3-sim-real"
+                st["checkpoint"] = path.name
+                st["stage"] = blob.get("stage")
                 st["role"] = "Sim+Real Cross-Embodiment JEPA v3 (DROID+Austin+xArm+Taco+LIBERO+MT50)"
                 st["load_ms"] = round((time.perf_counter() - t0) * 1000.0, 1)
                 st["device"] = self.device
@@ -476,11 +482,45 @@ class RealModelHub:
             st["error"] = str(exc)[:180]
         return st
 
+    def _fuse_pair(self, model, sync, cam_id, capture, features):
+        """Roll the preceding latent forward through the observed control interval."""
+        with self._mps_lock, torch.no_grad():
+            if sync is not self.vision_sync:
+                return None
+            pair = sync.pair(cam_id, capture, features, time.monotonic())
+            if pair is None:
+                return None
+            vt = torch.from_numpy(pair.vector).unsqueeze(0).to(self.device)
+            pt = torch.tensor([pair.sample.proprio], dtype=torch.float32, device=self.device)
+            z = model.encode(vt, pt)
+            surprise = 0.0
+            if pair.actions and sync.model is model:
+                pred = sync.latent
+                actions = torch.tensor(pair.actions, dtype=torch.float32, device=self.device)
+                for act, elapsed in zip(model.norm_action(actions).split(1), pair.intervals):
+                    if model.model_key == "kinesis_jepa_v3":
+                        pred = model.predict_1step(pred, act, dt=act.new_tensor([elapsed]))
+                    else:
+                        pred = model.predict_1step(pred, act)
+                surprise = model.compute_visual_surprise(pred, z)
+            if sync is not self.vision_sync or time.monotonic() - pair.sample.at > sync.MAX_AGE:
+                sync.reason = "expired"
+                return None
+            sync.hint = None
+            dt = sync.mpc_dt
+            if dt is not None and pair.sample.source == "simulation" and time.monotonic() - pair.sample.at <= .25:
+                sync.hint = linearize(model, vt, pt, z, pair.sample, dt)
+            sync.model, sync.latent, sync.latest = model, z, pair
+            sync.reason = "paired"
+            return surprise, pair.info
+
     def encode_vision_jepa(
         self,
         cam_id: str,
         img_input: Any,
         last_action: Optional[List[float]] = None,
+        sync: Optional[VisionSync] = None,
+        capture=None,
     ) -> Optional[Dict[str, Any]]:
         """Run REAL facebook/dinov2-small ViT-S/14 on M3 Max MPS to extract 384D latent + 16x16 saliency."""
         if not HAS_TORCH or self._dinov2 is None:
@@ -532,41 +572,24 @@ class RealModelHub:
             if self.device == "mps":
                 torch.mps.synchronize()
         ms = (time.perf_counter() - t0) * 1000.0
-        self._latest_cam_448[cam_id] = feat_448
 
         # Hot-swapped Kinesis-JEPA v2 real trained 256-D visual latent + 1-step Surprise E_t
         act_vec = np.asarray(last_action[:4], dtype=np.float32) if last_action else self._last_action
         vis_surprise = 0.0
-        used_jepa_v2 = False
+        pair_info = None
         with self._lock:
             jv2 = self._jepa_v2
 
-        if jv2 is not None and len(self._latest_cam_448) >= 1:
+        if jv2 is not None and sync is not None and capture is not None:
             t_j0 = time.perf_counter()
-            f_exo = self._latest_cam_448.get("exo", feat_448)
-            f_wrist = self._latest_cam_448.get("wrist", f_exo)
-            dual_896 = np.concatenate([f_exo, f_wrist], axis=0)
-            act7 = np.array([act_vec[0] * 18.0, act_vec[1] * 18.0, act_vec[2] * 18.0, 0.0, 0.0, 0.0, act_vec[3]], dtype=np.float32)
-            pro9 = np.zeros(9, dtype=np.float32)
-            with self._mps_lock:
-                with torch.no_grad():
-                    vt = torch.from_numpy(dual_896).unsqueeze(0).to(self.device)
-                    pt = torch.from_numpy(pro9).unsqueeze(0).to(self.device)
-                    at = jv2.norm_action(torch.from_numpy(act7).unsqueeze(0).to(self.device))
-                    z_now = jv2.encode(vt, pt)
-                    if self._last_jepa_v2_pred is not None:
-                        vis_surprise = jv2.compute_visual_surprise(self._last_jepa_v2_pred, z_now)
-                    self._last_jepa_v2_z = z_now
-                    self._last_jepa_v2_pred = jv2.predict_1step(z_now, at)
-                if self.device == "mps":
-                    torch.mps.synchronize()
-            j_ms = (time.perf_counter() - t_j0) * 1000.0
-            jst = self.models_status["kinesis_jepa_v2"]
-            jst["inference_ms"] = round(j_ms, 2)
-            jst["rollouts"] = int(jst.get("rollouts", 0)) + 1
-            used_jepa_v2 = True
+            score = self._fuse_pair(jv2, sync, cam_id, capture, feat_448)
+            if score is not None:
+                vis_surprise, pair_info = score
+                jst = self.models_status["kinesis_jepa_v2"]
+                jst["inference_ms"] = round((time.perf_counter() - t_j0) * 1000, 2)
+                jst["rollouts"] = int(jst.get("rollouts", 0)) + 1
 
-        if not used_jepa_v2:
+        if jv2 is None or sync is None:
             # Fallback: Online linear 384-D Visual-Latent Predictor when Kinesis-JEPA v2 is unloaded
             if cam_id in self._last_vis_pred and cam_id in self._last_vis_z:
                 pred_norm = self._last_vis_pred[cam_id] / max(float(np.linalg.norm(self._last_vis_pred[cam_id])), 1e-6)
@@ -591,6 +614,8 @@ class RealModelHub:
         return {
             "cam_id": cam_id,
             "visual_surprise": round(vis_surprise, 4),
+            "jepa_paired": pair_info is not None,
+            "sync": pair_info,
             "inference_ms": round(ms, 1),
             "heatmap_16x16": heat_list,
             "embedding_dim": self._vis_dim,
@@ -865,6 +890,18 @@ class RealModelHub:
         if gd_proc is None or gd_model is None:
             return {"ok": False, "error": "Grounding-DINO text backbone not loaded yet"}
 
+        sync = self.vision_sync
+        pair = sync.latest
+        if pair is None or sync.model is not jv2 or time.monotonic() - pair.sample.at > sync.MAX_AGE:
+            return {"ok": False, "error": "Fresh synchronized exo/wrist observation required"}
+        try:
+            pro9 = np.asarray(pair.sample.proprio if proprio_9d is None else proprio_9d, dtype=np.float32)
+            if pro9.shape != (9,) or not np.isfinite(pro9).all():
+                raise ValueError
+        except (ValueError, TypeError, OverflowError):
+            return {"ok": False, "error": "Expected nine finite proprio values"}
+        dual_896 = pair.vector
+
         t0 = time.perf_counter()
         texts = [instruction.strip()]
         if opposite_instruction and opposite_instruction.strip():
@@ -875,11 +912,6 @@ class RealModelHub:
             mask = inp["attention_mask"].unsqueeze(-1).float()
             t_emb = F.normalize((out * mask).sum(dim=1) / mask.sum(dim=1).clamp_min(1.0), dim=-1)
 
-        f_exo = self._latest_cam_448.get("exo", np.zeros(448, dtype=np.float32))
-        f_wrist = self._latest_cam_448.get("wrist", f_exo)
-        dual_896 = np.concatenate([f_exo, f_wrist], axis=0)
-        pro9 = np.asarray(proprio_9d[:9], dtype=np.float32) if proprio_9d else np.zeros(9, dtype=np.float32)
-
         with self._mps_lock:
             with torch.no_grad():
                 vt = torch.from_numpy(dual_896).unsqueeze(0).to(self.device)
@@ -887,7 +919,9 @@ class RealModelHub:
                 e1 = t_emb[0:1].to(self.device)
                 z_t = jv2.encode(vt, pt)
                 z_goal, m_hat = jv2.synthesize_goal_latent(z_t, e1)
-                a_norm = jv2.predict_action_chunk(vt, pt, e1)
+                # Independent API probes must not carry latent state across requests.
+                options = {"use_latent_coasting": False} if hasattr(jv2, "reset_coasting") else {}
+                a_norm = jv2.predict_action_chunk(vt, pt, e1, **options)
                 a_real = jv2.denorm_action(a_norm)[0].cpu().numpy()
                 rollout = jv2.rollout_latent(z_t, a_norm)
                 cos_to_goal = float(F.cosine_similarity(rollout[-1], z_goal, dim=-1).item())
@@ -898,13 +932,17 @@ class RealModelHub:
             if self.device == "mps":
                 torch.mps.synchronize()
 
+        if self.vision_sync is not sync or time.monotonic() - pair.sample.at > sync.MAX_AGE:
+            return {"ok": False, "error": "Observation expired during prediction"}
         ms = round((time.perf_counter() - t0) * 1000.0, 2)
         st = self.models_status["kinesis_jepa_v2"]
         st["inference_ms"] = ms
         st["rollouts"] = int(st.get("rollouts", 0)) + 1
         return {
             "ok": True,
-            "model": "kinesis_jepa_v2",
+            "model": "kinesis_jepa_v3" if jv2.model_key == "kinesis_jepa_v3" else "kinesis_jepa_v2",
+            "sync": pair.info,
+            "proprio_source": pair.sample.source if proprio_9d is None else "override",
             "instruction": texts[0],
             "opposite_instruction": texts[1] if len(texts) > 1 else None,
             "tangent_norm": round(float(m_hat.norm(dim=-1).item()), 4),
@@ -917,6 +955,7 @@ class RealModelHub:
 
     def snapshot(self) -> Dict[str, Any]:
         return {
+            "vision_sync": self.vision_sync.snapshot(),
             "torch_available": HAS_TORCH,
             "device": self.device,
             "models": self.models_status,

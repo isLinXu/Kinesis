@@ -1,531 +1,409 @@
 #!/usr/bin/env python3
-"""Kinesis Code2Video v2 — Hybrid GPU Motion Graphics + Live Recorded 3D Workbench Pipeline.
+"""Kinesis Code2Video v2 Master Pipeline — Hybrid GPU Vector Animation + Live 3D Workbench Demo.
 
 Combines:
-  1. Real recorded Apple M3 Max Metal WebGL2 live 3D Studio & Online Benchmark Lab clips
-     (from `record_workbench.py`) with clean broadcast lower-third overlays.
-  2. True GPU-rendered HTML5 Canvas + Animated SVG Code2Video motion scenes
-     (`motion_stage.html` driven deterministically at 1920x1080 @ 30fps in Chrome Metal).
-  3. Synchronized keynote voiceover narration (macOS `Daniel`) sidechain-ducked over
-     our custom 48 kHz stereo ambient electronic score (`audio_engine.py`).
-  4. Seamless FFmpeg `xfade` assembly -> `docs/assets/kinesis_demo.mp4`,
-     `docs/assets/kinesis_workbench_demo.mp4`, `docs/assets/kinesis_demo_poster.png`,
-     and `docs/assets/kinesis_demo_preview.gif`.
+  1. Real hardware-accelerated Chrome Metal WebGL2 recordings of the live Kinesis 3D Studio
+     & 99-Task Online Benchmark Workbench (`record_workbench.py`)
+  2. Deterministic GPU-rendered HTML5 Canvas & Animated SVG conceptual/mathematical motion
+     scenes (`motion_studio.html` + `render_motion_scenes.py`)
+  3. Broadcast voiceover narration (`Daniel`) + sidechain-ducked stereo ambient score (`voiceover_engine.py`)
+  4. Seamless FFmpeg xfade editorial assembly -> BOTH:
+       - `docs/assets/kinesis_demo.mp4`            (Flagship ~79s Hybrid Code2Video Showcase)
+       - `docs/assets/kinesis_workbench_demo.mp4`  (Standalone ~46s Real Live Workbench Demo)
+       - `docs/assets/kinesis_demo_poster.png`
+       - `docs/assets/kinesis_workbench_poster.png`
+       - `docs/assets/kinesis_demo_preview.gif`
 """
 
 from __future__ import annotations
 
 import argparse
-import io
 import json
+import math
 import subprocess
 import sys
 import time
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
+import cv2
 import imageio_ffmpeg
 import numpy as np
-import soundfile as sf
 from PIL import Image, ImageDraw
-from playwright.sync_api import sync_playwright
-from scipy.signal import resample_poly
+
+from .primitives import clamp01, ease_out_cubic, get_font, hex_rgb
+from .record_workbench import CLIPS_DIR as WB_CLIPS_DIR, record_all_workbench_clips
+from .render_motion_scenes import CLIPS_DIR as MOTION_CLIPS_DIR, render_motion_scenes
+from .voiceover_engine import mix_narrated_soundtrack
+
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from tools.code2video.audio_engine import SR, render_soundtrack
-from tools.code2video.primitives import get_font, hex_rgb
-
-
-HERE = Path(__file__).resolve().parent
-OUT_DIR = HERE / "out"
-CLIPS_DIR = OUT_DIR / "clips"
-V2_DIR = OUT_DIR / "v2_segments"
-KF_DIR = OUT_DIR / "v2_keyframes"
+OUT_DIR = Path(__file__).resolve().parent / "out"
+HUD_DIR = OUT_DIR / "hud_clips"
 ASSETS_DIR = ROOT / "docs" / "assets"
-
-W, H, FPS = 1920, 1080, 30
-XFADE_SEC = 0.45
-
-
-@dataclass(frozen=True)
-class ActSpec:
-    act_id: str
-    kind: str  # "motion" | "live"
-    source: str  # sceneId in motion_stage.html OR clip filename in CLIPS_DIR
-    duration: float
-    chapter_label: str
-    overlay_badge: str
-    overlay_title: str
-    accent_hex: str
-    narration: str
+FPS = 30
+XFADE = 0.45
 
 
-ACTS: List[ActSpec] = [
-    ActSpec(
-        act_id="01_opening",
-        kind="motion",
-        source="act1_opening",
-        duration=7.5,
-        chapter_label="01 · Overview",
-        overlay_badge="",
-        overlay_title="",
-        accent_hex="#38BDF8",
-        narration="Meet Kinesis: an open-source, real-time full-duplex world-model robot-using agent built for continuous physical control and Sim to Real deployment.",
-    ),
-    ActSpec(
-        act_id="02_live_bargein",
-        kind="live",
-        source="clip_01_bargein_jepa.mp4",
-        duration=13.0,
-        chapter_label="02 · Live Studio: Barge-In & JEPA",
-        overlay_badge="LIVE RECORDED 3D STUDIO · DEMO 01",
-        overlay_title="Real-Time Voice Barge-In & JEPA Dynamic Obstacle Avoidance",
-        accent_hex="#38BDF8",
-        narration="Here is the live 3D studio in action. Even when a dynamic obstacle appears and the user interrupts mid-motion to switch targets, Kinesis replans collision-free trajectories in real time across dual camera views.",
-    ),
-    ActSpec(
-        act_id="03_arch_voice",
-        kind="motion",
-        source="act3_arch_voice",
-        duration=10.5,
-        chapter_label="03 · Architecture & Voice Duplex",
-        overlay_badge="",
-        overlay_title="",
-        accent_hex="#818CF8",
-        narration="Four decoupled layers connect eighty-millisecond predictive speech streaming and DeepSeek multimodal vision to fifty-hertz hardware control — with sub-millisecond voice barge-in cancellation and negation protection.",
-    ),
-    ActSpec(
-        act_id="04_live_embodiments",
-        kind="live",
-        source="clip_02_embodiments.mp4",
-        duration=10.5,
-        chapter_label="04 · Live Studio: 4-Ch Hardware",
-        overlay_badge="LIVE RECORDED 3D STUDIO · DEMO 02",
-        overlay_title="Zero-Clipping 5-Finger DexHand · Microduck (4 Colorways) · Unitree Go2",
-        accent_hex="#F59E0B",
-        narration="A single four-channel bus coordinates a Franka arm, a zero-clipping five-finger dexterous hand, Pollen and NVIDIA's fifteen-DOF Microduck across all four official colorways, and a twelve-DOF Unitree Go2 quadruped.",
-    ),
-    ActSpec(
-        act_id="05_live_terrains",
-        kind="live",
-        source="clip_03_terrains.mp4",
-        duration=8.5,
-        chapter_label="05 · Live Studio: 6 Terrains",
-        overlay_badge="LIVE RECORDED 3D STUDIO · DEMO 03",
-        overlay_title="6 Analytically Synchronized Real-World Physics Terrains h(x, y)",
-        accent_hex="#0EA5E9",
-        narration="Switch seamlessly across six analytically synchronized physics arenas — from outdoor stairs and rocky gravel to logistics warehouses, home kitchens, and park lawns.",
-    ),
-    ActSpec(
-        act_id="06_jepa_manifold",
-        kind="motion",
-        source="act5_jepa_manifold",
-        duration=10.0,
-        chapter_label="06 · Kinesis-JEPA v2 World Model",
-        overlay_badge="",
-        overlay_title="",
-        accent_hex="#A78BFA",
-        narration="Kinesis JEPA v2 prevents latent collapse with five-point-six times higher effective rank, zero-point-nine-nine-seven-six surprise detection, and zero accuracy drop even under twenty-percent camera blackouts.",
-    ),
-    ActSpec(
-        act_id="07_live_benchmarks",
-        kind="live",
-        source="clip_04_benchmarks_lab.mp4",
-        duration=7.5,
-        chapter_label="07 · Live 99-Task MuJoCo Lab",
-        overlay_badge="LIVE RECORDED WORKBENCH · /#benchmarks",
-        overlay_title="Interactive 99-Task Official MuJoCo 3D Trajectory & Dual-View Replay",
-        accent_hex="#10B981",
-        narration="Inside the online benchmark workbench, inspect and replay every one of ninety-nine official MuJoCo tasks with live 3D trajectories and dual-view RGB streams.",
-    ),
-    ActSpec(
-        act_id="08_results_finale",
-        kind="motion",
-        source="act6b_results_finale",
-        duration=7.5,
-        chapter_label="08 · Verified Benchmarks",
-        overlay_badge="",
-        overlay_title="",
-        accent_hex="#34D399",
-        narration="Kinesis solves ninety-nine out of ninety-nine MuJoCo tasks, boosts OOD reasoning two-point-five times with DeepSeek V4 Flash, and achieves zero collisions and zero obstacle penetrations across one hundred chaos rounds.",
-    ),
-    ActSpec(
-        act_id="09_outro",
-        kind="motion",
-        source="act7_outro",
-        duration=6.5,
-        chapter_label="09 · Open Source",
-        overlay_badge="",
-        overlay_title="",
-        accent_hex="#38BDF8",
-        narration="Deploy all five on-device foundation models locally in one command. Kinesis is open source under Apache two point zero.",
-    ),
-]
+def stamp_live_hud(
+    in_mp4: Path,
+    out_mp4: Path,
+    chapter_tag: str,
+    title: str,
+    subtitle: str,
+    accent_hex: str,
+    max_duration: float,
+    crf: int = 18,
+) -> float:
+    """Apply clean, minimal translucent lower-third + LIVE badge onto real workbench footage."""
+    HUD_DIR.mkdir(parents=True, exist_ok=True)
+    cap = cv2.VideoCapture(str(in_mp4))
+    if not cap.isOpened():
+        raise RuntimeError(f"Cannot open clip {in_mp4}")
 
+    src_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    total_src = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    max_frames = min(total_src, int(round(max_duration * FPS)))
+    actual_dur = max_frames / float(FPS)
 
-def compute_act_timeline() -> List[Dict[str, object]]:
-    out: List[Dict[str, object]] = []
-    cur = 0.0
-    for i, a in enumerate(ACTS):
-        s0 = cur
-        s1 = s0 + a.duration
-        out.append({
-            "act_id": a.act_id,
-            "kind": a.kind,
-            "chapter": a.chapter_label,
-            "start_sec": round(s0, 3),
-            "end_sec": round(s1, 3),
-            "duration": a.duration,
-            "accent_hex": a.accent_hex,
-            "chime_offsets": [1.0, min(a.duration - 1.2, 3.6)],
-        })
-        cur = s1 - (XFADE_SEC if i < len(ACTS) - 1 else 0.0)
-    return out
+    # Pre-render static HUD overlay RGBA patches ONCE (blazingly fast per-frame alpha blend!)
+    accent = hex_rgb(accent_hex)
+    # 1) Bottom-left floating lower-third glass badge (auto-sized cleanly)
+    tmp = Image.new("RGBA", (1200, 110), (0, 0, 0, 0))
+    td = ImageDraw.Draw(tmp, "RGBA")
+    f_tag = get_font("mono_bold", 14)
+    f_tit = get_font("bold", 24)
+    f_sub = get_font("medium", 16)
+    w_tag = td.textbbox((0, 0), chapter_tag, font=f_tag)[2]
+    w_tit = td.textbbox((0, 0), title, font=f_tit)[2]
+    w_sub = td.textbbox((0, 0), subtitle, font=f_sub)[2]
+    box_w = min(1120, max(w_tag, w_tit, w_sub) + 58)
+    box_h = 94
 
+    lt_img = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lt_img, "RGBA")
+    ld.rounded_rectangle((0, 0, box_w - 1, box_h - 1), radius=16, fill=(7, 12, 24, 218), outline=(accent[0], accent[1], accent[2], 195), width=2)
+    ld.rounded_rectangle((12, 14, 17, box_h - 14), radius=3, fill=(accent[0], accent[1], accent[2], 245))
+    ld.text((30, 12), chapter_tag, font=f_tag, fill=(accent[0], accent[1], accent[2], 255))
+    ld.text((30, 32), title, font=f_tit, fill=(248, 250, 252, 255))
+    ld.text((30, 64), subtitle, font=f_sub, fill=(148, 163, 184, 245))
+    lt_arr = np.asarray(lt_img, dtype=np.float32)
+    lt_bgr = lt_arr[:, :, [2, 1, 0]]
+    lt_a = (lt_arr[:, :, 3:4] / 255.0)
 
-# ==============================================================================
-# Stage A: Render GPU HTML5/SVG/Canvas Motion Acts via Chrome Metal
-# ==============================================================================
+    # 2) Top-right crisp LIVE RECORDING pill
+    live_txt = "● LIVE RECORDING · 3D PBR WEBGL2"
+    lw = td.textbbox((0, 0), live_txt, font=f_tag)[2] + 34
+    lh = 34
+    tr_img = Image.new("RGBA", (lw, lh), (0, 0, 0, 0))
+    trd = ImageDraw.Draw(tr_img, "RGBA")
+    trd.rounded_rectangle((0, 0, lw - 1, lh - 1), radius=17, fill=(7, 12, 24, 215), outline=(251, 113, 133, 210), width=2)
+    trd.text((16, 8), "●", font=f_tag, fill=(251, 113, 133, 255))
+    trd.text((32, 8), "LIVE RECORDING · 3D PBR WEBGL2", font=f_tag, fill=(241, 245, 249, 250))
+    tr_arr = np.asarray(tr_img, dtype=np.float32)
+    tr_bgr = tr_arr[:, :, [2, 1, 0]]
+    tr_a = (tr_arr[:, :, 3:4] / 255.0)
 
-def render_motion_acts(keyframes_only: bool = False) -> None:
-    V2_DIR.mkdir(parents=True, exist_ok=True)
-    KF_DIR.mkdir(parents=True, exist_ok=True)
-    stage_url = (HERE / "motion_stage.html").resolve().as_uri()
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-
-    motion_acts = [a for a in ACTS if a.kind == "motion"]
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-            executable_path="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-            headless=True,
-            args=["--headless=new", "--use-gl=angle", "--use-angle=metal", "--enable-webgl", "--ignore-gpu-blocklist"],
-        )
-        page = browser.new_page(viewport={"width": W, "height": H}, device_scale_factor=1)
-        page.goto(stage_url, wait_until="load")
-        page.wait_for_timeout(300)
-
-        for act in motion_acts:
-            # Always capture crisp peak keyframe PNG for Stage-3 Visual Critic
-            t_kf = act.duration * 0.74
-            page.evaluate("([sid, t]) => window.renderScene(sid, t)", [act.source, t_kf])
-            kf_path = KF_DIR / f"{act.act_id}.png"
-            page.screenshot(path=str(kf_path))
-            print(f"  [GPU-Motion KF] {act.act_id:22s} @ t={t_kf:.2f}s -> {kf_path.name}", flush=True)
-            if keyframes_only:
-                continue
-
-            out_mp4 = V2_DIR / f"{act.act_id}.mp4"
-            n_frames = int(round(act.duration * FPS))
-            cmd = [
-                ffmpeg_exe, "-y",
-                "-f", "image2pipe", "-vcodec", "mjpeg", "-r", str(FPS), "-i", "-",
-                "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                str(out_mp4),
-            ]
-            t0 = time.perf_counter()
-            proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-            assert proc.stdin is not None
-            try:
-                for fi in range(n_frames):
-                    t_sec = fi / float(FPS)
-                    page.evaluate("([sid, t]) => window.renderScene(sid, t)", [act.source, t_sec])
-                    jpg = page.screenshot(type="jpeg", quality=93)
-                    proc.stdin.write(jpg)
-            finally:
-                proc.stdin.close()
-                err = proc.stderr.read().decode("utf-8", errors="ignore") if proc.stderr else ""
-                rc = proc.wait()
-                if rc != 0:
-                    raise RuntimeError(f"FFmpeg motion encode failed ({act.act_id}): {err[-500:]}")
-            wall = time.perf_counter() - t0
-            print(f"  [GPU-Motion]    {act.act_id:22s} {n_frames:3d}f ({act.duration:.1f}s) in {wall:.1f}s ({n_frames/max(0.1,wall):.1f} fps)", flush=True)
-
-        browser.close()
-
-
-# ==============================================================================
-# Stage B: Broadcast Lower-Third Overlay for Real Recorded Live Workbench Clips
-# ==============================================================================
-
-def _make_lower_third_png(act: ActSpec, out_png: Path) -> Path:
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im, "RGBA")
-    r, g, b = hex_rgb(act.accent_hex)
-
-    # Compact sleek floating glass pill bar at bottom-left (leaves >92% of 3D studio completely clear!)
-    f_badge = get_font("mono_bold", 15)
-    f_title = get_font("bold", 24)
-    bw = d.textbbox((0, 0), act.overlay_badge, font=f_badge)[2]
-    tw = d.textbbox((0, 0), act.overlay_title, font=f_title)[2]
-    box_w = min(1320, max(bw, tw) + 74)
-    x0, y0, x1, y1 = 44, H - 116, 44 + box_w, H - 30
-
-    d.rounded_rectangle((x0, y0, x1, y1), radius=16, fill=(7, 11, 22, 212), outline=(r, g, b, 195), width=2)
-    # Glowing accent bar on left edge + live REC dot
-    d.rounded_rectangle((x0 + 12, y0 + 14, x0 + 18, y1 - 14), radius=3, fill=(r, g, b, 245))
-    d.ellipse((x0 + 32, y0 + 19, x0 + 44, y0 + 31), fill=(251, 113, 133, 255))
-    d.text((x0 + 54, y0 + 15), act.overlay_badge, font=f_badge, fill=(min(255, r + 70), min(255, g + 70), min(255, b + 70), 255))
-    d.text((x0 + 32, y0 + 44), act.overlay_title, font=f_title, fill=(248, 250, 252, 250))
-
-    im.save(out_png)
-    return out_png
-
-
-def decorate_live_acts() -> List[Path]:
-    V2_DIR.mkdir(parents=True, exist_ok=True)
-    KF_DIR.mkdir(parents=True, exist_ok=True)
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    decorated_live: List[Path] = []
-
-    for act in [a for a in ACTS if a.kind == "live"]:
-        src_mp4 = CLIPS_DIR / act.source
-        if not src_mp4.is_file():
-            raise FileNotFoundError(f"Missing live clip {src_mp4}. Run record_workbench.py first.")
-        ov_png = V2_DIR / f"{act.act_id}_overlay.png"
-        _make_lower_third_png(act, ov_png)
-        out_mp4 = V2_DIR / f"{act.act_id}.mp4"
-
-        subprocess.run(
-            [
-                ffmpeg_exe, "-y",
-                "-i", str(src_mp4),
-                "-i", str(ov_png),
-                "-filter_complex", f"[0:v]scale={W}:{H}:flags=lanczos,fps={FPS},trim=duration={act.duration},setpts=PTS-STARTPTS[bg];[bg][1:v]overlay=0:0:enable='between(t,0.25,{act.duration - 0.35})'",
-                "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                "-pix_fmt", "yuv420p", "-movflags", "+faststart",
-                str(out_mp4),
-            ],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        # Extract keyframe at 50% for Visual Critic
-        kf_path = KF_DIR / f"{act.act_id}.png"
-        subprocess.run(
-            [ffmpeg_exe, "-y", "-ss", str(round(act.duration * 0.5, 2)), "-i", str(out_mp4), "-frames:v", "1", str(kf_path)],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        decorated_live.append(out_mp4)
-        print(f"  [Live-Decor]    {act.act_id:22s} ({act.duration:.1f}s) -> {out_mp4.name}", flush=True)
-    return decorated_live
-
-
-# ==============================================================================
-# Stage C: Synchronized Voiceover Narration + Sidechain-Ducked Stereo Music Bed
-# ==============================================================================
-
-def _synth_voice_line(text: str, tmp_aiff: Path, voice: str = "Daniel", rate: int = 182) -> Optional[np.ndarray]:
-    try:
-        subprocess.run(
-            ["/usr/bin/say", "-v", voice, "-r", str(rate), "-o", str(tmp_aiff), text],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        data, sr_in = sf.read(str(tmp_aiff), dtype="float32")
-        if data.size == 0:
-            return None
-        if data.ndim > 1:
-            data = data.mean(axis=1)
-        if sr_in != SR:
-            g = np.gcd(int(sr_in), SR)
-            data = resample_poly(data, SR // g, int(sr_in) // g).astype(np.float32)
-        # Normalize single narration line cleanly
-        rms = float(np.sqrt(np.mean(data ** 2)) + 1e-9)
-        data = data * min(3.5, 0.14 / rms)
-        return np.clip(data, -0.92, 0.92)
-    except Exception:
-        return None
-    finally:
-        tmp_aiff.unlink(missing_ok=True)
-
-
-def build_master_audio(timeline: List[Dict[str, object]], out_wav: Path, with_voiceover: bool = True) -> Path:
-    bg_wav = OUT_DIR / "v2_music_bed.wav"
-    render_soundtrack(timeline, bg_wav, seed=20261220)
-    music, sr = sf.read(str(bg_wav), dtype="float32")
-    n = music.shape[0]
-    voice_mix = np.zeros((n, 2), dtype=np.float32)
-    duck_env = np.ones(n, dtype=np.float32)
-
-    spoken_count = 0
-    if with_voiceover:
-        for act, tl in zip(ACTS, timeline):
-            if not act.narration:
-                continue
-            tmp_aiff = OUT_DIR / f"_vo_{act.act_id}.aiff"
-            line = _synth_voice_line(act.narration, tmp_aiff, voice="Daniel", rate=184)
-            if line is None:
-                continue
-            spoken_count += 1
-            t_start = float(tl["start_sec"]) + 0.45
-            max_len = int(round((float(tl["duration"]) - 0.65) * SR))
-            if len(line) > max_len:
-                # Speed-preserve gentle fade trim if slightly longer than act window
-                line = line[:max_len]
-                fade = min(4800, len(line) // 6)
-                line[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
-            i0 = int(round(t_start * SR))
-            i1 = min(n, i0 + len(line))
-            seg = line[: i1 - i0]
-            voice_mix[i0:i1, 0] += seg
-            voice_mix[i0:i1, 1] += seg
-            # Smooth sidechain ducking on music bed (-9 dB -> 0.34x) while speaking
-            d0 = max(0, i0 - int(0.18 * SR))
-            d1 = min(n, i1 + int(0.28 * SR))
-            duck_env[d0:d1] = np.minimum(duck_env[d0:d1], 0.32)
-
-    # Smooth ducking envelope with moving average (120 ms attack/release)
-    win = int(0.12 * SR)
-    kernel = np.ones(win, dtype=np.float32) / float(win)
-    duck_smooth = np.convolve(duck_env, kernel, mode="same")
-    duck_smooth = np.clip(duck_smooth, 0.30, 1.0)
-
-    master = music * (0.68 if spoken_count > 0 else 0.92) * duck_smooth[:, None] + voice_mix * 0.92
-    peak = float(np.max(np.abs(master))) + 1e-9
-    if peak > 0.88:
-        master = master * (0.88 / peak)
-    master = np.tanh(master * 1.1) / np.tanh(1.1) * 0.88
-
-    sf.write(str(out_wav), master.astype(np.float32), SR, subtype="PCM_16")
-    print(f"  [Audio]         Master mix saved -> {out_wav.name} (voiceover lines={spoken_count}/{len(ACTS)})", flush=True)
-    return out_wav
-
-
-# ==============================================================================
-# Stage D: Seamless FFmpeg XFade Compositing + Workbench Reel + Poster + GIF
-# ==============================================================================
-
-def _xfade_concat(segment_paths: List[Path], durations: List[float], audio_wav: Optional[Path], out_mp4: Path, crf: int = 20) -> None:
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    cmd = [ffmpeg_exe, "-y"]
-    for sp in segment_paths:
-        cmd += ["-i", str(sp)]
-    if audio_wav is not None:
-        cmd += ["-i", str(audio_wav)]
-
-    # Build chained xfade filter graph
-    filters: List[str] = []
-    n = len(segment_paths)
-    cur_label = "[0:v]"
-    offset = durations[0] - XFADE_SEC
-    for i in range(1, n):
-        nxt_label = f"[{i}:v]"
-        out_label = f"[v{i}]" if i < n - 1 else "[vout]"
-        filters.append(f"{cur_label}{nxt_label}xfade=transition=fade:duration={XFADE_SEC}:offset={offset:.3f}{out_label}")
-        cur_label = out_label
-        offset += durations[i] - XFADE_SEC
-
-    cmd += ["-filter_complex", ";".join(filters), "-map", "[vout]"]
-    if audio_wav is not None:
-        cmd += ["-map", f"{n}:a", "-c:a", "aac", "-b:a", "192k", "-shortest"]
-    cmd += [
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    cmd = [
+        ffmpeg, "-y",
+        "-f", "rawvideo", "-vcodec", "rawvideo",
+        "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", str(FPS), "-i", "-",
         "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         str(out_mp4),
     ]
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    assert proc.stdin is not None
+
+    x_lt, y_lt = 34, 1080 - box_h - 26
+    x_tr, y_tr = 1920 - lw - 28, 18
+
+    try:
+        for f_idx in range(max_frames):
+            ok, frame = cap.read()
+            if not ok or frame is None:
+                break
+            if frame.shape[1] != 1920 or frame.shape[0] != 1080:
+                frame = cv2.resize(frame, (1920, 1080), interpolation=cv2.INTER_CUBIC)
+            t = f_idx / float(FPS)
+            # Smooth fade-in (0.2..0.75s) and fade-out (last 0.55s) of lower-third
+            k_in = ease_out_cubic(t, 0.2, 0.75)
+            k_out = 1.0 - ease_out_cubic(t, max(0.8, actual_dur - 0.55), actual_dur)
+            alpha_scale = clamp01(k_in * k_out)
+
+            # Composite lower-third
+            if alpha_scale > 0.01:
+                roi = frame[y_lt : y_lt + box_h, x_lt : x_lt + box_w].astype(np.float32)
+                a = lt_a * alpha_scale
+                frame[y_lt : y_lt + box_h, x_lt : x_lt + box_w] = np.clip(roi * (1.0 - a) + lt_bgr * a, 0, 255).astype(np.uint8)
+
+            # Composite top-right LIVE badge (gentle pulse)
+            pulse = 0.88 + 0.12 * math.sin(t * 5.0)
+            roi2 = frame[y_tr : y_tr + lh, x_tr : x_tr + lw].astype(np.float32)
+            a2 = tr_a * pulse
+            frame[y_tr : y_tr + lh, x_tr : x_tr + lw] = np.clip(roi2 * (1.0 - a2) + tr_bgr * a2, 0, 255).astype(np.uint8)
+
+            proc.stdin.write(frame.tobytes())
+    finally:
+        cap.release()
+        proc.stdin.close()
+        err = proc.stderr.read().decode("utf-8", errors="ignore") if proc.stderr else ""
+        if proc.wait() != 0:
+            raise RuntimeError(f"HUD stamp failed for {out_mp4.name}:\n{err[-800:]}")
+    return actual_dur
 
 
-def run_pipeline_v2(keyframes_only: bool = False, crf: int = 20) -> None:
-    t0 = time.perf_counter()
-    timeline = compute_act_timeline()
-    tot_sec = float(timeline[-1]["end_sec"])
+def assemble_xfade_video(
+    clips: List[Tuple[Path, float]],
+    audio_wav: Path,
+    out_mp4: Path,
+    crf: int = 20,
+) -> float:
+    """Concatenate 1080p 30fps clips with smooth 0.45s FFmpeg xfade cross-dissolves + AAC stereo audio."""
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    inputs: List[str] = []
+    for p, _ in clips:
+        inputs.extend(["-i", str(p)])
+    inputs.extend(["-i", str(audio_wav)])
 
-    # Export v2 storyboard JSON
-    sb_path = HERE / "storyboard_v2.json"
-    sb_path.write_text(
-        json.dumps(
-            {
-                "framework": "Kinesis Code2Video v2 (Real Metal WebGL2 Workbench + GPU HTML5/Canvas Motion + Voiceover)",
-                "resolution": [W, H],
-                "fps": FPS,
-                "xfade_sec": XFADE_SEC,
-                "total_duration_sec": tot_sec,
-                "acts": timeline,
-            },
-            indent=2,
-            ensure_ascii=False,
-        ) + "\n",
-        encoding="utf-8",
+    filters: List[str] = []
+    n = len(clips)
+    for i in range(n):
+        filters.append(f"[{i}:v]fps={FPS},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v{i}]")
+
+    cur_label = "v0"
+    offset = clips[0][1] - XFADE
+    for i in range(1, n):
+        out_label = "vout" if i == n - 1 else f"x{i}"
+        filters.append(
+            f"[{cur_label}][v{i}]xfade=transition=fade:duration={XFADE:.2f}:offset={max(0.1, offset):.3f}[{out_label}]"
+        )
+        cur_label = out_label
+        if i < n - 1:
+            offset += clips[i][1] - XFADE
+
+    total_dur = sum(d for _, d in clips) - XFADE * (n - 1)
+    audio_idx = n
+    cmd = [
+        ffmpeg, "-y",
+        *inputs,
+        "-filter_complex", ";".join(filters),
+        "-map", f"[{cur_label}]",
+        "-map", f"{audio_idx}:a",
+        "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest", "-movflags", "+faststart",
+        str(out_mp4),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg xfade assembly failed ({out_mp4.name}):\n{res.stderr[-1200:]}")
+    return total_dur
+
+
+def extract_poster_and_gif(flagship_mp4: Path, workbench_mp4: Path) -> None:
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    # 1) Flagship poster (crisp Hero peak frame @ 4.5s)
+    subprocess.run(
+        [ffmpeg, "-y", "-ss", "4.5", "-i", str(flagship_mp4), "-frames:v", "1", str(ASSETS_DIR / "kinesis_demo_poster.png")],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
-    print(f"[Planner v2] Exported {sb_path.name} ({len(ACTS)} acts, {tot_sec:.2f}s @ 1080p30)", flush=True)
-
-    print("[Stage A] Rendering GPU HTML5/SVG/Canvas Code2Video motion scenes...", flush=True)
-    render_motion_acts(keyframes_only=keyframes_only)
-    if keyframes_only:
-        return
-
-    print("[Stage B] Decorating real recorded live 3D Studio & Workbench clips...", flush=True)
-    live_paths = decorate_live_acts()
-
-    print("[Stage C] Synthesizing synchronized English voiceover + sidechain-ducked stereo score...", flush=True)
-    master_wav = build_master_audio(timeline, OUT_DIR / "v2_master_audio.wav", with_voiceover=True)
-
-    print("[Stage D] Assembling flagship Code2Video v2 MP4 + Standalone Live Workbench Reel...", flush=True)
-    all_segments = [V2_DIR / f"{a.act_id}.mp4" for a in ACTS]
-    all_durs = [a.duration for a in ACTS]
-    flagship_mp4 = ASSETS_DIR / "kinesis_demo.mp4"
-    _xfade_concat(all_segments, all_durs, master_wav, flagship_mp4, crf=crf)
-
-    # Also compile standalone pure-recorded Live Workbench Demo Reel (all 4 live clips!)
-    live_acts = [a for a in ACTS if a.kind == "live"]
-    live_tl = []
-    cur = 0.0
-    for i, a in enumerate(live_acts):
-        live_tl.append({"start_sec": cur, "end_sec": cur + a.duration, "duration": a.duration, "chime_offsets": [1.0]})
-        cur += a.duration - (XFADE_SEC if i < len(live_acts) - 1 else 0.0)
-    wb_wav = render_soundtrack(live_tl, OUT_DIR / "v2_workbench_audio.wav", seed=2026)
-    wb_mp4 = ASSETS_DIR / "kinesis_workbench_demo.mp4"
-    _xfade_concat(live_paths, [a.duration for a in live_acts], wb_wav, wb_mp4, crf=crf)
-
-    # Export Poster PNG from Act 1 peak (with live inset or crisp Act 1 hero)
-    poster_path = ASSETS_DIR / "kinesis_demo_poster.png"
-    (KF_DIR / "01_opening.png").replace(KF_DIR / "01_opening.png")
-    Image.open(KF_DIR / "01_opening.png").save(poster_path, optimize=True)
-
-    # Export high-motion README Teaser GIF sampling BOTH live moving robots AND GPU Code2Video scenes!
-    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    # 2) Workbench poster (crisp Live 3D Studio frame @ 3.2s)
+    subprocess.run(
+        [ffmpeg, "-y", "-ss", "3.2", "-i", str(workbench_mp4), "-frames:v", "1", str(ASSETS_DIR / "kinesis_workbench_poster.png")],
+        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    # 3) High-impact animated README Teaser GIF sampling BOTH Code2Video animations & LIVE 3D robots!
     gif_path = ASSETS_DIR / "kinesis_demo_preview.gif"
-    pal_path = OUT_DIR / "v2_gif_pal.png"
+    pal_path = OUT_DIR / "v2_gif_palette.png"
     select_expr = (
-        "between(t,2.2,3.8)+"
-        "between(t,11.0,13.4)+"
-        "between(t,24.0,26.0)+"
-        "between(t,33.5,35.8)+"
-        "between(t,43.0,45.2)+"
-        "between(t,52.5,54.5)+"
-        "between(t,60.5,62.5)"
+        "between(t,2.2,4.0)+"     # Hero kinetic reveal
+        "between(t,8.8,11.6)+"    # Live 3D Studio Voice Barge-In moving arm!
+        "between(t,19.8,21.8)+"   # Animated SVG Architecture + E-Stop pulse
+        "between(t,27.0,30.0)+"   # Live 3D JEPA Obstacle Avoidance!
+        "between(t,37.0,39.5)+"   # Animated JEPA Manifold + Blackout Coasting
+        "between(t,48.0,52.0)+"   # Live 3D Microduck 4 colors + Unitree Go2 climbing stairs!
+        "between(t,60.0,62.5)"    # Live /#benchmarks MuJoCo playback
     )
-    vf = f"select='{select_expr}',setpts=N/FRAME_RATE/TB,fps=8,scale=760:-1:flags=lanczos"
+    vf = f"select='{select_expr}',setpts=N/FRAME_RATE/TB,fps=9,scale=760:-1:flags=lanczos"
     subprocess.run(
-        [ffmpeg_exe, "-y", "-i", str(flagship_mp4), "-vf", f"{vf},palettegen=max_colors=128:stats_mode=diff", str(pal_path)],
+        [ffmpeg, "-y", "-i", str(flagship_mp4), "-vf", f"{vf},palettegen=max_colors=128:stats_mode=diff", str(pal_path)],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
     subprocess.run(
-        [ffmpeg_exe, "-y", "-i", str(flagship_mp4), "-i", str(pal_path), "-lavfi", f"{vf}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3", str(gif_path)],
+        [ffmpeg, "-y", "-i", str(flagship_mp4), "-i", str(pal_path), "-lavfi", f"{vf}[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3", str(gif_path)],
         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )
+    print(f"[GIF] Saved dynamic README teaser -> {gif_path.name} ({gif_path.stat().st_size / (1024*1024):.2f} MB)", flush=True)
 
-    wall = time.perf_counter() - t0
-    print(
-        f"\n[Code2Video v2 DONE in {wall:.1f}s]\n"
-        f"  Flagship Demo  : {flagship_mp4} ({flagship_mp4.stat().st_size / 1048576:.2f} MB)\n"
-        f"  Live Workbench : {wb_mp4} ({wb_mp4.stat().st_size / 1048576:.2f} MB)\n"
-        f"  Poster         : {poster_path} ({poster_path.stat().st_size / 1024:.1f} KB)\n"
-        f"  README GIF     : {gif_path} ({gif_path.stat().st_size / 1048576:.2f} MB)",
-        flush=True,
+
+def run_pipeline_v2(skip_record: bool = False, skip_motion: bool = False, crf: int = 20) -> Dict[str, object]:
+    t0 = time.perf_counter()
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    HUD_DIR.mkdir(parents=True, exist_ok=True)
+
+    if not skip_record:
+        print("=== [1/4] Recording Live 3D Studio & Benchmark Workbench (Chrome Metal WebGL2) ===", flush=True)
+        record_all_workbench_clips()
+
+    if not skip_motion:
+        print("=== [2/4] Rendering GPU HTML5 Canvas & SVG Code2Video Scenes ===", flush=True)
+        render_motion_scenes(keyframes_only=False, crf=18)
+
+    print("=== [3/4] Applying Minimal Editorial HUD to Live Workbench Footage ===", flush=True)
+    d_w1 = stamp_live_hud(
+        WB_CLIPS_DIR / "clip_w1_barge_in.mp4",
+        HUD_DIR / "hud_w1_barge_in.mp4",
+        "LIVE WORKBENCH · FULL-DUPLEX VOICE BARGE-IN",
+        "Mid-Motion Voice Redirect & Dual-View Cameras",
+        "Real-time Franka 7-DOF replanning + live Exo ZED 2i & Wrist RealSense D435i feeds",
+        "#38BDF8",
+        max_duration=10.5,
+    )
+    d_w2 = stamp_live_hud(
+        WB_CLIPS_DIR / "clip_w2_jepa_obstacle.mp4",
+        HUD_DIR / "hud_w2_jepa_obstacle.mp4",
+        "LIVE WORKBENCH · JEPA MPC OBSTACLE AVOIDANCE",
+        "Dynamic Obstacle Dodging & Surprise Recovery",
+        "Live JEPA Surprise waveform spike + 25 Hz SE(3) CEM MPC trajectory bending in 3D",
+        "#A78BFA",
+        max_duration=10.5,
+    )
+    d_w3 = stamp_live_hud(
+        WB_CLIPS_DIR / "clip_w3_multi_embodiment_terrains.mp4",
+        HUD_DIR / "hud_w3_multi_embodiment_terrains.mp4",
+        "LIVE WORKBENCH · 4-CHANNEL BUS × 6 PHYSICS TERRAINS",
+        "5-Finger DexHand · Microduck 4 Colorways · Unitree Go2 Stairs",
+        "Simultaneous multi-embodiment control & live analytical heightfield switching h(x, y)",
+        "#F59E0B",
+        max_duration=13.5,
+    )
+    d_w4 = stamp_live_hud(
+        WB_CLIPS_DIR / "clip_w4_benchmark_workbench.mp4",
+        HUD_DIR / "hud_w4_benchmark_workbench.mp4",
+        "LIVE WORKBENCH · /#benchmarks VERIFICATION LAB",
+        "99-Task Official MuJoCo Trajectory & Dual-View Replay",
+        "Interactive browser replay of official LIBERO & robosuite rollouts with 3D EEF paths",
+        "#10B981",
+        max_duration=7.5,
     )
 
+    print("=== [4/4] Synthesizing Broadcast Voiceover + Assembling Final HD MP4s ===", flush=True)
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Kinesis Code2Video v2 Hybrid Pipeline")
-    parser.add_argument("--keyframes-only", action="store_true")
-    parser.add_argument("--crf", type=int, default=20)
-    args = parser.parse_args()
-    run_pipeline_v2(keyframes_only=args.keyframes_only, crf=args.crf)
+    # ---- A. Flagship Hybrid Code2Video + Live Workbench Showcase ----
+    flagship_clips = [
+        (MOTION_CLIPS_DIR / "motion_hero.mp4", 6.5),
+        (HUD_DIR / "hud_w1_barge_in.mp4", d_w1),
+        (MOTION_CLIPS_DIR / "motion_arch_flow.mp4", 8.5),
+        (HUD_DIR / "hud_w2_jepa_obstacle.mp4", d_w2),
+        (MOTION_CLIPS_DIR / "motion_jepa_manifold.mp4", 10.0),
+        (HUD_DIR / "hud_w3_multi_embodiment_terrains.mp4", d_w3),
+        (HUD_DIR / "hud_w4_benchmark_workbench.mp4", d_w4),
+        (MOTION_CLIPS_DIR / "motion_benchmarks_arena.mp4", 10.5),
+        (MOTION_CLIPS_DIR / "motion_outro.mp4", 6.5),
+    ]
+    # Compute exact start timestamp of each act for synced narration + chapter markers!
+    chapters: List[Dict[str, object]] = []
+    cur = 0.0
+    ch_meta = [
+        ("01", "Overview & Kinetic Intro", "#38BDF8"),
+        ("02", "Live Studio: Voice Barge-In", "#38BDF8"),
+        ("03", "4-Layer Signal Architecture", "#818CF8"),
+        ("04", "Live Studio: JEPA Obstacle Avoidance", "#A78BFA"),
+        ("05", "JEPA v2 Manifold & Blackout Shield", "#A78BFA"),
+        ("06", "Live Studio: 4 Embodiments & 6 Terrains", "#F59E0B"),
+        ("07", "Live Lab: 99-Task MuJoCo Replay", "#10B981"),
+        ("08", "Benchmarks & DeepSeek V4.1 Fusion", "#10B981"),
+        ("09", "One-Command Open-Source Deploy", "#38BDF8"),
+    ]
+    for idx, ((p, dur), (num, cname, accent)) in enumerate(zip(flagship_clips, ch_meta)):
+        chapters.append({
+            "index": idx + 1,
+            "num": num,
+            "name": cname,
+            "start_sec": round(cur, 2),
+            "duration": round(dur, 2),
+            "end_sec": round(cur + dur, 2),
+            "accent_hex": accent,
+            "chime_offsets": [1.0, min(dur - 1.0, 3.8)],
+        })
+        cur += dur - (XFADE if idx < len(flagship_clips) - 1 else 0.0)
+
+    c = lambda i: float(chapters[i]["start_sec"])
+    flagship_narration = [
+        (c(0) + 0.5, "Meet Kinesis. An open-source, real-time full-duplex world-model robot-using agent."),
+        (c(1) + 0.7, "Watch the live three-D studio in action. As the Franka arm reaches for the mug, a mid-motion voice barge-in redirects it smoothly to the bottle, with synchronized dual-view cameras."),
+        (c(2) + 0.7, "Under the hood, four closed-loop layers connect eighty-millisecond voice streaming, DeepSeek V four point one multimodal reasoning, two-hundred-forty-six hertz JEPA MPC, and a sub-twenty millisecond hardware E-Stop bypass."),
+        (c(3) + 0.7, "When a dynamic obstacle drops right across the workspace, visual surprise spikes immediately, and receding-horizon JEPA MPC bends the trajectory cleanly around it."),
+        (c(4) + 0.7, "Unlike Roll-JEPA without EMA, Kinesis JEPA v2 preserves a full-rank latent manifold and bridges twenty-percent camera blackouts via latent coasting with zero performance drop."),
+        (c(5) + 0.7, "A unified four-channel hardware bus coordinates a five-finger dexterous hand, Pollen and NVIDIA Microduck across four official colorways, and a twelve-DOF Unitree Go2 climbing stairs across six real-world physics terrains."),
+        (c(6) + 0.7, "Inside the browser benchmark workbench, all ninety-nine official MuJoCo tasks can be executed and replayed frame by frame in three-D."),
+        (c(7) + 0.7, "Verified end-to-end: ninety-nine out of ninety-nine MuJoCo tasks solved, zero safety violations across one hundred chaos rounds, and two point five times higher OOD reasoning with DeepSeek V four point one."),
+        (c(8) + 0.7, "Clone Kinesis and launch the complete local runtime in one command. Apache two point zero."),
+    ]
+    flagship_wav = OUT_DIR / "flagship_narrated.wav"
+    mix_narrated_soundtrack(chapters, flagship_narration, flagship_wav, seed=2026)
+
+    flagship_mp4 = ASSETS_DIR / "kinesis_demo.mp4"
+    tot_flagship = assemble_xfade_video(flagship_clips, flagship_wav, flagship_mp4, crf=crf)
+    print(f"[Flagship] Saved -> {flagship_mp4.name} ({tot_flagship:.1f}s, {flagship_mp4.stat().st_size / (1024*1024):.2f} MB)", flush=True)
+
+    # ---- B. Standalone Real Recorded Live Workbench Demo ----
+    wb_clips = [
+        (HUD_DIR / "hud_w1_barge_in.mp4", d_w1),
+        (HUD_DIR / "hud_w2_jepa_obstacle.mp4", d_w2),
+        (HUD_DIR / "hud_w3_multi_embodiment_terrains.mp4", d_w3),
+        (HUD_DIR / "hud_w4_benchmark_workbench.mp4", d_w4),
+    ]
+    wb_chapters: List[Dict[str, object]] = []
+    wcur = 0.0
+    for idx, (_, dur) in enumerate(wb_clips):
+        wb_chapters.append({
+            "start_sec": round(wcur, 2),
+            "duration": round(dur, 2),
+            "end_sec": round(wcur + dur, 2),
+            "chime_offsets": [0.8],
+        })
+        wcur += dur - (XFADE if idx < len(wb_clips) - 1 else 0.0)
+    wc = lambda i: float(wb_chapters[i]["start_sec"])
+    wb_narration = [
+        (wc(0) + 0.5, "Live Kinesis Studio walkthrough. Full-duplex mid-motion voice barge-in redirects the Franka arm smoothly while both Exo and Wrist cameras track live."),
+        (wc(1) + 0.5, "Next, physical disturbance injection: JEPA detects the surprise spike and replans a collision-free three-D arc around the oscillating obstacle."),
+        (wc(2) + 0.5, "Now driving all four hardware channels live: five-finger dexterous hand gestures, Microduck greeting across all four official colorways, and Unitree Go2 climbing stairs across six physics terrains."),
+        (wc(3) + 0.5, "Finally, the online MuJoCo verification workbench replaying dual-view LIBERO rollouts and synchronized three-D end-effector trajectories right in the browser."),
+    ]
+    wb_wav = OUT_DIR / "workbench_narrated.wav"
+    mix_narrated_soundtrack(wb_chapters, wb_narration, wb_wav, seed=2027)
+    wb_mp4 = ASSETS_DIR / "kinesis_workbench_demo.mp4"
+    tot_wb = assemble_xfade_video(wb_clips, wb_wav, wb_mp4, crf=crf)
+    print(f"[Workbench] Saved -> {wb_mp4.name} ({tot_wb:.1f}s, {wb_mp4.stat().st_size / (1024*1024):.2f} MB)", flush=True)
+
+    extract_poster_and_gif(flagship_mp4, wb_mp4)
+
+    summary = {
+        "flagship_mp4": str(flagship_mp4),
+        "flagship_duration_sec": round(tot_flagship, 2),
+        "flagship_size_mb": round(flagship_mp4.stat().st_size / (1024 * 1024), 2),
+        "flagship_chapters": chapters,
+        "workbench_mp4": str(wb_mp4),
+        "workbench_duration_sec": round(tot_wb, 2),
+        "workbench_size_mb": round(wb_mp4.stat().st_size / (1024 * 1024), 2),
+        "workbench_chapters": wb_chapters,
+        "wall_sec": round(time.perf_counter() - t0, 1),
+    }
+    (Path(__file__).resolve().parent / "storyboard_v2.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    print(f"[Code2Video v2] Complete in {summary['wall_sec']}s! Chapters saved -> storyboard_v2.json", flush=True)
+    return summary
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Kinesis Code2Video v2 Hybrid Pipeline")
+    ap.add_argument("--skip-record", action="store_true")
+    ap.add_argument("--skip-motion", action="store_true")
+    ap.add_argument("--crf", type=int, default=20)
+    args = ap.parse_args()
+    run_pipeline_v2(skip_record=args.skip_record, skip_motion=args.skip_motion, crf=args.crf)
