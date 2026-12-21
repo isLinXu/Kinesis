@@ -1,0 +1,82 @@
+{
+  "files": {
+    "paired_v35.py": "460e6e9717a5ea474ad1d960954b8fa45f22011a786c4b3e14fab9efbcb844ce",
+    "v34.pt": "daef4bdfc40c325689f7c934337d4ef58a2196cada40c5da197400cc568cf105",
+    "v35.pt": "4f2c0a78d0f34067ff8f1d33b02f2c9a1c4f7db418b706e42d72598db73cd131",
+    "v31.pt": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+    "v33.pt": "38b8982a8b91697c7030c5fcea74f56fa353958830dc3aa8e962ff4a57e516f1",
+    "placement_v35.py": "4956babfc8499fe4469d5e98bd7733d60b1077bbcb34689d5646ed8f38f81bc0",
+    "v34.py": "8b14e69918551f0687ec7c30bcf64bbe033ea40890e50622c12f35dcc923a464",
+    "v35.py": "d851c3b8940332cf4e4190c4b135424440d4fdf9b069c351d778b4e5decd5e91",
+    "spatial_v34.py": "749b9d3ffcb39a9c6c7fd71de36bc451fe87d36f2ef1c03480b293e3c57df41e",
+    "protocol_v35.py": "48dbf8ff4b774c304e14a6d801c0d8c4e6893d7f2d1846825284233bd980204e",
+    "v33.py": "6cb7afcd6092099b8ef4f34abda7cc683b4e066e5cc914474c306511055c639d",
+    "v32.py": "da31548af4e24f567a898f3fb5b0916f09d58ad64cbfbde71bf3450fb0dba001",
+    "v31.py": "93e0343ddd67dd2ffe38c499494cdea53a4c7d0ea63b7892b23bd9b680fcad50",
+    "dataset.py": "1d77ea7868ec01ae14b628c44b29326b3194b6f7658eeed9889f5e6208566827",
+    "models_v3.py": "ff33371a30caa925e5a11d6336b4705f722befb944aeacd3650de09f00f72143",
+    "ground_v35.py": "fad0068619b3b6ee6fba455e1f37b8d817f43378d1824cfcc194d8ebd4bad01b",
+    "track_v35.py": "0423df47eb2c267be6742afd660da385902ff2ce8cb9abf8890cca3b2feab12e",
+    "data_v34.py": "bfe2e73f306918247933a102b5a2153f6349d8609fa1b8ef208a6ed9b150092c",
+    "run_v34.py": "5c6235db0ff2abf59cb06142076a9d8c6f16c4fff9d4fccaef8588b4b501dcb9",
+    "collect_v32.py": "626fd1b6d190a4424d5732327b77722f6bb1d890ea865a9a91898baf1154ab36",
+    "jepa_mpc_policy.py": "9c6b828dafd8317ad0c3b1a9e98e354d0ab9e103d84ea2beebe4bf0175e6289b"
+  },
+  "starts": {
+    "standard": [
+      38,
+      47
+    ],
+    "view": [
+      38
+    ],
+    "yaw": [
+      38
+    ]
+  },
+  "probes": [
+    [
+      "libero_spatial",
+      0
+    ],
+    [
+      "libero_spatial",
+      1
+    ],
+    [
+      "libero_object",
+      0
+    ],
+    [
+      "libero_object",
+      1
+    ],
+    [
+      "libero_goal",
+      2
+    ],
+    [
+      "libero_goal",
+      6
+    ],
+    [
+      "libero_10",
+      0
+    ],
+    [
+      "libero_10",
+      1
+    ]
+  ],
+  "budgets": {
+    "libero_spatial": 220,
+    "libero_object": 220,
+    "libero_goal": 360,
+    "libero_10": 460
+  },
+  "arms": [
+    "v34",
+    "v35"
+  ],
+  "post": 10
+}

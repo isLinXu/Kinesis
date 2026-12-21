@@ -1,0 +1,698 @@
+{
+  "hashes": {
+    "libero_spatial": "b637deb427ea52afbc9ae05fbbc543d94ba256e82639fb50ba8377a5b4f5c2c6",
+    "libero_object": "08bc5eadf82c84c6685da2be863b224c89a469dac0e947fdf4725caad4d5eb02",
+    "libero_goal": "8390e5333bbb3e9e373cb8a8fe243b584044e227c8df3b4af22b2cf75975e672",
+    "libero_10": "1864cb0d55db2286669e87b0b71bca9e0b5beafceb8df8c0fff00f61bdbff4c9"
+  },
+  "amendment": "10eeacc30796e679433ab42eb10623f3278ce25feeff5d5508c2527d50171400",
+  "lock": "bb42d2177a89c3a5022bb82973d3852200e7d7de9ee4bb8174f4b7c3f072461a",
+  "runtime": [
+    "mps",
+    "3.3.7"
+  ],
+  "full": {
+    "n": 80,
+    "success": 37,
+    "stable": 33,
+    "counts": {
+      "detections": 1158,
+      "matches": 322,
+      "checks": 52,
+      "corrections": 3,
+      "switches": 21,
+      "waits": 31,
+      "reanchors": 6
+    },
+    "retries": 45,
+    "interventions": 374,
+    "unmatched_episodes": 0,
+    "initial": [
+      61.32539583672389,
+      5.589337660416298
+    ],
+    "all_pose": [
+      147.94206541789038,
+      22.740660225610533
+    ],
+    "moving_pose": [
+      91.60557224697774,
+      27.69738727121455
+    ],
+    "moving_windows": 1461,
+    "multi_episodes": 20,
+    "nearest_slot": 0.7419052355516847,
+    "forecasts": 37,
+    "forecast_mse": 0.30585803322823685,
+    "constant_one_mse": 0.10810810810810811,
+    "step5_mse": 0.21984971615048585,
+    "stable_score": 0.4661038252553782,
+    "unstable_score": 0.5003767136476209
+  },
+  "original39": {
+    "n": 78,
+    "success": 37,
+    "stable": 33,
+    "counts": {
+      "detections": 1106,
+      "matches": 312,
+      "checks": 50,
+      "corrections": 3,
+      "switches": 19,
+      "waits": 31,
+      "reanchors": 6
+    },
+    "retries": 43,
+    "interventions": 364,
+    "unmatched_episodes": 0,
+    "initial": [
+      63.523475528800944,
+      5.817473891453698
+    ],
+    "all_pose": [
+      147.21579803511946,
+      22.352797442581753
+    ],
+    "moving_pose": [
+      83.48188588149338,
+      26.33018181296166
+    ],
+    "moving_windows": 1230,
+    "multi_episodes": 18,
+    "nearest_slot": 0.7308089115131238,
+    "forecasts": 37,
+    "forecast_mse": 0.30585803322823685,
+    "constant_one_mse": 0.10810810810810811,
+    "step5_mse": 0.21984971615048585,
+    "stable_score": 0.4661038252553782,
+    "unstable_score": 0.5003767136476209
+  },
+  "amended": {
+    "n": 2,
+    "success": 0,
+    "stable": 0,
+    "counts": {
+      "detections": 52,
+      "matches": 10,
+      "checks": 2,
+      "corrections": 0,
+      "switches": 2,
+      "waits": 0,
+      "reanchors": 0
+    },
+    "retries": 2,
+    "interventions": 10,
+    "unmatched_episodes": 0,
+    "initial": [
+      7.472443380836251,
+      0.0
+    ],
+    "all_pose": [
+      157.70760373875652,
+      27.955941760703176
+    ],
+    "moving_pose": [
+      134.8615645826738,
+      34.97731243853514
+    ],
+    "moving_windows": 231,
+    "multi_episodes": 2,
+    "nearest_slot": 0.8417721518987342,
+    "forecasts": 0,
+    "forecast_mse": null,
+    "constant_one_mse": null,
+    "step5_mse": null,
+    "stable_score": null,
+    "unstable_score": null
+  },
+  "steps": 79480,
+  "probe_steps": 1430,
+  "known": {
+    "n": 64,
+    "success": 37,
+    "stable": 33,
+    "counts": {
+      "detections": 869,
+      "matches": 243,
+      "checks": 36,
+      "corrections": 1,
+      "switches": 15,
+      "waits": 18,
+      "reanchors": 5
+    },
+    "retries": 23,
+    "interventions": 283,
+    "unmatched_episodes": 0,
+    "initial": [
+      2.8707719553350093,
+      0.37389005061274816
+    ],
+    "all_pose": [
+      95.73866651968274,
+      20.087953116241906
+    ],
+    "moving_pose": [
+      82.61755008394228,
+      25.474834924525688
+    ],
+    "moving_windows": 1366,
+    "multi_episodes": 16,
+    "nearest_slot": 0.7946474831946261,
+    "forecasts": 37,
+    "forecast_mse": 0.30585803322823685,
+    "constant_one_mse": 0.10810810810810811,
+    "step5_mse": 0.21984971615048585,
+    "stable_score": 0.4661038252553782,
+    "unstable_score": 0.5003767136476209
+  },
+  "heldout": {
+    "n": 16,
+    "success": 0,
+    "stable": 0,
+    "counts": {
+      "detections": 289,
+      "matches": 79,
+      "checks": 16,
+      "corrections": 2,
+      "switches": 6,
+      "waits": 13,
+      "reanchors": 1
+    },
+    "retries": 22,
+    "interventions": 91,
+    "unmatched_episodes": 0,
+    "initial": [
+      273.8876644963198,
+      24.554601696065575
+    ],
+    "all_pose": [
+      302.2451794922287,
+      30.58154753068537
+    ],
+    "moving_pose": [
+      220.84386987546665,
+      59.655350487814424
+    ],
+    "moving_windows": 95,
+    "multi_episodes": 4,
+    "nearest_slot": 0.5309362449799196,
+    "forecasts": 0,
+    "forecast_mse": null,
+    "constant_one_mse": null,
+    "step5_mse": null,
+    "stable_score": null,
+    "unstable_score": null
+  },
+  "suites": {
+    "libero_spatial": {
+      "n": 20,
+      "success": 14,
+      "stable": 13,
+      "counts": {
+        "detections": 246,
+        "matches": 49,
+        "checks": 6,
+        "corrections": 1,
+        "switches": 0,
+        "waits": 11,
+        "reanchors": 0
+      },
+      "retries": 1,
+      "interventions": 64,
+      "unmatched_episodes": 0,
+      "initial": [
+        73.25227535599636,
+        0.1981052978051057
+      ],
+      "all_pose": [
+        106.38177686217026,
+        11.564935694407515
+      ],
+      "moving_pose": [
+        33.723420557515915,
+        14.560139541502974
+      ],
+      "moving_windows": 140,
+      "multi_episodes": 0,
+      "nearest_slot": null,
+      "forecasts": 14,
+      "forecast_mse": 0.30896901261700743,
+      "constant_one_mse": 0.07142857142857142,
+      "step5_mse": 0.20750707433778007,
+      "stable_score": 0.4779383551399673,
+      "unstable_score": 0.7621897099150023
+    },
+    "libero_object": {
+      "n": 20,
+      "success": 10,
+      "stable": 10,
+      "counts": {
+        "detections": 231,
+        "matches": 52,
+        "checks": 6,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 1
+      },
+      "retries": 10,
+      "interventions": 87,
+      "unmatched_episodes": 0,
+      "initial": [
+        60.490963352692646,
+        18.009905872422728
+      ],
+      "all_pose": [
+        148.15080627711006,
+        36.1412559807118
+      ],
+      "moving_pose": [
+        53.04108326386574,
+        20.540833511859987
+      ],
+      "moving_windows": 208,
+      "multi_episodes": 0,
+      "nearest_slot": null,
+      "forecasts": 10,
+      "forecast_mse": 0.3551360369033472,
+      "constant_one_mse": 0.0,
+      "step5_mse": 0.21206035077011656,
+      "stable_score": 0.43167082945440016,
+      "unstable_score": null
+    },
+    "libero_goal": {
+      "n": 20,
+      "success": 10,
+      "stable": 7,
+      "counts": {
+        "detections": 239,
+        "matches": 59,
+        "checks": 8,
+        "corrections": 2,
+        "switches": 2,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "retries": 8,
+      "interventions": 84,
+      "unmatched_episodes": 0,
+      "initial": [
+        19.830985168039476,
+        8.181818270468103
+      ],
+      "all_pose": [
+        125.72030278117668,
+        22.589178711849673
+      ],
+      "moving_pose": [
+        87.92079475320433,
+        19.664310156780076
+      ],
+      "moving_windows": 257,
+      "multi_episodes": 2,
+      "nearest_slot": 0.5337837837837838,
+      "forecasts": 10,
+      "forecast_mse": 0.29886925914673484,
+      "constant_one_mse": 0.3,
+      "step5_mse": 0.27255417546215505,
+      "stable_score": 0.4303808396002542,
+      "unstable_score": 0.41310571489182707
+    },
+    "libero_10": {
+      "n": 20,
+      "success": 3,
+      "stable": 3,
+      "counts": {
+        "detections": 442,
+        "matches": 162,
+        "checks": 32,
+        "corrections": 0,
+        "switches": 19,
+        "waits": 11,
+        "reanchors": 5
+      },
+      "retries": 26,
+      "interventions": 139,
+      "unmatched_episodes": 0,
+      "initial": [
+        78.6010981868797,
+        0.6488054001901926
+      ],
+      "all_pose": [
+        161.85197928497996,
+        22.03311854840493
+      ],
+      "moving_pose": [
+        111.54938388355684,
+        33.99677825546107
+      ],
+      "moving_windows": 856,
+      "multi_episodes": 18,
+      "nearest_slot": 0.7650298413036737,
+      "forecasts": 3,
+      "forecast_mse": 0.15037603076861328,
+      "constant_one_mse": 0.0,
+      "step5_mse": 0.12773173150544603,
+      "stable_score": 0.6129511482873742,
+      "unstable_score": null
+    }
+  },
+  "paired": {
+    "full": {
+      "n": 40,
+      "success": 18,
+      "stable": 15,
+      "counts": {
+        "detections": 596,
+        "matches": 163,
+        "checks": 28,
+        "corrections": 1,
+        "switches": 10,
+        "waits": 21,
+        "reanchors": 2
+      },
+      "retries": 25,
+      "interventions": 190,
+      "unmatched_episodes": 0,
+      "initial": [
+        65.67188356256334,
+        5.575323172820709
+      ],
+      "all_pose": [
+        163.04931379130787,
+        21.351805236513847
+      ],
+      "moving_pose": [
+        98.8043948944245,
+        28.172448536252254
+      ],
+      "moving_windows": 712,
+      "multi_episodes": 10,
+      "nearest_slot": 0.6517366118492778,
+      "forecasts": 18,
+      "forecast_mse": 0.33184516840654366,
+      "constant_one_mse": 0.16666666666666666,
+      "step5_mse": 0.2704450679962852,
+      "stable_score": 0.4471011238808851,
+      "unstable_score": 0.5247418724054383,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "single": {
+      "n": 40,
+      "success": 18,
+      "stable": 15,
+      "counts": {
+        "detections": 309,
+        "matches": 79,
+        "checks": 29,
+        "corrections": 0,
+        "switches": 9,
+        "waits": 31,
+        "reanchors": 0
+      },
+      "retries": 21,
+      "interventions": 183,
+      "unmatched_episodes": 0,
+      "initial": [
+        59.28921566255334,
+        5.525134407586804
+      ],
+      "all_pose": [
+        118.84699172533897,
+        15.544351333635237
+      ],
+      "moving_pose": [
+        94.8488671072187,
+        28.54804526459509
+      ],
+      "moving_windows": 762,
+      "multi_episodes": 10,
+      "nearest_slot": 0.7214628992191001,
+      "forecasts": 18,
+      "forecast_mse": 0.30891756849969043,
+      "constant_one_mse": 0.16666666666666666,
+      "step5_mse": 0.33259750759455664,
+      "stable_score": 0.4794827754458384,
+      "unstable_score": 0.5456767542628884,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 2,
+        "losses": 2,
+        "p": 1.0
+      }
+    },
+    "no_open": {
+      "n": 40,
+      "success": 18,
+      "stable": 16,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 26,
+        "corrections": 0,
+        "switches": 11,
+        "waits": 14,
+        "reanchors": 0
+      },
+      "retries": 15,
+      "interventions": 167,
+      "unmatched_episodes": 0,
+      "initial": [
+        46.1249000394038,
+        5.5243641628679
+      ],
+      "all_pose": [
+        134.99900864713624,
+        20.684624418087584
+      ],
+      "moving_pose": [
+        81.39374676876247,
+        22.67733637642644
+      ],
+      "moving_windows": 670,
+      "multi_episodes": 10,
+      "nearest_slot": 0.7435862599730806,
+      "forecasts": 18,
+      "forecast_mse": 0.2981719897044746,
+      "constant_one_mse": 0.1111111111111111,
+      "step5_mse": 0.25372776516683304,
+      "stable_score": 0.44355110590107116,
+      "unstable_score": 0.3286905260413886,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 1,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "no_track": {
+      "n": 40,
+      "success": 18,
+      "stable": 12,
+      "counts": {
+        "detections": 601,
+        "matches": 175,
+        "checks": 27,
+        "corrections": 3,
+        "switches": 10,
+        "waits": 73,
+        "reanchors": 0
+      },
+      "retries": 23,
+      "interventions": 178,
+      "unmatched_episodes": 0,
+      "initial": [
+        66.16762040992332,
+        5.525309216184097
+      ],
+      "all_pose": [
+        157.11592556575582,
+        10.60393778583293
+      ],
+      "moving_pose": [
+        256.37799896552815,
+        19.24812216052265
+      ],
+      "moving_windows": 787,
+      "multi_episodes": 10,
+      "nearest_slot": 0.689871794871795,
+      "forecasts": 18,
+      "forecast_mse": 0.556522232458279,
+      "constant_one_mse": 0.3333333333333333,
+      "step5_mse": 0.5534374110325896,
+      "stable_score": 0.09366753670033039,
+      "unstable_score": 0.03887974393640082,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 1,
+        "losses": 4,
+        "p": 0.375
+      }
+    },
+    "no_verify": {
+      "n": 40,
+      "success": 18,
+      "stable": 15,
+      "counts": {
+        "detections": 341,
+        "matches": 94,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 11,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "retries": 16,
+      "interventions": 171,
+      "unmatched_episodes": 0,
+      "initial": [
+        65.84368414787915,
+        5.524847718855926
+      ],
+      "all_pose": [
+        167.5203107006556,
+        24.296332722090604
+      ],
+      "moving_pose": [
+        96.57115074662426,
+        27.627501491071552
+      ],
+      "moving_windows": 642,
+      "multi_episodes": 10,
+      "nearest_slot": 0.6828932676246616,
+      "forecasts": 0,
+      "forecast_mse": null,
+      "constant_one_mse": null,
+      "step5_mse": null,
+      "stable_score": null,
+      "unstable_score": null,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      }
+    },
+    "visual_noise": {
+      "n": 40,
+      "success": 16,
+      "stable": 13,
+      "counts": {
+        "detections": 465,
+        "matches": 135,
+        "checks": 26,
+        "corrections": 0,
+        "switches": 10,
+        "waits": 21,
+        "reanchors": 2
+      },
+      "retries": 24,
+      "interventions": 194,
+      "unmatched_episodes": 0,
+      "initial": [
+        67.43185637361586,
+        5.5576205243395895
+      ],
+      "all_pose": [
+        170.0202188830458,
+        23.058225787902526
+      ],
+      "moving_pose": [
+        106.64047215138311,
+        25.056671449660755
+      ],
+      "moving_windows": 587,
+      "multi_episodes": 10,
+      "nearest_slot": 0.6579821271852699,
+      "forecasts": 16,
+      "forecast_mse": 0.3424900596376502,
+      "constant_one_mse": 0.1875,
+      "step5_mse": 0.2956069282771192,
+      "stable_score": 0.39592497388267256,
+      "unstable_score": 0.40072446332460504,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 2,
+        "p": 0.5
+      },
+      "stable_vs_full": {
+        "gains": 1,
+        "losses": 3,
+        "p": 0.625
+      }
+    },
+    "delay": {
+      "n": 40,
+      "success": 18,
+      "stable": 15,
+      "counts": {
+        "detections": 551,
+        "matches": 152,
+        "checks": 24,
+        "corrections": 1,
+        "switches": 11,
+        "waits": 19,
+        "reanchors": 1
+      },
+      "retries": 28,
+      "interventions": 179,
+      "unmatched_episodes": 0,
+      "initial": [
+        65.48321050779457,
+        5.525193465160698
+      ],
+      "all_pose": [
+        172.91672894347553,
+        24.89301135583301
+      ],
+      "moving_pose": [
+        137.7188675848524,
+        32.316896434040785
+      ],
+      "moving_windows": 704,
+      "multi_episodes": 10,
+      "nearest_slot": 0.7136688356671005,
+      "forecasts": 18,
+      "forecast_mse": 0.37021920619930637,
+      "constant_one_mse": 0.16666666666666666,
+      "step5_mse": 0.22063034929540068,
+      "stable_score": 0.38089624521780713,
+      "unstable_score": 0.48306564181162376,
+      "success_vs_full": {
+        "gains": 0,
+        "losses": 0,
+        "p": 1.0
+      },
+      "stable_vs_full": {
+        "gains": 2,
+        "losses": 2,
+        "p": 1.0
+      }
+    }
+  }
+}

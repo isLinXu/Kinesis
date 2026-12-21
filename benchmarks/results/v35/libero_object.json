@@ -1,0 +1,5571 @@
+{
+  "suite": "libero_object",
+  "lock": "bb42d2177a89c3a5022bb82973d3852200e7d7de9ee4bb8174f4b7c3f072461a",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 110,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6409256313453393,
+      "inspections": [
+        0.6561779945086441,
+        0.7627418220320129
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          2.035778278392314,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        24.643394703078997,
+        20.153023170861246
+      ],
+      "moving": 9,
+      "moving_error": [
+        28.225365473909463,
+        21.656894451767002
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 110,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.671720958780146,
+      "inspections": [
+        0.6160005980380223,
+        0.023104352142524542
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 39,
+        "place": 6
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 16,
+      "lost": 4,
+      "initial": [
+        [
+          1.4717708967432226,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        3.7027704131427868,
+        1.7814630933410356
+      ],
+      "moving": 9,
+      "moving_error": [
+        5.544654871947794,
+        3.320003818366965
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 110,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6503499805746659,
+      "inspections": [
+        0.628421214504442,
+        0.12461061497635248
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          0.32390826885014967,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        24.097429090550364,
+        18.202793277089697
+      ],
+      "moving": 9,
+      "moving_error": [
+        27.74102363451307,
+        18.366957135674575
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 109,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.003907447425688391,
+      "inspections": [
+        0.003907447425688391,
+        0.003907447425688391
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 39,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.035778278392314,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        157.85113324127346,
+        0.41676318025562875
+      ],
+      "moving": 9,
+      "moving_error": [
+        295.75327494078226,
+        0.7253896962623495
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 110,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 17,
+      "lost": 0,
+      "initial": [
+        [
+          2.035778278392314,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        24.643394703078997,
+        20.153023170861246
+      ],
+      "moving": 9,
+      "moving_error": [
+        28.225365473909463,
+        21.656894451767002
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 111,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4886170296957154,
+      "inspections": [
+        0.866695354702293,
+        0.8574259585485227
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 6
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.9425689111637596,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        20.325169757602588,
+        9.214018138929896
+      ],
+      "moving": 9,
+      "moving_error": [
+        24.056418178378046,
+        10.745293732320345
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 37,
+      "state": "e9e3ab4ecb62f22fe9e344191c9695cc171e270b9637e8b1fce5168d0647695b",
+      "seed": 35037,
+      "known": true,
+      "steps": 119,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4256959913613115,
+      "inspections": [
+        0.6725735215088414,
+        0.685641933835627
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 13,
+        "close": 11,
+        "lift": 14,
+        "carry": 42,
+        "place": 8
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 1,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          2.035778278392314,
+          0.0
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        19.685950720302476,
+        7.28221341339006
+      ],
+      "moving": 10,
+      "moving_error": [
+        21.680009529510368,
+        5.844422287778292
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 46,
+      "state": "2039c59be5c4ff23c28746c61ba2c37e45043d7d98854486db52077f7186b6ed",
+      "seed": 35046,
+      "known": true,
+      "steps": 111,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6078848005538086,
+      "inspections": [
+        0.689027203059108,
+        0.6966906588456142
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          2.044226220656061,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        22.11413667012023,
+        12.657535978600368
+      ],
+      "moving": 9,
+      "moving_error": [
+        25.74006528136231,
+        12.48479759293887
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 172,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.37446469124768017,
+      "inspections": [
+        0.4040623863767942,
+        0.31035972945049606
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 3,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 29,
+        "place": 11,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 33,
+      "lost": 0,
+      "initial": [
+        [
+          3.489395286209339,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        94.42971354820094,
+        7.5971565428868395
+      ],
+      "moving": 11,
+      "moving_error": [
+        97.24006710226364,
+        8.671007950545395
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 172,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.11261698014376541,
+      "inspections": [
+        0.09556120111990779,
+        0.037798875245697264
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 1,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 29,
+        "place": 14
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 2,
+        "weak_gain": 3,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 6,
+      "initial": [
+        [
+          2.016855012286338,
+          0.0
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        58.56512821138882,
+        4.0018405914959825
+      ],
+      "moving": 12,
+      "moving_error": [
+        87.65744298870602,
+        5.112208173287945
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 175,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5282104422408074,
+      "inspections": [
+        0.5147694496956463,
+        0.4656198344016058
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 29,
+        "place": 11,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 0,
+      "initial": [
+        [
+          2.0085624282624766,
+          0.0
+        ]
+      ],
+      "windows": 32,
+      "error": [
+        109.94543673969213,
+        13.024917951842239
+      ],
+      "moving": 13,
+      "moving_error": [
+        134.30646877603937,
+        17.301279676814953
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 179,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.010795553840979117,
+      "inspections": [
+        0.010795553840979117,
+        0.010795553840979117
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 3,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 29,
+        "place": 14,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          3.489395286209339,
+          0.0
+        ]
+      ],
+      "windows": 35,
+      "error": [
+        142.71632667674606,
+        0.33414963914318535
+      ],
+      "moving": 16,
+      "moving_error": [
+        308.0488788365172,
+        0.7223889912578578
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 172,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 3,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 29,
+        "place": 11,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          3.489395286209339,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        94.42971354820094,
+        7.5971565428868395
+      ],
+      "moving": 11,
+      "moving_error": [
+        97.24006710226364,
+        8.671007950545395
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 179,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.1781280046011749,
+      "inspections": [
+        0.19230866970120333,
+        0.18589891047598484
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 2,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 40,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 30,
+        "place": 14,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 3,
+        "ambiguous": 1,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 38,
+      "lost": 0,
+      "initial": [
+        [
+          2.0063459793513347,
+          0.0
+        ]
+      ],
+      "windows": 35,
+      "error": [
+        116.77980141581179,
+        18.20370223081345
+      ],
+      "moving": 16,
+      "moving_error": [
+        155.73589952081426,
+        23.92787783304108
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 37,
+      "state": "44b277de936a54476fb5bf452d3187de6121098dd3419dc05a523e9e04a1fb9d",
+      "seed": 35037,
+      "known": true,
+      "steps": 122,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.19970481765595702,
+      "inspections": [
+        0.4158629831687653,
+        0.4937806969307076
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 3,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 18,
+        "close": 11,
+        "lift": 18,
+        "carry": 32,
+        "place": 12
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 1,
+        "uncertain": 2,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          3.489395286209339,
+          0.0
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        57.29125560622233,
+        10.699620242672456
+      ],
+      "moving": 9,
+      "moving_error": [
+        62.19025974181336,
+        14.215504342180177
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:1",
+      "instruction": "pick up the cream cheese and place it in the basket",
+      "init": 46,
+      "state": "611fc101ee6a38292f23f0e49f34b0eaf103b271f86502dd48c42171a1e6741f",
+      "seed": 35046,
+      "known": true,
+      "steps": 181,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4724374115374836,
+      "inspections": [
+        0.6284135872347997,
+        0.544577893376038
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 1,
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 23,
+        "descend": 43,
+        "close": 22,
+        "lift": 28,
+        "retry": 8,
+        "carry": 30,
+        "place": 11,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 36,
+      "lost": 0,
+      "initial": [
+        [
+          2.8781850200453007,
+          0.0
+        ]
+      ],
+      "windows": 33,
+      "error": [
+        69.74587656100424,
+        6.143936538359598
+      ],
+      "moving": 13,
+      "moving_error": [
+        66.86175069873796,
+        11.54706308508227
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.5436947569277343
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 19,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 31,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 66
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 4,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 0,
+      "initial": [
+        [
+          1.6928153493169453,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        62.176770346951585,
+        14.561261976001097
+      ],
+      "moving": 18,
+      "moving_error": [
+        70.99541533999584,
+        21.45029640631617
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.9181753836823999
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 30,
+        "place": 12,
+        "release": 7,
+        "retract": 7,
+        "done": 87
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 2,
+      "initial": [
+        [
+          0.7040318236694699,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        6.032320284797356,
+        4.598978982523774
+      ],
+      "moving": 15,
+      "moving_error": [
+        9.355448457523293,
+        6.873573044623144
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.6123811623989239
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 31,
+        "place": 12,
+        "release": 7,
+        "retract": 7,
+        "done": 86
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          0.4129780331016278,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        63.37448047016464,
+        5.251841795904826
+      ],
+      "moving": 15,
+      "moving_error": [
+        72.43486395135261,
+        7.568754698978676
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.013522200592959228
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 21,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 31,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 66
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.6928153493169453,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        169.21317266262622,
+        15.438509807754107
+      ],
+      "moving": 18,
+      "moving_error": [
+        261.30846110804833,
+        23.295040721478912
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 31,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 66
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 4,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 0,
+      "initial": [
+        [
+          1.6928153493169453,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        62.176770346951585,
+        14.561261976001097
+      ],
+      "moving": 18,
+      "moving_error": [
+        70.99541533999584,
+        21.45029640631617
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.6336940151179117
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 16,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 31,
+        "place": 14,
+        "release": 7,
+        "retract": 7,
+        "done": 84
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          1.726588991944876,
+          0.0
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        62.6677645180022,
+        5.5022769571950025
+      ],
+      "moving": 16,
+      "moving_error": [
+        72.00355056742227,
+        7.294677360183508
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 37,
+      "state": "dee429340a3bc62bb2e01bf59227338684e60be054535cfbc926cec4bc4feb77",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.41668952796156733
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 11,
+        "lift": 12,
+        "carry": 32,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 60
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          1.6928153493169453,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 29,
+      "error": [
+        52.22307453328466,
+        13.860352093610722
+      ],
+      "moving": 18,
+      "moving_error": [
+        57.13140922976259,
+        20.495187319721705
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:2",
+      "instruction": "pick up the salad dressing and place it in the basket",
+      "init": 46,
+      "state": "4a70132b4f24ca1f66bd8fe5f01879728ec84e32a5c4f76bb51e635c4a237d08",
+      "seed": 35046,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.5909188716267346
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 32,
+        "place": 14,
+        "release": 7,
+        "retract": 7,
+        "done": 83
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 4,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          1.9444897437426885,
+          0.0
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        55.23691243886695,
+        9.90523848219635
+      ],
+      "moving": 16,
+      "moving_error": [
+        64.00676691582123,
+        14.394251772762239
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2727182775519101,
+      "inspections": [
+        0.559042720074514,
+        0.5774222459597066
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          3.580511432428561,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        49.04124263819253,
+        3.4918504266594668
+      ],
+      "moving": 8,
+      "moving_error": [
+        55.68895294333213,
+        4.344854856230168
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.7623307222809428,
+      "inspections": [
+        0.6993455167663709,
+        0.034559682070796155
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 15,
+      "lost": 4,
+      "initial": [
+        [
+          0.820899404084735,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        3.585141486234345,
+        3.208542510827897
+      ],
+      "moving": 8,
+      "moving_error": [
+        6.363072144280309,
+        5.680419376513141
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2872116088203513,
+      "inspections": [
+        0.5937365109130989,
+        0.42906868315330277
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          2.543607523023341,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        53.19053228686621,
+        2.824886993274713
+      ],
+      "moving": 8,
+      "moving_error": [
+        60.70463631196845,
+        3.2066244890457503
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.016238064777448036,
+      "inspections": [
+        0.016238064777448036,
+        0.016238064777448036
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 30,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          3.580511432428561,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        117.66082224822512,
+        0.6686616161138731
+      ],
+      "moving": 8,
+      "moving_error": [
+        231.88837888802573,
+        1.0798411950428095
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 16,
+      "lost": 0,
+      "initial": [
+        [
+          3.580511432428561,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        49.04124263819253,
+        3.4918504266594668
+      ],
+      "moving": 8,
+      "moving_error": [
+        55.68895294333213,
+        4.344854856230168
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3631364602435682,
+      "inspections": [
+        0.5794860631531535,
+        0.6239014822578168
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "weak_gain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          3.6897351537688903,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        41.62828967900211,
+        8.621136178153389
+      ],
+      "moving": 8,
+      "moving_error": [
+        49.41551157585936,
+        13.932784767105101
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 37,
+      "state": "f977abd58ae670e0786989113393d7c9483871cc8ae184de32d9165310345c7e",
+      "seed": 35037,
+      "known": true,
+      "steps": 112,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6563386355987938,
+      "inspections": [
+        0.6291483926001078,
+        0.7285359833650535
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 17,
+        "close": 11,
+        "lift": 13,
+        "carry": 32,
+        "place": 8
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          3.580511432428561,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        27.040677243188654,
+        10.7926400014252
+      ],
+      "moving": 8,
+      "moving_error": [
+        27.277778956201804,
+        13.844417058576893
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:3",
+      "instruction": "pick up the bbq sauce and place it in the basket",
+      "init": 46,
+      "state": "d6373f5dc54a45ef2dc2d279c470b8f6e7f6e15cd6a208e0a7be17b30ecccbd4",
+      "seed": 35046,
+      "known": true,
+      "steps": 101,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5035511955687232,
+      "inspections": [
+        0.7049865079565167,
+        0.7302139952486661
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 29,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          3.2495396402822956,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        36.83593580033577,
+        2.6105838807934774
+      ],
+      "moving": 8,
+      "moving_error": [
+        41.522171578180696,
+        3.597284078219021
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.4587087311503309
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 41,
+        "place": 26,
+        "release": 7,
+        "retract": 7,
+        "done": 59
+      },
+      "gates": {
+        "intervene": 8,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          2.036981399818361,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        23.219704065026654,
+        33.66087958954169
+      ],
+      "moving": 19,
+      "moving_error": [
+        32.27801739329268,
+        48.1913135227301
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.1464419568049055
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 40,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 54
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 3,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 6,
+      "initial": [
+        [
+          1.4772866524684392,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        18.604550468568863,
+        16.641670482860437
+      ],
+      "moving": 19,
+      "moving_error": [
+        27.99303508331668,
+        24.992897854430627
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.6331517889727011
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 41,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 52
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 3,
+        "uncertain": 2,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          0.07493531518677184,
+          0.0
+        ]
+      ],
+      "windows": 29,
+      "error": [
+        11.823338347876245,
+        19.11863952461691
+      ],
+      "moving": 18,
+      "moving_error": [
+        14.46006980054487,
+        26.763020064919267
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.005206839916164276
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 40,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 54
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 1,
+        "uncertain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.036981399818361,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        240.53690029886224,
+        18.48421425145955
+      ],
+      "moving": 19,
+      "moving_error": [
+        376.75708053413655,
+        27.703468296242093
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 41,
+        "place": 26,
+        "release": 7,
+        "retract": 7,
+        "done": 59
+      },
+      "gates": {
+        "intervene": 8,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          2.036981399818361,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        23.219704065026654,
+        33.66087958954169
+      ],
+      "moving": 19,
+      "moving_error": [
+        32.27801739329268,
+        48.1913135227301
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.5995965965200873
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 19,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 41,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 53
+      },
+      "gates": {
+        "intervene": 9,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          2.000521051623527,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        13.691181488279938,
+        23.09318799666327
+      ],
+      "moving": 19,
+      "moving_error": [
+        17.624458944581512,
+        33.93419200720691
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 37,
+      "state": "c94b8fcf86e13af3d7b67b65f71c1ac898be282f4c71326c994f4759e2b596c0",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.21091560006664434
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 28,
+        "close": 11,
+        "lift": 12,
+        "carry": 41,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 50
+      },
+      "gates": {
+        "intervene": 8,
+        "best_policy": 2,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          2.036981399818361,
+          0.0
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        23.18317017602499,
+        28.976190933503883
+      ],
+      "moving": 19,
+      "moving_error": [
+        27.74810964193684,
+        38.97021071638369
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:4",
+      "instruction": "pick up the ketchup and place it in the basket",
+      "init": 46,
+      "state": "efbc9e8330fe7be015968434a829ab50342bd8ac5563fe329430515294a3c3f2",
+      "seed": 35046,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.4155415764300649
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 21,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 42,
+        "place": 25,
+        "release": 7,
+        "retract": 7,
+        "done": 58
+      },
+      "gates": {
+        "intervene": 5,
+        "weak_gain": 1,
+        "best_policy": 4,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          2.03698671265613,
+          0.0
+        ]
+      ],
+      "windows": 29,
+      "error": [
+        14.170678067144511,
+        33.02098457784789
+      ],
+      "moving": 18,
+      "moving_error": [
+        18.731117527075874,
+        47.83460186847251
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.36386995122315097,
+      "inspections": [
+        0.6657109493694939,
+        0.15726888092782582
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          2.160615649256402,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        41.41628997864128,
+        9.866538671731032
+      ],
+      "moving": 8,
+      "moving_error": [
+        45.35872593570221,
+        12.43343090745536
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 101,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4893882301698599,
+      "inspections": [
+        0.8195032978904985,
+        0.03526396164303074
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 6
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 1,
+      "initial": [
+        [
+          0.4505805498720425,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        4.579578037037433,
+        0.9230538286729872
+      ],
+      "moving": 8,
+      "moving_error": [
+        8.431482346858822,
+        1.711054818839004
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 101,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4033103638120064,
+      "inspections": [
+        0.6946626865004016,
+        0.5002359839250005
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 6
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          0.15038404061380514,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        36.99956110555321,
+        4.30225201598143
+      ],
+      "moving": 8,
+      "moving_error": [
+        40.29802072583719,
+        4.891438363588478
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.006852768890739768,
+      "inspections": [
+        0.006852768890739768,
+        0.006852768890739768
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 1,
+        "weak_gain": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.160615649256402,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        116.37140381794471,
+        0.6056729168814495
+      ],
+      "moving": 8,
+      "moving_error": [
+        230.21691988419718,
+        1.1125352165689073
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 16,
+      "lost": 0,
+      "initial": [
+        [
+          2.160615649256402,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        41.41628997864128,
+        9.866538671731032
+      ],
+      "moving": 8,
+      "moving_error": [
+        45.35872593570221,
+        12.43343090745536
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.32952883137055444,
+      "inspections": [
+        0.6229867606417435,
+        0.2625880610814205
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 7
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 1,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          2.1117971576854906,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        41.69575525078323,
+        5.086458412010735
+      ],
+      "moving": 8,
+      "moving_error": [
+        45.99039222991261,
+        7.65707299760298
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 37,
+      "state": "7f786546e6c1520522773a928a1b216bea95744032704123a064f32d6b6aace0",
+      "seed": 35037,
+      "known": true,
+      "steps": 112,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2773535533875559,
+      "inspections": [
+        0.5631280738157911,
+        0.09556064540015703
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 17,
+        "close": 11,
+        "lift": 13,
+        "carry": 31,
+        "place": 9
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          2.160615649256402,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        48.00732951373176,
+        5.924183840447971
+      ],
+      "moving": 9,
+      "moving_error": [
+        49.61188615494538,
+        5.331777663517704
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:5",
+      "instruction": "pick up the tomato sauce and place it in the basket",
+      "init": 46,
+      "state": "41ee312aea54765376d141a95e696c052f5ccae23d29a9aa94ce9c684612b139",
+      "seed": 35046,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2995262423831689,
+      "inspections": [
+        0.6660914206249958,
+        0.13345447882343087
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 19,
+        "descend": 14,
+        "close": 11,
+        "lift": 13,
+        "carry": 30,
+        "place": 5
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          2.161601926423419,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        40.153894580802564,
+        6.8394546299110095
+      ],
+      "moving": 8,
+      "moving_error": [
+        44.34521752494032,
+        9.772477737220523
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 132,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.08590963998269832,
+      "inspections": [
+        0.08696850328530768,
+        0.08686389478892603
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 18,
+        "carry": 40,
+        "place": 15,
+        "release": 5
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          2.714087248889232,
+          0.0
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        64.69154619281075,
+        24.21866699867687
+      ],
+      "moving": 18,
+      "moving_error": [
+        87.1530320475245,
+        31.66277329524086
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 129,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.333090421901701,
+      "inspections": [
+        0.01073983920195668,
+        0.014466269022881674
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 17,
+        "carry": 40,
+        "place": 12,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 7,
+      "initial": [
+        [
+          1.3413542086763548,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        5.33276580318469,
+        5.676447747622967
+      ],
+      "moving": 15,
+      "moving_error": [
+        7.011287367105363,
+        8.312455520552623
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 129,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4210396040329338,
+      "inspections": [
+        0.14179001822178308,
+        0.10448457832609843
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 17,
+        "carry": 41,
+        "place": 12,
+        "release": 5
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          1.2757402063549605,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        24.549035925546455,
+        11.488396259349956
+      ],
+      "moving": 14,
+      "moving_error": [
+        29.959950962634775,
+        13.660818297842216
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 132,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.0023152866958511256,
+      "inspections": [
+        0.0023152866958511256,
+        0.0023152866958511256
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 18,
+        "carry": 40,
+        "place": 15,
+        "release": 5
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.714087248889232,
+          0.0
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        280.74708566616044,
+        0.5696539335973179
+      ],
+      "moving": 18,
+      "moving_error": [
+        404.24768025892837,
+        0.8070193657043325
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 130,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 18,
+        "carry": 40,
+        "place": 12,
+        "release": 6
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          2.714087248889232,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        50.720663828189345,
+        19.34965848505848
+      ],
+      "moving": 14,
+      "moving_error": [
+        71.61635571875193,
+        26.138361715715952
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 129,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3201973583778816,
+      "inspections": [
+        0.3302763044601833,
+        0.3375608332755241
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 17,
+        "carry": 41,
+        "place": 12,
+        "release": 5
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 4,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          0.877079927375665,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        51.65285530751768,
+        15.081518408277145
+      ],
+      "moving": 14,
+      "moving_error": [
+        75.1064580949301,
+        20.575405669849488
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 37,
+      "state": "b5af2e8d66c8f09af4e73de0f95d2252598830ae9b7425e09a92f9e421d5086f",
+      "seed": 35037,
+      "known": true,
+      "steps": 142,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5828580947342573,
+      "inspections": [
+        0.6512807855454652,
+        0.5369318971476055
+      ],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 16,
+        "close": 11,
+        "lift": 19,
+        "carry": 43,
+        "place": 14,
+        "release": 7
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 0,
+      "initial": [
+        [
+          2.714087248889232,
+          0.0
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        37.66531173642479,
+        14.1354623023727
+      ],
+      "moving": 16,
+      "moving_error": [
+        43.19373158489155,
+        14.120526189877017
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:6",
+      "instruction": "pick up the butter and place it in the basket",
+      "init": 46,
+      "state": "31f8f3aad8287a71475e1094668ab7c37eb34419652234e3c2179bca6fae3533",
+      "seed": 35046,
+      "known": true,
+      "steps": 129,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.695420453150039,
+      "inspections": [
+        0.7277485567173756,
+        0.6223850777799385
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 12,
+        "close": 11,
+        "lift": 17,
+        "carry": 40,
+        "place": 13,
+        "release": 6
+      },
+      "gates": {
+        "best_policy": 3,
+        "ambiguous": 1,
+        "weak_gain": 1,
+        "intervene": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          1.9828714270400163,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        25.508894785325857,
+        11.088607748899696
+      ],
+      "moving": 15,
+      "moving_error": [
+        29.110309823519575,
+        11.357509550577143
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 31,
+        "descend": 46,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 36,
+        "place": 11
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 3,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 2,
+      "initial": [
+        [
+          299.59303407668904,
+          90.00072671947365
+        ]
+      ],
+      "windows": 37,
+      "error": [
+        383.3369049760382,
+        85.39760438012546
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.5650267234910049
+      ],
+      "retries": 1,
+      "counts": {
+        "detections": 14,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 40,
+        "close": 22,
+        "lift": 23,
+        "retry": 8,
+        "carry": 41,
+        "place": 22,
+        "release": 7,
+        "retract": 7,
+        "done": 13
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 8,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 38,
+      "lost": 1,
+      "initial": [
+        [
+          51.27663378088059,
+          90.00072671947365
+        ]
+      ],
+      "windows": 39,
+      "error": [
+        32.01579221994281,
+        92.67260940117531
+      ],
+      "moving": 19,
+      "moving_error": [
+        29.756167059186236,
+        94.02921727115344
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.37970529762255656
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 11,
+        "lift": 12,
+        "carry": 41,
+        "place": 12,
+        "release": 7,
+        "retract": 7,
+        "done": 71
+      },
+      "gates": {
+        "intervene": 7,
+        "uncertain": 2,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 0,
+      "initial": [
+        [
+          31.594896087258544,
+          90.00072671947365
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        40.02934713529662,
+        80.41733539257794
+      ],
+      "moving": 17,
+      "moving_error": [
+        39.21800039544293,
+        83.37879309203797
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 1,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 31,
+        "descend": 46,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 35,
+        "place": 12
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 3,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          299.59303407668904,
+          90.00072671947365
+        ]
+      ],
+      "windows": 38,
+      "error": [
+        299.5930343179044,
+        90.00072671947332
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 31,
+        "descend": 46,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 36,
+        "place": 11
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 3,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 2,
+      "initial": [
+        [
+          299.59303407668904,
+          90.00072671947365
+        ]
+      ],
+      "windows": 37,
+      "error": [
+        383.3369049760382,
+        85.39760438012546
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 37,
+        "descend": 49,
+        "close": 33,
+        "lift": 45,
+        "retry": 16,
+        "carry": 30
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 31,
+      "lost": 6,
+      "initial": [
+        [
+          238.92620344681228,
+          90.00072671947365
+        ]
+      ],
+      "windows": 37,
+      "error": [
+        257.1226832496861,
+        83.08835826986325
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 37,
+      "state": "5d613d97aa9cf34891d672353f27c8ef74d6102b8c86b453d1837f6d8f48c9c5",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 45,
+        "descend": 48,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 31
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 4,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 2,
+      "initial": [
+        [
+          299.59303407668904,
+          90.00072671947365
+        ]
+      ],
+      "windows": 37,
+      "error": [
+        395.4380244421207,
+        104.68380711421142
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 46,
+      "state": "606e27114070dc67675dd2ab6bcc967c2f5b98c6fd3a66fff3c149ae9f7ee2e4",
+      "seed": 35046,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 38,
+        "close": 33,
+        "lift": 38,
+        "retry": 16,
+        "carry": 35,
+        "place": 12,
+        "release": 7,
+        "retract": 2
+      },
+      "gates": {
+        "best_policy": 6,
+        "intervene": 4,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 37,
+      "lost": 3,
+      "initial": [
+        [
+          290.9084760459549,
+          90.00072671947363
+        ]
+      ],
+      "windows": 40,
+      "error": [
+        358.36360395604424,
+        81.43000667483489
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 42,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 34,
+        "place": 12,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 36,
+      "lost": 2,
+      "initial": [
+        [
+          294.10975337466226,
+          90.09833095909876
+        ]
+      ],
+      "windows": 38,
+      "error": [
+        418.2462725761977,
+        102.48258066986457
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.37806336647085187
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 16,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 24,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 39,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 52
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 5,
+      "initial": [
+        [
+          219.86234741678433,
+          90.09833095909876
+        ]
+      ],
+      "windows": 29,
+      "error": [
+        326.51045587873176,
+        90.15827732851069
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 34,
+        "close": 33,
+        "lift": 35,
+        "retry": 16,
+        "carry": 40,
+        "place": 11,
+        "release": 7,
+        "retract": 5
+      },
+      "gates": {
+        "intervene": 8,
+        "best_policy": 3
+      },
+      "slots": 1,
+      "flow_updates": 38,
+      "lost": 0,
+      "initial": [
+        [
+          25.34975330410237,
+          90.09833095909876
+        ]
+      ],
+      "windows": 38,
+      "error": [
+        211.90314600192247,
+        94.46848718664933
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 42,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 33,
+        "place": 15
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 5,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          294.10975337466226,
+          90.09833095909876
+        ]
+      ],
+      "windows": 39,
+      "error": [
+        294.1097533746627,
+        90.09833095909879
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 42,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 34,
+        "place": 12,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 36,
+      "lost": 2,
+      "initial": [
+        [
+          294.10975337466226,
+          90.09833095909876
+        ]
+      ],
+      "windows": 38,
+      "error": [
+        418.2462725761977,
+        102.48258066986457
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 94,
+        "descend": 56,
+        "close": 22,
+        "lift": 22,
+        "retry": 16
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 4,
+        "weak_gain": 4
+      },
+      "slots": 1,
+      "flow_updates": 31,
+      "lost": 5,
+      "initial": [
+        [
+          393.79342284497625,
+          90.09833095909876
+        ]
+      ],
+      "windows": 36,
+      "error": [
+        393.15924085284394,
+        94.07012689302087
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 37,
+      "state": "dc42afb1f90c8ee4faa6c7029886c385971af7db3a4a45b55d44e4b6f7107059",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 45,
+        "descend": 48,
+        "close": 33,
+        "lift": 37,
+        "retry": 16,
+        "carry": 31
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 2,
+        "weak_gain": 3
+      },
+      "slots": 1,
+      "flow_updates": 33,
+      "lost": 3,
+      "initial": [
+        [
+          294.10975337466226,
+          90.09833095909876
+        ]
+      ],
+      "windows": 36,
+      "error": [
+        389.5510318676986,
+        99.01755737197081
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:8",
+      "instruction": "pick up the chocolate pudding and place it in the basket",
+      "init": 46,
+      "state": "ce55430b6d704076cf1beb5013ec741cfefff8d845525f62139e5a7fc2bffbc2",
+      "seed": 35046,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 41,
+        "close": 33,
+        "lift": 39,
+        "retry": 16,
+        "carry": 36,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 3,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 3,
+      "initial": [
+        [
+          289.69463771385443,
+          90.09833095909876
+        ]
+      ],
+      "windows": 38,
+      "error": [
+        404.61616822048126,
+        86.68481773715185
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.44234615160900076
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 16,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 30,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 98
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          0.7265606102370854,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        52.09539048215498,
+        5.761404522678481
+      ],
+      "moving": 15,
+      "moving_error": [
+        58.685444223535654,
+        7.6925207661815165
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.12458270942576281
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 18,
+        "release": 7,
+        "retract": 7,
+        "done": 92
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 2,
+      "initial": [
+        [
+          1.1347063908981208,
+          0.0
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        7.6136552030830495,
+        3.042279440873278
+      ],
+      "moving": 16,
+      "moving_error": [
+        10.839968363005587,
+        4.445425978907345
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.5397964257017617
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 30,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 98
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          0.11117894420873788,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        56.9603327556935,
+        5.842624850634679
+      ],
+      "moving": 15,
+      "moving_error": [
+        65.88418598041281,
+        7.3995486314208225
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.008250143053113636
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 23,
+        "release": 7,
+        "retract": 7,
+        "done": 87
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          0.7265606102370854,
+          0.0
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        204.05753930406598,
+        3.84064525472821
+      ],
+      "moving": 20,
+      "moving_error": [
+        285.2863484212972,
+        5.274376770149609
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 30,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 98
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          0.7265606102370854,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        52.09539048215498,
+        5.761404522678481
+      ],
+      "moving": 15,
+      "moving_error": [
+        58.685444223535654,
+        7.6925207661815165
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.4439799841911683
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 15,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 18,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 91
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 3
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          2.1915988268201643,
+          0.0
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        55.497969254081745,
+        15.525362589051628
+      ],
+      "moving": 17,
+      "moving_error": [
+        61.1449999448287,
+        18.160221167643176
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 37,
+      "state": "e033f7accc2632c135e86dab51e1ff1a6ffbd5a2e97b1c3758bbaab9070823a7",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.29977168951432825
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 17,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 19,
+        "close": 11,
+        "lift": 14,
+        "carry": 31,
+        "place": 16,
+        "release": 7,
+        "retract": 7,
+        "done": 84
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          0.7265606102370854,
+          0.0
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        62.95448557805393,
+        12.93595310933113
+      ],
+      "moving": 16,
+      "moving_error": [
+        72.96857842261497,
+        17.020506299754846
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_object:9",
+      "instruction": "pick up the orange juice and place it in the basket",
+      "init": 46,
+      "state": "5e7f8f2e827f2012b332bab01d4e257b1f9fee4df22b8bcc20e8cdbf50000000",
+      "seed": 35046,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.09869589839280202
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 31,
+        "place": 20,
+        "release": 7,
+        "retract": 7,
+        "done": 88
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "uncertain": 1,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 0,
+      "initial": [
+        [
+          0.7787198972981043,
+          0.0
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        55.66746978500684,
+        12.220960813662373
+      ],
+      "moving": 15,
+      "moving_error": [
+        64.96888804844205,
+        15.319288370765006
+      ],
+      "identity": null,
+      "arm": "full"
+    }
+  ]
+}

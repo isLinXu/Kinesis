@@ -1,0 +1,12 @@
+{
+  "base": "bb42d2177a89c3a5022bb82973d3852200e7d7de9ee4bb8174f4b7c3f072461a",
+  "patch": "632b9476cf48276604dd3c5674cce06c9f7938b7dd592b450778b597aef8f599",
+  "prefix": {
+    "libero_spatial": "43c8f84aab9fdcd715356bd7a13268de21151b34069f0babc162b683fb4ede13",
+    "libero_object": "1134be4505f3eb461e6439dd643787926afc0fed92d5fe689a528e5ca28b8b91",
+    "libero_goal": "d0013743774044f2868c93b47010d9bc61915e6d5250ff9616329ca2ac36da6a",
+    "libero_10": "7678d14de6c7f47a2ede41e72e01f404ad811d647186b0beb2e73e16982ff928"
+  },
+  "scope": "libero_10:9, all eight episodes",
+  "reason": "search smaller than template"
+}

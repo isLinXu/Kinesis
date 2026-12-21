@@ -1,0 +1,130 @@
+{
+  "suite": "libero_object",
+  "lock": null,
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_object:0",
+      "instruction": "pick up the alphabet soup and place it in the basket",
+      "init": 20,
+      "state": "7c7358a38e6fc56133866dd23f67640d000de848fb4d22638b545d81c042010b",
+      "seed": 35020,
+      "known": true,
+      "steps": 112,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.26366740961538293,
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 40,
+        "place": 6
+      },
+      "gates": {
+        "intervene": 9,
+        "weak_gain": 2,
+        "best_policy": 3
+      },
+      "slots": 1,
+      "flow_updates": 17,
+      "lost": 0,
+      "initial": [
+        [
+          2.0442087973352323,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        23.76579347393529,
+        11.445322607524801
+      ],
+      "moving": 9,
+      "moving_error": [
+        27.71994403674351,
+        11.242815708592465
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_object:7",
+      "instruction": "pick up the milk and place it in the basket",
+      "init": 20,
+      "state": "b6d820d1057b6ccaf9ae01f84d0261bf8cebd04ade72b5c22e9556c2f8bc8a19",
+      "seed": 35020,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "retries": 2,
+      "counts": {
+        "detections": 20,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 37,
+        "close": 33,
+        "lift": 39,
+        "retry": 16,
+        "carry": 33,
+        "place": 12,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 5,
+        "weak_gain": 4,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 37,
+      "lost": 3,
+      "initial": [
+        [
+          281.77544725518476,
+          90.00072671947363
+        ]
+      ],
+      "windows": 40,
+      "error": [
+        376.0887045162601,
+        81.2373303725038
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    }
+  ]
+}

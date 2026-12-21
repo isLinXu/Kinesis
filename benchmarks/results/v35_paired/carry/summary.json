@@ -1,0 +1,176 @@
+{
+  "v34": [
+    {
+      "task": "libero_10:0",
+      "start": 39,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 165,
+        "forced": 10
+      },
+      "success": true,
+      "stable": true,
+      "retries": 0,
+      "steps": 189
+    },
+    {
+      "task": "libero_10:0",
+      "start": 42,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 167,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 39,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 191,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 42,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 180,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    }
+  ],
+  "v35": [
+    {
+      "task": "libero_10:0",
+      "start": 39,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 165,
+        "forced": 10
+      },
+      "success": true,
+      "stable": true,
+      "retries": 0,
+      "steps": 189
+    },
+    {
+      "task": "libero_10:0",
+      "start": 42,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 167,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 39,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 191,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 42,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 0,
+        "trigger": 180,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 0,
+      "steps": 460
+    }
+  ],
+  "guard": [
+    {
+      "task": "libero_10:0",
+      "start": 39,
+      "subsequent_close_phases": 0,
+      "events": {
+        "detected": 1,
+        "trigger": 165,
+        "forced": 10
+      },
+      "success": true,
+      "stable": true,
+      "retries": 1,
+      "steps": 189
+    },
+    {
+      "task": "libero_10:0",
+      "start": 42,
+      "subsequent_close_phases": 2,
+      "events": {
+        "detected": 1,
+        "trigger": 167,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 2,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 39,
+      "subsequent_close_phases": 2,
+      "events": {
+        "detected": 2,
+        "trigger": 191,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 2,
+      "steps": 460
+    },
+    {
+      "task": "libero_10:1",
+      "start": 42,
+      "subsequent_close_phases": 2,
+      "events": {
+        "detected": 1,
+        "trigger": 180,
+        "forced": 10
+      },
+      "success": false,
+      "stable": false,
+      "retries": 2,
+      "steps": 460
+    }
+  ]
+}

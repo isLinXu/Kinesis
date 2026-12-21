@@ -1,0 +1,117 @@
+{
+  "suite": "libero_goal",
+  "lock": null,
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_goal:0",
+      "instruction": "open the middle drawer of the cabinet",
+      "init": 20,
+      "state": "8e5dc1a3ab2ea0844ae19c66472a5f2a4d48e9965b3166f7c380428310479469",
+      "seed": 35020,
+      "known": true,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "retries": 2,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 52,
+        "close": 33,
+        "pull": 217,
+        "retry": 16
+      },
+      "gates": {
+        "weak_gain": 27,
+        "best_policy": 4,
+        "intervene": 13,
+        "ambiguous": 9
+      },
+      "slots": 1,
+      "flow_updates": 97,
+      "lost": 2,
+      "initial": [
+        [
+          2.3614102256746397,
+          0.0
+        ]
+      ],
+      "windows": 99,
+      "error": [
+        212.58755688136068,
+        20.962698242247246
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_goal:6",
+      "instruction": "put the cream cheese in the bowl",
+      "init": 20,
+      "state": "dfeada64736d6a769c88d25ab2109b4b3aaf1c19b517c039b24b8f0a1c3e3840",
+      "seed": 35020,
+      "known": false,
+      "steps": 360,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "retries": 1,
+      "counts": {
+        "detections": 11,
+        "matches": 4,
+        "checks": 2,
+        "corrections": 1,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 35,
+        "descend": 56,
+        "close": 22,
+        "lift": 13,
+        "carry": 54,
+        "place": 27,
+        "release": 14,
+        "retract": 12,
+        "retry": 8,
+        "done": 109
+      },
+      "gates": {
+        "best_policy": 7,
+        "intervene": 9,
+        "ambiguous": 1,
+        "weak_gain": 8
+      },
+      "slots": 1,
+      "flow_updates": 62,
+      "lost": 2,
+      "initial": [
+        [
+          319.873102357548,
+          90.00000037144001
+        ]
+      ],
+      "windows": 64,
+      "error": [
+        268.36108066432195,
+        81.08739722361884
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    }
+  ]
+}

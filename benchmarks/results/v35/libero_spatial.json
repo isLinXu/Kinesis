@@ -1,0 +1,5759 @@
+{
+  "suite": "libero_spatial",
+  "lock": "bb42d2177a89c3a5022bb82973d3852200e7d7de9ee4bb8174f4b7c3f072461a",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4561007795099933,
+      "inspections": [
+        0.6570773329513513,
+        0.6698281122538408
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 3,
+        "weak_gain": 1,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.2751000881275498,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        21.51819292941218,
+        12.248216789201477
+      ],
+      "moving": 9,
+      "moving_error": [
+        26.67524331745756,
+        15.114826648199685
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 96,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4716554365836448,
+      "inspections": [
+        0.6556377077757882,
+        0.6487559023074367
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 4
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 1,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.7580137038996988,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        3.9017861423708324,
+        3.501308894805058
+      ],
+      "moving": 9,
+      "moving_error": [
+        5.474743467963152,
+        6.211572684540316
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.37437159267014775,
+      "inspections": [
+        0.6569687235544,
+        0.6819212624755602
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 3,
+        "weak_gain": 1,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          0.2954469784862121,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        23.001555030451826,
+        15.659711556456246
+      ],
+      "moving": 9,
+      "moving_error": [
+        27.943384579483094,
+        20.645169164049143
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3375581937794726,
+      "inspections": [
+        0.33723652394251663,
+        0.3335155745919307
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 3,
+        "weak_gain": 1,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.2751000881275498,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        66.21049206288639,
+        3.826126866923074
+      ],
+      "moving": 9,
+      "moving_error": [
+        123.93105292483236,
+        7.158507658287235
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 3,
+        "weak_gain": 1,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 17,
+      "lost": 0,
+      "initial": [
+        [
+          1.2751000881275498,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        21.51819292941218,
+        12.248216789201477
+      ],
+      "moving": 9,
+      "moving_error": [
+        26.67524331745756,
+        15.114826648199685
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3276738403242362,
+      "inspections": [
+        0.5502196996796732,
+        0.5938772510923016
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 13,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 3,
+        "weak_gain": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          0.31026902775908377,
+          0.23273298683513957
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        14.857564298237394,
+        22.093313167151944
+      ],
+      "moving": 9,
+      "moving_error": [
+        17.484542932209784,
+        27.414304884523435
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 37,
+      "state": "8592d46aef5af2e7a2b3b3eefa2116104f427465cf06e6408a4f0b61392ea283",
+      "seed": 35037,
+      "known": true,
+      "steps": 108,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4977395334536313,
+      "inspections": [
+        0.5948417773439524,
+        0.6591745663796044
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 31,
+        "descend": 12,
+        "close": 11,
+        "lift": 14,
+        "carry": 17,
+        "place": 13
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 3,
+        "uncertain": 1,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.2751000881275498,
+          0.07719877675487358
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        9.925359777935407,
+        11.453968857112475
+      ],
+      "moving": 6,
+      "moving_error": [
+        11.750964866782567,
+        21.76055649734109
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 46,
+      "state": "54b3e75ce4b8126c50bc354ae6c534c6e9c2f6180a86a8cc97100a598c8082f1",
+      "seed": 35046,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3765007389947372,
+      "inspections": [
+        0.5823350208397259,
+        0.5628192267302137
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 20,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 12,
+        "place": 14,
+        "release": 3
+      },
+      "gates": {
+        "intervene": 2,
+        "weak_gain": 2,
+        "uncertain": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.3477309632559715,
+          0.15684545796525412
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        24.57207394145825,
+        4.065879333377198
+      ],
+      "moving": 9,
+      "moving_error": [
+        30.956657459140704,
+        4.867759584745443
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 116,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6159990321097722,
+      "inspections": [
+        0.5962317829491869,
+        0.6179778633033872
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 13,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          1.6841678533741054,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        23.512410187028564,
+        11.411638644677321
+      ],
+      "moving": 10,
+      "moving_error": [
+        24.382625152707334,
+        13.090274039360844
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 113,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.705512661030222,
+      "inspections": [
+        0.5826600961863322,
+        0.6678940487787101
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 12
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 5,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 0,
+      "initial": [
+        [
+          2.3500832973890287,
+          0.0
+        ]
+      ],
+      "windows": 18,
+      "error": [
+        12.250405242187925,
+        7.926139906988684
+      ],
+      "moving": 7,
+      "moving_error": [
+        24.201593248432882,
+        16.914435554285507
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 116,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4621076934434447,
+      "inspections": [
+        0.42934126625711716,
+        0.4483964320689429
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 13,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          1.359455848386022,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        24.85644866551346,
+        13.633520042572774
+      ],
+      "moving": 9,
+      "moving_error": [
+        25.98937371691689,
+        16.62503130445748
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 119,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.09069929350541167,
+      "inspections": [
+        0.09051192691616482,
+        0.09425975170778647
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 16,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.6841678533741054,
+          0.0
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        130.02015627914042,
+        8.349459591561493
+      ],
+      "moving": 14,
+      "moving_error": [
+        221.69539401357488,
+        14.20960567175958
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 116,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 13,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 5
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.6841678533741054,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        23.512410187028564,
+        11.411638644677321
+      ],
+      "moving": 10,
+      "moving_error": [
+        24.382625152707334,
+        13.090274039360844
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 116,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5923441107411703,
+      "inspections": [
+        0.6353639451660007,
+        0.6458574418675064
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 13,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 5,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          1.3655559461869329,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        26.005487528369702,
+        18.469766895927947
+      ],
+      "moving": 9,
+      "moving_error": [
+        27.144002964642517,
+        25.88546825860265
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 37,
+      "state": "f968e145d8a87892b639b752d6d8483e6b81e0fe7e110ef823a2432bd8c56554",
+      "seed": 35037,
+      "known": true,
+      "steps": 125,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5115199154777572,
+      "inspections": [
+        0.5935424141041831,
+        0.5775258979199355
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 16,
+        "close": 11,
+        "lift": 14,
+        "carry": 24,
+        "place": 17
+      },
+      "gates": {
+        "best_policy": 6,
+        "intervene": 1,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          1.6841678533741054,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        24.990088965702473,
+        14.310900109528891
+      ],
+      "moving": 9,
+      "moving_error": [
+        30.532367547765755,
+        18.50253553540981
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:1",
+      "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+      "init": 46,
+      "state": "c8b9606909cd34025dae7bcbe3c11df89f26a6617c1934e98b9c49af7a9b559c",
+      "seed": 35046,
+      "known": true,
+      "steps": 118,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5061259483164828,
+      "inspections": [
+        0.6220860670805509,
+        0.658407172628792
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 31,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 13,
+        "release": 4
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          1.359578902597232,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        20.846953715376348,
+        10.364370180184206
+      ],
+      "moving": 10,
+      "moving_error": [
+        23.46012230499159,
+        14.843304427468874
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 94,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.39452683513417947,
+      "inspections": [
+        0.5230684686971733,
+        0.5542922886432067
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 18,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 4,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          1.237119582145485,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        47.70267602183394,
+        13.036552990356576
+      ],
+      "moving": 8,
+      "moving_error": [
+        60.774742747141104,
+        19.734241373148144
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 94,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6703711335359733,
+      "inspections": [
+        0.5919197190506632,
+        0.6040889331599619
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 18,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 1,
+      "initial": [
+        [
+          1.333450453141301,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        12.629048129305263,
+        8.059751701344632
+      ],
+      "moving": 8,
+      "moving_error": [
+        21.355208111827462,
+        13.258039858864793
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 94,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.47217013972787597,
+      "inspections": [
+        0.6092290845349725,
+        0.6389301716490813
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 18,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 4,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 1,
+      "initial": [
+        [
+          0.31288161876347903,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        46.436263845909664,
+        10.03577211951632
+      ],
+      "moving": 8,
+      "moving_error": [
+        58.53894782720113,
+        14.48349841001902
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 95,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.06665906612115946,
+      "inspections": [
+        0.06665906612115946,
+        0.06665906612115946
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 17,
+        "place": 16,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.237119582145485,
+          0.0
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        136.83282143347574,
+        8.987013527522155
+      ],
+      "moving": 12,
+      "moving_error": [
+        224.9915589856536,
+        13.752154427541198
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 94,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 18,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 4,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 16,
+      "lost": 0,
+      "initial": [
+        [
+          1.237119582145485,
+          0.0
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        47.70267602183394,
+        13.036552990356576
+      ],
+      "moving": 8,
+      "moving_error": [
+        60.774742747141104,
+        19.734241373148144
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 92,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2638861530263641,
+      "inspections": [
+        0.381715424044846,
+        0.41383574948234053
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 14,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 17,
+        "place": 13,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 4,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          2.2731906873451098,
+          2.4148365394514667e-06
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        60.8565199253902,
+        20.181805161065213
+      ],
+      "moving": 8,
+      "moving_error": [
+        71.92095458358631,
+        25.485989528099108
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 37,
+      "state": "72800350719936fe650c42cd38f5415a156b2bedc4903660bf0912d850434a61",
+      "seed": 35037,
+      "known": true,
+      "steps": 110,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.398312223660756,
+      "inspections": [
+        0.4929120724943174,
+        0.5930575255435422
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 13,
+        "close": 11,
+        "lift": 15,
+        "carry": 19,
+        "place": 15
+      },
+      "gates": {
+        "intervene": 1,
+        "weak_gain": 2,
+        "best_policy": 1,
+        "ambiguous": 2,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.237119582145485,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        31.80508613512946,
+        4.867747009837719
+      ],
+      "moving": 7,
+      "moving_error": [
+        37.614852445071506,
+        6.489621955968296
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:2",
+      "instruction": "pick up the black bowl from table center and place it on the plate",
+      "init": 46,
+      "state": "3427a168ba24740f56ed0fbbaa0c7f684391154d9759cd326301dd619ff82618",
+      "seed": 35046,
+      "known": true,
+      "steps": 96,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3081380968853498,
+      "inspections": [
+        0.5285453555507423,
+        0.5271479961034468
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 15,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 17,
+        "place": 14,
+        "release": 3
+      },
+      "gates": {
+        "intervene": 3,
+        "ambiguous": 1,
+        "best_policy": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.249877176783362,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        41.171637346165745,
+        13.157568843020057
+      ],
+      "moving": 9,
+      "moving_error": [
+        49.85916150156141,
+        19.148497886521614
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.02481288757979123
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 38,
+        "place": 22,
+        "release": 7,
+        "retract": 7,
+        "done": 63
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 4,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 32,
+      "lost": 0,
+      "initial": [
+        [
+          308.21453442661107,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 32,
+      "error": [
+        217.67155102841983,
+        17.895582702828246
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.02899843120356619
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 1,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 43,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 65
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 5,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 3,
+      "initial": [
+        [
+          630.9223721660458,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 32,
+      "error": [
+        421.2786970661653,
+        3.2236764583386748
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.005368201336295837
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 10,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 29,
+        "place": 20,
+        "release": 7,
+        "retract": 7,
+        "done": 102
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 3
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 2,
+      "initial": [
+        [
+          369.4738732699929,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        233.47817061468734,
+        10.62339084484191
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.005144791400954335
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 37,
+        "place": 22,
+        "release": 7,
+        "retract": 7,
+        "done": 64
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          308.21453442661107,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        308.2144936941836,
+        0.0015584788056171102
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 38,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 66
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 4,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          308.21453442661107,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 29,
+      "error": [
+        225.3580041033204,
+        16.494834128297125
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.00046263702338637753
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 9,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 30,
+        "place": 23,
+        "release": 7,
+        "retract": 7,
+        "done": 99
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          369.7390058189849,
+          0.0015581909368661518
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        231.11160080479783,
+        25.48536223598796
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 37,
+      "state": "f8c0209fed2dc87f2c6546ec96e5197747ff61017256b7db4856b91c955665e9",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.02548811964816765
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 39,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 52
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 5,
+        "weak_gain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 32,
+      "lost": 0,
+      "initial": [
+        [
+          308.21453442661107,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 32,
+      "error": [
+        214.29354404109063,
+        13.82924974112596
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 46,
+      "state": "fddd2fdfc1106380989a912c32bc2822120797428604773abbb3dbb496393ac9",
+      "seed": 35046,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.02685206008641295
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 39,
+        "place": 25,
+        "release": 7,
+        "retract": 7,
+        "done": 59
+      },
+      "gates": {
+        "intervene": 3,
+        "uncertain": 5,
+        "best_policy": 3
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 3,
+      "initial": [
+        [
+          324.29700235329426,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 33,
+      "error": [
+        230.5466281022827,
+        14.824757064875614
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.08290338043560948
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 14,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 2,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 28,
+        "close": 11,
+        "lift": 9,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 60
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 5,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 1,
+      "initial": [
+        [
+          1.660373085839197,
+          2.6047983839004023
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        122.24056972281475,
+        10.313880820302943
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.041424947858700274
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 2,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 28,
+        "close": 11,
+        "lift": 9,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 60
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 4,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 1,
+      "initial": [
+        [
+          0.9081230194187351,
+          0.04517014955299393
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        61.4777693709021,
+        5.624888102127409
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.0484989905236856
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 2,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 28,
+        "close": 11,
+        "lift": 9,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 60
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 4,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 28,
+      "lost": 3,
+      "initial": [
+        [
+          0.8868065097532143,
+          0.005885961341578543
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        120.46071940973468,
+        10.247105388294612
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.05400759208872713
+      ],
+      "retries": 1,
+      "counts": {
+        "detections": 12,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 1,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 49,
+        "descend": 56,
+        "close": 16,
+        "lift": 9,
+        "carry": 28,
+        "place": 32,
+        "release": 7,
+        "retract": 5,
+        "retry": 8
+      },
+      "gates": {
+        "intervene": 7,
+        "best_policy": 4,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.30842229389561,
+          0.05408730272244089
+        ]
+      ],
+      "windows": 42,
+      "error": [
+        8.606871449942926,
+        0.05405525742069345
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 28,
+        "close": 11,
+        "lift": 9,
+        "carry": 29,
+        "place": 31,
+        "release": 7,
+        "retract": 7,
+        "done": 61
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 4,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 0,
+      "initial": [
+        [
+          1.4006177572214082,
+          0.03055264653305527
+        ]
+      ],
+      "windows": 30,
+      "error": [
+        83.70187898928695,
+        29.916216837510593
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.08332067865524406
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 2,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 27,
+        "descend": 28,
+        "close": 11,
+        "lift": 9,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 60
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 5,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 31,
+      "lost": 0,
+      "initial": [
+        [
+          1.383769040717491,
+          0.6020985733733671
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        53.72242661060611,
+        9.454474635025027
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "83b3459613e796fdcdce97a98cc904636b70e983c367b8f6e9d99880167b6003",
+      "seed": 35037,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.10841519047542651
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 14,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 1,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 30,
+        "place": 32,
+        "release": 7,
+        "retract": 7,
+        "done": 55
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 5,
+        "weak_gain": 2
+      },
+      "slots": 1,
+      "flow_updates": 30,
+      "lost": 1,
+      "initial": [
+        [
+          1.4940498869577292,
+          0.04818450065814823
+        ]
+      ],
+      "windows": 31,
+      "error": [
+        121.42481812359371,
+        11.57752636984109
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:4",
+      "instruction": "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate",
+      "init": 46,
+      "state": "5b09daab114e4d3af5d84965400e51bb5e493a6b9ce78c8d04d12f7bb1bfabff",
+      "seed": 35046,
+      "known": true,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.08737302745565974
+      ],
+      "retries": 1,
+      "counts": {
+        "detections": 14,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 1,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 47,
+        "descend": 56,
+        "close": 19,
+        "lift": 9,
+        "carry": 27,
+        "place": 32,
+        "release": 7,
+        "retract": 5,
+        "retry": 8
+      },
+      "gates": {
+        "intervene": 7,
+        "best_policy": 3,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 40,
+      "lost": 0,
+      "initial": [
+        [
+          1.289423069333748,
+          0.07134670438236612
+        ]
+      ],
+      "windows": 40,
+      "error": [
+        123.22324711416124,
+        14.592760738126879
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 111,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6138954745840209,
+      "inspections": [
+        0.5366517592278148,
+        0.6390231194250413
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 19,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          1.8128055397188736,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        18.23704362950574,
+        13.511894932638908
+      ],
+      "moving": 11,
+      "moving_error": [
+        23.482220510965,
+        17.680928619540694
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 113,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.43816663247647747,
+      "inspections": [
+        0.531869795554293,
+        0.5831965389068415
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 20,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          0.9938289369965738,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 20,
+      "error": [
+        7.340482990867024,
+        4.26295183454921
+      ],
+      "moving": 12,
+      "moving_error": [
+        11.318756183588462,
+        6.731387978404978
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 112,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6676271895566909,
+      "inspections": [
+        0.5328294722454554,
+        0.5853815707863914
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 20,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          0.4906021078374618,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        18.419499335428902,
+        17.696841413388164
+      ],
+      "moving": 11,
+      "moving_error": [
+        23.007420257037335,
+        23.415183140445354
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 114,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.06807297284291101,
+      "inspections": [
+        0.06807297284291101,
+        0.06807297284291101
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 22,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.8128055397188736,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        137.9325227597137,
+        6.83711217844096
+      ],
+      "moving": 14,
+      "moving_error": [
+        215.71622946067282,
+        10.742025201095398
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 111,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 19,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          1.8128055397188736,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        18.23704362950574,
+        13.511894932638908
+      ],
+      "moving": 11,
+      "moving_error": [
+        23.482220510965,
+        17.680928619540694
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 112,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.602454067163684,
+      "inspections": [
+        0.4794754975128221,
+        0.5412910538956037
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 20,
+        "release": 2
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 4,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          0.7060246606413753,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        26.729191987957364,
+        9.911550246009407
+      ],
+      "moving": 11,
+      "moving_error": [
+        32.41914478356413,
+        14.693127937456296
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 37,
+      "state": "a14d4912b8b4fa61d5e73b2e2283556e335f03e7cbb03cad3b54625fc931e37a",
+      "seed": 35037,
+      "known": true,
+      "steps": 120,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.41337280249054886,
+      "inspections": [
+        0.561184844605542,
+        0.6483212886701064
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 23,
+        "descend": 15,
+        "close": 11,
+        "lift": 14,
+        "carry": 26,
+        "place": 21
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 4,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          1.8128055397188736,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        14.503927319055318,
+        7.14560531510506
+      ],
+      "moving": 9,
+      "moving_error": [
+        21.304018757229887,
+        12.301235293023204
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:5",
+      "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+      "init": 46,
+      "state": "e7a51f3e006d762b755017f9ec395ebb9b272e716d811f5f4e22980251ce9e0f",
+      "seed": 35046,
+      "known": true,
+      "steps": 111,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6388772844084969,
+      "inspections": [
+        0.593099213216516,
+        0.6977512345232123
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 19,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 5,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          1.4851636314568983,
+          0.0
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        22.255250943233605,
+        5.805731380461875
+      ],
+      "moving": 11,
+      "moving_error": [
+        27.78457973848126,
+        9.117475839383516
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.48433336565471335
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 25,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 9,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 110
+      },
+      "gates": {
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 0,
+      "initial": [
+        [
+          358.1806140333924,
+          0.0
+        ]
+      ],
+      "windows": 21,
+      "error": [
+        347.9261591496788,
+        4.2715138486703195
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.618622188845993
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 1,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 24,
+        "place": 15,
+        "release": 7,
+        "retract": 7,
+        "done": 100
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 3,
+        "weak_gain": 1,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 2,
+      "initial": [
+        [
+          457.72094316065625,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        401.12362402302983,
+        3.724515224106486
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.28078379362865596
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 30,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 14,
+        "release": 7,
+        "retract": 7,
+        "done": 93
+      },
+      "gates": {
+        "best_policy": 4,
+        "ambiguous": 2,
+        "intervene": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 0,
+      "initial": [
+        [
+          507.07715807516496,
+          0.0
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        430.70596442584633,
+        6.847942890720938
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.028854453108312902
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 26,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 9,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 22,
+        "release": 7,
+        "retract": 7,
+        "done": 107
+      },
+      "gates": {
+        "best_policy": 1,
+        "weak_gain": 3,
+        "intervene": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          358.1806140333924,
+          0.0
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        358.1805841863317,
+        0.0
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 9,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 110
+      },
+      "gates": {
+        "best_policy": 2,
+        "weak_gain": 2,
+        "ambiguous": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 0,
+      "initial": [
+        [
+          358.1806140333924,
+          0.0
+        ]
+      ],
+      "windows": 21,
+      "error": [
+        347.9261591496788,
+        4.2715138486703195
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.16670543450367495
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 15,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 25,
+        "descend": 16,
+        "close": 11,
+        "lift": 13,
+        "carry": 22,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 90
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 4,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 27,
+      "lost": 0,
+      "initial": [
+        [
+          66.5068961812638,
+          0.0
+        ]
+      ],
+      "windows": 27,
+      "error": [
+        162.1667609778249,
+        20.364677085191214
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 37,
+      "state": "3f39880e9a2c7a1fb5ab8c5df91675362754b7cdba01380c08b4a0c7020f4e67",
+      "seed": 35037,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.4379589668150001
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 26,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 12,
+        "close": 11,
+        "lift": 14,
+        "carry": 26,
+        "place": 21,
+        "release": 7,
+        "retract": 7,
+        "done": 101
+      },
+      "gates": {
+        "best_policy": 3,
+        "intervene": 2,
+        "weak_gain": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          358.1806140333924,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        360.59828753007713,
+        7.200537527397934
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:6",
+      "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+      "init": 46,
+      "state": "f5e40a343e382819bf45003eebc2bb909ed5dc124e04a2f01515664a03f871e6",
+      "seed": 35046,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.6262696846608888
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 25,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 12,
+        "close": 11,
+        "lift": 13,
+        "carry": 23,
+        "place": 17,
+        "release": 7,
+        "retract": 7,
+        "done": 99
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 1,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 0,
+      "initial": [
+        [
+          450.67435022664847,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        398.7413495215531,
+        13.391339280278702
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 97,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.33184764352854507,
+      "inspections": [
+        0.4510479381395284,
+        0.4845534898095025
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 13
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 0,
+      "initial": [
+        [
+          0.41051768812365286,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 15,
+      "error": [
+        18.807975178094022,
+        7.3685876195568145
+      ],
+      "moving": 8,
+      "moving_error": [
+        27.271632872476083,
+        12.547656338855564
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 104,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2738495560334478,
+      "inspections": [
+        0.3900091219282505,
+        0.2754845490621735
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 1,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 1,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 18,
+        "release": 2
+      },
+      "gates": {
+        "intervene": 5,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 17,
+      "lost": 4,
+      "initial": [
+        [
+          1.1621174404260766,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 18,
+      "error": [
+        13.267186534944095,
+        8.73625932287421
+      ],
+      "moving": 11,
+      "moving_error": [
+        19.53431848632943,
+        13.228617826609439
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 97,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3094550343095301,
+      "inspections": [
+        0.4193201609526275,
+        0.45543309895253553
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 13
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 0,
+      "initial": [
+        [
+          0.41051768812365286,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 15,
+      "error": [
+        18.807975178094022,
+        7.3685876195568145
+      ],
+      "moving": 8,
+      "moving_error": [
+        27.271632872476083,
+        12.547656338855564
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 98,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.02009126499618943,
+      "inspections": [
+        0.02009126499618943,
+        0.02009126499618943
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 14
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          0.41051768812365286,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 15,
+      "error": [
+        153.74769355007362,
+        8.449040496590902
+      ],
+      "moving": 8,
+      "moving_error": [
+        287.3247800524664,
+        14.68952110910764
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 97,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 13
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 1,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 15,
+      "lost": 0,
+      "initial": [
+        [
+          0.41051768812365286,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 15,
+      "error": [
+        18.807975178094022,
+        7.3685876195568145
+      ],
+      "moving": 8,
+      "moving_error": [
+        27.271632872476083,
+        12.547656338855564
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 105,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.38000273138376983,
+      "inspections": [
+        0.4995161421619457,
+        0.511341974228388
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 2,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 28,
+        "place": 17,
+        "release": 4
+      },
+      "gates": {
+        "intervene": 4,
+        "uncertain": 2,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 1,
+      "initial": [
+        [
+          3.284697249955954,
+          0.0
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        10.924875373568353,
+        6.680551338544926
+      ],
+      "moving": 10,
+      "moving_error": [
+        15.819150666976611,
+        10.461571135834005
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 37,
+      "state": "30df6afe03bc0610bde2e7782f44c54d70f1df2791aa3bd0a50135121a455ea3",
+      "seed": 35037,
+      "known": true,
+      "steps": 132,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2628734528100836,
+      "inspections": [
+        0.47217616629704706,
+        0.47684770569751295
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 16,
+        "close": 11,
+        "lift": 14,
+        "carry": 29,
+        "place": 26,
+        "release": 5
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 3,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 27,
+      "lost": 0,
+      "initial": [
+        [
+          0.41051768812365286,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        28.16854177376187,
+        19.90650599187585
+      ],
+      "moving": 15,
+      "moving_error": [
+        36.797749430683176,
+        30.512750144286134
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:7",
+      "instruction": "pick up the black bowl on the stove and place it on the plate",
+      "init": 46,
+      "state": "652690e243bfc1d53ca4115864adc4a7587623c127abb19242135faffed8a9ce",
+      "seed": 35046,
+      "known": true,
+      "steps": 108,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.358195247082,
+      "inspections": [
+        0.5676088044818993,
+        0.6487976274991022
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 11,
+        "descend": 11,
+        "close": 11,
+        "lift": 13,
+        "carry": 31,
+        "place": 17,
+        "release": 4
+      },
+      "gates": {
+        "intervene": 3,
+        "uncertain": 1,
+        "weak_gain": 2,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          1.2727429575361329,
+          0.0
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        21.172121530875888,
+        11.491805267571953
+      ],
+      "moving": 12,
+      "moving_error": [
+        21.688575221141573,
+        17.131240166641646
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 106,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.7621897099150023,
+      "inspections": [
+        0.6972830527583603,
+        0.6962030091884648
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 13,
+        "carry": 11,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 2,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 0,
+      "initial": [
+        [
+          1.5171082611945323,
+          0.608140929123642
+        ]
+      ],
+      "windows": 18,
+      "error": [
+        13.86800843685168,
+        13.616650850357395
+      ],
+      "moving": 8,
+      "moving_error": [
+        14.77163793473822,
+        23.83749368949329
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 103,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.7522120588824946,
+      "inspections": [
+        0.6853734938337935,
+        0.7504820867903994
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 13,
+        "carry": 11,
+        "place": 13
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 2,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 19,
+      "lost": 0,
+      "initial": [
+        [
+          1.6628275867583855,
+          0.608140929123642
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        5.834899486568348,
+        5.197996354908489
+      ],
+      "moving": 6,
+      "moving_error": [
+        12.13104373413619,
+        11.209700970515515
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 99,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.47182787632051304,
+      "inspections": [
+        0.776818942462808,
+        0.7959037829254252
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 12,
+        "carry": 10,
+        "place": 11
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 3,
+        "uncertain": 1,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 0,
+      "initial": [
+        [
+          0.8009095311669646,
+          0.608140929123642
+        ]
+      ],
+      "windows": 15,
+      "error": [
+        11.635766150663205,
+        7.784874639280442
+      ],
+      "moving": 4,
+      "moving_error": [
+        13.127088963869907,
+        15.769523971622881
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 108,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.2556190171874258,
+      "inspections": [
+        0.29628242033448055,
+        0.2866686768822853
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 13,
+        "carry": 10,
+        "place": 17,
+        "release": 2
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 2,
+        "uncertain": 2,
+        "ambiguous": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.5171082611945323,
+          0.608140929123642
+        ]
+      ],
+      "windows": 21,
+      "error": [
+        61.72562503932225,
+        7.857715992346688
+      ],
+      "moving": 11,
+      "moving_error": [
+        116.45424680441087,
+        14.215891381041365
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 106,
+      "success": true,
+      "stable": false,
+      "post": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 13,
+        "carry": 11,
+        "place": 14,
+        "release": 2
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 2,
+        "uncertain": 4
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 0,
+      "initial": [
+        [
+          1.5171082611945323,
+          0.608140929123642
+        ]
+      ],
+      "windows": 18,
+      "error": [
+        13.86800843685168,
+        13.616650850357395
+      ],
+      "moving": 8,
+      "moving_error": [
+        14.77163793473822,
+        23.83749368949329
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.633678988321099,
+      "inspections": [
+        0.6289536835780961,
+        0.6325299401313303
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 16,
+        "close": 11,
+        "lift": 12,
+        "carry": 10,
+        "place": 12,
+        "release": 2
+      },
+      "gates": {
+        "weak_gain": 1,
+        "intervene": 3,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 20,
+      "lost": 0,
+      "initial": [
+        [
+          1.3533066282060606,
+          0.7393957713366136
+        ]
+      ],
+      "windows": 17,
+      "error": [
+        18.24330524349529,
+        10.010501148797621
+      ],
+      "moving": 7,
+      "moving_error": [
+        21.0665916633606,
+        20.488952398630886
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 37,
+      "state": "4f179c57d4c901ff1f82c730357d8275d68dc9207f36e84339850ac259ec8cdb",
+      "seed": 35037,
+      "known": true,
+      "steps": 121,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.39444901536156496,
+      "inspections": [
+        0.7451137710894168,
+        0.7035436774426789
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 25,
+        "close": 11,
+        "lift": 13,
+        "carry": 14,
+        "place": 16
+      },
+      "gates": {
+        "weak_gain": 2,
+        "intervene": 1,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          1.5171082611945323,
+          0.608140929123642
+        ]
+      ],
+      "windows": 19,
+      "error": [
+        12.037516089110994,
+        8.773162416495841
+      ],
+      "moving": 6,
+      "moving_error": [
+        16.652552643444263,
+        20.04002594458547
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:8",
+      "instruction": "pick up the black bowl next to the plate and place it on the plate",
+      "init": 46,
+      "state": "ad9245178ee8387348b1ea63f8448ea1ad61eda3014722b5d910f822325ed806",
+      "seed": 35046,
+      "known": true,
+      "steps": 102,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6390274724438147,
+      "inspections": [
+        0.6576609129507933,
+        0.6203653942525106
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 12,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 30,
+        "descend": 13,
+        "close": 11,
+        "lift": 12,
+        "carry": 11,
+        "place": 12,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 2,
+        "intervene": 1,
+        "uncertain": 2,
+        "ambiguous": 2
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 0,
+      "initial": [
+        [
+          1.510746688495878,
+          0.440654313955272
+        ]
+      ],
+      "windows": 18,
+      "error": [
+        26.391948382053148,
+        11.501772103798563
+      ],
+      "moving": 8,
+      "moving_error": [
+        33.553559239493154,
+        17.193180262907994
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 137,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6072174139524039,
+      "inspections": [
+        0.6360612041411919,
+        0.606445669980876
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 38,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          2.5440020564629404,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        28.03015582976133,
+        7.887895528356236
+      ],
+      "moving": 12,
+      "moving_error": [
+        36.153733489602786,
+        10.801695818408655
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 138,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4674262519703289,
+      "inspections": [
+        0.56458927474109,
+        0.500783410931297
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 2,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 39,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 18,
+      "lost": 7,
+      "initial": [
+        [
+          1.939105642216466,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        8.6105947301735,
+        14.06030325885402
+      ],
+      "moving": 12,
+      "moving_error": [
+        13.199597793908367,
+        24.106978996354968
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 137,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5576615260465482,
+      "inspections": [
+        0.6028165849660099,
+        0.5562367653448712
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 38,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          1.8176193018275228,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        27.813026511446765,
+        12.381661176389049
+      ],
+      "moving": 12,
+      "moving_error": [
+        36.620834492385534,
+        18.770369955634077
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 138,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.004887170377792679,
+      "inspections": [
+        0.004887170377792679,
+        0.004887170377792679
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 39,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.5440020564629404,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        191.57397523858,
+        9.183222902016318
+      ],
+      "moving": 12,
+      "moving_error": [
+        347.3529614165104,
+        15.484005905011728
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 137,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 38,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 0,
+      "initial": [
+        [
+          2.5440020564629404,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        28.03015582976133,
+        7.887895528356236
+      ],
+      "moving": 12,
+      "moving_error": [
+        36.153733489602786,
+        10.801695818408655
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 137,
+      "success": true,
+      "stable": false,
+      "post": [
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4539007831493616,
+      "inspections": [
+        0.5523502449226713,
+        0.5235033817125467
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 3,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 26,
+        "descend": 13,
+        "close": 11,
+        "lift": 13,
+        "carry": 38,
+        "place": 26
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2,
+        "uncertain": 3
+      },
+      "slots": 1,
+      "flow_updates": 25,
+      "lost": 0,
+      "initial": [
+        [
+          1.8418557977401941,
+          0.0
+        ]
+      ],
+      "windows": 22,
+      "error": [
+        31.116582496125332,
+        8.131667605526172
+      ],
+      "moving": 12,
+      "moving_error": [
+        41.393747077206925,
+        11.80335629059472
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 37,
+      "state": "9e65b5cb6f1dc64c8848a2eb2140761be6a51f0ff4c7afc469e393da84f675ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 146,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.24940404665615637,
+      "inspections": [
+        0.5870186375063815,
+        0.5911814115660585
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 29,
+        "descend": 12,
+        "close": 11,
+        "lift": 15,
+        "carry": 40,
+        "place": 29
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 6,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 26,
+      "lost": 0,
+      "initial": [
+        [
+          2.5440020564629404,
+          0.0
+        ]
+      ],
+      "windows": 23,
+      "error": [
+        45.762182604479925,
+        14.857480635230013
+      ],
+      "moving": 13,
+      "moving_error": [
+        60.59844761981079,
+        23.41561918393449
+      ],
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_spatial:9",
+      "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+      "init": 46,
+      "state": "511e59296c4beb7b243d57c9e41d762ed8eff497250f796fa65ce2a585b1651a",
+      "seed": 35046,
+      "known": true,
+      "steps": 156,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3667466498697794,
+      "inspections": [
+        0.49695262528610457,
+        0.48241715501306637
+      ],
+      "goals": 1,
+      "releases": 0,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 4,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 23,
+        "descend": 28,
+        "close": 11,
+        "lift": 11,
+        "carry": 37,
+        "place": 32,
+        "release": 4
+      },
+      "gates": {
+        "intervene": 2,
+        "best_policy": 7,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 1,
+      "flow_updates": 29,
+      "lost": 0,
+      "initial": [
+        [
+          2.02254853553545,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        54.95162353160654,
+        11.290419072510922
+      ],
+      "moving": 15,
+      "moving_error": [
+        61.76111688987817,
+        12.695049325527245
+      ],
+      "identity": null,
+      "arm": "full"
+    }
+  ]
+}

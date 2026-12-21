@@ -1,0 +1,142 @@
+{
+  "suite": "libero_10",
+  "lock": null,
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 20,
+      "state": "31cf655f31ddf3a02ee0f767cf1240387c2749ebcfdbbf29b22989bd606ffd96",
+      "seed": 35020,
+      "known": true,
+      "steps": 214,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5815176981085349,
+      "retries": 0,
+      "counts": {
+        "detections": 14,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1
+      },
+      "phases": {
+        "approach": 35,
+        "descend": 24,
+        "close": 22,
+        "lift": 26,
+        "carry": 50,
+        "place": 24,
+        "release": 14,
+        "retract": 9
+      },
+      "gates": {
+        "intervene": 13,
+        "best_policy": 6,
+        "ambiguous": 1,
+        "uncertain": 3,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 77,
+      "lost": 1,
+      "initial": [
+        [
+          12.40131109742679,
+          0.0
+        ],
+        [
+          11.235315033784822,
+          0.0
+        ]
+      ],
+      "windows": 78,
+      "error": [
+        36.56129971793579,
+        17.42877160345459
+      ],
+      "moving": 41,
+      "moving_error": [
+        43.18135571663762,
+        19.839895904663354
+      ],
+      "identity": 0.9487179487179487,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 20,
+      "state": "f7bc0934e7e293a6a0766c7b475340ee7491ec8854b986d8498320aadd6f5369",
+      "seed": 35020,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "retries": 4,
+      "counts": {
+        "detections": 20,
+        "matches": 8,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1
+      },
+      "phases": {
+        "approach": 47,
+        "descend": 87,
+        "close": 66,
+        "lift": 74,
+        "retry": 32,
+        "carry": 45,
+        "place": 22,
+        "release": 14,
+        "retract": 14,
+        "done": 49
+      },
+      "gates": {
+        "best_policy": 7,
+        "intervene": 14,
+        "weak_gain": 6
+      },
+      "slots": 2,
+      "flow_updates": 168,
+      "lost": 4,
+      "initial": [
+        [
+          294.13301684481553,
+          0.0
+        ],
+        [
+          250.94676117496945,
+          0.0
+        ]
+      ],
+      "windows": 172,
+      "error": [
+        342.74365250916304,
+        8.422815433788983
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.10465116279069768,
+      "arm": "full"
+    }
+  ]
+}

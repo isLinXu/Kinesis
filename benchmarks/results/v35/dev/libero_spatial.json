@@ -1,0 +1,132 @@
+{
+  "suite": "libero_spatial",
+  "lock": null,
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_spatial:0",
+      "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "init": 20,
+      "state": "79a03d1a76b0b6beb5e3ac797dc63dcd4f8deda96cc70100fd352bf02b8b62b1",
+      "seed": 35020,
+      "known": true,
+      "steps": 99,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.7003353460293195,
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 22,
+        "descend": 14,
+        "close": 11,
+        "lift": 12,
+        "carry": 13,
+        "place": 14,
+        "release": 3
+      },
+      "gates": {
+        "best_policy": 4,
+        "weak_gain": 2,
+        "intervene": 3,
+        "uncertain": 2
+      },
+      "slots": 1,
+      "flow_updates": 16,
+      "lost": 0,
+      "initial": [
+        [
+          1.2767577848763787,
+          0.1588205307819025
+        ]
+      ],
+      "windows": 16,
+      "error": [
+        15.36694030181348,
+        4.454297878765476
+      ],
+      "moving": 7,
+      "moving_error": [
+        22.875764332622563,
+        6.219819382655456
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_spatial:3",
+      "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+      "init": 20,
+      "state": "f23e83808a0fc8511f8360b41b764ceb71492223a8f646094087ed6a6241b6e5",
+      "seed": 35020,
+      "known": false,
+      "steps": 220,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 11,
+        "lift": 1,
+        "carry": 39,
+        "place": 20,
+        "release": 7,
+        "retract": 7,
+        "done": 64
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 6,
+        "weak_gain": 2,
+        "uncertain": 7
+      },
+      "slots": 1,
+      "flow_updates": 35,
+      "lost": 2,
+      "initial": [
+        [
+          303.15667596649644,
+          0.0015581918724757783
+        ]
+      ],
+      "windows": 37,
+      "error": [
+        162.14544798967484,
+        17.383248956708375
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "full"
+    }
+  ]
+}

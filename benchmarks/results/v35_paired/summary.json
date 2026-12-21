@@ -1,0 +1,731 @@
+{
+  "standard": {
+    "n": 80,
+    "v34": {
+      "success": 37,
+      "stable": 26,
+      "retries": 32,
+      "steps": 19306,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 36,
+      "recovered": 2,
+      "retry_episodes": 18,
+      "post_common": [
+        29,
+        32,
+        33,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    "v35": {
+      "success": 36,
+      "stable": 34,
+      "retries": 33,
+      "steps": 19734,
+      "returns": 0,
+      "brakes": 985,
+      "alignments": 16,
+      "last": 36,
+      "recovered": 2,
+      "retry_episodes": 18,
+      "post_common": [
+        34,
+        34,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "common_success": 36,
+    "success_pairs": {
+      "11": 36,
+      "00": 43,
+      "10": 1
+    },
+    "stable_pairs": {
+      "11": 26,
+      "00": 46,
+      "01": 8
+    }
+  },
+  "without_edge": {
+    "n": 78,
+    "v34": {
+      "success": 37,
+      "stable": 26,
+      "retries": 30,
+      "steps": 18386,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 36,
+      "recovered": 2,
+      "retry_episodes": 16,
+      "post_common": [
+        29,
+        32,
+        33,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ]
+    },
+    "v35": {
+      "success": 36,
+      "stable": 34,
+      "retries": 31,
+      "steps": 18814,
+      "returns": 0,
+      "brakes": 985,
+      "alignments": 14,
+      "last": 36,
+      "recovered": 2,
+      "retry_episodes": 16,
+      "post_common": [
+        34,
+        34,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    "common_success": 36,
+    "success_pairs": {
+      "11": 36,
+      "00": 41,
+      "10": 1
+    },
+    "stable_pairs": {
+      "11": 26,
+      "00": 44,
+      "01": 8
+    }
+  },
+  "libero_spatial": {
+    "n": 20,
+    "v34": {
+      "success": 14,
+      "stable": 6,
+      "retries": 1,
+      "steps": 2847,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 13,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        8,
+        10,
+        10,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ]
+    },
+    "v35": {
+      "success": 13,
+      "stable": 13,
+      "retries": 1,
+      "steps": 3176,
+      "returns": 0,
+      "brakes": 640,
+      "alignments": 0,
+      "last": 13,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ]
+    },
+    "common_success": 13,
+    "success_pairs": {
+      "11": 13,
+      "00": 6,
+      "10": 1
+    },
+    "stable_pairs": {
+      "01": 7,
+      "11": 6,
+      "00": 7
+    }
+  },
+  "libero_object": {
+    "n": 20,
+    "v34": {
+      "success": 10,
+      "stable": 10,
+      "retries": 5,
+      "steps": 3395,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 10,
+      "recovered": 1,
+      "retry_episodes": 3,
+      "post_common": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "v35": {
+      "success": 10,
+      "stable": 10,
+      "retries": 5,
+      "steps": 3395,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 10,
+      "recovered": 1,
+      "retry_episodes": 3,
+      "post_common": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    "common_success": 10,
+    "success_pairs": {
+      "11": 10,
+      "00": 10
+    },
+    "stable_pairs": {
+      "11": 10,
+      "00": 10
+    }
+  },
+  "libero_goal": {
+    "n": 20,
+    "v34": {
+      "success": 9,
+      "stable": 6,
+      "retries": 7,
+      "steps": 4830,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 9,
+      "recovered": 1,
+      "retry_episodes": 4,
+      "post_common": [
+        7,
+        8,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "v35": {
+      "success": 9,
+      "stable": 7,
+      "retries": 7,
+      "steps": 4929,
+      "returns": 0,
+      "brakes": 281,
+      "alignments": 0,
+      "last": 9,
+      "recovered": 1,
+      "retry_episodes": 4,
+      "post_common": [
+        7,
+        7,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    "common_success": 9,
+    "success_pairs": {
+      "11": 9,
+      "00": 11
+    },
+    "stable_pairs": {
+      "11": 6,
+      "00": 13,
+      "01": 1
+    }
+  },
+  "libero_10": {
+    "n": 20,
+    "v34": {
+      "success": 4,
+      "stable": 4,
+      "retries": 19,
+      "steps": 8234,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 4,
+      "recovered": 0,
+      "retry_episodes": 10,
+      "post_common": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "v35": {
+      "success": 4,
+      "stable": 4,
+      "retries": 20,
+      "steps": 8234,
+      "returns": 0,
+      "brakes": 64,
+      "alignments": 16,
+      "last": 4,
+      "recovered": 0,
+      "retry_episodes": 10,
+      "post_common": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "common_success": 4,
+    "success_pairs": {
+      "11": 4,
+      "00": 16
+    },
+    "stable_pairs": {
+      "11": 4,
+      "00": 16
+    }
+  },
+  "native": {
+    "n": 16,
+    "v34": {
+      "success": 15,
+      "stable": 11,
+      "retries": 4,
+      "steps": 2505,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 15,
+      "recovered": 2,
+      "retry_episodes": 3,
+      "post_common": [
+        12,
+        15,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    "v35": {
+      "success": 15,
+      "stable": 14,
+      "retries": 4,
+      "steps": 2613,
+      "returns": 0,
+      "brakes": 155,
+      "alignments": 4,
+      "last": 15,
+      "recovered": 2,
+      "retry_episodes": 3,
+      "post_common": [
+        14,
+        14,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ]
+    },
+    "common_success": 15,
+    "success_pairs": {
+      "11": 15,
+      "00": 1
+    },
+    "stable_pairs": {
+      "11": 11,
+      "00": 2,
+      "01": 3
+    }
+  },
+  "extended": {
+    "n": 48,
+    "v34": {
+      "success": 22,
+      "stable": 15,
+      "retries": 15,
+      "steps": 11761,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 21,
+      "recovered": 0,
+      "retry_episodes": 9,
+      "post_common": [
+        17,
+        17,
+        19,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "v35": {
+      "success": 21,
+      "stable": 20,
+      "retries": 15,
+      "steps": 12081,
+      "returns": 0,
+      "brakes": 575,
+      "alignments": 12,
+      "last": 21,
+      "recovered": 0,
+      "retry_episodes": 9,
+      "post_common": [
+        20,
+        20,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ]
+    },
+    "common_success": 21,
+    "success_pairs": {
+      "00": 26,
+      "11": 21,
+      "10": 1
+    },
+    "stable_pairs": {
+      "00": 28,
+      "11": 15,
+      "01": 5
+    }
+  },
+  "held_out": {
+    "n": 16,
+    "v34": {
+      "success": 0,
+      "stable": 0,
+      "retries": 13,
+      "steps": 5040,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 0,
+      "recovered": 0,
+      "retry_episodes": 6,
+      "post_common": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "v35": {
+      "success": 0,
+      "stable": 0,
+      "retries": 14,
+      "steps": 5040,
+      "returns": 0,
+      "brakes": 255,
+      "alignments": 0,
+      "last": 0,
+      "recovered": 0,
+      "retry_episodes": 6,
+      "post_common": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "common_success": 0,
+    "success_pairs": {
+      "00": 16
+    },
+    "stable_pairs": {
+      "00": 16
+    }
+  },
+  "probe_standard": {
+    "n": 8,
+    "v34": {
+      "success": 7,
+      "stable": 5,
+      "retries": 0,
+      "steps": 1327,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 7,
+      "recovered": 0,
+      "retry_episodes": 0,
+      "post_common": [
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "v35": {
+      "success": 7,
+      "stable": 6,
+      "retries": 0,
+      "steps": 1381,
+      "returns": 0,
+      "brakes": 111,
+      "alignments": 2,
+      "last": 7,
+      "recovered": 0,
+      "retry_episodes": 0,
+      "post_common": [
+        6,
+        6,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ]
+    },
+    "common_success": 7,
+    "success_pairs": {
+      "11": 7,
+      "00": 1
+    },
+    "stable_pairs": {
+      "01": 1,
+      "11": 5,
+      "00": 2
+    }
+  },
+  "probe_view": {
+    "n": 8,
+    "v34": {
+      "success": 6,
+      "stable": 6,
+      "retries": 2,
+      "steps": 1579,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 6,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "v35": {
+      "success": 6,
+      "stable": 6,
+      "retries": 2,
+      "steps": 1616,
+      "returns": 0,
+      "brakes": 128,
+      "alignments": 2,
+      "last": 6,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "common_success": 6,
+    "success_pairs": {
+      "11": 6,
+      "00": 2
+    },
+    "stable_pairs": {
+      "11": 6,
+      "00": 2
+    }
+  },
+  "probe_yaw": {
+    "n": 8,
+    "v34": {
+      "success": 6,
+      "stable": 5,
+      "retries": 2,
+      "steps": 1436,
+      "returns": 0,
+      "brakes": 0,
+      "alignments": 0,
+      "last": 6,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        5,
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "v35": {
+      "success": 6,
+      "stable": 5,
+      "retries": 2,
+      "steps": 1492,
+      "returns": 0,
+      "brakes": 111,
+      "alignments": 1,
+      "last": 6,
+      "recovered": 0,
+      "retry_episodes": 1,
+      "post_common": [
+        5,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "common_success": 6,
+    "success_pairs": {
+      "11": 6,
+      "00": 2
+    },
+    "stable_pairs": {
+      "11": 5,
+      "00": 3
+    }
+  }
+}

@@ -1,0 +1,5747 @@
+{
+  "suite": "libero_10",
+  "lock": "bb42d2177a89c3a5022bb82973d3852200e7d7de9ee4bb8174f4b7c3f072461a",
+  "device": "mps",
+  "mujoco": "3.3.7",
+  "episodes": [
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 235,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.5863547575164746,
+      "inspections": [
+        0.5713936943350522,
+        0.5847480521566709
+      ],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.5842979867414126,
+        0.5722651023533444
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 9,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 23,
+        "close": 22,
+        "lift": 26,
+        "carry": 50,
+        "place": 43,
+        "release": 14,
+        "retract": 13
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 2,
+        "uncertain": 4,
+        "best_policy": 4
+      },
+      "slots": 2,
+      "flow_updates": 92,
+      "lost": 1,
+      "initial": [
+        [
+          2.023363644975315,
+          0.0
+        ],
+        [
+          1.8793302453945793,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 90,
+      "error": [
+        31.6390703873021,
+        10.754201275459211
+      ],
+      "moving": 52,
+      "moving_error": [
+        37.409287964698294,
+        15.342669153982655
+      ],
+      "identity": 1.0,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 223,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4620931083324412,
+      "inspections": [
+        0.22911036002642612,
+        0.22919325762480316
+      ],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.23966545358819924,
+        0.015671403271441897
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 4,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 24,
+        "close": 22,
+        "lift": 26,
+        "carry": 51,
+        "place": 29,
+        "release": 14,
+        "retract": 13
+      },
+      "gates": {
+        "intervene": 7,
+        "weak_gain": 1,
+        "uncertain": 2,
+        "ambiguous": 2,
+        "best_policy": 2
+      },
+      "slots": 2,
+      "flow_updates": 73,
+      "lost": 24,
+      "initial": [
+        [
+          1.8707586278940722,
+          0.0
+        ],
+        [
+          1.558803218449159,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 94,
+      "error": [
+        18.70696791429932,
+        8.715053175082852
+      ],
+      "moving": 55,
+      "moving_error": [
+        30.794989704298157,
+        14.871750109069868
+      ],
+      "identity": 0.9574468085106383,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 205,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.4092965290315218,
+      "inspections": [
+        0.44872947001268454,
+        0.5283634112679378
+      ],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.30869920050433325
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 24,
+        "close": 22,
+        "lift": 26,
+        "carry": 52,
+        "place": 23,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 8,
+        "weak_gain": 1,
+        "uncertain": 2,
+        "ambiguous": 1,
+        "best_policy": 1
+      },
+      "slots": 2,
+      "flow_updates": 82,
+      "lost": 1,
+      "initial": [
+        [
+          1.2079954270606545,
+          0.0
+        ],
+        [
+          0.3721104861429956,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 80,
+      "error": [
+        42.32874483962,
+        15.923228464286485
+      ],
+      "moving": 39,
+      "moving_error": [
+        53.11114734131724,
+        18.669181785891432
+      ],
+      "identity": 1.0,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 218,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.026414074221275775,
+      "inspections": [
+        0.026414074221275775,
+        0.026414074221275775
+      ],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.025022309583805236
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 14,
+        "matches": 8,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 24,
+        "close": 22,
+        "lift": 26,
+        "carry": 51,
+        "place": 29,
+        "release": 14,
+        "retract": 8
+      },
+      "gates": {
+        "intervene": 8,
+        "uncertain": 2,
+        "best_policy": 3,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          2.023363644975315,
+          0.0
+        ],
+        [
+          1.8793302453945793,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 90,
+      "error": [
+        193.32210045028623,
+        4.541767861899308
+      ],
+      "moving": 51,
+      "moving_error": [
+        339.6376898951382,
+        8.001177130715435
+      ],
+      "identity": 0.6,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 235,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 8,
+        "matches": 4,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 23,
+        "close": 22,
+        "lift": 26,
+        "carry": 50,
+        "place": 43,
+        "release": 14,
+        "retract": 13
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 2,
+        "uncertain": 4,
+        "best_policy": 4
+      },
+      "slots": 2,
+      "flow_updates": 89,
+      "lost": 1,
+      "initial": [
+        [
+          2.023363644975315,
+          0.0
+        ],
+        [
+          1.8793302453945793,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 90,
+      "error": [
+        31.6390703873021,
+        10.754201275459211
+      ],
+      "moving": 52,
+      "moving_error": [
+        37.409287964698294,
+        15.342669153982655
+      ],
+      "identity": 1.0,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.003921150444016321,
+        0.17679289458953767
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 17,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 25,
+        "close": 22,
+        "lift": 26,
+        "carry": 53,
+        "place": 31,
+        "release": 14,
+        "retract": 14,
+        "done": 231
+      },
+      "gates": {
+        "intervene": 9,
+        "best_policy": 4,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 102,
+      "lost": 0,
+      "initial": [
+        [
+          21.737281444521365,
+          0.0
+        ],
+        [
+          12.693018112626175,
+          2.4148365394514667e-06
+        ]
+      ],
+      "windows": 102,
+      "error": [
+        106.75331799922856,
+        28.582585348740572
+      ],
+      "moving": 19,
+      "moving_error": [
+        165.30634418734542,
+        45.542252968293795
+      ],
+      "identity": 0.7549019607843137,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 37,
+      "state": "824abb69855d29c4b5b1f436cb6766de8603b59a4b3907f7c1c2486476a4308b",
+      "seed": 35037,
+      "known": true,
+      "steps": 225,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.3894468887127911,
+      "inspections": [
+        0.5712416908671446,
+        0.7726904081208309
+      ],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.35563462795455997
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 14,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 40,
+        "descend": 30,
+        "close": 22,
+        "lift": 28,
+        "carry": 55,
+        "place": 26,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 9,
+        "best_policy": 3,
+        "uncertain": 3
+      },
+      "slots": 2,
+      "flow_updates": 80,
+      "lost": 1,
+      "initial": [
+        [
+          2.023363644975315,
+          0.0
+        ],
+        [
+          1.8793302453945793,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 78,
+      "error": [
+        48.34570815901367,
+        24.758337357039807
+      ],
+      "moving": 38,
+      "moving_error": [
+        65.2116002748885,
+        19.8493712012493
+      ],
+      "identity": 1.0,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:0",
+      "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+      "init": 46,
+      "state": "a93a61650625d48ed3d872ae3b7edac69b45f535ded8b086da7f9cf9f41be411",
+      "seed": 35046,
+      "known": true,
+      "steps": 211,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6442298812982046,
+      "inspections": [
+        0.7397937683033315,
+        0.7620978134585654
+      ],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.6340594522709934
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 16,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 32,
+        "descend": 24,
+        "close": 22,
+        "lift": 26,
+        "carry": 50,
+        "place": 25,
+        "release": 14,
+        "retract": 8
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 2,
+        "uncertain": 5,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 81,
+      "lost": 0,
+      "initial": [
+        [
+          7.278411751411729,
+          1.7075472925031877e-06
+        ],
+        [
+          2.132222773746454,
+          0.0
+        ]
+      ],
+      "windows": 78,
+      "error": [
+        41.397992307279594,
+        13.25036744460786
+      ],
+      "moving": 42,
+      "moving_error": [
+        52.3840652697243,
+        17.52947133673802
+      ],
+      "identity": 0.9615384615384616,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 3,
+      "rechecks": [
+        0.6256838365229314,
+        0.10746520624665623,
+        0.04941830413688389
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 27,
+        "matches": 13,
+        "checks": 3,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 9,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 59,
+        "descend": 98,
+        "close": 44,
+        "lift": 43,
+        "carry": 89,
+        "place": 55,
+        "release": 25,
+        "retract": 21,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 9,
+        "best_policy": 7,
+        "weak_gain": 3,
+        "uncertain": 6,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 195,
+      "lost": 3,
+      "initial": [
+        [
+          1.0327466604063502,
+          0.0
+        ],
+        [
+          6.54779393001225,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 198,
+      "error": [
+        119.9574391836621,
+        29.97146618073216
+      ],
+      "moving": 91,
+      "moving_error": [
+        130.27474289758266,
+        55.59085505627093
+      ],
+      "identity": 0.51010101010101,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 3,
+      "rechecks": [
+        0.020171255377035516,
+        0.6767865110518018,
+        0.0
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 13,
+        "matches": 3,
+        "checks": 3,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 54,
+        "descend": 100,
+        "close": 44,
+        "lift": 58,
+        "carry": 88,
+        "place": 48,
+        "release": 21,
+        "retract": 21,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 8,
+        "best_policy": 8,
+        "weak_gain": 1,
+        "uncertain": 6
+      },
+      "slots": 2,
+      "flow_updates": 115,
+      "lost": 73,
+      "initial": [
+        [
+          0.23301268375364323,
+          0.0
+        ],
+        [
+          0.46737530621330825,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 188,
+      "error": [
+        193.1900492505292,
+        25.876928821169248
+      ],
+      "moving": 86,
+      "moving_error": [
+        209.9488326572523,
+        50.88033482031603
+      ],
+      "identity": 0.425531914893617,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.11679207660176899,
+        0.3100263721296873
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 48,
+        "close": 22,
+        "lift": 28,
+        "carry": 56,
+        "place": 22,
+        "release": 14,
+        "retract": 14,
+        "done": 212
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 6,
+        "uncertain": 3,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 95,
+      "lost": 1,
+      "initial": [
+        [
+          0.9215900986768728,
+          0.0
+        ],
+        [
+          7.5246116208821165,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 96,
+      "error": [
+        113.97779372029034,
+        37.85318436655094
+      ],
+      "moving": 51,
+      "moving_error": [
+        133.3785257001407,
+        43.895787921946955
+      ],
+      "identity": 0.875,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.0,
+        0.14148110591062701
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 35,
+        "descend": 42,
+        "close": 22,
+        "lift": 28,
+        "carry": 54,
+        "place": 27,
+        "release": 14,
+        "retract": 14,
+        "done": 214
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 7,
+        "uncertain": 3
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.0327466604063502,
+          0.0
+        ],
+        [
+          6.54779393001225,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        182.24326487969918,
+        29.069907123469793
+      ],
+      "moving": 58,
+      "moving_error": [
+        322.26780768483155,
+        52.10424661771121
+      ],
+      "identity": 0.6153846153846154,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 4,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 42,
+        "close": 22,
+        "lift": 26,
+        "carry": 53,
+        "place": 23,
+        "release": 14,
+        "retract": 14,
+        "done": 222
+      },
+      "gates": {
+        "intervene": 6,
+        "best_policy": 2,
+        "weak_gain": 2,
+        "uncertain": 3,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 96,
+      "lost": 0,
+      "initial": [
+        [
+          1.0327466604063502,
+          0.0
+        ],
+        [
+          6.54779393001225,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 96,
+      "error": [
+        77.29607112543225,
+        21.762508895012576
+      ],
+      "moving": 40,
+      "moving_error": [
+        101.8425701141989,
+        42.743429336995305
+      ],
+      "identity": 0.8958333333333334,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.5519922243599031,
+        0.5343722266793959
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 48,
+        "close": 22,
+        "lift": 27,
+        "carry": 57,
+        "place": 23,
+        "release": 14,
+        "retract": 14,
+        "done": 211
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 4,
+        "best_policy": 4
+      },
+      "slots": 2,
+      "flow_updates": 98,
+      "lost": 0,
+      "initial": [
+        [
+          0.4943272741685772,
+          0.0
+        ],
+        [
+          7.602674169596027,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 98,
+      "error": [
+        102.16543711256232,
+        17.206027289747855
+      ],
+      "moving": 42,
+      "moving_error": [
+        126.92002665642701,
+        14.762928290365343
+      ],
+      "identity": 0.7857142857142857,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 37,
+      "state": "abcd8842691f2c616c1cb72ee13df5068f05b947b0ddf08feb5da8146b247bae",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.008170247080347274,
+        0.12033458787495244
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 20,
+        "matches": 9,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 42,
+        "descend": 112,
+        "close": 44,
+        "lift": 44,
+        "carry": 59,
+        "place": 35,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 70
+      },
+      "gates": {
+        "intervene": 9,
+        "best_policy": 6,
+        "uncertain": 2
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 0,
+      "initial": [
+        [
+          1.0327466604063502,
+          0.0
+        ],
+        [
+          6.54779393001225,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 156,
+      "error": [
+        289.20967156792824,
+        27.812390479408684
+      ],
+      "moving": 75,
+      "moving_error": [
+        432.48033647870375,
+        30.614316092262683
+      ],
+      "identity": 0.5833333333333334,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:1",
+      "instruction": "put both the cream cheese box and the butter in the basket",
+      "init": 46,
+      "state": "c17f5ac3121d7ff9044b9559640c83d3d187f447cf980751d25d0d82257cfd1c",
+      "seed": 35046,
+      "known": true,
+      "steps": 232,
+      "success": true,
+      "stable": true,
+      "post": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "forecast": 0.6082688060474432,
+      "inspections": [
+        0.6369785870684719,
+        0.614217004838385
+      ],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.4762712057956687
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 12,
+        "matches": 6,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 1,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 38,
+        "descend": 26,
+        "close": 22,
+        "lift": 34,
+        "carry": 58,
+        "place": 23,
+        "release": 14,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 5,
+        "uncertain": 4
+      },
+      "slots": 2,
+      "flow_updates": 91,
+      "lost": 0,
+      "initial": [
+        [
+          0.4082375384844632,
+          0.0
+        ],
+        [
+          10.717545384272425,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 88,
+      "error": [
+        66.13882832081177,
+        42.80790081455988
+      ],
+      "moving": 47,
+      "moving_error": [
+        83.06050130870199,
+        52.47889649816229
+      ],
+      "identity": 0.875,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.4764215392442223,
+        0.5230953358770916
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 35,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 41,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 54,
+        "place": 59,
+        "release": 17,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 7,
+        "best_policy": 3,
+        "ambiguous": 2,
+        "uncertain": 5,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 172,
+      "lost": 4,
+      "initial": [
+        [
+          1.1888355737079805,
+          0.0
+        ],
+        [
+          2.4021031532544974,
+          0.0
+        ]
+      ],
+      "windows": 176,
+      "error": [
+        121.01390113269936,
+        10.735539180570848
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.7670454545454546,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.1221593279456984,
+        0.5275552281135683
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 21,
+        "matches": 5,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 4,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 40,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 55,
+        "place": 62,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 6,
+        "ambiguous": 4,
+        "weak_gain": 1,
+        "uncertain": 4
+      },
+      "slots": 2,
+      "flow_updates": 143,
+      "lost": 33,
+      "initial": [
+        [
+          1.3405818349746546,
+          0.0
+        ],
+        [
+          1.7909479090738079,
+          0.0
+        ]
+      ],
+      "windows": 176,
+      "error": [
+        82.99248310871226,
+        9.019237995760209
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.8238636363636364,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.3038098941450119,
+        0.5795177065385092
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 42,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 57,
+        "place": 58,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 5,
+        "ambiguous": 3,
+        "weak_gain": 3,
+        "uncertain": 4
+      },
+      "slots": 2,
+      "flow_updates": 166,
+      "lost": 4,
+      "initial": [
+        [
+          0.5579185770027941,
+          0.0
+        ],
+        [
+          0.44695490533488674,
+          0.0
+        ]
+      ],
+      "windows": 170,
+      "error": [
+        94.24686161069782,
+        17.409245907578647
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.8235294117647058,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.12566552761400934,
+        0.12553730547513903
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 33,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 39,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 55,
+        "place": 63,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 6,
+        "ambiguous": 2,
+        "weak_gain": 3,
+        "uncertain": 2
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.1888355737079805,
+          0.0
+        ],
+        [
+          2.4021031532544974,
+          0.0
+        ]
+      ],
+      "windows": 180,
+      "error": [
+        4.417574987495978,
+        0.3340357751188242
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 1.0,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 4,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 19,
+        "descend": 28,
+        "close": 11,
+        "lift": 10,
+        "carry": 18,
+        "place": 19,
+        "release": 7,
+        "retract": 7,
+        "done": 229
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 2,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 84,
+      "lost": 0,
+      "initial": [
+        [
+          1.1888355737079805,
+          0.0
+        ],
+        [
+          2.4021031532544974,
+          0.0
+        ]
+      ],
+      "windows": 84,
+      "error": [
+        59.96421178426789,
+        8.248608283136813
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.9047619047619048,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.33026063052871996,
+        0.4416704766557342
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 25,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 41,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 56,
+        "place": 60,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 9,
+        "best_policy": 4,
+        "uncertain": 4,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 174,
+      "lost": 0,
+      "initial": [
+        [
+          1.856638436506311,
+          0.0
+        ],
+        [
+          1.3101993856908647,
+          0.0
+        ]
+      ],
+      "windows": 174,
+      "error": [
+        91.4153796733448,
+        23.09942436225039
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.9137931034482759,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 37,
+      "state": "95c25ab075b1fdbd1814931e69f8b1c2118ebcc51b53e8de00071f38c6bb1455",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.2817473672007299
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 21,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 37,
+        "descend": 84,
+        "close": 33,
+        "lift": 33,
+        "retry": 16,
+        "carry": 20,
+        "place": 25,
+        "release": 7,
+        "retract": 7,
+        "done": 86
+      },
+      "gates": {
+        "intervene": 5,
+        "uncertain": 3,
+        "weak_gain": 1,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 131,
+      "lost": 1,
+      "initial": [
+        [
+          1.1888355737079805,
+          0.0
+        ],
+        [
+          2.4021031532544974,
+          0.0
+        ]
+      ],
+      "windows": 132,
+      "error": [
+        84.83895723398471,
+        11.549686737543654
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 1.0,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:2",
+      "instruction": "turn on the stove and put the moka pot on it",
+      "init": 46,
+      "state": "06d76489c17e10d5481cff85c6943af4fc2764b7b4366513f94a0c5ab83d403f",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.3838332762651459,
+        0.32745586748507194
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 26,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 45,
+        "descend": 84,
+        "close": 33,
+        "lift": 30,
+        "carry": 56,
+        "place": 56,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 7,
+        "uncertain": 7,
+        "best_policy": 1,
+        "ambiguous": 2,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 172,
+      "lost": 0,
+      "initial": [
+        [
+          0.7512931504847017,
+          0.0
+        ],
+        [
+          0.31992942057830975,
+          0.0
+        ]
+      ],
+      "windows": 172,
+      "error": [
+        116.84323620385948,
+        25.131164484704666
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.7267441860465116,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.10920164800943105,
+        0.1369439916394454
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 38,
+        "matches": 5,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 87,
+        "descend": 84,
+        "close": 33,
+        "lift": 15,
+        "carry": 123,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 15,
+        "weak_gain": 4,
+        "best_policy": 14
+      },
+      "slots": 2,
+      "flow_updates": 166,
+      "lost": 0,
+      "initial": [
+        [
+          0.4680461279042547,
+          0.0
+        ],
+        [
+          0.39224905682939815,
+          0.0
+        ]
+      ],
+      "windows": 166,
+      "error": [
+        113.67324702423845,
+        18.80065812051267
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5783132530120482,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.08572285301554639,
+        0.1063268684088435
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 15,
+        "matches": 2,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 87,
+        "descend": 84,
+        "close": 33,
+        "lift": 15,
+        "carry": 123,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 18,
+        "weak_gain": 5,
+        "best_policy": 10
+      },
+      "slots": 2,
+      "flow_updates": 164,
+      "lost": 2,
+      "initial": [
+        [
+          0.7621095695523294,
+          0.0
+        ],
+        [
+          1.0385045835574178,
+          0.0
+        ]
+      ],
+      "windows": 166,
+      "error": [
+        59.00465008147967,
+        7.798858753800649
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5843373493975904,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.2755704114125051
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 298,
+        "lift": 14,
+        "carry": 43,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 5,
+        "weak_gain": 2,
+        "best_policy": 5
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 0,
+      "initial": [
+        [
+          0.46804605087553247,
+          1.7075472925031877e-06
+        ],
+        [
+          0.9693328990432255,
+          0.0
+        ]
+      ],
+      "windows": 156,
+      "error": [
+        110.96508424204022,
+        22.223837221800117
+      ],
+      "moving": 67,
+      "moving_error": [
+        140.9818765214176,
+        23.58018741358808
+      ],
+      "identity": 0.9935897435897436,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.026468754474501366
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 25,
+        "matches": 5,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 298,
+        "lift": 14,
+        "carry": 43,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 7,
+        "weak_gain": 2,
+        "best_policy": 3
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          0.4680714179992209,
+          1.7075472925031877e-06
+        ],
+        [
+          0.4938501459180396,
+          0.0
+        ]
+      ],
+      "windows": 156,
+      "error": [
+        92.73947750653122,
+        7.238904483422864
+      ],
+      "moving": 67,
+      "moving_error": [
+        214.52710085931454,
+        16.829239896708025
+      ],
+      "identity": 0.5833333333333334,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 9,
+        "matches": 1,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 299,
+        "lift": 13,
+        "carry": 43,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 4,
+        "best_policy": 2
+      },
+      "slots": 2,
+      "flow_updates": 157,
+      "lost": 1,
+      "initial": [
+        [
+          0.46801004550356023,
+          0.0
+        ],
+        [
+          0.660260008280465,
+          0.0
+        ]
+      ],
+      "windows": 158,
+      "error": [
+        124.62061814415796,
+        26.27364502684863
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5759493670886076,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.20810913478849363,
+        0.2371819131970618
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 29,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 87,
+        "descend": 84,
+        "close": 33,
+        "lift": 23,
+        "carry": 115,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "intervene": 19,
+        "weak_gain": 4,
+        "best_policy": 9
+      },
+      "slots": 2,
+      "flow_updates": 167,
+      "lost": 1,
+      "initial": [
+        [
+          2.1493277725207793,
+          0.0
+        ],
+        [
+          1.968080453402393,
+          0.0
+        ]
+      ],
+      "windows": 168,
+      "error": [
+        131.86166667284957,
+        27.518319834981146
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5773809523809523,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 37,
+      "state": "604a03fc7c99d38d2cadb9927c57c52649ee10ba17856092408bb3cc89ebd1ee",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.1313050398080039,
+        0.3169447084306817
+      ],
+      "retries": 1,
+      "counts": {
+        "detections": 37,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 41,
+        "descend": 56,
+        "close": 148,
+        "lift": 40,
+        "carry": 65,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 8
+      },
+      "gates": {
+        "intervene": 8,
+        "weak_gain": 3,
+        "best_policy": 9,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 154,
+      "lost": 12,
+      "initial": [
+        [
+          0.46806020001353965,
+          1.2074182697257333e-06
+        ],
+        [
+          0.3846867740511869,
+          0.0
+        ]
+      ],
+      "windows": 166,
+      "error": [
+        116.01713004858216,
+        14.694247347777122
+      ],
+      "moving": 39,
+      "moving_error": [
+        168.23173857709924,
+        19.898948295900816
+      ],
+      "identity": 0.6927710843373494,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:3",
+      "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init": 46,
+      "state": "c4adf114e2be1857766e3a49c2128dcd46073851f64b79cb72fcb56e7d5504d0",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.4556302948485324
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 21,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 21,
+        "descend": 28,
+        "close": 298,
+        "lift": 14,
+        "carry": 43,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 6,
+        "weak_gain": 2,
+        "best_policy": 4
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 0,
+      "initial": [
+        [
+          3.871988321224791,
+          2.4148365394514667e-06
+        ],
+        [
+          0.14516569854095165,
+          0.0
+        ]
+      ],
+      "windows": 156,
+      "error": [
+        93.3667328490608,
+        25.26664373780614
+      ],
+      "moving": 67,
+      "moving_error": [
+        141.1264962898807,
+        17.552981868389885
+      ],
+      "identity": 0.8397435897435898,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.6086457304353582,
+        0.5314922441896698
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 2
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 31,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 185
+      },
+      "gates": {
+        "intervene": 2,
+        "uncertain": 6,
+        "best_policy": 5,
+        "weak_gain": 3,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 103,
+      "lost": 1,
+      "initial": [
+        [
+          3.3535010745541007,
+          0.0
+        ],
+        [
+          2.5207836085186526,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        25.741504192523564,
+        15.91177883306929
+      ],
+      "moving": 58,
+      "moving_error": [
+        27.293527321423486,
+        20.100510504015467
+      ],
+      "identity": 1.0,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.6490599601129118,
+        0.2470930948444717
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 10,
+        "matches": 6,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 30,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 186
+      },
+      "gates": {
+        "intervene": 5,
+        "uncertain": 6,
+        "best_policy": 4,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 96,
+      "lost": 8,
+      "initial": [
+        [
+          1.980083477987316,
+          0.0
+        ],
+        [
+          2.7376399997134984,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        12.270708202676614,
+        5.90778312232245
+      ],
+      "moving": 58,
+      "moving_error": [
+        19.060548159989793,
+        8.605245206503122
+      ],
+      "identity": 1.0,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.5142060958753368,
+        0.4490589061853352
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 30,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 186
+      },
+      "gates": {
+        "intervene": 3,
+        "uncertain": 7,
+        "best_policy": 5,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 102,
+      "lost": 2,
+      "initial": [
+        [
+          1.4441515876852038,
+          0.0
+        ],
+        [
+          1.1826123781127258,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        22.60923219049587,
+        14.573222170426334
+      ],
+      "moving": 58,
+      "moving_error": [
+        21.620969194118615,
+        20.351981639756126
+      ],
+      "identity": 1.0,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.1638738369104682,
+        0.05551755300954083
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 31,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 185
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 6,
+        "best_policy": 4,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          3.3535010745541007,
+          0.0
+        ],
+        [
+          2.5207836085186526,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 102,
+      "error": [
+        101.24576862899958,
+        5.884597680956033
+      ],
+      "moving": 57,
+      "moving_error": [
+        178.62255727059505,
+        8.582604599392614
+      ],
+      "identity": 1.0,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 7,
+        "matches": 4,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 31,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 185
+      },
+      "gates": {
+        "intervene": 2,
+        "uncertain": 6,
+        "best_policy": 5,
+        "weak_gain": 3,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 103,
+      "lost": 1,
+      "initial": [
+        [
+          3.3535010745541007,
+          0.0
+        ],
+        [
+          2.5207836085186526,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        21.602497278198033,
+        16.006245327813033
+      ],
+      "moving": 58,
+      "moving_error": [
+        19.871859750908705,
+        20.26989870148701
+      ],
+      "identity": 1.0,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.3735994570638087,
+        0.4956036673037326
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 25,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 30,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 186
+      },
+      "gates": {
+        "intervene": 5,
+        "uncertain": 4,
+        "best_policy": 7,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 104,
+      "lost": 0,
+      "initial": [
+        [
+          3.381897157127122,
+          0.0
+        ],
+        [
+          2.2871787977771385,
+          0.0
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        23.112824965422153,
+        12.310962246860127
+      ],
+      "moving": 58,
+      "moving_error": [
+        27.845495409445682,
+        17.387979575670375
+      ],
+      "identity": 1.0,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 37,
+      "state": "4cfb62b990f63ec43c234a4464cf3dd530b17f4a80bdc8f3df122c97545f326e",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.7215568506617505,
+        0.3984330676833697
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 20,
+        "matches": 11,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 52,
+        "descend": 56,
+        "close": 22,
+        "lift": 25,
+        "carry": 36,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 167
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 6,
+        "uncertain": 7,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 102,
+      "lost": 4,
+      "initial": [
+        [
+          3.3535010745541007,
+          0.0
+        ],
+        [
+          2.5207836085186526,
+          1.7075472925031877e-06
+        ]
+      ],
+      "windows": 106,
+      "error": [
+        33.35711712257972,
+        11.718458937932029
+      ],
+      "moving": 57,
+      "moving_error": [
+        46.507605980626025,
+        17.461746072114426
+      ],
+      "identity": 1.0,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:4",
+      "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init": 46,
+      "state": "98d7e2346932b6ba2631903e3e3cf9c72b30cbf81e8fc77ff2b84fd9f2f1eba6",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.5863045174149701,
+        0.4595166424215285
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 22,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "approach": 42,
+        "descend": 56,
+        "close": 22,
+        "lift": 21,
+        "carry": 31,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 186
+      },
+      "gates": {
+        "intervene": 5,
+        "uncertain": 6,
+        "best_policy": 7
+      },
+      "slots": 2,
+      "flow_updates": 103,
+      "lost": 1,
+      "initial": [
+        [
+          2.700329369419708,
+          0.0
+        ],
+        [
+          3.295265189097939,
+          2.091309789151873e-06
+        ]
+      ],
+      "windows": 104,
+      "error": [
+        28.317907166930866,
+        9.787585622146473
+      ],
+      "moving": 58,
+      "moving_error": [
+        30.726254670676212,
+        10.196117669544288
+      ],
+      "identity": 1.0,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.39803580684341094
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 15,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 27,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 330
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 1,
+      "initial": [
+        [
+          1.7701397705546444,
+          10.95071505480501
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        101.15227908633199,
+        37.62542970999057
+      ],
+      "moving": 16,
+      "moving_error": [
+        147.997922529077,
+        50.660405288278
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.3672131444965388
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 6,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 27,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 330
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 21,
+      "lost": 4,
+      "initial": [
+        [
+          2.175199838810157,
+          10.95071505480501
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        90.17517438554543,
+        29.916619765099135
+      ],
+      "moving": 15,
+      "moving_error": [
+        143.73557529649224,
+        43.014382834256544
+      ],
+      "identity": null,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.41109614811960643
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 27,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 330
+      },
+      "gates": {
+        "intervene": 3,
+        "best_policy": 3,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 1,
+      "initial": [
+        [
+          0.9608436864356268,
+          10.95071505480501
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        102.36592920665267,
+        38.90451556915271
+      ],
+      "moving": 16,
+      "moving_error": [
+        149.7870293272214,
+        53.57783386555452
+      ],
+      "identity": null,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        5.4432837483995574e-05
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 15,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 27,
+        "place": 16,
+        "release": 7,
+        "retract": 7,
+        "done": 327
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 1,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.7701397705546444,
+          10.95071505480501
+        ]
+      ],
+      "windows": 28,
+      "error": [
+        149.83294788978824,
+        56.74360850066836
+      ],
+      "moving": 19,
+      "moving_error": [
+        214.80809916475377,
+        76.71009689508426
+      ],
+      "identity": null,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 5,
+        "matches": 2,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 27,
+        "place": 13,
+        "release": 7,
+        "retract": 7,
+        "done": 330
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 2
+      },
+      "slots": 1,
+      "flow_updates": 24,
+      "lost": 1,
+      "initial": [
+        [
+          1.7701397705546444,
+          10.95071505480501
+        ]
+      ],
+      "windows": 25,
+      "error": [
+        101.15227908633199,
+        37.62542970999057
+      ],
+      "moving": 16,
+      "moving_error": [
+        147.997922529077,
+        50.660405288278
+      ],
+      "identity": null,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.27189106576190275
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 17,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 1,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 13,
+        "descend": 28,
+        "close": 11,
+        "lift": 14,
+        "carry": 29,
+        "place": 14,
+        "release": 7,
+        "retract": 7,
+        "done": 327
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 1,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 23,
+      "lost": 3,
+      "initial": [
+        [
+          0.9189365853024182,
+          11.763791625328855
+        ]
+      ],
+      "windows": 26,
+      "error": [
+        100.80157001687327,
+        73.11609235257829
+      ],
+      "moving": 17,
+      "moving_error": [
+        140.54895915279562,
+        101.84376075928076
+      ],
+      "identity": null,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 37,
+      "state": "285918a4d6be05692207c04c6a73bc0b46ff7da69b2c70d1bd84af9e38c99c4a",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.3318012309476595
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 10,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 38,
+        "descend": 44,
+        "close": 33,
+        "lift": 41,
+        "retry": 16,
+        "carry": 34,
+        "place": 18,
+        "release": 7,
+        "retract": 7,
+        "done": 212
+      },
+      "gates": {
+        "intervene": 7,
+        "weak_gain": 4
+      },
+      "slots": 1,
+      "flow_updates": 44,
+      "lost": 1,
+      "initial": [
+        [
+          1.7701397705546444,
+          10.95071505480501
+        ]
+      ],
+      "windows": 45,
+      "error": [
+        150.23904628567544,
+        104.74257528601946
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": null,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:5",
+      "instruction": "pick up the book and place it in the back compartment of the caddy",
+      "init": 46,
+      "state": "e28c4e4d2a1b122ed427681b8cac635fcb90f19d8d3ee8370d5c6fc346e3108f",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 1,
+      "releases": 1,
+      "rechecks": [
+        0.7652902751871716
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 18,
+        "matches": 4,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 12,
+        "descend": 28,
+        "close": 11,
+        "lift": 13,
+        "carry": 27,
+        "place": 12,
+        "release": 7,
+        "retract": 7,
+        "done": 333
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 2,
+        "weak_gain": 1
+      },
+      "slots": 1,
+      "flow_updates": 22,
+      "lost": 2,
+      "initial": [
+        [
+          2.659874332713829,
+          15.001484079504877
+        ]
+      ],
+      "windows": 24,
+      "error": [
+        101.97438126690184,
+        60.60147887705006
+      ],
+      "moving": 14,
+      "moving_error": [
+        164.85291294591326,
+        82.5050650911104
+      ],
+      "identity": null,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.8230797049470371,
+        0.36236556321966323
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 18,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 62,
+        "close": 44,
+        "lift": 44,
+        "carry": 43,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 115
+      },
+      "gates": {
+        "uncertain": 10,
+        "best_policy": 5,
+        "intervene": 4
+      },
+      "slots": 2,
+      "flow_updates": 130,
+      "lost": 0,
+      "initial": [
+        [
+          1.5266842705019987,
+          0.0
+        ],
+        [
+          3.8195236955369003,
+          0.0
+        ]
+      ],
+      "windows": 130,
+      "error": [
+        106.06035468223628,
+        23.276382708408907
+      ],
+      "moving": 56,
+      "moving_error": [
+        76.3370026794037,
+        19.62012633036229
+      ],
+      "identity": 0.8,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.7091758718051461,
+        0.0
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 15,
+        "matches": 5,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 35,
+        "descend": 62,
+        "close": 44,
+        "lift": 44,
+        "carry": 44,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 113
+      },
+      "gates": {
+        "uncertain": 9,
+        "best_policy": 3,
+        "intervene": 5,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 114,
+      "lost": 18,
+      "initial": [
+        [
+          0.8809148457328471,
+          0.0
+        ],
+        [
+          0.31627209625638747,
+          0.0
+        ]
+      ],
+      "windows": 132,
+      "error": [
+        80.72255906480221,
+        6.990039469137704
+      ],
+      "moving": 57,
+      "moving_error": [
+        18.44590906050126,
+        10.687543502225958
+      ],
+      "identity": 0.8787878787878788,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.5724375592153697,
+        0.14579538074535456
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 62,
+        "close": 44,
+        "lift": 44,
+        "carry": 44,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 114
+      },
+      "gates": {
+        "uncertain": 10,
+        "best_policy": 3,
+        "intervene": 4,
+        "weak_gain": 1,
+        "ambiguous": 1
+      },
+      "slots": 2,
+      "flow_updates": 130,
+      "lost": 0,
+      "initial": [
+        [
+          1.269695094711543,
+          0.0
+        ],
+        [
+          3.8195236955369003,
+          0.0
+        ]
+      ],
+      "windows": 130,
+      "error": [
+        107.89486531821328,
+        20.100041397917586
+      ],
+      "moving": 56,
+      "moving_error": [
+        67.67240046677772,
+        25.808401939200156
+      ],
+      "identity": 0.8153846153846154,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.009031391838748104,
+        0.13045216213897093
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 20,
+        "matches": 8,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 61,
+        "close": 44,
+        "lift": 44,
+        "carry": 44,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 115
+      },
+      "gates": {
+        "uncertain": 9,
+        "best_policy": 4,
+        "weak_gain": 1,
+        "intervene": 5
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.5266842705019987,
+          0.0
+        ],
+        [
+          3.8195236955369003,
+          0.0
+        ]
+      ],
+      "windows": 130,
+      "error": [
+        110.82100478737175,
+        3.9772146343270203
+      ],
+      "moving": 56,
+      "moving_error": [
+        252.2221129506275,
+        8.159194528608078
+      ],
+      "identity": 0.6,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 6,
+        "matches": 3,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 62,
+        "close": 44,
+        "lift": 44,
+        "carry": 43,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 115
+      },
+      "gates": {
+        "uncertain": 10,
+        "best_policy": 5,
+        "intervene": 4
+      },
+      "slots": 2,
+      "flow_updates": 130,
+      "lost": 0,
+      "initial": [
+        [
+          1.5266842705019987,
+          0.0
+        ],
+        [
+          3.8195236955369003,
+          0.0
+        ]
+      ],
+      "windows": 130,
+      "error": [
+        106.06035468223628,
+        23.276382708408907
+      ],
+      "moving": 56,
+      "moving_error": [
+        76.3370026794037,
+        19.62012633036229
+      ],
+      "identity": 0.8,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.7999417725278594,
+        0.10867493956274758
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 17,
+        "matches": 7,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 34,
+        "descend": 61,
+        "close": 44,
+        "lift": 44,
+        "carry": 45,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 114
+      },
+      "gates": {
+        "uncertain": 12,
+        "best_policy": 3,
+        "intervene": 2,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 130,
+      "lost": 0,
+      "initial": [
+        [
+          1.2442899263228344,
+          0.0
+        ],
+        [
+          2.759762458875708,
+          0.0
+        ]
+      ],
+      "windows": 130,
+      "error": [
+        115.81305460858513,
+        13.565164902046805
+      ],
+      "moving": 56,
+      "moving_error": [
+        91.29260124624776,
+        23.221982275670005
+      ],
+      "identity": 0.8076923076923077,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 37,
+      "state": "c5c7d406432c38b312e11a059343b67bf14efc74d25a0f9bdea20ba2b661ab92",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.6516375240051379,
+        0.5150209457500889
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 19,
+        "matches": 8,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 44,
+        "descend": 70,
+        "close": 44,
+        "lift": 48,
+        "carry": 49,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 87
+      },
+      "gates": {
+        "uncertain": 10,
+        "weak_gain": 1,
+        "best_policy": 4,
+        "intervene": 3,
+        "ambiguous": 2
+      },
+      "slots": 2,
+      "flow_updates": 142,
+      "lost": 0,
+      "initial": [
+        [
+          1.5266842705019987,
+          0.0
+        ],
+        [
+          3.8195236955369003,
+          0.0
+        ]
+      ],
+      "windows": 142,
+      "error": [
+        109.5145006567079,
+        13.035960407012626
+      ],
+      "moving": 61,
+      "moving_error": [
+        95.2725080956151,
+        14.47940729869725
+      ],
+      "identity": 0.8169014084507042,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:6",
+      "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init": 46,
+      "state": "b9f420d77d540e5ba1bb3286fb67cd133d38b708df502e29c4a10c755643daf6",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.8191637815519448,
+        0.3921075137471801
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 18,
+        "matches": 8,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 60,
+        "close": 44,
+        "lift": 44,
+        "carry": 40,
+        "place": 52,
+        "release": 14,
+        "retract": 14,
+        "retry": 16,
+        "done": 133
+      },
+      "gates": {
+        "intervene": 7,
+        "best_policy": 3,
+        "uncertain": 7
+      },
+      "slots": 2,
+      "flow_updates": 126,
+      "lost": 0,
+      "initial": [
+        [
+          1.8330388875916035,
+          0.0
+        ],
+        [
+          6.873173712271662,
+          0.0
+        ]
+      ],
+      "windows": 126,
+      "error": [
+        83.090176139576,
+        19.53560273574848
+      ],
+      "moving": 54,
+      "moving_error": [
+        68.3276726337676,
+        14.280427338933873
+      ],
+      "identity": 0.9047619047619048,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.31756986177422075,
+        0.32320537777460107
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 23,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 1,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 37,
+        "descend": 64,
+        "close": 44,
+        "lift": 46,
+        "retry": 16,
+        "carry": 39,
+        "place": 25,
+        "release": 14,
+        "retract": 14,
+        "done": 151
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 9,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 122,
+      "lost": 0,
+      "initial": [
+        [
+          297.00932138972786,
+          0.0
+        ],
+        [
+          159.0107574215165,
+          0.0
+        ]
+      ],
+      "windows": 122,
+      "error": [
+        260.2586696173115,
+        17.43767994074803
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.011975229834034115
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 11,
+        "matches": 2,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 121,
+        "descend": 119,
+        "close": 60,
+        "lift": 58,
+        "retry": 32,
+        "carry": 31,
+        "place": 15,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 10,
+        "best_policy": 6,
+        "weak_gain": 3,
+        "ambiguous": 1,
+        "uncertain": 2
+      },
+      "slots": 2,
+      "flow_updates": 88,
+      "lost": 80,
+      "initial": [
+        [
+          275.2742636727883,
+          0.0
+        ],
+        [
+          215.7068383832702,
+          0.0
+        ]
+      ],
+      "windows": 168,
+      "error": [
+        293.69136248912537,
+        4.000390035186216
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.008256670924595946,
+        0.7550056905377858
+      ],
+      "retries": 3,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 54,
+        "descend": 92,
+        "close": 55,
+        "lift": 59,
+        "retry": 24,
+        "carry": 70,
+        "place": 28,
+        "release": 14,
+        "retract": 14,
+        "done": 40
+      },
+      "gates": {
+        "intervene": 12,
+        "best_policy": 7,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 169,
+      "lost": 1,
+      "initial": [
+        [
+          164.7997644027448,
+          0.0
+        ],
+        [
+          337.3318757592665,
+          0.0
+        ]
+      ],
+      "windows": 170,
+      "error": [
+        306.99864573257264,
+        18.712120790684185
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.4,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.029652640384072445,
+        0.00046703040385777557
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 23,
+        "matches": 12,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 6,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 36,
+        "descend": 64,
+        "close": 44,
+        "lift": 46,
+        "retry": 16,
+        "carry": 38,
+        "place": 30,
+        "release": 14,
+        "retract": 14,
+        "done": 148
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 8,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          297.00932138972786,
+          0.0
+        ],
+        [
+          159.0107574215165,
+          0.0
+        ]
+      ],
+      "windows": 132,
+      "error": [
+        228.01003027925424,
+        0.0
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [],
+      "retries": 2,
+      "counts": {
+        "detections": 10,
+        "matches": 4,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 37,
+        "descend": 64,
+        "close": 44,
+        "lift": 46,
+        "retry": 16,
+        "carry": 38,
+        "place": 23,
+        "release": 14,
+        "retract": 14,
+        "done": 154
+      },
+      "gates": {
+        "best_policy": 5,
+        "intervene": 9,
+        "weak_gain": 1
+      },
+      "slots": 2,
+      "flow_updates": 118,
+      "lost": 0,
+      "initial": [
+        [
+          297.00932138972786,
+          0.0
+        ],
+        [
+          159.0107574215165,
+          0.0
+        ]
+      ],
+      "windows": 118,
+      "error": [
+        259.32974500687374,
+        14.666278986769013
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.7376878865034878,
+        0.025593551925060843
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 15,
+        "matches": 8,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 39,
+        "descend": 120,
+        "close": 66,
+        "lift": 79,
+        "retry": 32,
+        "carry": 38,
+        "place": 26,
+        "release": 14,
+        "retract": 14,
+        "done": 22
+      },
+      "gates": {
+        "intervene": 8,
+        "best_policy": 4,
+        "weak_gain": 4
+      },
+      "slots": 2,
+      "flow_updates": 172,
+      "lost": 2,
+      "initial": [
+        [
+          226.96813651321614,
+          0.0
+        ],
+        [
+          170.4705322676737,
+          0.0
+        ]
+      ],
+      "windows": 174,
+      "error": [
+        327.0418507496622,
+        14.521777556609967
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 37,
+      "state": "ea375fe6e5ab07d98517f79dde31b51b12da35ee288c9844058c7b361ff4c0b7",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.020928198245584458
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 16,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 50,
+        "descend": 130,
+        "close": 66,
+        "lift": 70,
+        "retry": 32,
+        "carry": 43,
+        "place": 42,
+        "release": 10,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 6,
+        "intervene": 10,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 165,
+      "lost": 9,
+      "initial": [
+        [
+          297.00932138972786,
+          0.0
+        ],
+        [
+          159.0107574215165,
+          0.0
+        ]
+      ],
+      "windows": 174,
+      "error": [
+        326.52364761277846,
+        13.295469298875233
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:7",
+      "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+      "init": 46,
+      "state": "950d1766c5499e1c2ebaa12e7115e1cbe5f0af33c2d530a5129d76b37cf94fee",
+      "seed": 35046,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.291598186080282,
+        0.6222956918691515
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 23,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 43,
+        "descend": 86,
+        "close": 66,
+        "lift": 74,
+        "retry": 32,
+        "carry": 39,
+        "place": 25,
+        "release": 14,
+        "retract": 14,
+        "done": 57
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 10,
+        "ambiguous": 1,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 0,
+      "initial": [
+        [
+          287.9376829382553,
+          1.2074182697257333e-06
+        ],
+        [
+          151.66494956992034,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 156,
+      "error": [
+        279.96156365348287,
+        18.871849916283203
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.5,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [
+        0.36093777490964857
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 22,
+        "matches": 10,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 74,
+        "descend": 63,
+        "close": 55,
+        "lift": 56,
+        "retry": 32,
+        "carry": 35,
+        "place": 19,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 11,
+        "ambiguous": 1,
+        "weak_gain": 1
+      },
+      "slots": 3,
+      "flow_updates": 243,
+      "lost": 6,
+      "initial": [
+        [
+          430.4137788234084,
+          0.0
+        ],
+        [
+          414.3078040844963,
+          1.2074182697257333e-06
+        ],
+        [
+          482.52073720612793,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 249,
+      "error": [
+        408.62518475560654,
+        28.873976959466923
+      ],
+      "moving": 70,
+      "moving_error": [
+        270.9699383443343,
+        74.19126728213409
+      ],
+      "identity": 0.14457831325301207,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 2,
+      "rechecks": [
+        0.6223099127522322
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 5,
+        "matches": 5,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 52,
+        "descend": 68,
+        "close": 44,
+        "lift": 45,
+        "retry": 16,
+        "carry": 53,
+        "place": 45,
+        "release": 14,
+        "retract": 11
+      },
+      "gates": {
+        "best_policy": 7,
+        "intervene": 8,
+        "weak_gain": 2,
+        "uncertain": 2
+      },
+      "slots": 3,
+      "flow_updates": 226,
+      "lost": 35,
+      "initial": [
+        [
+          432.17759929916036,
+          0.0
+        ],
+        [
+          436.9715779661521,
+          1.2074182697257333e-06
+        ],
+        [
+          25.988430379803937,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 261,
+      "error": [
+        298.677851161796,
+        36.11140990270028
+      ],
+      "moving": 83,
+      "moving_error": [
+        331.4166065670887,
+        96.48837403376795
+      ],
+      "identity": 0.4482758620689657,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 2,
+      "rechecks": [
+        0.16792699704878591,
+        0.1497322008394987
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 50,
+        "descend": 56,
+        "close": 22,
+        "lift": 19,
+        "carry": 39,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "done": 70
+      },
+      "gates": {
+        "intervene": 4,
+        "best_policy": 7,
+        "weak_gain": 2,
+        "uncertain": 4,
+        "ambiguous": 1
+      },
+      "slots": 3,
+      "flow_updates": 210,
+      "lost": 0,
+      "initial": [
+        [
+          373.60471929460675,
+          0.0
+        ],
+        [
+          245.3517655688703,
+          1.2074182697257333e-06
+        ],
+        [
+          60.8414729159337,
+          1.2074182697257333e-06
+        ]
+      ],
+      "windows": 210,
+      "error": [
+        225.03567439279826,
+        20.90569521513749
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.2857142857142857,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [
+        0.02610574414182105
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 16,
+        "matches": 10,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 3,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 72,
+        "descend": 62,
+        "close": 55,
+        "lift": 57,
+        "retry": 26,
+        "carry": 35,
+        "place": 27,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 9,
+        "weak_gain": 2,
+        "best_policy": 4,
+        "uncertain": 3
+      },
+      "slots": 3,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          429.79978667626636,
+          0.0
+        ],
+        [
+          438.656816850117,
+          0.0
+        ],
+        [
+          479.74232527978455,
+          0.0
+        ]
+      ],
+      "windows": 249,
+      "error": [
+        459.436217011006,
+        22.144255120945783
+      ],
+      "moving": 70,
+      "moving_error": [
+        474.07404725121023,
+        78.09146325015514
+      ],
+      "identity": 0.0,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 4,
+      "counts": {
+        "detections": 7,
+        "matches": 6,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 74,
+        "descend": 64,
+        "close": 55,
+        "lift": 56,
+        "retry": 32,
+        "carry": 34,
+        "place": 19,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 12,
+        "weak_gain": 1
+      },
+      "slots": 3,
+      "flow_updates": 244,
+      "lost": 5,
+      "initial": [
+        [
+          431.37643634948614,
+          0.0
+        ],
+        [
+          415.0682327952376,
+          0.0
+        ],
+        [
+          482.72937608839027,
+          0.0
+        ]
+      ],
+      "windows": 249,
+      "error": [
+        414.11112426715175,
+        34.634873818891776
+      ],
+      "moving": 70,
+      "moving_error": [
+        262.56120767885267,
+        76.38210250297283
+      ],
+      "identity": 0.14457831325301207,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [
+        0.3728618400099123
+      ],
+      "retries": 4,
+      "counts": {
+        "detections": 19,
+        "matches": 9,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 63,
+        "descend": 70,
+        "close": 55,
+        "lift": 57,
+        "retry": 32,
+        "carry": 25,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 4,
+        "intervene": 9,
+        "weak_gain": 1,
+        "uncertain": 3
+      },
+      "slots": 3,
+      "flow_updates": 210,
+      "lost": 36,
+      "initial": [
+        [
+          440.25592959418225,
+          0.0
+        ],
+        [
+          353.1341934675094,
+          0.0
+        ],
+        [
+          491.4783650185675,
+          0.0
+        ]
+      ],
+      "windows": 246,
+      "error": [
+        464.18909224092306,
+        14.892233191254583
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.4878048780487804,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 37,
+      "state": "9dbe7f7d71566d8f52626d9c8dcc15d476c71cb5d3c99eb268b8ee0508445706",
+      "seed": 35037,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [
+        0.24725361773175505
+      ],
+      "retries": 3,
+      "counts": {
+        "detections": 19,
+        "matches": 9,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 84,
+        "descend": 68,
+        "close": 44,
+        "lift": 47,
+        "retry": 24,
+        "carry": 39,
+        "place": 28,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 6,
+        "uncertain": 3,
+        "weak_gain": 3,
+        "best_policy": 5
+      },
+      "slots": 3,
+      "flow_updates": 174,
+      "lost": 66,
+      "initial": [
+        [
+          428.1608130211864,
+          0.0
+        ],
+        [
+          414.20192159821005,
+          0.0
+        ],
+        [
+          482.7112698385275,
+          0.0
+        ]
+      ],
+      "windows": 240,
+      "error": [
+        414.44542650941224,
+        50.197375073853145
+      ],
+      "moving": 70,
+      "moving_error": [
+        294.65382491882104,
+        128.6062348579861
+      ],
+      "identity": 0.12916666666666665,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:8",
+      "instruction": "put both moka pots on the stove",
+      "init": 46,
+      "state": "5d8322ea3150fd7441398b0985f37b5d0de9b07daa338cb2e13feb577cd70319",
+      "seed": 35046,
+      "known": false,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 3,
+      "releases": 1,
+      "rechecks": [
+        0.26286034155338084
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 16,
+        "matches": 10,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 2,
+        "waits": 0,
+        "reanchors": 1
+      },
+      "phases": {
+        "turnon": 102,
+        "approach": 62,
+        "descend": 64,
+        "close": 44,
+        "lift": 44,
+        "retry": 16,
+        "carry": 47,
+        "place": 57,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 11,
+        "weak_gain": 4,
+        "best_policy": 4,
+        "uncertain": 2
+      },
+      "slots": 3,
+      "flow_updates": 236,
+      "lost": 4,
+      "initial": [
+        [
+          468.32737288190634,
+          0.0
+        ],
+        [
+          347.49184298152875,
+          0.0
+        ],
+        [
+          3.558330312965602,
+          0.0
+        ]
+      ],
+      "windows": 240,
+      "error": [
+        282.8923620531459,
+        13.759937531383803
+      ],
+      "moving": 0,
+      "moving_error": null,
+      "identity": 0.9791666666666666,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.28591521800839975
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 25,
+        "matches": 3,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 143,
+        "lift": 33,
+        "retry": 16,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 5,
+        "weak_gain": 2,
+        "intervene": 5,
+        "uncertain": 7
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 2,
+      "initial": [
+        [
+          1.1531740840552598,
+          0.0
+        ],
+        [
+          22.95817865516463,
+          0.0
+        ]
+      ],
+      "windows": 158,
+      "error": [
+        184.97781090976764,
+        9.053257816055691
+      ],
+      "moving": 77,
+      "moving_error": [
+        137.7638305016656,
+        8.802527974457515
+      ],
+      "identity": 0.6835443037974683,
+      "arm": "full"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.002341405043242318,
+        0.003125490670309337
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 24,
+        "matches": 6,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 33,
+        "lift": 25,
+        "carry": 76,
+        "place": 89,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "best_policy": 17,
+        "weak_gain": 3,
+        "intervene": 7,
+        "uncertain": 4
+      },
+      "slots": 2,
+      "flow_updates": 139,
+      "lost": 27,
+      "initial": [
+        [
+          1.3867225387190265,
+          1.2074182697257333e-06
+        ],
+        [
+          24.009277872623045,
+          0.0
+        ]
+      ],
+      "windows": 166,
+      "error": [
+        161.99254677355347,
+        16.255385553813817
+      ],
+      "moving": 81,
+      "moving_error": [
+        136.98962295457915,
+        10.722454827070848
+      ],
+      "identity": 0.5963855421686747,
+      "arm": "single"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.32151616508090375
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 0,
+        "matches": 0,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 143,
+        "lift": 33,
+        "retry": 16,
+        "carry": 29,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 6,
+        "weak_gain": 1,
+        "intervene": 5,
+        "uncertain": 4,
+        "ambiguous": 3
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 2,
+      "initial": [
+        [
+          1.1531745307828527,
+          1.2074182697257333e-06
+        ],
+        [
+          20.394055112770825,
+          0.0
+        ]
+      ],
+      "windows": 158,
+      "error": [
+        180.12813995932765,
+        11.40982579894628
+      ],
+      "moving": 77,
+      "moving_error": [
+        129.55899207488443,
+        10.407543000566202
+      ],
+      "identity": 0.7088607594936709,
+      "arm": "no_open"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 2,
+      "rechecks": [
+        0.034192291625202355,
+        0.034192291625202355
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 44,
+        "matches": 10,
+        "checks": 2,
+        "corrections": 0,
+        "switches": 0,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 33,
+        "lift": 42,
+        "carry": 84,
+        "place": 64,
+        "release": 14,
+        "retract": 14,
+        "retry": 16
+      },
+      "gates": {
+        "best_policy": 18,
+        "weak_gain": 2,
+        "intervene": 9,
+        "uncertain": 1
+      },
+      "slots": 2,
+      "flow_updates": 0,
+      "lost": 0,
+      "initial": [
+        [
+          1.1531741870225845,
+          0.0
+        ],
+        [
+          27.53447348817987,
+          0.0
+        ]
+      ],
+      "windows": 164,
+      "error": [
+        74.60953336971981,
+        8.476745118274792e-07
+      ],
+      "moving": 76,
+      "moving_error": [
+        157.951029734216,
+        0.0
+      ],
+      "identity": 1.0,
+      "arm": "no_track"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [],
+      "retries": 0,
+      "counts": {
+        "detections": 13,
+        "matches": 3,
+        "checks": 0,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 297,
+        "lift": 10,
+        "carry": 36,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 5,
+        "weak_gain": 3,
+        "intervene": 4
+      },
+      "slots": 2,
+      "flow_updates": 153,
+      "lost": 1,
+      "initial": [
+        [
+          1.7576757582143037,
+          0.0
+        ],
+        [
+          29.175562172597022,
+          0.0
+        ]
+      ],
+      "windows": 154,
+      "error": [
+        232.68525486259043,
+        35.28063482288551
+      ],
+      "moving": 75,
+      "moving_error": [
+        172.6950431118552,
+        26.83863122329363
+      ],
+      "identity": 0.474025974025974,
+      "arm": "no_verify"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.5470032710214741
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 23,
+        "matches": 6,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 144,
+        "lift": 33,
+        "retry": 16,
+        "carry": 28,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 7,
+        "weak_gain": 2,
+        "intervene": 4,
+        "uncertain": 6
+      },
+      "slots": 2,
+      "flow_updates": 153,
+      "lost": 7,
+      "initial": [
+        [
+          1.46418430384744,
+          0.0
+        ],
+        [
+          117.92105113312672,
+          0.0
+        ]
+      ],
+      "windows": 160,
+      "error": [
+        296.1213781105749,
+        27.280466238853155
+      ],
+      "moving": 78,
+      "moving_error": [
+        324.4656823880868,
+        22.762172148655406
+      ],
+      "identity": 0.21875,
+      "arm": "visual_noise"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 37,
+      "state": "14b7ce304678ccdeb9520e3091a1ff6865bb117ca633cb2d7aadad2e9597ebd4",
+      "seed": 35037,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.4444850792571649
+      ],
+      "retries": 2,
+      "counts": {
+        "detections": 26,
+        "matches": 5,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 99,
+        "descend": 84,
+        "close": 137,
+        "lift": 36,
+        "retry": 16,
+        "carry": 32,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "best_policy": 7,
+        "intervene": 3,
+        "uncertain": 6,
+        "ambiguous": 2,
+        "weak_gain": 2
+      },
+      "slots": 2,
+      "flow_updates": 140,
+      "lost": 18,
+      "initial": [
+        [
+          1.153175774627999,
+          0.0
+        ],
+        [
+          15.678038237042855,
+          0.0
+        ]
+      ],
+      "windows": 158,
+      "error": [
+        139.81632211999977,
+        15.689540526598032
+      ],
+      "moving": 77,
+      "moving_error": [
+        118.55326745112835,
+        20.916857453172465
+      ],
+      "identity": 0.7911392405063291,
+      "arm": "delay"
+    },
+    {
+      "task": "libero_10:9",
+      "instruction": "put the yellow and white mug in the microwave and close it",
+      "init": 46,
+      "state": "2451da222ffec10a5559168fc1a499e1b71e424386eb82406b2ab74ea671d8d6",
+      "seed": 35046,
+      "known": true,
+      "steps": 460,
+      "success": false,
+      "stable": false,
+      "post": [],
+      "forecast": null,
+      "inspections": [],
+      "goals": 2,
+      "releases": 1,
+      "rechecks": [
+        0.061549588556780416
+      ],
+      "retries": 0,
+      "counts": {
+        "detections": 27,
+        "matches": 7,
+        "checks": 1,
+        "corrections": 0,
+        "switches": 1,
+        "waits": 0,
+        "reanchors": 0
+      },
+      "phases": {
+        "approach": 33,
+        "descend": 28,
+        "close": 302,
+        "lift": 6,
+        "carry": 35,
+        "place": 32,
+        "release": 7,
+        "retract": 7
+      },
+      "gates": {
+        "intervene": 5,
+        "best_policy": 5,
+        "weak_gain": 1,
+        "uncertain": 1
+      },
+      "slots": 2,
+      "flow_updates": 156,
+      "lost": 2,
+      "initial": [
+        [
+          1.5715861224626608,
+          0.0
+        ],
+        [
+          4.206834661662453,
+          0.0
+        ]
+      ],
+      "windows": 158,
+      "error": [
+        130.4373965677454,
+        46.85862570535066
+      ],
+      "moving": 154,
+      "moving_error": [
+        133.41043162317786,
+        48.064704670573946
+      ],
+      "identity": 1.0,
+      "arm": "full"
+    }
+  ]
+}
