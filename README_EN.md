@@ -59,6 +59,8 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 - **Defaults**. The repository includes JEPA v2 weights. Simulation-only visual MPC reranking defaults to off (`visual_mpc_weight = 0.0`). The recorder renders 30 frames per simulated second. Studio measures live control frequency separately.
 - **Simulation experiments**. Follow the [seven-domain evaluation](./benchmarks/JEPA_V3_REPORT.md), [action contrast study](./benchmarks/JEPA_V3_CONTRAST_REPORT.md), [v3.1 closed-loop control](./benchmarks/JEPA_V31_REPORT.md), [v3.2 contact feedback](./benchmarks/JEPA_V32_REPORT.md) and [v3.3 recovery experiments](./benchmarks/run_v33.py). Experimental checkpoints and training datasets are separate local inputs.
 
+The [v3.3 paired evaluation](./benchmarks/JEPA_V33_REPORT.md) covers eight tasks with three initial states each. Fixed gating completed 5/24 episodes and the direct policy completed 3/24. Adaptive gating completed 4/24 with or without recovery, with identical [per-episode outcomes](./benchmarks/results/v33/paired.csv).
+
 
 ---
 

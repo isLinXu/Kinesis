@@ -1,0 +1,281 @@
+{
+  "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+  "model": "38b8982a8b91697c7030c5fcea74f56fa353958830dc3aa8e962ff4a57e516f1",
+  "arms": {
+    "direct": {
+      "n": 24,
+      "successes": 3,
+      "steps": 4438,
+      "plans": 1123,
+      "stages": {
+        "lift_without_completion": 3,
+        "success": 3,
+        "no_finger_contact": 11,
+        "contact_without_bilateral_grasp": 3,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 1
+      },
+      "choices": {
+        "policy": 1123
+      },
+      "reasons": {
+        "direct": 1042,
+        "recover": 81
+      },
+      "recovery_chunks": 81,
+      "recovery_episodes": 15,
+      "successes_with_recovery": 0,
+      "placement_chunks": 87,
+      "targets": 27,
+      "contact": 10,
+      "bilateral": 7,
+      "raised": 7,
+      "by_init": {
+        "21": 0,
+        "31": 2,
+        "41": 1
+      },
+      "attempts": 27,
+      "retry_contacts": 1,
+      "retry_grasps": 0,
+      "phases": {
+        "approach": 573,
+        "grasp": 139,
+        "carry": 246,
+        "place": 60,
+        "release": 27,
+        "engage": 41,
+        "pull": 37
+      },
+      "windows": 775,
+      "errors_mm": [
+        3.7347208020909894,
+        7.791448529975417
+      ],
+      "moving": 154,
+      "moving_mm": [
+        12.75152444532255,
+        38.668511888634725
+      ]
+    },
+    "fixed": {
+      "n": 24,
+      "successes": 5,
+      "steps": 4251,
+      "plans": 1074,
+      "stages": {
+        "success": 5,
+        "grasp_without_lift": 1,
+        "lift_without_completion": 4,
+        "contact_without_bilateral_grasp": 4,
+        "no_finger_contact": 3,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 4
+      },
+      "choices": {
+        "translate": 386,
+        "policy": 470,
+        "align": 93,
+        "transport": 66,
+        "place": 9,
+        "timing": 19,
+        "rotate": 29,
+        "lower": 2
+      },
+      "reasons": {
+        "intervene": 604,
+        "weak_gain": 212,
+        "uncertain": 184,
+        "recover": 70,
+        "best_policy": 4
+      },
+      "recovery_chunks": 70,
+      "recovery_episodes": 15,
+      "successes_with_recovery": 0,
+      "placement_chunks": 134,
+      "targets": 27,
+      "contact": 18,
+      "bilateral": 14,
+      "raised": 13,
+      "by_init": {
+        "21": 1,
+        "31": 3,
+        "41": 1
+      },
+      "attempts": 25,
+      "retry_contacts": 1,
+      "retry_grasps": 0,
+      "phases": {
+        "approach": 461,
+        "grasp": 146,
+        "carry": 249,
+        "place": 115,
+        "release": 19,
+        "engage": 31,
+        "pull": 53
+      },
+      "windows": 727,
+      "errors_mm": [
+        5.426401253599773,
+        10.08964955941838
+      ],
+      "moving": 209,
+      "moving_mm": [
+        14.647038249507197,
+        34.44115918317581
+      ]
+    },
+    "no_recovery": {
+      "n": 24,
+      "successes": 4,
+      "steps": 4340,
+      "plans": 1098,
+      "stages": {
+        "lift_without_completion": 4,
+        "success": 4,
+        "contact_without_bilateral_grasp": 5,
+        "no_finger_contact": 3,
+        "grasp_without_lift": 1,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 4
+      },
+      "choices": {
+        "translate": 337,
+        "policy": 574,
+        "transport": 84,
+        "align": 51,
+        "timing": 26,
+        "rotate": 19,
+        "place": 5,
+        "lower": 2
+      },
+      "reasons": {
+        "intervene": 524,
+        "weak_gain": 329,
+        "uncertain": 209,
+        "ambiguous": 31,
+        "best_policy": 5
+      },
+      "recovery_chunks": 0,
+      "recovery_episodes": 0,
+      "successes_with_recovery": 0,
+      "placement_chunks": 213,
+      "targets": 27,
+      "contact": 18,
+      "bilateral": 13,
+      "raised": 12,
+      "by_init": {
+        "21": 0,
+        "31": 3,
+        "41": 1
+      },
+      "attempts": 0,
+      "retry_contacts": 0,
+      "retry_grasps": 0,
+      "phases": {
+        "approach": 363,
+        "grasp": 125,
+        "carry": 309,
+        "place": 175,
+        "release": 38,
+        "engage": 29,
+        "pull": 59
+      },
+      "windows": 750,
+      "errors_mm": [
+        6.048501953169805,
+        10.748418512217588
+      ],
+      "moving": 227,
+      "moving_mm": [
+        15.003240207145028,
+        34.87974547874621
+      ]
+    },
+    "adaptive": {
+      "n": 24,
+      "successes": 4,
+      "steps": 4340,
+      "plans": 1098,
+      "stages": {
+        "lift_without_completion": 4,
+        "success": 4,
+        "contact_without_bilateral_grasp": 5,
+        "no_finger_contact": 3,
+        "grasp_without_lift": 1,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 4
+      },
+      "choices": {
+        "translate": 337,
+        "policy": 562,
+        "transport": 90,
+        "align": 64,
+        "timing": 20,
+        "rotate": 19,
+        "place": 5,
+        "lower": 1
+      },
+      "reasons": {
+        "intervene": 536,
+        "weak_gain": 283,
+        "uncertain": 183,
+        "ambiguous": 24,
+        "best_policy": 5,
+        "recover": 67
+      },
+      "recovery_chunks": 67,
+      "recovery_episodes": 13,
+      "successes_with_recovery": 0,
+      "placement_chunks": 168,
+      "targets": 27,
+      "contact": 18,
+      "bilateral": 13,
+      "raised": 12,
+      "by_init": {
+        "21": 0,
+        "31": 3,
+        "41": 1
+      },
+      "attempts": 23,
+      "retry_contacts": 1,
+      "retry_grasps": 0,
+      "phases": {
+        "approach": 404,
+        "grasp": 143,
+        "carry": 295,
+        "place": 146,
+        "release": 22,
+        "engage": 29,
+        "pull": 59
+      },
+      "windows": 750,
+      "errors_mm": [
+        5.886279980612097,
+        10.773716190116476
+      ],
+      "moving": 229,
+      "moving_mm": [
+        14.946503800885726,
+        34.64962067150577
+      ]
+    }
+  },
+  "paired": {
+    "direct_to_adaptive": {
+      "0->0": 19,
+      "1->1": 2,
+      "0->1": 2,
+      "1->0": 1
+    },
+    "fixed_to_adaptive": {
+      "1->0": 1,
+      "1->1": 4,
+      "0->0": 19
+    },
+    "no_recovery_to_adaptive": {
+      "0->0": 20,
+      "1->1": 4
+    }
+  }
+}

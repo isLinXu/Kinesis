@@ -59,6 +59,8 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 - **默认模型**。仓库附带 JEPA v2 权重。仿真中的视觉 MPC 重排默认关闭（`visual_mpc_weight = 0.0`）。视频每秒仿真时间渲染 30 帧，实际控制频率由运行时单独测量。
 - **仿真实验**。从[七域候选模型](./benchmarks/JEPA_V3_REPORT.md)与[动作对比实验](./benchmarks/JEPA_V3_CONTRAST_REPORT.md)到 [v3.1 闭环控制](./benchmarks/JEPA_V31_REPORT.md)、[v3.2 接触反馈](./benchmarks/JEPA_V32_REPORT.md)和 [v3.3 恢复策略](./benchmarks/run_v33.py)。训练数据与实验权重需自行准备。
 
+[v3.3 配对评测](./benchmarks/JEPA_V33_REPORT.md)覆盖 8 个任务，每个任务使用 3 个初始状态。固定门控完成 5/24，直接策略完成 3/24。自适应门控开启和关闭恢复时均完成 4/24，逐回合成败也完全相同。[对照数据](./benchmarks/results/v33/paired.csv)
+
 
 ---
 
