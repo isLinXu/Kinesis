@@ -53,6 +53,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.5 · 全部 40 项 LIBERO 任务
+
+OpenServo 在 **37/80** 个仿真回合首次达标，其中 **33/80** 在张开夹爪后连续 10 步保持成功。另有 240 个消融和扰动回合。三种策略在模板训练留出的指令上均为 0/16。
+
+| 控制器 | 起点 | 首次成功 | 持续成功 | 长程持续成功 |
+| --- | --- | ---: | ---: | ---: |
+| v3.4 适配基线 | 38、47 | 37/80 | 26/80 | 4/20 |
+| v3.5 PlacementServo | 38、47 | 36/80 | 34/80 | 4/20 |
+| v3.5 OpenServo | 37、46 | 37/80 | 33/80 | 3/20 |
+
+只有前两行使用相同起点，超出 v3.4 原生 8 项的任务共用指令适配器。低位慢放方案在配对实验中将持续成功率提高了 10 个百分点。OpenServo 使用另一组起点，一个回合的差距不足以判断两个分支的优劣。
+
+[OpenServo 完整栈](./benchmarks/JEPA_V35_REPORT.md) · [放置与恢复实验](./benchmarks/JEPA_V35_PAIRED.md) · [40 项逐任务 CSV](./benchmarks/results/v35/comparison.csv) · [项目主页](https://islinxu.github.io/Kinesis/?lang=zh#jepa-v35)
+
 ### JEPA v3.4 · 精细定位与重试
 
 完整策略在 **23/24** 个回合首次达成 LIBERO 目标，其中 **18/24** 在张开夹爪后连续 10 步保持成功。五种配置各运行 8 项已知任务，每项使用相同的 3 个留出起点，共 120 个仿真回合。

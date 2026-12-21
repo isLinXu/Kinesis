@@ -376,6 +376,25 @@
         </div>
       </div>
 
+      <article id="jepa-v35" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
+        <h3 data-en="JEPA v3.5 · 40 LIBERO tasks" data-zh="JEPA v3.5 · 全部 40 项 LIBERO 任务">JEPA v3.5 · 40 LIBERO tasks</h3>
+        <p data-en="OpenServo ran 320 simulated trials. The full controller reached the goal in 37 of 80 trials and kept it through ten open-gripper steps in 33. The other 240 tested ablations and disturbances." data-zh="OpenServo 共运行 320 个仿真回合。完整策略在 80 个回合中首次成功 37 次，其中 33 次在张开夹爪后连续 10 步达标。另 240 个回合用于消融和扰动测试。">OpenServo ran 320 simulated trials. The full controller reached the goal in 37 of 80 trials and kept it through ten open-gripper steps in 33. The other 240 tested ablations and disturbances.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th data-en="Controller" data-zh="控制器">Controller</th><th data-en="Starts" data-zh="起点">Starts</th><th data-en="First success" data-zh="首次成功">First success</th><th data-en="Sustained" data-zh="持续成功">Sustained</th><th data-en="Long-horizon sustained" data-zh="长程持续成功">Long-horizon sustained</th></tr></thead>
+            <tbody>
+              <tr><td data-en="v3.4 adapted" data-zh="v3.4 适配基线">v3.4 adapted</td><td>38, 47</td><td>37/80</td><td>26/80</td><td>4/20</td></tr>
+              <tr><td>v3.5 PlacementServo</td><td>38, 47</td><td>36/80</td><td>34/80</td><td>4/20</td></tr>
+              <tr class="highlight"><td>v3.5 OpenServo</td><td>37, 46</td><td>37/80</td><td>33/80</td><td>3/20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-en="Only the first two rows share starts and a common adapter beyond the eight original tasks. Sustained success rose by 10 percentage points in that comparison. OpenServo used different starts. All three scored 0/16 on held-out instructions." data-zh="仅前两行使用相同起点，在原生 8 项以外共用适配器。配对实验中持续成功率提高了 10 个百分点。OpenServo 使用另一组起点。三种策略在留出指令上均为 0/16。">Only the first two rows share starts and a common adapter beyond the eight original tasks. Sustained success rose by 10 percentage points in that comparison. OpenServo used different starts. All three scored 0/16 on held-out instructions.</p>
+        <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V35_REPORT.md" data-en="OpenServo study ↗" data-zh="完整栈报告 ↗">OpenServo study ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V35_PAIRED.md" data-en="Placement and recovery ↗" data-zh="放置与恢复 ↗">Placement and recovery ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/results/v35/comparison.csv" data-en="40-task CSV ↗" data-zh="逐任务数据 ↗">40-task CSV ↗</a>
+      </article>
+
       <article id="jepa-v34" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
         <h3 data-en="JEPA v3.4 · Can the robot hold the result after release?" data-zh="JEPA v3.4 · 松开夹爪后，任务还能保持成功吗？">JEPA v3.4 · Can the robot hold the result after release?</h3>
         <p data-en="The full controller reached the goal in 23 of 24 trials. In 18, the goal held through all ten open-gripper steps. Five configurations shared eight known LIBERO tasks and three held-out starts per task." data-zh="完整策略在 24 个回合中有 23 次达成目标，18 次在张开夹爪后连续 10 步保持成功。五种配置使用相同的 8 项已知 LIBERO 任务，每项 3 个留出起点。">The full controller reached the goal in 23 of 24 trials. In 18, the goal held through all ten open-gripper steps. Five configurations shared eight known LIBERO tasks and three held-out starts per task.</p>

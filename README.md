@@ -53,6 +53,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.5 · 40 LIBERO tasks
+
+OpenServo reached the goal in **37/80** simulated trials and held it for all ten open-gripper steps in **33/80**. The study includes 240 additional ablation and disturbance trials. All three controllers scored 0/16 on instructions held out from template fitting.
+
+| Controller | Starts | First success | Sustained success | Long-horizon sustained |
+| --- | --- | ---: | ---: | ---: |
+| v3.4 adapted baseline | 38, 47 | 37/80 | 26/80 | 4/20 |
+| v3.5 PlacementServo | 38, 47 | 36/80 | 34/80 | 4/20 |
+| v3.5 OpenServo | 37, 46 | 37/80 | 33/80 | 3/20 |
+
+Only the first two rows share starts. They use the same adapter beyond the eight original v3.4 tasks. Slower, lower placement improved sustained success by 10 percentage points in that paired study. The OpenServo results use different starts, so the one-trial gap cannot establish a ranking.
+
+[OpenServo study](./benchmarks/JEPA_V35_REPORT.md) · [Placement and recovery](./benchmarks/JEPA_V35_PAIRED.md) · [40-task CSV](./benchmarks/results/v35/comparison.csv) · [Project page](https://islinxu.github.io/Kinesis/#jepa-v35)
+
 ### JEPA v3.4 · Localization and recovery
 
 The full controller reached the LIBERO goal in **23/24** trials and kept it satisfied for ten consecutive open-gripper steps in **18/24**. Five configurations ran on the same eight known tasks and three held-out starts each (120 simulated episodes).
