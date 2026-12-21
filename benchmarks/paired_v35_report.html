@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinesis · LIBERO 40 配对评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#172e33;font:15px/1.65 system-ui,sans-serif}
+main{max-width:1130px;margin:auto;padding:40px 20px}small,header{color:#406467;font-weight:600}header{letter-spacing:.12em}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.03em;line-height:1.25;margin:14px 0}p{margin:8px 0 20px}
+nav,.grid{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}select{background:white;border:1px solid #a5b6b1;border-radius:8px;padding:9px;font:inherit;color:inherit}
+article{background:white;border:1px solid #d5dfda;border-radius:14px;padding:18px;flex:1 1 230px}
+b{font-size:22px}i{display:block;height:9px;background:#e6ece7;border-radius:8px;margin:5px 0 10px}
+i span{display:block;height:100%;background:#647794;border-radius:8px}.v35 span{background:#008470}
+table{width:100%;border-collapse:collapse;text-align:left;background:white;font-variant-numeric:tabular-nums}
+th,td{padding:11px 13px;border-bottom:1px solid #d5dfda;white-space:nowrap}th{background:#183b40;color:white}
+.wrap{overflow:auto;border-radius:10px}summary{cursor:pointer}details{max-width:440px;white-space:normal;min-width:170px}
+.good{color:#00715d}.bad{color:#a34124}footer{margin-top:24px;color:#465e61}
+</style>
+<main>
+<header>KINESIS &nbsp; / &nbsp; LIBERO 40 &nbsp; / &nbsp; PAIRED SIMULATION</header>
+<h1>放稳了吗？从首次达标到持续成功</h1>
+<p>比较 v3.4 与 v3.5 放置和恢复策略。每行对应同一任务、起点、种子与首帧。标准组每项两个起点，扰动组仅覆盖八项任务。点击任务展开指令、重试和松爪后的逐步结果。</p>
+<nav>
+<select aria-label="条件" id="condition"><option value="standard">标准组</option><option value="reference">扰动对照 · 原场景</option><option value="view">相机平移 25 mm</option><option value="yaw">物体旋转 ±15°</option></select>
+<select aria-label="套件" id="suite"><option value="">全部套件</option><option>libero_spatial</option><option>libero_object</option><option>libero_goal</option><option>libero_10</option></select>
+<select aria-label="模板" id="bank"><option value="">全部指令</option><option value="native">原生模板</option><option value="extended">扩展模板</option><option value="held_out">留出指令</option></select>
+<select aria-label="变化" id="change"><option value="">全部结果</option><option value="up">新增持续成功</option><option value="down">失去持续成功</option><option value="retry">发生重试</option></select>
+</nav>
+<div class="grid" id="metrics"></div>
+<section id="trajectory" style="margin-bottom:28px"></section>
+<div class="wrap"><table><thead><tr><th>任务与指令</th><th>起点</th><th>模板</th><th>v3.4</th><th>v3.5</th><th>步数 旧 / 新</th><th>重试 旧 / 新</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer>“持续”要求首次成功后张开夹爪，原位 5 步再上撤 5 步，十次判定全部成功。“间断”表示至少一步失去成功判定。重试次数不含单独返回先前槽位的次数。只有原生模板组直接使用原版 v3.4 模板，其余两组均共用扩展输入适配。留出的是模板拟合指令，不代表从未见过这些物体。所有数字限本次模拟。</footer>
+</main>
+<script>
+const data=/*EPISODES*/[];
+const $=id=>document.getElementById(id), names={native:'原生',extended:'扩展',held_out:'留出'};
+const probes=new Set(data.filter(d=>d.condition==='view').map(d=>d.task));
+function outcome(r){return r.stable?'持续':r.success?'间断':'未达标'}
+function detail(r){return (r.post.map(v=>v?'●':'○').join('')||'未触发检查')+' · 返回 '+r.returns+' 次'}
+function render(){
+const match=data.filter(d=>{
+ const {v34:a,v35:b}=d.results,cond=$('condition').value,group=$('suite').value;
+ return (cond==='reference'?probes.has(d.task)&&a.init===38&&d.condition==='standard':cond===d.condition)
+ &&(!group||d.task.split(':')[0]===group)&&(!$('bank').value||$('bank').value===d.bank)
+ &&({'':true,up:!a.stable&&b.stable,down:a.stable&&!b.stable,retry:a.retries+b.retries>0}[$('change').value])
+});
+const n=match.length;
+$('metrics').innerHTML=n?['首次成功','持续成功','发生重试'].map((title,i)=>{
+ const lines=['v34','v35'].map((arm,j)=>{
+ const k=match.filter(d=>d.results[arm][['success','stable','retries'][i]]).length;
+ return '<div>v3.'+(4+j)+' &nbsp; <b>'+k+'/'+n+'</b> · '+(100*k/n).toFixed(1)+'%<i class="'+arm+'"><span style="width:'+100*k/n+'%"></span></i></div>'
+ });return '<article><small>'+title+'</small>'+lines.join('')+'</article>'
+}).join(''):'这个组合没有评测回合。';
+const both=match.filter(d=>d.results.v34.success&&d.results.v35.success);
+const times=Array.from({length:10},(_,k)=>k);
+$('trajectory').innerHTML=both.length?
+ '<small>仅看两版均首次成功的 '+both.length+' 对 · 各步仍达标的回合数</small>'+
+ '<div class="wrap"><table><thead><tr><th>版本</th>'+times.map(k=>'<th>'+(k<5?'保持':'上撤')+(k%5+1)+'</th>').join('')+'</tr></thead><tbody>'+
+ ['v34','v35'].map((arm,j)=>'<tr><td>v3.'+(4+j)+'</td>'+times.map(k=>{
+ const passed=both.filter(d=>d.results[arm].post[k]).length;
+ return '<td class="'+(passed===both.length?'good':'bad')+'">'+passed+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody></table></div>':'';
+$('rows').replaceChildren();
+for(const d of match){
+ const {v34:a,v35:b}=d.results, row=$('rows').insertRow(), det=document.createElement('details'), s=document.createElement('summary');
+ s.textContent=d.task;det.append(s,d.instruction);
+ for(const [j,r] of [a,b].entries()){const line=document.createElement('div');line.textContent='v3.'+(4+j)+' '+detail(r);det.append(line)}
+ row.insertCell().append(det);
+ for(const x of [a.init,names[d.bank],outcome(a),outcome(b),a.steps+' / '+b.steps,a.retries+' / '+b.retries])row.insertCell().textContent=x;
+ if(a.stable!==b.stable)row.cells[4].className=b.stable?'good':'bad'
+}}
+document.querySelectorAll('select').forEach(el=>el.onchange=render);render();
+</script></html>
