@@ -1,0 +1,179 @@
+{
+  "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+  "model": "eef4f881811c9fe91428968172260826e236b957b5bf3ae56ac279cdf61effdb",
+  "arms": {
+    "v31": {
+      "n": 24,
+      "successes": 4,
+      "steps": 4397,
+      "plans": 1112,
+      "stages": {
+        "lift_without_completion": 6,
+        "success": 4,
+        "contact_without_bilateral_grasp": 4,
+        "no_finger_contact": 6,
+        "drawer_no_travel": 1,
+        "drawer_partial": 2,
+        "multi_object_incomplete": 1
+      },
+      "choices": {
+        "policy": 1112
+      },
+      "reasons": {
+        "direct": 1112
+      },
+      "recovery_chunks": 0,
+      "recovery_episodes": 0,
+      "successes_with_recovery": 0,
+      "placement_chunks": 0,
+      "targets": 27,
+      "contact": 15,
+      "bilateral": 11,
+      "raised": 11,
+      "by_init": {
+        "21": 0,
+        "31": 2,
+        "41": 2
+      }
+    },
+    "actor": {
+      "n": 24,
+      "successes": 3,
+      "steps": 4478,
+      "plans": 1131,
+      "stages": {
+        "contact_without_bilateral_grasp": 1,
+        "lift_without_completion": 9,
+        "success": 3,
+        "no_finger_contact": 4,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 3,
+        "grasp_without_lift": 1
+      },
+      "choices": {
+        "policy": 1131
+      },
+      "reasons": {
+        "direct": 1045,
+        "recover": 86
+      },
+      "recovery_chunks": 86,
+      "recovery_episodes": 14,
+      "successes_with_recovery": 0,
+      "placement_chunks": 133,
+      "targets": 27,
+      "contact": 17,
+      "bilateral": 16,
+      "raised": 15,
+      "by_init": {
+        "21": 1,
+        "31": 1,
+        "41": 1
+      }
+    },
+    "mpc": {
+      "n": 24,
+      "successes": 4,
+      "steps": 4435,
+      "plans": 1120,
+      "stages": {
+        "success": 4,
+        "lift_without_completion": 7,
+        "grasp_without_lift": 2,
+        "no_finger_contact": 5,
+        "drawer_no_travel": 3,
+        "contact_without_bilateral_grasp": 3
+      },
+      "choices": {
+        "translate": 659,
+        "rotate": 242,
+        "policy": 148,
+        "timing": 63,
+        "place": 8
+      },
+      "reasons": {
+        "intervene": 972,
+        "best_policy": 37,
+        "recover": 111
+      },
+      "recovery_chunks": 111,
+      "recovery_episodes": 14,
+      "successes_with_recovery": 0,
+      "placement_chunks": 104,
+      "targets": 27,
+      "contact": 16,
+      "bilateral": 13,
+      "raised": 11,
+      "by_init": {
+        "21": 2,
+        "31": 1,
+        "41": 1
+      }
+    },
+    "gated": {
+      "n": 24,
+      "successes": 2,
+      "steps": 4547,
+      "plans": 1149,
+      "stages": {
+        "contact_without_bilateral_grasp": 6,
+        "lift_without_completion": 7,
+        "success": 2,
+        "no_finger_contact": 3,
+        "grasp_without_lift": 2,
+        "drawer_no_travel": 3,
+        "multi_object_incomplete": 1
+      },
+      "choices": {
+        "translate": 286,
+        "policy": 822,
+        "timing": 18,
+        "place": 2,
+        "rotate": 21
+      },
+      "reasons": {
+        "intervene": 327,
+        "weak_gain": 325,
+        "uncertain": 335,
+        "recover": 121,
+        "best_policy": 41
+      },
+      "recovery_chunks": 121,
+      "recovery_episodes": 15,
+      "successes_with_recovery": 0,
+      "placement_chunks": 108,
+      "targets": 27,
+      "contact": 18,
+      "bilateral": 12,
+      "raised": 10,
+      "by_init": {
+        "21": 0,
+        "31": 1,
+        "41": 1
+      }
+    }
+  },
+  "paired": {
+    "v31_actor": {
+      "0->0": 19,
+      "1->0": 2,
+      "0->1": 1,
+      "1->1": 2
+    },
+    "actor_mpc": {
+      "0->1": 1,
+      "0->0": 20,
+      "1->1": 3
+    },
+    "actor_gated": {
+      "0->0": 21,
+      "1->0": 1,
+      "1->1": 2
+    },
+    "mpc_gated": {
+      "1->0": 2,
+      "0->0": 20,
+      "1->1": 2
+    }
+  }
+}

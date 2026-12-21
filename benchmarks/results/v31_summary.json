@@ -1,0 +1,153 @@
+{
+  "checkpoint": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+  "actor": {
+    "all": {
+      "n": 16,
+      "successes": 2,
+      "steps": 3026,
+      "plans": 765,
+      "changes": 0,
+      "stages": {
+        "success": 2,
+        "lift_without_completion": 4,
+        "contact_without_bilateral_grasp": 2,
+        "no_finger_contact": 6,
+        "drawer_no_travel": 1,
+        "drawer_partial": 1
+      },
+      "targets": 18,
+      "contacts": 8,
+      "bilateral": 6,
+      "lifts": 6,
+      "full_chunks": 753,
+      "mean_errors_mm": [
+        8.11831315189036,
+        16.461587506210353
+      ]
+    },
+    "by_init": {
+      "3": {
+        "n": 8,
+        "successes": 2,
+        "steps": 1476,
+        "plans": 373,
+        "changes": 0,
+        "stages": {
+          "success": 2,
+          "contact_without_bilateral_grasp": 2,
+          "no_finger_contact": 2,
+          "drawer_no_travel": 1,
+          "lift_without_completion": 1
+        },
+        "targets": 9,
+        "contacts": 5,
+        "bilateral": 3,
+        "lifts": 3,
+        "full_chunks": 367,
+        "mean_errors_mm": [
+          7.771337549018163,
+          16.822856164166872
+        ]
+      },
+      "9": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "plans": 392,
+        "changes": 0,
+        "stages": {
+          "lift_without_completion": 3,
+          "no_finger_contact": 4,
+          "drawer_partial": 1
+        },
+        "targets": 9,
+        "contacts": 3,
+        "bilateral": 3,
+        "lifts": 3,
+        "full_chunks": 386,
+        "mean_errors_mm": [
+          8.44820964477662,
+          16.118101502401956
+        ]
+      }
+    }
+  },
+  "mpc": {
+    "all": {
+      "n": 16,
+      "successes": 1,
+      "steps": 3032,
+      "plans": 767,
+      "changes": 498,
+      "stages": {
+        "success": 1,
+        "lift_without_completion": 5,
+        "contact_without_bilateral_grasp": 3,
+        "no_finger_contact": 5,
+        "drawer_no_travel": 1,
+        "drawer_partial": 1
+      },
+      "targets": 18,
+      "contacts": 9,
+      "bilateral": 6,
+      "lifts": 6,
+      "full_chunks": 755,
+      "mean_errors_mm": [
+        7.94655589752257,
+        15.654524107038087
+      ]
+    },
+    "by_init": {
+      "3": {
+        "n": 8,
+        "successes": 1,
+        "steps": 1482,
+        "plans": 375,
+        "changes": 232,
+        "stages": {
+          "success": 1,
+          "lift_without_completion": 2,
+          "contact_without_bilateral_grasp": 2,
+          "no_finger_contact": 2,
+          "drawer_no_travel": 1
+        },
+        "targets": 9,
+        "contacts": 5,
+        "bilateral": 3,
+        "lifts": 3,
+        "full_chunks": 369,
+        "mean_errors_mm": [
+          7.883143225882889,
+          16.960064096876035
+        ]
+      },
+      "9": {
+        "n": 8,
+        "successes": 0,
+        "steps": 1550,
+        "plans": 392,
+        "changes": 266,
+        "stages": {
+          "lift_without_completion": 3,
+          "contact_without_bilateral_grasp": 1,
+          "no_finger_contact": 3,
+          "drawer_partial": 1
+        },
+        "targets": 9,
+        "contacts": 4,
+        "bilateral": 3,
+        "lifts": 3,
+        "full_chunks": 386,
+        "mean_errors_mm": [
+          8.00717578310558,
+          14.406481992400256
+        ]
+      }
+    }
+  },
+  "paired": {
+    "1->1": 1,
+    "0->0": 14,
+    "1->0": 1
+  }
+}

@@ -95,3 +95,247 @@ flowchart TB
 1. **数字孪生 + 5 大本地基础模型闭环（开箱即用）**：7-DOF Franka Panda + 5 指灵巧手 + NVIDIA Microduck 15-DOF HDRI PBR 场景，自动加载 `DINOv2-small`、`Kinesis-JEPA v2`、`Grounding-DINO`、`Earlybird-29M`、`Faster-Whisper` 五大本地模型，零云端 API Key 即可完整运行。
 2. **在线可视化评测与世界模型消融验证**：访问 `http://127.0.0.1:8790/#benchmarks` 在线可视化回放与实时验证 99 项官方 MuJoCo 基准任务及 JEPA v2 四模型消融指标与 ZT-CTA 切空间探针。
 3. **真实摄像头与三通道实体硬件热接入**：通过 UI 右侧硬件面板或 `/v1/hardware/*` 无缝切换 WebRTC/OpenCV/RealSense 真机视频流，并经由安全护栏接入 Franka UDP (`:9100`)、Microduck UDP/Feetech 串口 (`:9200`)、灵巧手 Modbus/Dynamixel/UDP (`:9205`)，Layer 1–3 全双工交互、时空记忆与 JEPA 规划零改动复用。
+
+## Control-loop and Franka feedback diagnostics
+
+The Studio frequency badge shows measured Hz. Hover over it for the latest
+`control_timing` statistics, also available on GET `/v1/state` and WebSocket
+state frames. The rolling window holds 250 samples (10 seconds at 25 Hz) and
+resets on runtime start or a target rate change. Percentiles use nearest rank.
+Empty distributions are null.
+
+- `period_ms` measures start-to-start wall time, including sleep and scheduling delays.
+- `work_ms` measures synchronous work through state publication, excluding sleep
+  and asynchronous delivery. `work_overruns` counts samples exceeding the target
+  period. A long period with short work can indicate event-loop contention.
+- `p100` is the maximum. Broadcasts report completed work through the previous tick.
+
+The bundled Franka UDP bridge advertises `supports_seq` in its pong. A state
+must echo the control packet's `seq` within the 20 ms receive budget. Older
+bridges can omit this capability and report `unverified`. On a missed reply,
+dispatch returns None. The previous telemetry and RTT remain available for
+diagnostics. Check `hardware.robot.driver.feedback` before using them.
+
+- `age_ms` is time since the last locally accepted state, not sensor acquisition time.
+- `stale` means a failed exchange or more than 250 ms since the last valid state.
+  A driver-level success clears its miss counter. A manager fault remains latched until explicit reconnection.
+- `max_joint_error_rad` compares the returned seven joint angles with that command's
+  target. The local HIL bridge simulates motion. See the feedback policy below.
+
+## Arm observation and loss of communication
+
+The Studio connects in a paused state. Check the selected device, then use
+**断点继续** to enable the first observation. The bundled HIL bridge answers
+a `feedback_probe` without applying motion. Each subsequent controller tick uses
+the most recent accepted observation. In `embodiment.robot.state_source`:
+
+- `franka_feedback` requires a sequence-aware bridge declaring `kinesis_table_m`.
+  The table coordinates are metres, joint angles are radians and gripper opening
+  is normalized to [0, 1]. Velocity is a finite difference using local receive times.
+  The planner, JEPA, memory and state stream share this estimate. Objects, contact,
+  force, grasp labels and link visualizations still come from the simulator.
+- `simulation` denotes the built-in twin. `mirror` covers older bridges and
+  write-only adapters. Sending a command does not confirm its physical execution.
+- `waiting` denotes pending feedback. `unavailable` indicates a fault. Coordinates
+  in unavailable frames are simulator values for display only.
+
+The manager blocks further motion after one failed exchange (20 ms UDP receive
+budget), invalid state, disconnection or stale feedback (250 ms). It requests
+a stop, suspends the task and skips online updates during the fault. Inspect
+`hardware.robot.fault`. Resetting Studio or resuming a task does not clear the lock.
+
+The bundled UDP simulator checks for 250 ms of silence after the first accepted
+packet, including on receive timeouts (25 ms polling). It rejects reordered
+commands and prior process session IDs. A stop is latched. After investigating
+a fault, restart the local HIL process, reconnect in Studio and explicitly resume.
+Selecting simulation disconnects the device. These are software interlocks.
+The HIL stop freezes simulated motion only. External controllers must implement
+their own watchdog and actuator stop. SO-100 and UR adapters expose write errors
+only. Neither their physical position nor a successful physical stop is verified.
+
+Run `python3 -m unittest discover -s tests -p test_control_health.py` for injected
+faults and `python3 tests/franka_hil.py` for a localhost UDP exchange.
+
+## JEPA v2 temporal alignment
+
+The runtime keeps 96 control observations in memory. Each contains the monotonic
+command and observation times, the control sequence, the source, nine proprioceptive
+values and the seven-dimensional transition ending at that observation. Only
+simulation and validated table-frame Franka states enter this history. Reset,
+arm or camera switches, terrain changes, stops, source changes and control gaps
+over 250 ms invalidate previous features and latent predictions.
+
+- Position is the table-frame end effector in metres. Orientation is XYZW from
+  Panda forward kinematics, with continuous quaternion signs. Finger joints are
+  opposed signed slides in metres. The simulator supplies the slide. The Franka
+  adapter estimates it from normalized gripper opening times 40 mm.
+- The LIBERO action adapter uses a 50 mm translation scale, a 0.5 rad rotation
+  scale and positive close. Rotation is estimated from successive wrist poses.
+  Hardware translations use the driver clamp. This mapping does not calibrate
+  a physical camera or transform arbitrary robot bases to the training scene.
+- Studio sends both views every 320 ms with the same batch and the sequence
+  rendered into the canvases. OpenCV and RealSense use the local camera read time
+  before JPEG encoding. Browser webcams use server receipt, which includes
+  transport latency. These clocks do not measure physical shutter exposure.
+- Unstamped views use the last preceding state within 125 ms. Pairing requires
+  a common client and batch, at most 80 ms of view and state skew, and matching
+  sequences for two rendered views. The newer state anchors the pair. With
+  continuous history the previous latent is advanced through up to 16 actions.
+  Longer intervals start a new baseline. Multi-step surprise is diagnostic.
+  Only a recent single-step pair with Franka feedback and two physical views
+  can feed the existing visual anomaly threshold.
+- Hover over the Studio model badge or inspect `models.vision_sync` on
+  `/v1/state`. The last pair exposes clocks, sequence, age, skew, command-to-state
+  delay and replay length. The delay includes local processing and transport.
+- POST `/v1/jepa/predict` uses the latest pair by default and returns its
+  metadata. An explicit nine-value finite `proprio` override is labeled in the
+  response. Missing pairs and samples older than one second are rejected,
+  including when a prediction expires while running. The endpoint returns
+  recommendations only and does not send motion commands.
+
+Run `python3 -m unittest discover -s tests -p test_vision_sync.py` for alignment
+tests. With the local model caches available, run
+`.venv-bench/bin/python tests/verify_vision_fusion.py` for CPU replay using
+the bundled JPEGs, DINOv2, Grounding-DINO and the v2 checkpoint. Replay uses
+a virtual observation clock to test data flow independently of inference speed.
+
+## JEPA v3 candidate and visual MPC
+
+With the seven feature shards under `jepa_lab/data/shards/`, run from the
+repository root in the benchmark environment:
+
+```sh
+.venv-bench/bin/python -m jepa_lab.train_candidate
+.venv-bench/bin/python benchmarks/run_world_mpc.py
+KINESIS_JEPA_PROFILE=v3_candidate .venv-bench/bin/python server.py
+```
+
+The first command trains an experimental 384-dimensional model from scratch.
+It uses four epochs of mixed-domain learning and two of simulation adaptation
+with real-data replay. Each epoch defaults to 24 sampled batches of 32. These
+are update budgets, not complete passes over the corpus. Increase `--steps`
+for longer runs. Evaluation uses the same evenly spaced held-out windows at
+initialization and after each stage. The future action loss excludes padding
+at episode boundaries. The run writes the latest stage to
+`jepa_lab/checkpoints/v3_candidate.pt` (local, Git-ignored) and metrics to
+`benchmarks/results/v3_candidate.json`. Keep the checkpoint and report together.
+The training CLI is separate from the longer `train_v3.py` production recipe.
+
+The second command checks all validation windows against latent persistence and
+actions shifted by half a domain's validation set. It also tests the fusion path
+and replays matched CEM decisions. The paired probes translate recorded target
+displacements to a shared tabletop start, keep cases moving at least 20 mm,
+cap goal length at 200 mm and use identical random seeds in both arms. Progress
+measures the commanded first-step reduction in Euclidean distance. The probe
+sets hint age to zero before each solve. It does not test wall-clock camera
+freshness, simulate contact or measure task success.
+
+The last command selects the candidate explicitly. Its default domain 6 matches
+the Kinesis LIBERO feature layout. In Studio settings, set the visual ranking
+weight under JEPA to a value in (0, 1]. The default zero leaves the original
+planner active. The hot configuration equivalent is
+`{"jepa":{"visual_mpc_weight":0.5}}`. Hover over the JEPA score, or inspect
+`jepa.visual_mpc` in the state frame to see whether the most recent solve used
+a hint and changed the winner.
+
+The vision worker probes positive and negative translations along each axis at
+each of four future steps. A second set of perturbations estimates how the
+encoder responds to a goal position at fixed image features. The controller
+compares predicted changes with the goal direction by cosine similarity. This
+is a local approximation, so no neural inference runs in the control loop.
+The final CEM iteration may grant a bonus up to 3% of the best original cost,
+scaled by the configured weight. Only elite trajectories within that band
+with zero collision and boundary penalties are eligible. Physical hardware,
+expired hints (250 ms), pose drift over 40 mm, incompatible time steps, short
+horizons, degenerate scores and final approach use the baseline. The original
+gripper command and downstream CBF checks remain in place.
+
+If the baseline first step reduces goal distance, the visual ranking cannot
+replace it with a stationary or retreating step. This check preserves baseline
+detours. See the [seven-domain and MPC evaluation](benchmarks/JEPA_V3_REPORT.md).
+
+## JEPA v3 action contrast and MuJoCo evaluation
+
+Start with the seven feature shards and `v3_candidate.pt` described above. Run
+from the repository root. The paired simulation also needs the LIBERO BDDL and
+init files, `jepa_lab/data/kinesis_jepa_dataset.pt` for split labels, cached
+DINOv2-small and Grounding DINO tiny weights and a working offscreen GL context.
+
+```sh
+.venv-bench/bin/python -m jepa_lab.train_contrast
+.venv-bench/bin/python -m jepa_lab.train_contrast --control
+.venv-bench/bin/python -m jepa_lab.eval_contrast
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_contrast_mujoco.py
+python3 benchmarks/summarize_contrast.py
+```
+
+Both training runs start from the same checkpoint and take 96 updates with
+the same sampling and augmentation seeds. The control computes the auxiliary
+terms with zero weight to preserve RNG consumption. Each command replaces its
+own local checkpoint and metrics. Use `KINESIS_JEPA_PROFILE=v3_contrast` for
+explicit runtime selection. The default profile and MPC weight are unchanged.
+
+The runner tests the chunk policy directly with two RGB views, proprioception
+and language. It uses domain 4 to match the v3 benchmark, even though the
+runtime profile defaults to 6. Every four steps the policy receives fresh
+observations. It uses no privileged object poses or MPC corrections. Use
+`--models v2 before after` or a subset to resume. Episode logs under
+`benchmarks/results/contrast_mujoco/` include the state dictionary digest.
+Archive the directory before changing checkpoints or the evaluation setup.
+Run the summary only after completing all 40 episodes. See
+[the evaluation report](benchmarks/JEPA_V3_CONTRAST_REPORT.md) for limitations.
+
+## JEPA v3.1 LIBERO control
+
+The v3.1 training command freezes `v3_contrast.pt` and fits a shared control
+representation on the local 20 Hz domain-4 shard. It requires the local
+MuJoCo-collected `sim_libero_human.pt` with episode success labels. Run the
+following from the repository root with the same simulation dependencies as v3.
+
+```sh
+.venv-bench/bin/python -m jepa_lab.train_v31
+.venv-bench/bin/python -m jepa_lab.eval_v31
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v31.py
+python3 benchmarks/summarize_v31.py
+```
+
+Training writes a separate `jepa_lab/checkpoints/v31.pt` containing the base
+weights and specialized heads. The benchmark alternates direct policy and MPC
+for each initial state. Both use a four-step action chunk and re-observe after
+executing it. The direct policy logs forward predictions for comparison. Only
+MPC uses them for selection. The inverse model uses future observations during
+training and offline evaluation only. The benchmark has no hardware output.
+
+The simulator records object poses, finger contacts and drawer travel only
+after the policy has chosen its action. Keep `benchmarks/results/v31_mujoco.json`
+for automatic resume. Archive it before changing the model, protocol or
+diagnostics. The summary expects 32 unique episodes. See the
+[v3.1 report](benchmarks/JEPA_V31_REPORT.md) for episode-level findings.
+
+## JEPA v3.2 contact feedback and gated MPC
+
+Use the v3.1 simulation environment, local domain-4 shard and original
+`jepa_lab/checkpoints/v31.pt`. From the repository root run
+
+```sh
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/collect_v32.py
+.venv-bench/bin/python -m jepa_lab.train_v32
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v32.py
+python3 -B benchmarks/summarize_v32.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Collection uses the simulator expert to label the states visited by a mixed
+policy and by v3.1 alone. It stores full four-step chunks in
+`jepa_lab/data/dagger_v32/`. Only collection queries the expert. The v3.2
+controller receives two simulated tactile bits from finger or pad contacts
+with external bodies. It never receives object identity, object coordinates,
+goal predicates, simulator success or expert phase labels at decision time.
+
+The v3.2 checkpoint is an adapter that requires the original v3.1 weights.
+The training script validates the source weight digest and uses a fixed
+episode-level calibration split. The runner accepts `--arms v31 actor mpc gated`
+or a subset. It resumes from `benchmarks/results/v32/<arm>.json`. Archive
+collection and results before changing the corresponding controller,
+thresholds, labels or simulator. The summary checks matched states and
+complete coverage for every arm. See [the v3.2 report](benchmarks/JEPA_V32_REPORT.md).

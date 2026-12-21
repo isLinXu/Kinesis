@@ -1,0 +1,248 @@
+{
+  "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+  "seed": 320,
+  "episodes": [
+    {
+      "task": "libero_spatial:0",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": true,
+      "steps": 113,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "f9b377d4c4ca5e3bef55b3eff2599229c22f2d944cd5df22c9a8b68882d9dc11",
+      "windows": 28,
+      "teacher_chunks": 16,
+      "calibration": false
+    },
+    {
+      "task": "libero_spatial:0",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": true,
+      "steps": 132,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "504db0289ad1061538940e63d39bcfc82bf536dbf5f9083a1692a0e3a2852d79",
+      "windows": 33,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_spatial:1",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": true,
+      "steps": 129,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "dbec87b164a53746107bf8c0d65457de9b6c7b34eb033d5feaf6484af0b336d3",
+      "windows": 32,
+      "teacher_chunks": 19,
+      "calibration": true
+    },
+    {
+      "task": "libero_spatial:1",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 185,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "b006cf551055a36a035803ef84f01d8fd6a00d1d5d2683ce2afbe0ae4b71ebdb",
+      "windows": 46,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_object:0",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": true,
+      "steps": 131,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "2d7410b681304c76edebf950c130037768d499717ce9ebfabc639ab3e98c7960",
+      "windows": 32,
+      "teacher_chunks": 19,
+      "calibration": false
+    },
+    {
+      "task": "libero_object:0",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": true,
+      "steps": 133,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "b70f0c5d5ddc8e8421a7d2c11b2b95c6f543985212af554cfd09d4c80393e035",
+      "windows": 33,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_object:1",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": true,
+      "steps": 139,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "90cf9f28f546d56b52518684fd6ccdd7372c535e508cf46b7b15df37e86a511d",
+      "windows": 34,
+      "teacher_chunks": 20,
+      "calibration": false
+    },
+    {
+      "task": "libero_object:1",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 185,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "d7233632ed358b9d6fa583447e6c4881c7c738f26f95e40c90a4375a2af13323",
+      "windows": 46,
+      "teacher_chunks": 0,
+      "calibration": true
+    },
+    {
+      "task": "libero_goal:0",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": true,
+      "steps": 184,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "aaa06e7806508f9c6fe2ffcee515ebcc896e411a0ada55f2b4a8c9d865a0bead",
+      "windows": 46,
+      "teacher_chunks": 28,
+      "calibration": false
+    },
+    {
+      "task": "libero_goal:0",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 185,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "8e8a413d65696626b374c7d5d08d26e7517d462cecf98529ac5aa49edff0b0b9",
+      "windows": 46,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_goal:2",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": false,
+      "steps": 185,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "658b3b055e326516d01a78fdb1a309e00ccca511eb0935904be1b43c4978d1dd",
+      "windows": 46,
+      "teacher_chunks": 28,
+      "calibration": false
+    },
+    {
+      "task": "libero_goal:2",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 185,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "742b05a9bc8b880132a14bb9522b8ff1a07b74fc2fd96b9bec1b0f8a8ed1ea37",
+      "windows": 46,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_10:0",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": false,
+      "steps": 220,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "8498d72842ad1b202a7909f4bf280eb10043dd4f5586fe0c34b93dc6c599ce87",
+      "windows": 55,
+      "teacher_chunks": 35,
+      "calibration": false
+    },
+    {
+      "task": "libero_10:0",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 220,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "55d40072429fe5faa1a13b6c94d2a0c044a5c280b0374c43ee9fd0db799364c7",
+      "windows": 55,
+      "teacher_chunks": 0,
+      "calibration": false
+    },
+    {
+      "task": "libero_10:1",
+      "init": 11,
+      "beta": 0.65,
+      "seed": 3211,
+      "success": false,
+      "steps": 220,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "1b216c4f2afb1847271a3869e33c719b2893eb7ffc37e141a47835943ecf3f1c",
+      "windows": 55,
+      "teacher_chunks": 35,
+      "calibration": false
+    },
+    {
+      "task": "libero_10:1",
+      "init": 12,
+      "beta": 0.0,
+      "seed": 3212,
+      "success": false,
+      "steps": 220,
+      "base": "e95c3f4451e6e3c92105a23f3dca7126b136ef0b2c8da76483c0fbf784767766",
+      "state": "48bf59dc13ae0ebd7c0074dd270d570f96c9820240e2592fafc5e888336a2af9",
+      "windows": 55,
+      "teacher_chunks": 0,
+      "calibration": false
+    }
+  ],
+  "train_windows": 610,
+  "replay": 9962,
+  "curve": [
+    {
+      "step": 100,
+      "loss": 0.3984743356704712,
+      "imitation": 0.3382159471511841
+    },
+    {
+      "step": 200,
+      "loss": 0.20175231993198395,
+      "imitation": 0.17044293880462646
+    },
+    {
+      "step": 300,
+      "loss": 0.21179014444351196,
+      "imitation": 0.18252123892307281
+    },
+    {
+      "step": 400,
+      "loss": 0.20684078335762024,
+      "imitation": 0.18961060047149658
+    }
+  ],
+  "calibration": {
+    "windows": 78,
+    "p80": 0.03977101296186447,
+    "eef_mm": 6.249673843383789,
+    "aperture_mm": 5.83272647857666,
+    "touch_brier": 0.016501277685165405,
+    "touch_hold_brier": 0.012820512987673283,
+    "before_mae": 0.29273438453674316,
+    "after_mae": 0.2904787063598633
+  }
+}
