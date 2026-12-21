@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v3.7 · 40 项 LIBERO 任务的三策略对照
+
+三种策略均使用起点 40、45。FusionServo 的持续成功次数最多（50/80），SearchServo 为 38/80，差距的一半来自长程任务。持续成功要求开爪后连续 10 步达标。
+
+| 控制器 | 首次成功 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 LearnedServo | 51/80 | 43/80 | 6/20 | 11/16 |
+| v3.6 FusionServo | 56/80 | 50/80 | 9/20 | 11/16 |
+| v3.7 SearchServo | 44/80 | 38/80 | 3/20 | 8/16 |
+
+原实验共 400 回合，另补跑 120 个基线回合完成配对。原实验中的强制开爪测试显示，v3.7 开启纠偏后比关闭时多 6 次持续成功，均来自短任务。
+
+[交互对照](https://islinxu.github.io/Kinesis/jepa-v37/index.html) · [消融与轨迹](https://islinxu.github.io/Kinesis/jepa-v37/ablation.html) · [实验分析](./benchmarks/JEPA_V37_REPORT.md) · [配对数据](./benchmarks/results/v37_paired/paired.csv)
+
 ### JEPA v3.6 · 四种控制器在 40 项 LIBERO 任务上的表现
 
 FusionServo 在 80 个回合中首次达标 50 次（62.5%），其中 42 次（52.5%）在张开夹爪后连续 10 步保持达标。四种控制器在每项任务上使用相同起点 35 和 36，共运行 320 个仿真回合。

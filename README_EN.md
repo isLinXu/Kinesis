@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v3.7 · Three controllers on 40 LIBERO tasks
+
+FusionServo sustained the goal most often (50/80). SearchServo sustained it in 38/80 trials, with half of the 12-trial gap coming from long-horizon tasks. All three used starts 40 and 45. Sustained success requires ten consecutive successful steps with the gripper open.
+
+| Controller | First success | Sustained | Long-horizon sustained | Held-out sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.6 LearnedServo | 51/80 | 43/80 | 6/20 | 11/16 |
+| v3.6 FusionServo | 56/80 | 50/80 | 9/20 | 11/16 |
+| v3.7 SearchServo | 44/80 | 38/80 | 3/20 | 8/16 |
+
+The original study ran 400 episodes. We added 120 baseline runs to complete the comparison. In a separate forced-opening test within v3.7, correction enabled six more sustained successes than disabling it. All six were short tasks.
+
+[Interactive results (中文)](https://islinxu.github.io/Kinesis/jepa-v37/index.html) · [Ablations (中文)](https://islinxu.github.io/Kinesis/jepa-v37/ablation.html) · [Study and analysis](./benchmarks/JEPA_V37_REPORT.md) · [Paired CSV](./benchmarks/results/v37_paired/paired.csv)
+
 ### JEPA v3.6 · Four controllers on 40 LIBERO tasks
 
 FusionServo reached the goal in 50/80 trials (62.5%) and sustained it for ten open-gripper steps in 42/80 (52.5%). All four controllers used the same two starts (35 and 36) on each task, for 320 simulated trials.
