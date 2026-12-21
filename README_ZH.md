@@ -34,19 +34,19 @@
 
 ---
 
-## 🎬 演示视频（Code2Video v2 + 真实工作台录屏）
+## 🎬 演示视频（Code2Video v3 + 真实工作台录屏）
 
 <p align="center">
   <a href="https://islinxu.github.io/Kinesis/?lang=zh#demo">
-    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v2 与实景工作台演示预览" width="92%" />
+    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v3 与仿真工作台演示预览" width="92%" />
   </a>
   <br />
   <sub>
     <b>前往 <a href="https://islinxu.github.io/Kinesis/?lang=zh#demo">项目主页</a> 在线观看与章节跳转</b> ·
-    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>完整 Code2Video v2 演示片（78 秒 · 1080p · 配音版）</b></a> &nbsp;|&nbsp;
-    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>纯实景 3D 工作台与评测台录屏（38 秒 · 1080p）</b></a>
+    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>完整 Code2Video v3 演示片（56 秒 · 1080p · 配音版）</b></a> &nbsp;|&nbsp;
+    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>仿真 3D 工作台与评测台录屏（49 秒 · 1080p）</b></a>
     <br />
-    <i>融合 <b>Apple Metal WebGL2 实机录制的 3D 工作台与 <code>/#benchmarks</code> 操作画面</b>（Franka JEPA 实时绕障、语音打断改目标、零穿模灵巧手、Microduck 四配色、宇树 Go2 六大地形、LIBERO 轨迹回放）与 <b>GPU HTML5/SVG/Canvas 程序化动效</b>，可执行 <code>python3 -m tools.code2video.record_workbench &amp;&amp; python3 -m tools.code2video.pipeline_v2</code> 一键复现。</i>
+    <i>机械臂按仿真控制步逐帧录制，其他机器人操作和评测台缓存轨迹回放采用实时录屏。</i>
   </sub>
 </p>
 
@@ -328,16 +328,16 @@ python3 jepa_lab/train_robust_v2.py --epochs=45
 
 ---
 
-## 🎬 Code2Video v2 与实景工作台录屏流水线
+## 🎬 Code2Video v3 与仿真工作台录屏流水线
 
-一键复现真实 3D 工作台录屏、GPU 动效渲染、英文配音与最终 1080p 演示成片：
+一键复现真实 3D 工作台录屏、程序化剪辑、英文配音与最终 1080p 演示成片：
 
 ```bash
 # 1. 通过 Chrome Metal WebGL2 + CDP 实机录制 4 段 3D 工作台与 /#benchmarks 演示片段
 python3 -m tools.code2video.record_workbench
 
-# 2. 渲染 GPU HTML5/SVG/Canvas 动效 + 旁白配音 + 闪避立体声配乐并无缝混剪输出
-python3 -m tools.code2video.pipeline_v2 --crf 20
+# 2. 剪辑录屏并混合英文旁白（macOS，Daniel 语音）
+python3 -m tools.code2video.pipeline_v3 --crf 18
 ```
 
 ---

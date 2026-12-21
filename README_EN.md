@@ -34,19 +34,19 @@
 
 ---
 
-## 🎬 Demo Videos (Code2Video v2 + Live Recorded 3D Workbench)
+## 🎬 Demo Videos (Code2Video v3 + Live Recorded 3D Workbench)
 
 <p align="center">
   <a href="https://islinxu.github.io/Kinesis/#demo">
-    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v2 & Live 3D Workbench Demo Preview" width="92%" />
+    <img src="./docs/assets/kinesis_demo_preview.gif" alt="Kinesis 1080p Code2Video v3 & Live 3D Workbench Demo Preview" width="92%" />
   </a>
   <br />
   <sub>
     <b>Watch on the <a href="https://islinxu.github.io/Kinesis/#demo">Interactive Project Page</a></b> ·
-    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>Full Code2Video v2 Showcase (78s · 1080p · Voiceover)</b></a> &nbsp;|&nbsp;
-    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>Live Recorded 3D Workbench Demo Reel (38s · 1080p)</b></a>
+    🎬 <a href="./docs/assets/kinesis_demo.mp4"><b>Full Code2Video v3 Showcase (56s · 1080p · Voiceover)</b></a> &nbsp;|&nbsp;
+    🖥️ <a href="./docs/assets/kinesis_workbench_demo.mp4"><b>3D Workbench Demo Reel (49s · 1080p)</b></a>
     <br />
-    <i>Blends <b>real Apple Metal WebGL2 live 3D Studio &amp; <code>/#benchmarks</code> recordings</b> (Franka JEPA obstacle avoidance, voice barge-in, DexHand, 4-colorway Microduck, Unitree Go2 across 6 terrains, LIBERO replay) with <b>GPU HTML5/SVG/Canvas Code2Video animations</b> — reproduce via <code>python3 -m tools.code2video.record_workbench &amp;&amp; python3 -m tools.code2video.pipeline_v2</code>.</i>
+    <i>Frame-stepped simulator recordings show target changes, moving obstacles and robot controls, followed by cached benchmark playback.</i>
   </sub>
 </p>
 
@@ -328,7 +328,7 @@ python3 jepa_lab/train_robust_v2.py --epochs=45
 
 ---
 
-## 🎬 Code2Video v2 & Live Workbench Recorder
+## 🎬 Code2Video v3 & Live Workbench Recorder
 
 Regenerate both the live 3D Studio / `/#benchmarks` recordings and the 1080p hybrid Code2Video showcase directly from code:
 
@@ -336,8 +336,8 @@ Regenerate both the live 3D Studio / `/#benchmarks` recordings and the 1080p hyb
 # 1. Record 4 live 3D Studio & /#benchmarks clips via Chrome Metal WebGL2 + CDP
 python3 -m tools.code2video.record_workbench
 
-# 2. Render GPU HTML5/SVG/Canvas acts + Keynote Voiceover + Ducked Score + XFade MP4s
-python3 -m tools.code2video.pipeline_v2 --crf 20
+# 2. Edit recordings and mix narration (macOS, Daniel voice)
+python3 -m tools.code2video.pipeline_v3 --crf 18
 ```
 
 ---
