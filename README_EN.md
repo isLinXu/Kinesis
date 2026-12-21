@@ -1,10 +1,10 @@
-﻿<div align="center">
+<div align="center">
 
 # 🦾 Kinesis
 
-### Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)
+### Voice control, robot simulation and benchmark replay
 
-**A unified, zero-cloud-key embodied agent runtime for continuous physical manipulation, full-duplex voice interaction, multi-embodiment hardware control, and Sim2Real deployment.**
+Ask the arm to pick up the red mug, then interrupt it and ask for the green bottle. Watch the gripper, wrist camera and task log respond in the same browser window.
 
 🌐 **English** ([`README.md`](./README.md)) &nbsp;|&nbsp; [**简体中文**](./README_ZH.md) &nbsp;|&nbsp; 🌍 [**Project Page**](https://islinxu.github.io/Kinesis/) &nbsp;|&nbsp; 🎬 [**HD Demo Video**](./docs/assets/kinesis_demo.mp4)
 
@@ -12,29 +12,23 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-2563EB?style=flat-square)](./LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](./requirements.txt)
 [![PyTorch](https://img.shields.io/badge/PyTorch-MPS_%7C_CUDA_%7C_CPU-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](./rua/real_models.py)
-[![MuJoCo Benchmarks](https://img.shields.io/badge/Official_MuJoCo-99%2F99_(100%25)-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
+[![MuJoCo Benchmarks](https://img.shields.io/badge/MuJoCo-99_tasks-10B981?style=flat-square)](./benchmarks/OFFICIAL_BENCHMARK_REPORT.md)
 [![JEPA v2](https://img.shields.io/badge/Kinesis--JEPA_v2-246_Hz_%C2%B7_0.9976_AUC-8B5CF6?style=flat-square)](./benchmarks/JEPA_ABLATION_REPORT.md)
 [![Stress Safety](https://img.shields.io/badge/Chaos_Safety_Violations-0.0%25_(0%2F100)-059669?style=flat-square)](./benchmarks/ADVERSARIAL_STRESS_REPORT.md)
 [![Voice Duplex](https://img.shields.io/badge/Voice_Duplex_I%2FO-25%2F26_(96.2%25)-14B8A6?style=flat-square)](./benchmarks/VOICE_DUPLEX_REPORT.md)
 [![Multi-Embodiment](https://img.shields.io/badge/4_Channels-Arm_%2B_DexHand_%2B_Microduck_%2B_Unitree_Go2-F59E0B?style=flat-square)](./docs/MULTI_EMBODIMENT_DEVICE_SPEC.md)
 
-[Demo Video](#-demo-video-code2video) · [Visual Showcase](#-visual-showcase) · [Highlights](#-core-highlights) · [Architecture](#-system-architecture) · [Benchmarks](#-quantitative-benchmarks--ablations) · [Quick Start](#-quick-start) · [Hardware Bus](#-multi-embodiment-hardware-bus--sim2real) · [JEPA v2 Lab](#-kinesis-jepa-v2-ablation--robust-training) · [API](#-rest--websocket-api-reference) · [Citation](#-citation)
+[Demo Video](#demo) · [Visual Showcase](#-visual-showcase) · [Highlights](#-core-highlights) · [Architecture](#-system-architecture) · [Benchmarks](#-quantitative-benchmarks--ablations) · [Quick Start](#-quick-start) · [Hardware Bus](#-multi-embodiment-hardware-bus--sim2real) · [JEPA v2 Lab](#-kinesis-jepa-v2-ablation--robust-training) · [API](#-rest--websocket-api-reference) · [Citation](#-citation)
 
 </div>
 
 ---
 
-**Kinesis** is an out-of-the-box, real-time full-duplex **Robot-Using Agent (RUA)** engineered for continuous physical space-time and real-world hardware deployment. Inside a single lightweight runtime with **5/5 local on-device foundation models** (zero cloud API keys required), Kinesis unifies:
+Kinesis runs locally. Try the simulator without robot hardware or a cloud API key. The first launch downloads model weights. After installation, run `./run.sh` and choose **②** for voice interruption or **④** for obstacle replanning in [Studio](http://127.0.0.1:8790/).
 
-- **🎙️ Omni Full-Duplex Voice I/O (`25/26 = 96.2%`)** — fuses 16.8 MB 4-bit **Earlybird-29M** (80 ms predictive streaming ASR), **Faster-Whisper**, adaptive 320 ms pre-roll VAD, self-TTS acoustic echo suppression, negation-safe confidence gating, and local 16 kHz streaming TTS for `0.36 ms` WS barge-in cancellation, `< 20 ms` E-Stop, and non-blocking concurrent Q&A.
-- **🧠 Robust Kinesis-JEPA v2 World Model (`246.3 Hz` MPS)** — combines **EMA Target + Full-Rank VICReg** (`EffRank = 24.95`, **5.6×** no-EMA Roll-JEPA), **Roll-JEPA $4\times 4$ factorized BPTT**, **OpenSolved ZT-CTA** zero-shot opposite-verb tangents (`58.3%`), **`0.9976` Surprise ROC-AUC**, and **Latent Coasting** blackout protection (**`0.0 pp`** drop under 20% camera blackout + $\sigma=18$ noise + occlusion cutouts).
-- **⚡ Dual-Speed Embodied Agent & 3D Spatial Memory** — `< 50 ms` System 1 reflexes (3D Kalman tracking, anisotropic velocity-aligned ellipsoid CBF, bidirectional Microduck step-aside, slip guard) + asynchronous System 2 grounding, crowded-zone auto-eviction, Verify-Recover reflection, and persistent 3D object-movement ledger.
-- **🤖 4-Channel Multi-Embodiment Hardware Bus × 6 Real-World Terrains** — simultaneous control, telemetry readback, and synchronized 4-channel hardware E-Stop across **7-DOF Robotic Arms**, **5-Finger Dexterous Hands**, **15-DOF Pollen/NVIDIA Microduck**, and **12-DOF Unitree Go2 / B2 Quadrupeds** across **6 analytically synchronized physics heightfield terrains** $h(x, y)$.
-- **📊 Photorealistic 3D PBR Studio & 99-Task Official MuJoCo Workbench** — live execution, 3D trajectory inspection, frame-by-frame replay, and live JEPA v2 tangent probing directly in the browser (`/#benchmarks`).
+<a id="demo"></a>
 
----
-
-## 🎬 Demo Videos (Code2Video v3 + Live Recorded 3D Workbench)
+## 🎬 Workbench demos
 
 <p align="center">
   <a href="https://islinxu.github.io/Kinesis/#demo">
@@ -49,6 +43,22 @@
     <i>Frame-stepped simulator recordings show target changes, moving obstacles and robot controls, followed by cached benchmark playback.</i>
   </sub>
 </p>
+
+| Showcase time | What to watch |
+| --- | --- |
+| 00:04 | Simulated voice interruption, a new target and a wrist-camera replay |
+| 00:15.5 | The mug shifts and a moving obstacle enters the arm’s path |
+| 00:27 | DexHand gestures, Microduck and Go2 on different terrain |
+| 00:42 | A saved benchmark run with two camera views and a 3D trajectory |
+
+[Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
+
+### Runtime and research updates
+
+- **Control and vision timing**. Hover over the Studio frequency badge to inspect cycle timing, or read `control_timing` and `control_seq` from `GET /v1/state`. The [architecture guide](./ARCHITECTURE.md) covers camera alignment, Franka feedback and link loss.
+- **Defaults**. The repository includes JEPA v2 weights. Simulation-only visual MPC reranking defaults to off (`visual_mpc_weight = 0.0`). The recorder renders 30 frames per simulated second. Studio measures live control frequency separately.
+- **Simulation experiments**. Follow the [seven-domain evaluation](./benchmarks/JEPA_V3_REPORT.md), [action contrast study](./benchmarks/JEPA_V3_CONTRAST_REPORT.md), [v3.1 closed-loop control](./benchmarks/JEPA_V31_REPORT.md), [v3.2 contact feedback](./benchmarks/JEPA_V32_REPORT.md) and [v3.3 recovery experiments](./benchmarks/run_v33.py). Experimental checkpoints and training datasets are separate local inputs.
+
 
 ---
 
@@ -111,7 +121,7 @@
 | **🛡️ Hardened Control & Perception** | **3D Kalman object tracking** + **anisotropic velocity-aligned ellipsoid CBF** + **bidirectional Microduck step-aside** + **crowded-zone auto-eviction**: noisy-sensor SR **`35.0% → 91.7%`** (`0.0%` crash) and **`0.0%` (`0/100`)** collisions, penetrations & overlaps under 100-round chaos stress | [`rua/agent.py`](./rua/agent.py)<br/>[`rua/grounding.py`](./rua/grounding.py)<br/>[`rua/memory.py`](./rua/memory.py) |
 | **⚡ 5/5 On-Device Model Hub** | Runs 100% locally with zero cloud API keys: `facebook/dinov2-small` (MPS `43.5 FPS`), `Kinesis-JEPA v2` (`246 Hz`), `IDEA-Research/grounding-dino-tiny` (172M, `1.02 cm` 3D ray-plane err), `Earlybird-29M` (4-bit), and `Faster-Whisper-tiny` (int8) — plus `/v1/config` hot-swap to any OpenAI-compatible VLM/LLM | [`rua/real_models.py`](./rua/real_models.py)<br/>[`rua/llm_bridge.py`](./rua/llm_bridge.py) |
 | **🤖 4-Channel Hardware Bus × 6 Terrains** | Additive 4-channel DAL with concurrent multi-device control, synchronized 4-channel E-Stop, and 6 analytical terrain heightfields $h(x,y)$:<br/>• **Ch-1 Arms**: Franka Panda/FR3 UDP (`:9100`) · LeRobot SO-100 Serial · UR3e/5e TCP<br/>• **Ch-2 DexHands**: Inspire RH56 Modbus-RTU · LEAP 16-DOF Dynamixel 2.0 · Unitree Dex3 (`:9205`)<br/>• **Ch-3 Desktop Bipeds**: **Pollen / NVIDIA Microduck (15-DOF)** UDP & Feetech STS3215 (`:9200`) · Reachy Mini<br/>• **Ch-4 Quadrupeds**: **Unitree Go2 (12-DOF)** & **B2** SDK2/DDS-UDP (`:9215`) | [`rua/real_robots.py`](./rua/real_robots.py)<br/>[`rua/dexterous_hand.py`](./rua/dexterous_hand.py)<br/>[`rua/desktop_robots.py`](./rua/desktop_robots.py)<br/>[`rua/quadruped_robot.py`](./rua/quadruped_robot.py)<br/>[`rua/terrains.py`](./rua/terrains.py) |
-| **📷 Sim2Real Dual-View & 99-Task Lab** | WebGL2 HDRI studio + 134k-tri Franka CAD + synchronized `Exo ZED 2i` & `Wrist RealSense D435i` feeds, live WebRTC / USB / RealSense camera switching, and **99/99 official MuJoCo tasks solved (`96.8%` eps)** with browser replay at `/#benchmarks` | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
+| **📷 Sim2Real Dual-View & 99-Task Lab** | WebGL2 HDRI studio + 134k-tri Franka CAD + synchronized `Exo ZED 2i` & `Wrist RealSense D435i` feeds, live WebRTC / USB / RealSense camera switching, and **99 MuJoCo tasks** with browser replay at `/#benchmarks` | [`web/renderer3d.js`](./web/renderer3d.js)<br/>[`rua/real_cameras.py`](./rua/real_cameras.py)<br/>[`web/benchmark_lab.js`](./web/benchmark_lab.js) |
 
 ---
 
@@ -193,7 +203,8 @@ Evaluated strictly with each suite's native `check_success()` / `info["success"]
 | **Meta-World · MT50** (incl. MT10) | 50 tasks × 3 = 150 eps | 57.3% | **97.3%** (`50/50` solved) | +40.0% | **MT10 `100.0%` (`30/30`)** · `9.3 s` full suite |
 | **robosuite v1.4.1 (Franka Panda)** | 4 tasks × 3 = 12 eps | 41.7% | **91.7%** (`4/4` solved) | +50.0% | `Lift/Stack/Door` 100% · MPS DINOv2 `19–23 ms` |
 | **Official LIBERO (strict vision+proprio control)** | 40 BDDL tasks | Legacy state-assisted result excluded | **Rerun required** | — | The new controller rejects BDDL goals and MuJoCo object coordinates |
-| **Overall Total** | **99 tasks · 247 eps** | `55 / 99` | **`99 / 99` (each task succeeded at least once)** | **+44 tasks** | **`239 / 247` eps (`96.8%`) · 93 perfect scores** |
+
+> The historical aggregate included a state-assisted LIBERO controller. The 40 LIBERO tasks still need a rerun under the strict vision and proprioception protocol before an overall success rate can be reported.
 
 ### 2. Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark (3-Stage Progression)
 
@@ -330,14 +341,16 @@ python3 jepa_lab/train_robust_v2.py --epochs=45
 
 ## 🎬 Code2Video v3 & Live Workbench Recorder
 
-Regenerate both the live 3D Studio / `/#benchmarks` recordings and the 1080p hybrid Code2Video showcase directly from code:
+On macOS with Google Chrome, the Daniel voice and at least three cached benchmark trajectories, run the following after installing the project dependencies.
 
 ```bash
 # 1. Record 4 live 3D Studio & /#benchmarks clips via Chrome Metal WebGL2 + CDP
+python3 -m pip install playwright imageio-ffmpeg scipy
 python3 -m tools.code2video.record_workbench
 
 # 2. Edit recordings and mix narration (macOS, Daniel voice)
 python3 -m tools.code2video.pipeline_v3 --crf 18
+python3 -m tools.code2video.check_motion docs/assets/kinesis_workbench_demo.mp4
 ```
 
 ---

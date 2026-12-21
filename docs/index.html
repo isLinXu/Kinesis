@@ -6,7 +6,7 @@
   <title>Kinesis — Real-Time Full-Duplex World-Model Robot-Using Agent (RUA)</title>
   <meta name="description" content="Kinesis: A unified real-time full-duplex world-model Robot-Using Agent (RUA) for continuous physical manipulation, 4-channel multi-embodiment hardware control, 6 physics terrains, and Sim2Real deployment." />
   <meta property="og:title" content="Kinesis — Real-Time Full-Duplex World-Model Robot-Using Agent" />
-  <meta property="og:description" content="99/99 Official MuJoCo Tasks · 246.3 Hz Kinesis-JEPA v2 · 0.0% Chaos Safety Violations · 96.2% Full-Duplex Voice I/O · 4-Channel Hardware Bus × 6 Terrains" />
+  <meta property="og:description" content="99 MuJoCo Tasks · 246.3 Hz Kinesis-JEPA v2 · 0.0% Chaos Safety Violations · 96.2% Full-Duplex Voice I/O · 4-Channel Hardware Bus × 6 Terrains" />
   <meta property="og:image" content="./assets/kinesis_demo_poster.png" />
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
@@ -56,8 +56,8 @@
         </p>
 
         <div class="badge-strip">
-          <span class="pill-badge">Official MuJoCo <strong>99/99 (100%)</strong></span>
-          <span class="pill-badge">LIBERO 40 <strong>40/40</strong></span>
+          <span class="pill-badge">Official MuJoCo <strong>99 tasks</strong></span>
+          <span class="pill-badge">LIBERO <strong>40 tasks</strong></span>
           <span class="pill-badge">Kinesis-JEPA v2 <strong>246.3 Hz · 0.9976 AUC</strong></span>
           <span class="pill-badge">Chaos Safety Violations <strong>0.0% (0/100)</strong></span>
           <span class="pill-badge">Voice Duplex I/O <strong>25/26 (96.2%)</strong></span>
@@ -136,9 +136,9 @@
       <!-- 6 Key Verified KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-val emerald">99 / 99</div>
-          <div class="kpi-lbl" data-en="Official MuJoCo Tasks Solved" data-zh="官方 MuJoCo 全量任务全通">Official MuJoCo Tasks Solved</div>
-          <div class="kpi-desc" data-en="239/247 episodes (96.8%) zero-shot across Fetch, FrankaKitchen, MT50, robosuite & LIBERO 40" data-zh="覆盖 Fetch、FrankaKitchen、MT50、robosuite 与 LIBERO 40，纯零样本 239/247 回合（96.8%）">239/247 episodes (96.8%) zero-shot across Fetch, FrankaKitchen, MT50, robosuite &amp; LIBERO 40</div>
+          <div class="kpi-val emerald">99</div>
+          <div class="kpi-lbl" data-en="MuJoCo tasks in the workbench" data-zh="工作台收录的 MuJoCo 任务">MuJoCo tasks in the workbench</div>
+          <div class="kpi-desc" data-en="Fetch, FrankaKitchen, MT50, robosuite and LIBERO" data-zh="覆盖 Fetch、FrankaKitchen、MT50、robosuite 和 LIBERO">Fetch, FrankaKitchen, MT50, robosuite and LIBERO</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val violet">246.3 Hz</div>
@@ -454,8 +454,7 @@
       <div id="tab-mujoco" class="tab-panel">
         <div class="bar-list">
           <div class="bar-row">
-            <div class="bar-meta"><span><strong>Official LIBERO (All 4 Suites · 40 BDDL tasks)</strong></span><span class="bar-score">27.5% → 100.0% (40/40)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:100%"></div><div class="bar-fill base" style="width:27.5%"></div></div>
+            <div class="bar-meta"><span><strong>Official LIBERO (All 4 Suites · 40 BDDL tasks)</strong></span><span class="bar-score"><span data-en="Rerun pending" data-zh="待复测">Rerun pending</span></span></div>
           </div>
           <div class="bar-row">
             <div class="bar-meta"><span><strong>Gymnasium-Robotics · FrankaKitchen-v1 (4 subtasks)</strong></span><span class="bar-score">1.0/4 → 4.0/4.0 (100.0%)</span></div>
@@ -475,9 +474,9 @@
           </div>
         </div>
         <div class="callout-note"
-             data-en="Overall: 99 / 99 tasks solved (100% task coverage, +44 tasks over v1 baseline), 239 / 247 episodes (96.8%), 93 perfect scores — strictly evaluated via each simulator's native check_success()."
-             data-zh="全量汇总：99 / 99 项官方任务全覆盖（较 v1 基线 +44 项），239 / 247 回合成功（96.8%），93 项满分——严格采用各仿真器原生 check_success() 判定。">
-          Overall: <strong>99 / 99 tasks solved</strong> (100% task coverage, +44 tasks over v1 baseline), <strong>239 / 247 episodes (96.8%)</strong>, 93 perfect scores — strictly evaluated via each simulator's native <code>check_success()</code>.
+             data-en="The overall score is pending a rerun of all 40 LIBERO tasks with vision and proprioception alone."
+             data-zh="40 项 LIBERO 任务需要在仅使用视觉和本体状态的条件下复测，整体成绩暂不汇总。">
+          The overall score is pending a rerun of all 40 LIBERO tasks with vision and proprioception alone.
         </div>
       </div>
 
