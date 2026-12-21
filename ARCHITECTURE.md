@@ -339,3 +339,27 @@ or a subset. It resumes from `benchmarks/results/v32/<arm>.json`. Archive
 collection and results before changing the corresponding controller,
 thresholds, labels or simulator. The summary checks matched states and
 complete coverage for every arm. See [the v3.2 report](benchmarks/JEPA_V32_REPORT.md).
+
+## JEPA v3.3 phase and object control
+
+The simulation adapter uses the frozen v3.1 checkpoint and the LIBERO setup
+described above. A complete run from the repository root uses these commands.
+
+```sh
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/collect_v33.py 1
+.venv-bench/bin/python -m jepa_lab.train_v33 1
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/collect_v33.py 2
+.venv-bench/bin/python -m jepa_lab.train_v33 2
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v33.py
+python3 -B benchmarks/summarize_v33.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Round two rolls out the first adapter and trains on the accumulated trajectories.
+Local files live in `jepa_lab/data/dagger_v33/` and
+`jepa_lab/checkpoints/{v33_round1,v33}.pt`. The final adapter depends on
+`v31.pt`. The runner accepts any subset of `--arms direct fixed no_recovery adaptive`.
+Keep one writer per arm. The collector skips existing trajectories, and the runner
+resumes from the per-arm JSON files. Archive both datasets and results before
+changing the protocol or rebuilding upstream weights. See the
+[v3.3 evaluation report](benchmarks/JEPA_V33_REPORT.md).
