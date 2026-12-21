@@ -1,4 +1,4 @@
-# Kinesis Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark Report (3-Stage Progression)
+﻿# Kinesis Adversarial & Noisy-Sensor Monte Carlo Stress Benchmark Report (3-Stage Progression)
 
 > **Evaluation Integrity**: The adversarial benchmark harness ([`benchmarks/run_adversarial_stress_bench.py`](./run_adversarial_stress_bench.py)) was kept **100% byte-for-byte unchanged** (`seed = 20261219`, `git diff` empty). Every upgrade is a general physics, control, perception, or ML improvement in `rua/` and `jepa_lab/`, verified with **18/18 (100.0%)** zero-regression on [`benchmarks/run_rua_agent_bench.py`](./run_rua_agent_bench.py).  
 > **Raw Snapshots**: [Baseline (`before`)](./results/adversarial_stress_benchmark_before.json) · [Round 1 (`round1`)](./results/adversarial_stress_benchmark_round1.json) · [Round 2 (`final`)](./results/adversarial_stress_benchmark.json)
@@ -16,9 +16,11 @@
 | **Pillar 3 · High-Speed Obs Penetration (`obs_pen`)** | `21.0%` (`72%` D) | `4.0%` (`12%` D) | **`0.0%` (`0/100`)** | **-21.0 pp** | Anisotropic velocity-aligned ellipsoid CBF + sideways dodge + phantom-jump reset |
 | **Pillar 3 · Crowded-Zone Overlap (`crowd_ov`)** | `31.0%` (`96%` B) | `0.0%` | **`0.0%` (`0/100`)** | **-31.0 pp** | Two-pass interior free-slot search + automatic `evict_from_zone` clearing planner |
 | **Pillar 3 · Multi-Slip Recovery Rate** | `67.3%` | `59.4%` | **`74.3%`** | **+7.0 pp** | Regime B hit **`100.0%`**; Regime D `32.0→17.0→40.0%`; faster empty-handed retry without fragile speed regression |
-| **Pillar 4A · Pure-Visual Grounding-DINO (0 3D)** | `100%` / `83.3%` | `100%` / `83.3%` | **`100.0%` / `83.3%`** | `0.0 pp` | `1.02 cm` clean / `1.53 cm` corrupted 3D ray-plane backprojection error |
-| **Pillar 4B · Pure-Visual JEPA v2 LIBERO Clean** | `25.0%` (`2/8`) | `25.0%` (`2/8`) | **`37.5%` (`3/8`)** | **+12.5 pp** | `libero_spatial:0 2/2`, `libero_object:0 1/2`; `mean_surprise 0.1541 → 0.1206` |
-| **Pillar 4B · Pure-Visual JEPA v2 LIBERO Corrupted** | `0.0%` (`0/8`) | `0.0%` (`0/8`) | **`37.5%` (`3/8`)** | **+37.5 pp** | **Matches clean vision (`0.0 pp` degradation)** under 20% camera blackout + `σ=18` noise + cutout; `mean_surprise 0.5110 → 0.2748` (**-46.2%**) |
+| **Pillar 4A · Vision-based Grounding-DINO (0 3D)** | `100%` / `83.3%` | `100%` / `83.3%` | **`100.0%` / `83.3%`** | `0.0 pp` | `1.02 cm` clean / `1.53 cm` corrupted 3D ray-plane backprojection error |
+| **Pillar 4B · Vision+Proprio JEPA v2 LIBERO Clean** | `25.0%` (`2/8`) | `25.0%` (`2/8`) | **`37.5%` (`3/8`)** | **+12.5 pp** | `libero_spatial:0 2/2`, `libero_object:0 1/2`; `mean_surprise 0.1541 → 0.1206` |
+| **Pillar 4B · Vision+Proprio JEPA v2 LIBERO Corrupted** | `0.0%` (`0/8`) | `0.0%` (`0/8`) | **`37.5%` (`3/8`)** | **+37.5 pp** | **Matches clean vision (`0.0 pp` degradation)** under 20% camera blackout + `σ=18` noise + cutout; `mean_surprise 0.5110 → 0.2748` (**-46.2%**) |
+
+**Input scope note** 4B uses dual-view RGB features together with robot proprioception, task language, and a task id. It does not use MuJoCo object coordinates for action generation, but it is not image-only control. The separate official LIBERO 40/40 controller is state-assisted and is reported as such.
 
 ## Kinesis-JEPA v2 Robust Retraining Offline 4-Dim Gate (`jepa_lab/train_robust_v2.py`)
 
@@ -52,3 +54,4 @@ Trained on strictly disjoint training init states (excluding Pillar 4B eval init
 RUA_API_KEY="sk-..." .venv-bench/bin/python benchmarks/run_adversarial_stress_bench.py \
   --remote-url "https://api.openai.com/v1" --remote-model "gpt-4o-mini" --skip-visual
 ```
+

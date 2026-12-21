@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # 🦾 Kinesis
 
@@ -192,8 +192,8 @@ flowchart TB
 | **Gymnasium-Robotics · `FrankaKitchen-v1`** | 4 子任务 × 5 = 5 回合 | `1.0 / 4` | **`4.0 / 4.0` (100%)** | +3.0 子任务 | 7-DOF `mj_jacSite` DLS IK |
 | **Meta-World · MT50**（含 MT10） | 50 任务 × 3 = 150 回合 | 57.3% | **97.3%** (`50/50` 过) | +40.0% | **MT10 `100.0%` (`30/30`)** · 全套 `9.3 s` |
 | **robosuite v1.4.1 (Franka Panda)** | 4 任务 × 3 = 12 回合 | 41.7% | **91.7%** (`4/4` 过) | +50.0% | `Lift/Stack/Door` 100% · MPS DINOv2 `19–23 ms` |
-| **Official LIBERO（全 4 套件）** | 40 BDDL 任务 | 27.5% | **100.0%** (`40/40`) | +72.5% | `Spatial / Object / Goal / 10` 全 10/10 |
-| **全量汇总** | **99 任务 · 247 回合** | `55 / 99` | **`99 / 99` (100% 覆盖)** | **+44 任务** | **239 / 247 回合 (`96.8%`) · 93 项满分** |
+| **Official LIBERO（严格视觉+本体状态控制）** | 40 BDDL 任务 | 旧版状态辅助结果不适用 | **待重新评测** | — | 新控制器拒绝读取 BDDL 目标和 MuJoCo 物体坐标 |
+| **全量汇总** | **99 任务 · 247 回合** | `55 / 99` | **`99 / 99` (100% 任务至少成功 1 次)** | **+44 任务** | **239 / 247 回合 (`96.8%`) · 93 项满分** |
 
 ### 2. 反刷分与强噪声蒙特卡洛压力基准（三阶段验收对比）
 
@@ -209,7 +209,7 @@ flowchart TB
 | **支柱 3 · 高速障碍物穿模率 (`obs_pen`)** | `21.0%` (`72%` D) | `4.0%` | **`0.0%` (`0/100`)** | **-21.0 pp** | 速度对齐各向异性椭球 CBF + 侧向避让 + 跳变重置 |
 | **支柱 3 · 满区重叠放置冲突率 (`crowd_ov`)** | `31.0%` (`96%` B) | `0.0%` | **`0.0%` (`0/100`)** | **-31.0 pp** | 两阶段内缩空位搜索 + `evict_from_zone` 自动腾挪 |
 | **支柱 4A · 纯视觉 Grounding-DINO（零 3D 坐标）** | `100%` / `83.3%` | `100%` / `83.3%` | **`100%` / `83.3%`** | `0.0 pp` | 干净 `1.02 cm` / 退化 `1.53 cm` 射线反投影定位误差 |
-| **支柱 4B · 纯视觉 JEPA v2 LIBERO（干净 / 退化）** | `25.0%` / `0.0%` | `25.0%` / `0.0%` | **`37.5%` / `37.5%`** | **+37.5 pp** | 20% 黑帧 + $\sigma=18$ 噪声下 **追平干净视觉（`0.0 pp` 掉点）** |
+| **支柱 4B · 视觉+本体状态 JEPA v2 LIBERO（干净 / 退化）** | `25.0%` / `0.0%` | `25.0%` / `0.0%` | **`37.5%` / `37.5%`** | **+37.5 pp** | 20% 黑帧 + $\sigma=18$ 噪声下 **追平干净视觉（`0.0 pp` 掉点）** |
 
 ### 3. Kinesis-JEPA v2 四模型受控消融与域随机化稳健重训
 
@@ -319,7 +319,7 @@ python3 tools/hil_unitree_bridge.py --host 127.0.0.1 --port 9215
 # 1. 采集真实双视角 MuJoCo LIBERO + 双向动词位移数据集
 python3 jepa_lab/dataset.py
 
-# 2. 在 MPS/CUDA 上训练全部 4 模型并执行四维消融 + 纯视觉闭环 LIBERO 评测
+# 2. 在 MPS/CUDA 上训练全部 4 模型并执行四维消融 + 视觉+本体状态闭环 LIBERO 评测
 python3 jepa_lab/train_and_eval.py
 
 # 3. 域随机化视觉不变性稳健重训（严格隔离评估初始态）
@@ -384,7 +384,7 @@ Kinesis/
 ├── jepa_lab/                       # Kinesis-JEPA v2 对比评测与稳健训练实验台
 │   ├── dataset.py                  # 双视角 MuJoCo LIBERO + 双向动词位移数据采集
 │   ├── models.py                   # M0 线性 / M1 Roll-JEPA / M2 ZT-CTA / M3 Kinesis-JEPA v2 + Coasting
-│   ├── train_and_eval.py           # 四模型 MPS 受控消融训练与纯视觉闭环 LIBERO 评测
+│   ├── train_and_eval.py           # 四模型 MPS 受控消融训练与视觉+本体状态闭环 LIBERO 评测
 │   ├── train_robust_v2.py          # 域随机化视觉不变性稳健重训脚本
 │   └── checkpoints/kinesis_jepa_v2.pt  # 已升格稳健生产权重 (5.93M, MPS 4.06ms, AUC 0.9976)
 ├── web/                            # HDRI PBR 3D Sim2Real Studio & 在线评测台前端
@@ -435,3 +435,5 @@ Kinesis/
 ## 📄 开源协议
 
 本项目基于 [Apache License 2.0](./LICENSE) 开源发布。
+
+

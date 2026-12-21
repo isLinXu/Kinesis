@@ -3,7 +3,10 @@
     "timestamp": "2026-12-18 15:39:21",
     "machine": "arm64",
     "python": "3.12.16",
-    "dinov2_device": "mps"
+    "dinov2_device": "mps",
+    "libero_controller_input_mode": "legacy_state_assisted",
+    "libero_strict_visual_valid": false,
+    "libero_note": "Historical 40/40 result used BDDL goals and MuJoCo state. Rerun with the strict visual+proprio controller before making visual-control claims."
   },
   "suites": {
     "gymnasium_robotics": {
@@ -1079,7 +1082,10 @@
           "dinov2_mps_ms": 0.0,
           "wall_s": 8.2
         }
-      ]
+      ],
+      "controller_input_mode": "legacy_state_assisted",
+      "strict_visual_valid": false,
+      "note": "Historical result. Excluded from strict visual claims."
     }
   },
   "total_wall_s": 339.7

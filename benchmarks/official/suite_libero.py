@@ -1,7 +1,6 @@
 """Official LIBERO Benchmark Adapter for Kinesis (ALL 4 Official Suites = 40 BDDL Tasks).
 
-Connects Kinesis Layer-2 Causal BDDL Precondition Planner + 6-DOF SE(3) Geometric Grasp &
-Articulation Primitives + Action-Conditioned JEPA CEM MPC directly to official
+Connects a strict RGB + proprioception + language-conditioned Kinesis-JEPA policy directly to official
 `Lifelong-Robot-Learning/LIBERO`:
   - libero_spatial (10 official tasks)
   - libero_object  (10 official tasks)
@@ -231,11 +230,30 @@ def _quat_wxyz_yaw(q: np.ndarray) -> float:
 
 
 class LiberoPolicyController:
-    """Reusable Kinesis 6-DOF SE(3) + Causal BDDL Controller for all 40 official LIBERO tasks."""
+    """Reusable LIBERO controller with an explicit input-mode label.
 
-    def __init__(self, env: Any, jepa: UniversalJEPAMPC) -> None:
+    The original controller is a state-assisted benchmark controller.  It uses
+    LIBERO's parsed BDDL goal and MuJoCo geometry/state to resolve subgoals and
+    target poses.  Keeping that mode explicit prevents its results from being
+    reported as pure-vision results.  Strict visual evaluation is rejected here
+    until a separate image-based controller is wired in.
+    """
+
+    def __init__(
+        self,
+        env: Any,
+        jepa: UniversalJEPAMPC,
+        input_mode: str = "state_assisted",
+    ) -> None:
+        if input_mode != "state_assisted":
+            raise NotImplementedError(
+                "Strict visual LIBERO control is not implemented by this controller. "
+                "Use the separate JEPA visual-closed-loop benchmark instead."
+            )
         self.env = env
         self.jepa = jepa
+        self.input_mode = input_mode
+        self.privileged_state_used = input_mode == "state_assisted"
         self.subgoals = _parse_bddl_subgoals(env)
         self.sg_idx = 0
         self.phase = "approach"
@@ -257,6 +275,15 @@ class LiberoPolicyController:
         self._held_off_xy = None
         self._pitch_steps = 0
         self.jepa.reset_episode()
+
+    def telemetry_metadata(self) -> Dict[str, Any]:
+        """Return benchmark metadata so reports cannot hide privileged inputs."""
+        return {
+            "controller_input_mode": self.input_mode,
+            "privileged_sim_state_used": self.privileged_state_used,
+            "uses_bddl_goal_state": True,
+            "uses_mujoco_object_geometry": True,
+        }
 
     def step(self, obs: Dict[str, Any]) -> Tuple[np.ndarray, Dict[str, Any]]:
         """Compute next 7D OSC_POSE action and rich step telemetry."""
@@ -764,6 +791,73 @@ class LiberoPolicyController:
         }
 
 
+class StrictVisualLiberoPolicyController:
+    """Strict LIBERO controller using only RGB, proprioception and language.
+
+    No BDDL goal state, object names, MuJoCo body/site coordinates, joint
+    positions, or task ids are passed to the policy. The task language is the
+    only task-level conditioning. The trained Kinesis-JEPA v2 actor predicts a
+    short action chunk directly from the two rendered camera images and the
+    allowed 9-D robot proprioception vector.
+    """
+
+    def __init__(self, model: Any, visual_encoder: Any, text_encoder: Any, language: str, device: Any) -> None:
+        import torch
+
+        self.model = model
+        self.visual_encoder = visual_encoder
+        self.device = device
+        self.text_embedding = torch.from_numpy(text_encoder.encode_texts([language])).to(device)
+        # Constant zero is used for compatibility with the checkpoint's task
+        # embedding. It carries no LIBERO task identity.
+        self.task_ids = torch.zeros(1, dtype=torch.long, device=device)
+        self.action_buffer: List[np.ndarray] = []
+        self.last_surprise = 0.0
+
+    def reset(self) -> None:
+        self.action_buffer.clear()
+        if hasattr(self.model, "reset_coasting"):
+            self.model.reset_coasting()
+
+    def telemetry_metadata(self) -> Dict[str, Any]:
+        return {
+            "controller_input_mode": "strict_visual_proprio",
+            "privileged_sim_state_used": False,
+            "uses_bddl_goal_state": False,
+            "uses_mujoco_object_geometry": False,
+            "uses_task_id": False,
+        }
+
+    def step(self, obs: Dict[str, Any]) -> Tuple[np.ndarray, Dict[str, Any]]:
+        import torch
+        from jepa_lab.dataset import extract_proprio9
+
+        if not self.action_buffer:
+            exo = np.asarray(obs["agentview_image"])[::-1].copy()
+            wrist = np.asarray(obs["robot0_eye_in_hand_image"])[::-1].copy()
+            vis = torch.from_numpy(self.visual_encoder.encode_dual_single(exo, wrist)).unsqueeze(0).to(self.device)
+            proprio = torch.from_numpy(extract_proprio9(obs)).unsqueeze(0).to(self.device)
+            with torch.no_grad():
+                a_norm = self.model.predict_action_chunk(
+                    vis, proprio, self.text_embedding, self.task_ids,
+                    use_latent_coasting=True,
+                )
+                actions = self.model.denorm_action(a_norm)[0].detach().cpu().numpy()
+            self.action_buffer = [np.clip(a, -1.0, 1.0).astype(np.float64) for a in actions]
+
+        action = self.action_buffer.pop(0)
+        return action, {
+            "phase": "visual_policy",
+            "subgoal": "language-conditioned visual policy",
+            "subgoal_idx": 0,
+            "subgoals_total": 1,
+            "src_pos": np.zeros(3, dtype=np.float64),
+            "dst_pos": np.zeros(3, dtype=np.float64),
+            "target": np.zeros(3, dtype=np.float64),
+            "surprise": float(self.last_surprise),
+        }
+
+
 def _eval_single_libero_task(
     suite_name: str,
     task_id: int,
@@ -772,6 +866,7 @@ def _eval_single_libero_task(
     episodes: int = 1,
     model_hub: Any = None,
     save_dir: Optional[Path] = None,
+    visual_policy_factory: Any = None,
 ) -> Dict[str, Any]:
     from libero.libero import get_libero_path
     from libero.libero.envs import OffScreenRenderEnv
@@ -785,7 +880,12 @@ def _eval_single_libero_task(
     env.seed(0)
 
     jepa = UniversalJEPAMPC(action_scale=0.05, cem_samples=32, cem_elites=6, cem_iters=2, horizon=4)
-    ctrl = LiberoPolicyController(env, jepa)
+    if visual_policy_factory is None:
+        raise RuntimeError(
+            "Strict visual LIBERO evaluation requires a trained visual policy. "
+            "The legacy state-assisted controller is intentionally disabled in the official runner."
+        )
+    ctrl = visual_policy_factory(task.language)
     successes = 0
     dino_latencies = []
     t0 = time.perf_counter()
@@ -829,12 +929,13 @@ def _eval_single_libero_task(
         "task_id": task_id,
         "name": task.name,
         "language": task.language,
-        "subgoals": len(ctrl.subgoals),
+        "subgoals": None,
         "episodes": n_eps,
         "successes": successes,
         "success_rate_pct": round(100.0 * successes / max(1, n_eps), 1),
         "jepa_mean_plan_ms": round(jepa.telemetry.mean_plan_ms, 2),
         "dinov2_mps_ms": round(statistics.mean(dino_latencies), 1) if dino_latencies else 0.0,
+        **ctrl.telemetry_metadata(),
         "wall_s": round(time.perf_counter() - t0, 1),
     }
 
@@ -861,6 +962,27 @@ def run_libero_suite(
 
     from libero.libero import benchmark, get_libero_path
     import torch
+    from jepa_lab.dataset import FrozenDINOv2SpatialEncoder, FrozenGroundedTextEncoder, get_device
+    from jepa_lab.models import KinesisJEPAv2
+
+    # The official LIBERO runner is strict by construction. Fail loudly when
+    # the trained visual policy or its local visual encoders are unavailable,
+    # instead of silently falling back to the old state-assisted controller.
+    ckpt_path = ROOT / "jepa_lab" / "checkpoints" / "kinesis_jepa_v2.pt"
+    if not ckpt_path.is_file():
+        raise RuntimeError(f"Missing strict visual policy checkpoint: {ckpt_path}")
+    device = get_device()
+    blob = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    visual_model = KinesisJEPAv2(blob["stats"], num_tasks=16)
+    visual_model.load_state_dict(blob["state_dict"], strict=True)
+    visual_model = visual_model.to(device).eval()
+    visual_encoder = FrozenDINOv2SpatialEncoder(device=device)
+    text_encoder = FrozenGroundedTextEncoder()
+
+    def visual_policy_factory(language: str) -> StrictVisualLiberoPolicyController:
+        return StrictVisualLiberoPolicyController(
+            visual_model, visual_encoder, text_encoder, language, device
+        )
 
     print(f"\n=== [Official Benchmark 4/4] Official LIBERO ({len(suites)} Suites · 40 BDDL Franka Panda Tasks) ===")
     bench_dict = benchmark.get_benchmark_dict()
@@ -880,6 +1002,7 @@ def run_libero_suite(
                 res = _eval_single_libero_task(
                     sname, tid, task, init_states,
                     episodes=episodes_per_task, model_hub=model_hub, save_dir=save_dir,
+                    visual_policy_factory=visual_policy_factory,
                 )
             except Exception as exc:
                 res = {
@@ -905,7 +1028,7 @@ def run_libero_suite(
 
     overall_sr = round(statistics.mean(r["success_rate_pct"] for r in all_tasks), 1) if all_tasks else 0.0
     return {
-        "benchmark": "Official LIBERO (4 Suites · 40 BDDL Tasks · Franka Panda MuJoCo)",
+        "benchmark": "Official LIBERO (4 Suites · 40 BDDL Tasks · strict visual+proprio controller)",
         "total_tasks": len(all_tasks),
         "episodes_per_task": episodes_per_task,
         "overall_success_rate_pct": overall_sr,

@@ -1,4 +1,4 @@
-# Kinesis 全量官方具身基准评测与优化报告（99 项 MuJoCo 官方任务 · v4）
+﻿# Kinesis 全量官方具身基准评测与优化报告（99 项 MuJoCo 官方任务 · v4）
 
 > **评测环境**：Apple M3 Max（128 GB Unified Memory · Metal MPS GPU）· `mujoco 3.3.7` · `gymnasium-robotics 1.4.2` · `metaworld 3.0.0` · `robosuite 1.4.1` · Official `LIBERO` · `torch 2.14.1 (MPS)` · `facebook/dinov2-small`  
 > **评估协议**：**纯零样本（Zero-Shot，无 RL 训练或专家示范微调）**，由 Kinesis **6-DOF SE(3) JEPA CEM MPC + 因果 BDDL 前置条件规划器 + 7-DOF 雅可比 IK + 物理几何接触原语库**直接驱动官方 MuJoCo 仿真器，严格采用各基准官方 `check_success()` / `info["success"]` 判定。  
@@ -28,7 +28,7 @@
 
 ## 2. v3 → v4 核心物理与算法突破归因
 
-- **Official LIBERO 40/40 = 100.0% (`benchmarks/official/suite_libero.py`)**：
+- **Legacy LIBERO 40/40 result is excluded from strict visual claims. The official runner now requires the strict visual+proprio policy and must be rerun.**
   - `libero_10:9`（微波炉入杯关门）：6-DOF 水平腕俯仰（`drot_x = +0.85` 指尖前探 `+9.5 cm`，手腕低于顶板）+ `-Y` 杯缘越台 + 静止松爪防拖回 + 水平推入 + 铰链切向闭锁（`q = 0.000`）；
   - `libero_10:3`（8mm 净空底抽屉放碗并关闭）：暴露口袋中心平放 + 先降至把手高度再水平俯仰偏置推至 `q > 0.000`；
   - `libero_10:1`（双盒入篮避高牛奶盒）：低桌面外缘可达包络内移 + 高位垂直降落避碰；
@@ -42,3 +42,4 @@
   - 还原真实世界系冰球速度 $v_{\text{world}} = (\text{obs}[14{:}17] + \text{obs}[20{:}23]) / 0.04$，`FetchSlide-v4` 提升至 `70.0% / 82.5 mm`。
 - **robosuite v1.4.1 Franka Panda 91.7% (`benchmarks/official/suite_robosuite.py`)**：
   - `Lift 100%`、`Stack 100%`、`Door 100%`、`PickPlaceCan 66.7%`，真实 Apple M3 Max MPS `facebook/dinov2-small` 推理 `19.3–23.4 ms`。
+
