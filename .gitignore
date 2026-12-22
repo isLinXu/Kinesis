@@ -45,3 +45,7 @@ jepa_lab/data/v43/
 jepa_lab/data/v44/
 jepa_lab/data/v45/
 jepa_lab/data/v46/
+
+# Local promotional drafts & runtime user state
+docs/*_SOCIAL_COPY.md
+data/custom_skills.json
