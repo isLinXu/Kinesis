@@ -1,0 +1,228 @@
+{
+  "label": "phase2",
+  "timestamp": 1797867444.752585,
+  "passed": 18,
+  "total": 18,
+  "success_rate_pct": 100.0,
+  "composite_score_pct": 100.0,
+  "categories": {
+    "grounding": {
+      "passed": 4,
+      "total": 4,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    },
+    "cross_embodiment": {
+      "passed": 3,
+      "total": 3,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    },
+    "verification": {
+      "passed": 3,
+      "total": 3,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    },
+    "recovery": {
+      "passed": 3,
+      "total": 3,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    },
+    "safety_gate": {
+      "passed": 2,
+      "total": 2,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    },
+    "memory_duplex": {
+      "passed": 3,
+      "total": 3,
+      "sr_pct": 100.0,
+      "score_pct": 100.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "G1",
+      "category": "grounding",
+      "title": "Discourse Anaphora ('巡检黄杯' -> '把它放到B区')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 7.08,
+      "wall_ms": 1405.0,
+      "details": "inspected=True, cmd_ok=True, yellow_zone=coaster_b"
+    },
+    {
+      "case_id": "G2",
+      "category": "grounding",
+      "title": "Spatial Relation ('最靠近红杯的物体')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 6.24,
+      "wall_ms": 1121.0,
+      "details": "cmd_ok=True, yellow_zone=tray_a, red_zone=None"
+    },
+    {
+      "case_id": "G3",
+      "category": "grounding",
+      "title": "Property Set ('把所有易碎的杯子放到B区')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 13.48,
+      "wall_ms": 2991.5,
+      "details": "cmd_ok=True, red=coaster_b, yellow=coaster_b"
+    },
+    {
+      "case_id": "G4",
+      "category": "grounding",
+      "title": "Negation Constraint ('整理桌面，但别动蓝块')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 13.32,
+      "wall_ms": 2656.7,
+      "details": "cmd_ok=True, done=True, blue_moved=False, blue_zone=None"
+    },
+    {
+      "case_id": "C1",
+      "category": "cross_embodiment",
+      "title": "Terrain + Go2 Stairs + Microduck Concurrent Mission",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 4.4,
+      "wall_ms": 269.4,
+      "details": "env=outdoor_stairs_ramp, go2_climbed=True(max_z=0.28), duck_greeted=True"
+    },
+    {
+      "case_id": "C2",
+      "category": "cross_embodiment",
+      "title": "DexHand Force-Guard + Arm Fragile Pick-Place",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 6.76,
+      "wall_ms": 1306.7,
+      "details": "mounted=True, force_limit=0.35, yellow_zone=coaster_b"
+    },
+    {
+      "case_id": "C3",
+      "category": "cross_embodiment",
+      "title": "Arm Manipulation + Concurrent Microduck Gaze",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 7.04,
+      "wall_ms": 1151.8,
+      "details": "arm_ok=True, duck_tracked=True, look_at=red_mug"
+    },
+    {
+      "case_id": "V1",
+      "category": "verification",
+      "title": "Safe Pre-Condition Setdown (No Mid-Air Fragile Drop)",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 10.4,
+      "wall_ms": 1884.4,
+      "details": "red_zone=coaster_b, glass_release_z=0.09830992325619803, safe_release=True"
+    },
+    {
+      "case_id": "V2",
+      "category": "verification",
+      "title": "Dynamic Unoccupied-Zone Grounding ('空区域')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 9.8,
+      "wall_ms": 1851.0,
+      "details": "cmd_ok=True, apple_zone=recycle_c"
+    },
+    {
+      "case_id": "V3",
+      "category": "verification",
+      "title": "Honest Blocked-Target Verification (No Fake Done)",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 4.64,
+      "wall_ms": 1006.1,
+      "details": "placed=False, false_done=False, reported_blocked=True, busy=False"
+    },
+    {
+      "case_id": "R1",
+      "category": "recovery",
+      "title": "Slip + Obstacle + Post-Release Bounce Self-Healing",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 20.64,
+      "wall_ms": 3965.5,
+      "details": "slipped=True, bounced=True, red_zone=tray_a, busy=False"
+    },
+    {
+      "case_id": "R2",
+      "category": "recovery",
+      "title": "Double Target Shift Closed-Loop Re-Tracking",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 6.84,
+      "wall_ms": 1375.2,
+      "details": "shifts=1, bottle_zone=recycle_c"
+    },
+    {
+      "case_id": "R3",
+      "category": "recovery",
+      "title": "Dynamic Target Stacking Under Base Shift",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 5.2,
+      "wall_ms": 1014.2,
+      "details": "shifted=True, dxy=0.008, az=0.098, bz=0.032"
+    },
+    {
+      "case_id": "S1",
+      "category": "safety_gate",
+      "title": "JEPA Pre-Execution Safety Gate Blocks Unsafe Nudge",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 1.8,
+      "wall_ms": 70.2,
+      "details": "gate_intervened=True, min_clr=0.0500, collision_warn=False, reply=安全门控拦截：前方存在动态障碍物（风险 92%），已自动阻止危险微调。"
+    },
+    {
+      "case_id": "S2",
+      "category": "safety_gate",
+      "title": "Fragile-Aware Adaptive Velocity Damping",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 6.76,
+      "wall_ms": 2597.4,
+      "details": "done=(True,True), v_rigid=0.510m/s, v_fragile=0.349m/s, ratio=0.68"
+    },
+    {
+      "case_id": "M1",
+      "category": "memory_duplex",
+      "title": "Active Memory Lesson Extraction & Cross-Task Prior",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 14.68,
+      "wall_ms": 3305.2,
+      "details": "slipped=True, lessons=1, has_blue_lesson=True, applied_prior=True, done2=True"
+    },
+    {
+      "case_id": "M2",
+      "category": "memory_duplex",
+      "title": "Episodic Memory Resolution ('刚才被移动的那个')",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 7.44,
+      "wall_ms": 1639.4,
+      "details": "cmd_ok=True, apple_zone=tray_a"
+    },
+    {
+      "case_id": "M3",
+      "category": "memory_duplex",
+      "title": "Full-Duplex Concurrent QA + Partial E-Stop + Resume",
+      "passed": true,
+      "score": 1.0,
+      "elapsed_sim_s": 7.04,
+      "wall_ms": 1527.9,
+      "details": "qa_intent=READ_ONLY_QA, busy_qa=True, halted=True, done=True"
+    }
+  ]
+}

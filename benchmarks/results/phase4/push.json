@@ -1,0 +1,541 @@
+{
+  "checks": 19,
+  "passed": 19,
+  "clear_path": {
+    "terminal": 18,
+    "claims": 18,
+    "audited_claims": 18,
+    "false_successes": 0,
+    "false_success_rate": 0.0,
+    "unknown": 0,
+    "complete_windows": 18,
+    "stable": 18,
+    "sustained_success_rate": 1.0
+  },
+  "all_cases": {
+    "terminal": 19,
+    "claims": 18,
+    "audited_claims": 18,
+    "false_successes": 0,
+    "false_success_rate": 0.0,
+    "unknown": 0,
+    "complete_windows": 19,
+    "stable": 18,
+    "sustained_success_rate": 0.9473684210526315
+  },
+  "cases": [
+    {
+      "case": "blue_cube_10hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.062,
+      "dy_m": 2e-05,
+      "ticks": 56,
+      "result": {
+        "tick": 45,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0035,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_10hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.122,
+      "dy_m": 7e-05,
+      "ticks": 61,
+      "result": {
+        "tick": 50,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0049,lateral_m=0.0001",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_10hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.182,
+      "dy_m": 0.00017,
+      "ticks": 66,
+      "result": {
+        "tick": 55,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0054,lateral_m=0.0002",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_10hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.06199,
+      "dy_m": 3e-05,
+      "ticks": 57,
+      "result": {
+        "tick": 46,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0045,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_10hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.122,
+      "dy_m": 0.0001,
+      "ticks": 62,
+      "result": {
+        "tick": 51,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0062,lateral_m=0.0001",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_10hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.182,
+      "dy_m": 0.00023,
+      "ticks": 68,
+      "result": {
+        "tick": 57,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0054,lateral_m=0.0002",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_25hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.05648,
+      "dy_m": -0.0,
+      "ticks": 84,
+      "result": {
+        "tick": 73,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0050,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_25hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.11481,
+      "dy_m": -1e-05,
+      "ticks": 97,
+      "result": {
+        "tick": 86,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0066,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_25hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.17649,
+      "dy_m": -2e-05,
+      "ticks": 109,
+      "result": {
+        "tick": 98,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0052,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_25hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.0565,
+      "dy_m": -2e-05,
+      "ticks": 90,
+      "result": {
+        "tick": 79,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0053,lateral_m=0.0000",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_25hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.11484,
+      "dy_m": -6e-05,
+      "ticks": 103,
+      "result": {
+        "tick": 92,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0068,lateral_m=0.0001",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_25hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.17651,
+      "dy_m": -0.00014,
+      "ticks": 115,
+      "result": {
+        "tick": 104,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0055,lateral_m=0.0001",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_60hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.05202,
+      "dy_m": 0.00019,
+      "ticks": 174,
+      "result": {
+        "tick": 163,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0080,lateral_m=0.0002",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_60hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.1122,
+      "dy_m": 0.00088,
+      "ticks": 204,
+      "result": {
+        "tick": 193,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0078,lateral_m=0.0009",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "blue_cube_60hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.17226,
+      "dy_m": 0.00246,
+      "ticks": 234,
+      "result": {
+        "tick": 223,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0077,lateral_m=0.0025",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_60hz_6cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.05222,
+      "dy_m": 8e-05,
+      "ticks": 188,
+      "result": {
+        "tick": 177,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0078,lateral_m=0.0001",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_60hz_12cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.11251,
+      "dy_m": 0.00034,
+      "ticks": 218,
+      "result": {
+        "tick": 207,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0075,lateral_m=0.0003",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_60hz_18cm",
+      "expected_block": false,
+      "passed": true,
+      "dx_m": 0.1715,
+      "dy_m": 0.00091,
+      "ticks": 247,
+      "result": {
+        "tick": 236,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0085,lateral_m=0.0009",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      }
+    },
+    {
+      "case": "red_mug_25hz_12cm_blocked",
+      "expected_block": true,
+      "passed": true,
+      "dx_m": 0.0,
+      "dy_m": 0.0,
+      "ticks": 11,
+      "result": {
+        "tick": 0,
+        "skill": "push_object",
+        "status": "FAIL",
+        "detail": "PUSH_APPROACH_BLOCKED",
+        "audit": "FAIL",
+        "post": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ]
+      }
+    }
+  ]
+}

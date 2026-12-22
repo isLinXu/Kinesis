@@ -1,0 +1,268 @@
+{
+  "input": "synthetic_jpeg",
+  "error_mm": {
+    "blue_cube": 0.157,
+    "red_mug": 0.602,
+    "green_bottle": 0.484,
+    "yellow_glass": 0.348,
+    "orange_apple": 0.322
+  },
+  "isolated": {
+    "steps": 332,
+    "metrics": {
+      "terminal": 3,
+      "claims": 3,
+      "audited_claims": 3,
+      "false_successes": 0,
+      "false_success_rate": 0.0,
+      "unknown": 0,
+      "complete_windows": 3,
+      "stable": 2,
+      "sustained_success_rate": 0.6666666666666666
+    },
+    "missions": [
+      {
+        "tick": 331,
+        "status": "succeeded",
+        "stable": true
+      }
+    ],
+    "violations": {
+      "would_clamp": {
+        "first_tick": 0,
+        "count": 275
+      }
+    },
+    "tcp_timing": {
+      "status": "offline_only",
+      "steps": 729,
+      "original_s": 13.28,
+      "duration_s": 29.16,
+      "peak_mps": 0.17582,
+      "peak_step_m": 0.007033,
+      "max_waypoint_error_mm": 0.0
+    },
+    "peak_command_mps": 0.52,
+    "speed_limit_mps": 0.18,
+    "step_limit_m": 0.015,
+    "motion_authorized": false
+  },
+  "recovery": {
+    "id": "e59742279ed24173bebcce8fb1eda76b",
+    "status": "succeeded",
+    "reason": "STABLE_GOALS",
+    "goals": {
+      "red_mug": {
+        "zone_id": "coaster_b",
+        "after": [
+          "blue_cube"
+        ],
+        "inspect": false
+      },
+      "blue_cube": {
+        "zone_id": "tray_a",
+        "after": [],
+        "inspect": true
+      }
+    },
+    "attempts": {
+      "inspect_object/blue_cube": 2,
+      "pick_and_place/blue_cube": 2,
+      "pick_and_place/red_mug": 1
+    },
+    "replans": 1,
+    "stable": 10,
+    "satisfied": [
+      "blue_cube",
+      "red_mug"
+    ],
+    "remaining": [],
+    "skill_id": null
+  },
+  "ticks": 464,
+  "events": [
+    {
+      "seq": 2,
+      "tick": 0,
+      "at": 11931.116620375,
+      "revision": 1,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "START",
+      "goals": {
+        "red_mug": {
+          "zone_id": "coaster_b",
+          "after": [
+            "blue_cube"
+          ],
+          "inspect": false
+        },
+        "blue_cube": {
+          "zone_id": "tray_a",
+          "after": [],
+          "inspect": true
+        }
+      }
+    },
+    {
+      "seq": 4,
+      "tick": 0,
+      "at": 11931.117676416,
+      "revision": 2,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "DISPATCH",
+      "skill_id": "e5c2a3a1f1d34e24aa82fcaa9d47dfd7",
+      "skill": "inspect_object",
+      "attempt": 1,
+      "obj_id": "blue_cube"
+    },
+    {
+      "seq": 41,
+      "tick": 35,
+      "at": 11931.444191166,
+      "revision": 2,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "VERIFIED",
+      "skill_id": "e5c2a3a1f1d34e24aa82fcaa9d47dfd7"
+    },
+    {
+      "seq": 43,
+      "tick": 35,
+      "at": 11931.444675541,
+      "revision": 3,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "DISPATCH",
+      "skill_id": "092c76a5a16d4223817da22f8fbb7c9f",
+      "skill": "pick_and_place",
+      "attempt": 1,
+      "obj_id": "blue_cube"
+    },
+    {
+      "seq": 172,
+      "tick": 162,
+      "at": 11932.456591416,
+      "revision": 3,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "VERIFIED",
+      "skill_id": "092c76a5a16d4223817da22f8fbb7c9f"
+    },
+    {
+      "seq": 174,
+      "tick": 162,
+      "at": 11932.457104791,
+      "revision": 4,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "DISPATCH",
+      "skill_id": "f8e1e5693ce340bebfb7ca01806ac4a9",
+      "skill": "pick_and_place",
+      "attempt": 1,
+      "obj_id": "red_mug"
+    },
+    {
+      "seq": 353,
+      "tick": 338,
+      "at": 11933.846465166,
+      "revision": 4,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "VERIFIED",
+      "skill_id": "f8e1e5693ce340bebfb7ca01806ac4a9"
+    },
+    {
+      "seq": 354,
+      "tick": 338,
+      "at": 11933.846511375,
+      "revision": 4,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "GOAL_INVALIDATED",
+      "objects": [
+        "blue_cube"
+      ]
+    },
+    {
+      "seq": 356,
+      "tick": 338,
+      "at": 11933.847192916,
+      "revision": 5,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "DISPATCH",
+      "skill_id": "c8505ebdbcad4b8e865b2f8342987004",
+      "skill": "inspect_object",
+      "attempt": 2,
+      "obj_id": "blue_cube"
+    },
+    {
+      "seq": 382,
+      "tick": 362,
+      "at": 11934.044528291,
+      "revision": 5,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "VERIFIED",
+      "skill_id": "c8505ebdbcad4b8e865b2f8342987004"
+    },
+    {
+      "seq": 384,
+      "tick": 362,
+      "at": 11934.045125375,
+      "revision": 6,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "DISPATCH",
+      "skill_id": "14e193b267914b9d960fe12bc0fa8c0b",
+      "skill": "pick_and_place",
+      "attempt": 2,
+      "obj_id": "blue_cube"
+    },
+    {
+      "seq": 478,
+      "tick": 454,
+      "at": 11934.988999541,
+      "revision": 6,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "running",
+      "detail": "VERIFIED",
+      "skill_id": "14e193b267914b9d960fe12bc0fa8c0b"
+    },
+    {
+      "seq": 488,
+      "tick": 463,
+      "at": 11935.026910708,
+      "revision": 6,
+      "kind": "mission",
+      "mission_id": "e59742279ed24173bebcce8fb1eda76b",
+      "status": "succeeded",
+      "detail": "STABLE_GOALS"
+    }
+  ],
+  "skill_metrics": {
+    "terminal": 5,
+    "claims": 5,
+    "audited_claims": 5,
+    "false_successes": 0,
+    "false_success_rate": 0.0,
+    "unknown": 0,
+    "complete_windows": 5,
+    "stable": 2,
+    "sustained_success_rate": 0.4
+  }
+}

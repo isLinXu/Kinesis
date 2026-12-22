@@ -1,0 +1,256 @@
+{
+  "train": [
+    {
+      "scene": "0",
+      "ticks": 383,
+      "mean_tick_ms": 5.742,
+      "peak_n": 25.0237,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.09",
+      "ticks": 386,
+      "mean_tick_ms": 6.35,
+      "peak_n": 25.0237,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.065-slip",
+      "ticks": 483,
+      "mean_tick_ms": 5.842,
+      "peak_n": 25.0229,
+      "recoveries": 1,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    }
+  ],
+  "thresholds": {
+    "blue_cube": 16.534,
+    "red_mug": 17.508
+  },
+  "baseline": [
+    {
+      "scene": "-0.115",
+      "ticks": 388,
+      "mean_tick_ms": 6.376,
+      "peak_n": 25.0237,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.035",
+      "ticks": 383,
+      "mean_tick_ms": 6.548,
+      "peak_n": 25.0232,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.085-slip",
+      "ticks": 485,
+      "mean_tick_ms": 6.256,
+      "peak_n": 25.0225,
+      "recoveries": 1,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "scene": "-0.115",
+      "ticks": 388,
+      "mean_tick_ms": 6.901,
+      "peak_n": 25.0237,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.035",
+      "ticks": 383,
+      "mean_tick_ms": 6.047,
+      "peak_n": 25.0232,
+      "recoveries": 0,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    },
+    {
+      "scene": "-0.085-slip",
+      "ticks": 485,
+      "mean_tick_ms": 7.431,
+      "peak_n": 25.0225,
+      "recoveries": 1,
+      "false_successes": 0,
+      "status": "succeeded",
+      "stable": true,
+      "skill_checks": [
+        [
+          "inspect_object",
+          "PASS",
+          4
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ],
+        [
+          "pick_and_place",
+          "PASS",
+          10
+        ]
+      ]
+    }
+  ],
+  "decision": "retain"
+}
