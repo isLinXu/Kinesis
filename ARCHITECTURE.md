@@ -765,3 +765,40 @@ VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/p
 .venv-bench/bin/python benchmarks/report_v42.py
 .venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## JEPA v4.3 intervention value and recovery timing
+
+The v4.1 servo retains its nominal trajectory, wrench and release guard.
+The v4.2 verifier checks physical evidence at prerequisite transitions.
+During transport the v4.3 observer distinguishes slip warnings from
+consecutive loss evidence. A separate contextual bandit estimates the
+return difference between restarting and continuing. Admission requires
+a budget check and a positive margin after uncertainty discounting.
+The observer uses proprioception and tracked state. Target-specific MuJoCo
+contact speeds, drop times and predicates are training or audit labels.
+
+Generate in a clean v4.3 experiment directory with the frozen previous
+inputs. Training uses 460–462, validation uses 463, development uses 464.
+Repair replays mismatched prefixes in fresh environments. The trainer
+excludes remaining mismatches. A seal binds the accepted starts, code,
+training samples, model and parent experiment. Resume only the blind
+command against an existing seal, with one writer per suite. The 320
+layouts in streams 470–477 are now reserved for reproduction. Use new
+streams and exclude these layouts for future blind studies.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw
+for shard in 0 1 2 3
+do
+    .venv-bench/bin/python -B benchmarks/data_v43.py "$shard"
+    .venv-bench/bin/python -B benchmarks/mine_v43.py "$shard"
+    .venv-bench/bin/python -B benchmarks/mine_v43.py "$shard" --repair
+done
+.venv-bench/bin/python -Bm jepa_lab.train_v43
+.venv-bench/bin/python -B benchmarks/run_v43.py dev --suites libero_goal libero_10
+.venv-bench/bin/python -B benchmarks/run_v43.py seal
+.venv-bench/bin/python -B benchmarks/run_v43.py blind
+.venv-bench/bin/python -B benchmarks/summarize_v43.py
+.venv-bench/bin/python -B benchmarks/diagnose_v43.py
+.venv-bench/bin/python -B benchmarks/report_v43.py
+```
