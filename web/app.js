@@ -725,11 +725,24 @@ function updateHUD(st) {
       `工作超时 ${timing.work_overruns} / ${timing.samples} 次`,
     ].join('\n');
   }
+  const episode = st.episode;
+  if (episode) {
+    const link = $('episode-export');
+    link.textContent = '下载当前回合 · ' + episode.ticks + ' 步' +
+      (episode.dropped ? '（已截断）' : !episode.simulation ? '（仅记录）' : '');
+    link.download = 'kinesis-' + episode.episode_id + '.json';
+  }
   const assist = jepa.visual_mpc;
   $('pill-jepa').title = assist?.applied
     ? `上次规划 · ${assist.model} · 比较 ${assist.candidates} 条轨迹 · ${assist.changed ? '已改选' : '保留原轨迹'} · 观测年龄 ${assist.age_ms} ms`
     : '上次规划未使用视觉辅助排序';
   $('pill-jepa').textContent = `JEPA 分: ${jepa.trajectory_score.toFixed(0)}`;
+
+  if (episode?.shadow?.latent_rmse != null) {
+    $('pill-jepa').textContent = 'JEPA 旁路';
+    $('pill-jepa').title = '单步潜变量 RMSE ' + episode.shadow.latent_rmse.toFixed(4) +
+      ' · 视觉建议改选 ' + episode.visual_changes + ' 次 · 未干预控制';
+  }
 
   // Real local PyTorch MPS Models Pill + Hardware Pill
   if (st.models && st.models.models) {
@@ -940,6 +953,10 @@ function updateHUD(st) {
 
   $('m-steps').textContent = String(jepa.update_steps);
 
+  if (agent && Array.isArray(agent.custom_skills)) {
+    renderCustomSkills(agent.custom_skills);
+  }
+
   // Dialogue list
   const dSig = JSON.stringify(omni.dialogue);
   if (dSig !== lastDialogueSig) {
@@ -973,8 +990,12 @@ function updateHUD(st) {
   }
   const cogVerify = $('cog-verify');
   if (cogVerify) {
-    cogVerify.textContent = `✅ 校验: ${vf.passed_checks || 0}过/${vf.failed_checks || 0}纠 · 自愈${vf.recoveries || 0}`;
-    cogVerify.className = 'cog-pill ' + (vf.last_status === 'HONEST_FAIL' ? 'danger' : vf.recoveries ? 'warn' : 'ok');
+    const status = {VERIFY_WAIT: '复核中', UNKNOWN: '证据不足', VERIFIED_OK: '已验证',
+      HONEST_FAIL: '失败', VERIFY_FAIL_RECOVERING: '纠偏中'}[vf.last_status] || '校验待命';
+    cogVerify.textContent = status + ' · 通过 ' + (vf.passed_checks || 0) +
+      ' / 未知 ' + (vf.unknown_checks || 0) + ' / 失败 ' + (vf.honest_failures || 0);
+    cogVerify.className = 'cog-pill ' + (vf.last_status === 'HONEST_FAIL' ? 'danger' :
+      vf.last_status === 'VERIFIED_OK' ? 'ok' : vf.last_status === 'IDLE' ? '' : 'warn');
     cogVerify.title = vf.last_detail || '';
   }
   const cogLessons = $('cog-lessons');
@@ -1185,6 +1206,62 @@ function renderSkills(skills) {
     .join('');
 }
 
+let _lastCustomSkillsSig = '';
+function renderCustomSkills(list) {
+  const el = $('custom-skills-list');
+  if (!el) return;
+  const items = Array.isArray(list) ? list : [];
+  const sig = JSON.stringify(items.map((x) => [x.id, x.name, (x.skills || []).length]));
+  if (sig === _lastCustomSkillsSig) return;
+  _lastCustomSkillsSig = sig;
+  if (!items.length) {
+    el.innerHTML = '<div class="mono-dim" style="font-size:11px;padding:4px 0;">暂无已保存自定义技能——先执行任意动作后点击「保存上次动作」，或直接说出「把刚才的动作保存为 迎宾舞」。</div>';
+    return;
+  }
+  el.innerHTML = items
+    .map(
+      (sk) => `<div class="skill-item" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+        <div style="min-width:0;">
+          <div class="skill-name">★ ${escapeHtml(sk.name)} <span class="mono-dim">(${(sk.skills || []).length} 步)</span></div>
+          <div class="skill-desc">${escapeHtml(sk.description || '')}</div>
+        </div>
+        <div style="display:flex;gap:4px;flex-shrink:0;">
+          <button class="btn btn-primary btn-sm" data-run-custom="${escapeHtml(sk.name)}">▶</button>
+          <button class="btn btn-ghost btn-sm" data-del-custom="${escapeHtml(sk.id)}">✕</button>
+        </div>
+      </div>`
+    )
+    .join('');
+  el.querySelectorAll('[data-run-custom]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-run-custom');
+      sendWS({ type: 'command', text: name, source: 'ui_custom_skill' });
+    });
+  });
+  el.querySelectorAll('[data-del-custom]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.getAttribute('data-del-custom');
+      const r = await fetch('/v1/skills/custom', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      const data = await r.json();
+      renderCustomSkills(data.custom_skills || []);
+    });
+  });
+}
+
+async function refreshCustomSkills() {
+  try {
+    const r = await fetch('/v1/skills/custom');
+    if (r.ok) {
+      const data = await r.json();
+      renderCustomSkills(data.custom_skills || []);
+    }
+  } catch (_) {}
+}
+
 function populateConfigForm(cfg) {
   if (!cfg) return;
   $('cfg-llm-mode').value = cfg.llm.mode;
@@ -1192,6 +1269,7 @@ function populateConfigForm(cfg) {
   $('cfg-llm-model').value = cfg.llm.model;
   $('cfg-llm-key').value = '';
   if ($('cfg-llm-vision')) $('cfg-llm-vision').checked = cfg.llm.multimodal_vision !== false;
+  $('cfg-shadow').checked = Boolean(cfg.jepa.shadow_mode);
   $('cfg-visual-mpc').value = cfg.jepa.visual_mpc_weight ?? 0;
   $('cfg-jepa-k').value = cfg.jepa.cem_samples;
   $('cfg-jepa-h').value = cfg.jepa.horizon;
@@ -1400,6 +1478,7 @@ $('btn-save-config').addEventListener('click', () => {
       model: $('cfg-llm-model').value.trim(),
     },
     jepa: {
+      shadow_mode: $('cfg-shadow').checked,
       visual_mpc_weight: Math.min(1, Math.max(0, Number($('cfg-visual-mpc').value) || 0)),
       cem_samples: parseInt($('cfg-jepa-k').value, 10) || 64,
       horizon: parseInt($('cfg-jepa-h').value, 10) || 8,
@@ -1436,6 +1515,21 @@ $('btn-preset-local')?.addEventListener('click', () => {
 });
 
 // Periodic live vision frame streaming -> REAL facebook/dinov2-small on M3 Max MPS!
+// Planar feedback needs native pixels, without the Studio overlays or JEPA downsampling.
+const markerCanvas = document.createElement('canvas');
+let lastMarkerTime = -1;
+setInterval(() => {
+  const video = webcamVideos.exo;
+  if (!latestState?.world?.vision?.table?.enabled || !webcamStreams.exo?.active ||
+      !video || video.readyState < 2 || video.currentTime === lastMarkerTime ||
+      ws?.readyState !== WebSocket.OPEN || ws.bufferedAmount > 256 * 1024) return;
+  lastMarkerTime = video.currentTime;
+  markerCanvas.width = video.videoWidth;
+  markerCanvas.height = video.videoHeight;
+  markerCanvas.getContext('2d').drawImage(video, 0, 0);
+  sendWS({type:'table_frame', jpeg_b64:markerCanvas.toDataURL('image/jpeg', .88)});
+}, 125);
+
 let visionBatch = 0;
 function startVisionStreamLoop() {
   if (visionStreamTimer) clearInterval(visionStreamTimer);
@@ -1715,8 +1809,231 @@ function setWorkspaceMode(mode) {
 $('btn-mode-studio')?.addEventListener('click', () => setWorkspaceMode('studio'));
 $('btn-mode-bench')?.addEventListener('click', () => setWorkspaceMode('benchmarks'));
 
+// ------------------------------------------------------------------
+// 3D Canvas Freehand Sketching & Draggable Keyframe Teaching Bindings
+// ------------------------------------------------------------------
+function syncTeachToolbarUI(info) {
+  const count = (info.waypoints || []).length;
+  const cntEl = $('teach-pt-count');
+  if (cntEl) cntEl.textContent = String(count);
+
+  const planeBtn = $('btn-teach-plane');
+  if (planeBtn) planeBtn.textContent = info.plane === 'xz' ? '平面:XZ竖直' : '平面:XY水平';
+
+  const zLbl = $('teach-z-label');
+  if (zLbl) zLbl.textContent = `Z=${Number(info.heightZ || 0.24).toFixed(2)}m`;
+
+  const hintEl = $('hud-canvas-hint');
+  if (hintEl) {
+    if (info.mode === 'sketch') {
+      hintEl.textContent = `✏️ 3D 手绘模式（${info.plane.toUpperCase()}）：按住左键直接画路径 · 右键旋转视角 · 已采样 ${count} 点`;
+    } else if (info.mode === 'keyframe') {
+      hintEl.textContent = `📍 关键帧示教（${info.plane.toUpperCase()}）：左键点空白插点 · 拖球调 XY · Shift+拖球调高度 Z · 已设 ${count} 帧`;
+    } else {
+      hintEl.textContent = '左键拖空白旋转 · 右键平移 · 滚轮缩放 · 左键直拖物体扰动（切至✏️手绘/📍关键帧可直接在3D画布示教）';
+    }
+  }
+
+  const sel = info.selected;
+  const gripBtn = $('btn-teach-kf-grip');
+  const pushBtn = $('btn-teach-kf-push');
+  const delBtn = $('btn-teach-kf-del');
+  const showSel = Boolean(sel && count > 0);
+  if (gripBtn) {
+    gripBtn.classList.toggle('hidden', !showSel);
+    if (sel) gripBtn.textContent = (sel.gripper ?? 1.0) < 0.4 ? '夹爪:🔴闭' : '夹爪:🟢开';
+  }
+  if (pushBtn) {
+    pushBtn.classList.toggle('hidden', !showSel);
+    if (sel) pushBtn.textContent = sel.push_contact ? '推触:👉开' : '推触:关';
+  }
+  if (delBtn) delBtn.classList.toggle('hidden', !showSel);
+
+  // Sync live 3D trajectory JSON into Open-Motion Composer textarea!
+  const jsonBox = $('input-open-motion-json');
+  if (jsonBox && count > 0) {
+    const program = [
+      {
+        name: 'execute_trajectory',
+        args: {
+          label: info.mode === 'sketch' ? `3D手绘轨迹 (${count}点)` : `3D关键帧示教 (${count}帧)`,
+          waypoints: info.waypoints,
+          repeat: 1,
+        },
+      },
+    ];
+    jsonBox.value = JSON.stringify(program, null, 2);
+  }
+}
+
+renderer.onTeachChange = syncTeachToolbarUI;
+
+document.querySelectorAll('[data-teach-mode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const mode = btn.getAttribute('data-teach-mode') || 'orbit';
+    document.querySelectorAll('[data-teach-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+    renderer.setTeachMode(mode);
+  });
+});
+
+$('btn-teach-plane')?.addEventListener('click', () => {
+  renderer.setTeachPlane(renderer.teachPlane === 'xy' ? 'xz' : 'xy');
+});
+
+$('rng-teach-z')?.addEventListener('input', (e) => {
+  renderer.setTeachHeight(parseFloat(e.target.value));
+});
+
+$('btn-teach-sample-ee')?.addEventListener('click', () => {
+  if (renderer.teachMode === 'orbit') {
+    document.querySelectorAll('[data-teach-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-teach-mode') === 'keyframe'));
+    renderer.setTeachMode('keyframe');
+  }
+  renderer.addCurrentEEKeyframe();
+});
+
+$('btn-teach-kf-grip')?.addEventListener('click', () => {
+  const idx = renderer.selectedTeachIdx;
+  if (idx >= 0 && idx < renderer.teachWaypoints.length) {
+    const cur = renderer.teachWaypoints[idx].gripper ?? 1.0;
+    renderer.updateSelectedKeyframe({ gripper: cur < 0.4 ? 1.0 : 0.0 });
+  }
+});
+
+$('btn-teach-kf-push')?.addEventListener('click', () => {
+  const idx = renderer.selectedTeachIdx;
+  if (idx >= 0 && idx < renderer.teachWaypoints.length) {
+    const cur = Boolean(renderer.teachWaypoints[idx].push_contact);
+    renderer.updateSelectedKeyframe({ push_contact: !cur });
+  }
+});
+
+$('btn-teach-kf-del')?.addEventListener('click', () => {
+  renderer.deleteSelectedKeyframe();
+});
+
+$('btn-teach-clear')?.addEventListener('click', () => {
+  renderer.clearTeachPath();
+});
+
+$('btn-teach-run')?.addEventListener('click', async () => {
+  const wps = renderer.getTeachWaypoints();
+  const statusEl = $('open-motion-status');
+  if (!wps.length) {
+    if (statusEl) statusEl.textContent = '⚠ 请先切换至「✏️ 手绘路径」或「📍 关键帧」在 3D 画布绘制轨迹';
+    return;
+  }
+  const label = renderer.teachMode === 'sketch' ? `3D手绘路径(${wps.length}点)` : `3D关键帧示教(${wps.length}帧)`;
+  const r = await fetch('/v1/skills/execute', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      label,
+      skills: [{ name: 'execute_trajectory', args: { label, waypoints: wps, repeat: 1 } }],
+    }),
+  });
+  const data = await r.json();
+  if (statusEl) statusEl.textContent = data.ok ? `✅ ${data.reply}` : `❌ ${data.reply || '执行失败'}`;
+});
+
+$('btn-teach-save')?.addEventListener('click', async () => {
+  const wps = renderer.getTeachWaypoints();
+  const statusEl = $('open-motion-status');
+  if (!wps.length) {
+    if (statusEl) statusEl.textContent = '⚠ 3D 画布中还没有轨迹点，请先手绘或放置关键帧';
+    return;
+  }
+  let name = ($('input-custom-skill-name')?.value || '').trim();
+  if (!name) {
+    name = (window.prompt('请输入要保存的 3D 示教技能名称（保存后可直接语音触发）：', '手绘示教动作') || '').trim();
+    if (!name) return;
+    if ($('input-custom-skill-name')) $('input-custom-skill-name').value = name;
+  }
+  const r = await fetch('/v1/skills/custom', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name,
+      description: `3D 画布手绘/关键帧示教（${wps.length} 关键帧，${renderer.teachPlane.toUpperCase()} 平面）`,
+      skills: [{ name: 'execute_trajectory', args: { label: name, waypoints: wps, repeat: 1 } }],
+    }),
+  });
+  const data = await r.json();
+  if (data.ok) {
+    renderCustomSkills(data.custom_skills || []);
+    if (statusEl) statusEl.textContent = `✅ 已保存 3D 示教技能「${name}」（${wps.length} 帧），直接说出「${name}」即可复现！`;
+  } else if (statusEl) {
+    statusEl.textContent = `❌ 保存失败：${data.error || ''}`;
+  }
+});
+
+// Open-Motion Studio Composer & Custom Skill Persistence bindings
+$('btn-save-last-skill')?.addEventListener('click', async () => {
+  const name = ($('input-custom-skill-name')?.value || '').trim();
+  const statusEl = $('open-motion-status');
+  if (!name) {
+    if (statusEl) statusEl.textContent = '⚠ 请先输入自定义技能名称（如：迎宾舞）';
+    return;
+  }
+  const r = await fetch('/v1/skills/custom', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, from_last: true }),
+  });
+  const data = await r.json();
+  if (data.ok) {
+    renderCustomSkills(data.custom_skills || []);
+    if (statusEl) statusEl.textContent = `✅ 已保存自定义技能「${name}」，之后直接说「${name}」即可复现！`;
+  } else if (statusEl) {
+    statusEl.textContent = `❌ 保存失败：${data.error || '请先执行至少一个动作'}`;
+  }
+});
+
+$('btn-run-open-motion')?.addEventListener('click', async () => {
+  const statusEl = $('open-motion-status');
+  try {
+    const specs = JSON.parse($('input-open-motion-json')?.value || '[]');
+    const r = await fetch('/v1/skills/execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ skills: Array.isArray(specs) ? specs : [specs], label: 'UI 开放动作程序' }),
+    });
+    const data = await r.json();
+    if (statusEl) statusEl.textContent = data.ok ? `✅ ${data.reply}` : `❌ ${data.reply || '执行失败'}`;
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `❌ JSON 格式错误：${err.message}`;
+  }
+});
+
+$('btn-save-open-motion')?.addEventListener('click', async () => {
+  const name = ($('input-custom-skill-name')?.value || '').trim();
+  const statusEl = $('open-motion-status');
+  if (!name) {
+    if (statusEl) statusEl.textContent = '⚠ 请先填写技能名称再保存 JSON 动作';
+    return;
+  }
+  try {
+    const specs = JSON.parse($('input-open-motion-json')?.value || '[]');
+    const r = await fetch('/v1/skills/custom', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, skills: Array.isArray(specs) ? specs : [specs] }),
+    });
+    const data = await r.json();
+    if (data.ok) {
+      renderCustomSkills(data.custom_skills || []);
+      if (statusEl) statusEl.textContent = `✅ 已保存 JSON 技能「${name}」！`;
+    } else if (statusEl) {
+      statusEl.textContent = `❌ 保存失败：${data.error || ''}`;
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `❌ JSON 格式错误：${err.message}`;
+  }
+});
+
 connectWS();
 startVisionStreamLoop();
+refreshCustomSkills();
 if (location.hash === '#benchmarks') {
   setWorkspaceMode('benchmarks');
 } else {

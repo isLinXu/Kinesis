@@ -245,7 +245,7 @@ function createZoneLabelTexture(title, subtitle, accentHex) {
 // Main Photorealistic 3D WebGL2 + Sim2Real Dual-View Engine
 // ------------------------------------------------------------------
 export class PhotorealEmbodiedRenderer {
-  constructor(mainCanvas, exoCanvas, wristCanvas, onObjectDrag) {
+  constructor(mainCanvas, exoCanvas, wristCanvas, onObjectDrag, reviewOnly = false) {
     this.mainCanvas = mainCanvas;
     this.exoCanvas = exoCanvas;
     this.wristCanvas = wristCanvas;
@@ -267,21 +267,45 @@ export class PhotorealEmbodiedRenderer {
     this.realHeatmaps = { exo: null, wrist: null };
     this.realDetections = { exo: [], wrist: [] };
 
+    this.teachMode = 'orbit'; // 'orbit' | 'sketch' | 'keyframe'
+    this.teachPlane = 'xy';   // 'xy' (horizontal @ teachHeightZ) | 'xz' (vertical air-writing @ y=0.04)
+    this.teachHeightZ = 0.24;
+    this.teachDepthY = 0.04;
+    this.teachWaypoints = [];
+    this.selectedTeachIdx = -1;
+    this.onTeachChange = null;
+    this._sketchActive = false;
+    this._sketchRawPts = [];
+    this._draggingKfIdx = -1;
+    this._dragMoved = false;
+    this._dragPlane = new THREE.Plane();
+    this._dragShiftVertical = false;
+    this._teachPickMeshes = [];
+
     this._initRendererAndScene();
-    this._loadStudioHDRIs();
+    if (!reviewOnly) this._loadStudioHDRIs();
     this._buildLabEnvironment();
     this._buildZones();
     this._buildProps();
     this._buildObstacleHand();
     this._buildJEPARolloutGroup();
+    this._buildTeachGroup();
     this._buildCameras();
     this._initFrankaHierarchy();
     this._buildDexterousHand();
     this._initMicroduckHierarchy();
+    if (reviewOnly) {
+      // The Inspector owns redraws. Do not bind live object dragging or camera streams.
+      this.controls.enableDamping = false;
+      this.renderer.shadowMap.enabled = false;
+      this.reviewReady = Promise.all([this._loadFrankaMeshes(), this._loadMicroduckMeshes()]);
+      return;
+    }
     this._initUnitreeGo2Hierarchy();
     this._loadFrankaMeshes();
     this._loadMicroduckMeshes();
     this._loadUnitreeGo2Meshes();
+
     this._bindInteractions();
 
     window.addEventListener('resize', () => this._resize());
@@ -2018,7 +2042,309 @@ export class PhotorealEmbodiedRenderer {
   }
 
   // ------------------------------------------------------------------
-  // 3D Raycasting Object Dragging (Direct Physical Disturbance!)
+  // Interactive 3D Canvas Freehand Sketching & Draggable Keyframe Teaching
+  // ------------------------------------------------------------------
+  _buildTeachGroup() {
+    this.teachGroup = new THREE.Group();
+    this.world.add(this.teachGroup);
+
+    // Translucent guide plane (XY horizontal or XZ vertical air-writing canvas)
+    const planeGeo = new THREE.PlaneGeometry(0.92, 0.52, 10, 6);
+    const planeFillMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.08,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const planeWireMat = new THREE.MeshBasicMaterial({
+      color: 0x38bdf8,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+    });
+    this.teachGuidePlane = new THREE.Group();
+    this.teachGuidePlane.add(new THREE.Mesh(planeGeo, planeFillMat));
+    this.teachGuidePlane.add(new THREE.Mesh(planeGeo, planeWireMat));
+    this.teachGuidePlane.visible = false;
+    this.teachGroup.add(this.teachGuidePlane);
+
+    this.teachRibbonGroup = new THREE.Group();
+    this.teachGroup.add(this.teachRibbonGroup);
+
+    this.teachMarkerGroup = new THREE.Group();
+    this.teachGroup.add(this.teachMarkerGroup);
+
+    this._syncTeachGuidePlane();
+  }
+
+  _syncTeachGuidePlane() {
+    if (!this.teachGuidePlane) return;
+    const show = this.teachMode === 'sketch' || this.teachMode === 'keyframe';
+    this.teachGuidePlane.visible = show;
+    if (this.teachPlane === 'xz') {
+      // Vertical air-writing plane in world Z-up: X in [-0.46,0.46], Z in [0.06,0.46], Y = teachDepthY
+      this.teachGuidePlane.rotation.set(Math.PI / 2, 0, 0);
+      this.teachGuidePlane.scale.set(1.0, 0.78, 1.0);
+      this.teachGuidePlane.position.set(0.0, this.teachDepthY, 0.26);
+    } else {
+      // Horizontal plane at world Z = teachHeightZ
+      this.teachGuidePlane.rotation.set(0, 0, 0);
+      this.teachGuidePlane.scale.set(1.0, 1.0, 1.0);
+      this.teachGuidePlane.position.set(0.0, 0.0, this.teachHeightZ);
+    }
+  }
+
+  setTeachMode(mode) {
+    this.teachMode = (mode === 'sketch' || mode === 'keyframe') ? mode : 'orbit';
+    this._sketchActive = false;
+    this._draggingKfIdx = -1;
+    if (this.controls) {
+      this.controls.enabled = true;
+      this.controls.mouseButtons = this.teachMode === 'orbit'
+        ? { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
+        : { LEFT: null, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
+    }
+    this._syncTeachGuidePlane();
+    if (this.mainCanvas) {
+      this.mainCanvas.style.cursor = this.teachMode === 'sketch' ? 'crosshair' : (this.teachMode === 'keyframe' ? 'cell' : 'grab');
+    }
+    this._notifyTeachChange();
+  }
+
+  setTeachPlane(plane) {
+    this.teachPlane = plane === 'xz' ? 'xz' : 'xy';
+    this._syncTeachGuidePlane();
+    this._notifyTeachChange();
+  }
+
+  setTeachHeight(zVal) {
+    this.teachHeightZ = Math.max(0.06, Math.min(0.46, Number(zVal) || 0.24));
+    this._syncTeachGuidePlane();
+    this._notifyTeachChange();
+  }
+
+  getTeachWaypoints() {
+    return this.teachWaypoints.map((w) => ({
+      pos: [Number(w.pos[0].toFixed(4)), Number(w.pos[1].toFixed(4)), Number(w.pos[2].toFixed(4))],
+      gripper: Number((w.gripper ?? 1.0).toFixed(2)),
+      tilt: Number((w.tilt ?? 0.0).toFixed(2)),
+      hold_s: Number((w.hold_s ?? 0.08).toFixed(2)),
+      speed: Number((w.speed ?? 0.90).toFixed(2)),
+      push_contact: Boolean(w.push_contact),
+    }));
+  }
+
+  setTeachWaypoints(wps) {
+    this.teachWaypoints = (wps || []).map((w) => ({
+      pos: [
+        Math.max(-0.45, Math.min(0.45, Number(w.pos[0]))),
+        Math.max(-0.25, Math.min(0.25, Number(w.pos[1]))),
+        Math.max(0.06, Math.min(0.46, Number(w.pos[2]))),
+      ],
+      gripper: w.gripper !== undefined ? Number(w.gripper) : 1.0,
+      tilt: w.tilt !== undefined ? Number(w.tilt) : 0.0,
+      hold_s: w.hold_s !== undefined ? Number(w.hold_s) : 0.08,
+      speed: w.speed !== undefined ? Number(w.speed) : 0.90,
+      push_contact: Boolean(w.push_contact),
+    }));
+    if (this.selectedTeachIdx >= this.teachWaypoints.length) {
+      this.selectedTeachIdx = this.teachWaypoints.length - 1;
+    }
+    this._rebuildTeachVisuals();
+    this._notifyTeachChange();
+  }
+
+  addCurrentEEKeyframe() {
+    const rob = this.state?.embodiment?.robot;
+    if (!rob || !Array.isArray(rob.ee_pos)) return false;
+    this.teachWaypoints.push({
+      pos: [
+        Math.max(-0.45, Math.min(0.45, Number(rob.ee_pos[0]))),
+        Math.max(-0.25, Math.min(0.25, Number(rob.ee_pos[1]))),
+        Math.max(0.06, Math.min(0.46, Number(rob.ee_pos[2]))),
+      ],
+      gripper: rob.gripper !== undefined ? Number(rob.gripper) : 1.0,
+      tilt: Number(rob.wrist_tilt || 0.0),
+      hold_s: 0.15,
+      speed: 0.88,
+      push_contact: false,
+    });
+    this.selectedTeachIdx = this.teachWaypoints.length - 1;
+    this._rebuildTeachVisuals();
+    this._notifyTeachChange();
+    return true;
+  }
+
+  updateSelectedKeyframe(patch) {
+    if (this.selectedTeachIdx < 0 || this.selectedTeachIdx >= this.teachWaypoints.length) return false;
+    const kf = this.teachWaypoints[this.selectedTeachIdx];
+    if (patch.gripper !== undefined) kf.gripper = Math.max(0.0, Math.min(1.0, Number(patch.gripper)));
+    if (patch.tilt !== undefined) kf.tilt = Math.max(-1.1, Math.min(1.1, Number(patch.tilt)));
+    if (patch.push_contact !== undefined) kf.push_contact = Boolean(patch.push_contact);
+    if (patch.hold_s !== undefined) kf.hold_s = Math.max(0.0, Math.min(2.5, Number(patch.hold_s)));
+    if (Array.isArray(patch.pos) && patch.pos.length >= 3) {
+      kf.pos = [
+        Math.max(-0.45, Math.min(0.45, Number(patch.pos[0]))),
+        Math.max(-0.25, Math.min(0.25, Number(patch.pos[1]))),
+        Math.max(0.06, Math.min(0.46, Number(patch.pos[2]))),
+      ];
+    }
+    this._rebuildTeachVisuals();
+    this._notifyTeachChange();
+    return true;
+  }
+
+  deleteSelectedKeyframe() {
+    if (this.selectedTeachIdx < 0 || this.selectedTeachIdx >= this.teachWaypoints.length) return false;
+    this.teachWaypoints.splice(this.selectedTeachIdx, 1);
+    this.selectedTeachIdx = Math.min(this.selectedTeachIdx, this.teachWaypoints.length - 1);
+    this._rebuildTeachVisuals();
+    this._notifyTeachChange();
+    return true;
+  }
+
+  clearTeachPath() {
+    this.teachWaypoints = [];
+    this.selectedTeachIdx = -1;
+    this._sketchRawPts = [];
+    this._rebuildTeachVisuals();
+    this._notifyTeachChange();
+  }
+
+  _notifyTeachChange() {
+    if (typeof this.onTeachChange === 'function') {
+      this.onTeachChange({
+        mode: this.teachMode,
+        plane: this.teachPlane,
+        heightZ: this.teachHeightZ,
+        selectedIdx: this.selectedTeachIdx,
+        selected: (this.selectedTeachIdx >= 0 && this.selectedTeachIdx < this.teachWaypoints.length)
+          ? this.teachWaypoints[this.selectedTeachIdx]
+          : null,
+        waypoints: this.getTeachWaypoints(),
+      });
+    }
+  }
+
+  _intersectTeachPlane() {
+    // Intersect current raycaster with active XY or XZ teaching plane in Three.js scene coords
+    const plane = this.teachPlane === 'xz'
+      ? new THREE.Plane(new THREE.Vector3(0, 0, 1), this.teachDepthY)
+      : new THREE.Plane(new THREE.Vector3(0, 1, 0), -this.teachHeightZ);
+    const pt3 = new THREE.Vector3();
+    if (!this.raycaster.ray.intersectPlane(plane, pt3)) return null;
+    // Scene (x, y, z) -> World Z-up (x, -z, y)
+    return [
+      Math.max(-0.45, Math.min(0.45, pt3.x)),
+      Math.max(-0.25, Math.min(0.25, this.teachPlane === 'xz' ? this.teachDepthY : -pt3.z)),
+      Math.max(0.06, Math.min(0.46, this.teachPlane === 'xz' ? pt3.y : this.teachHeightZ)),
+    ];
+  }
+
+  _simplifySketchPoints(rawPts, maxPts = 28) {
+    if (!rawPts || rawPts.length <= 2) return rawPts || [];
+    // Arc-length + turning-angle resampling for smooth robot-executable waypoints
+    const kept = [rawPts[0]];
+    for (let i = 1; i < rawPts.length - 1; i++) {
+      const prev = kept[kept.length - 1];
+      const cur = rawPts[i];
+      const nxt = rawPts[i + 1];
+      const d = Math.hypot(cur[0] - prev[0], cur[1] - prev[1], cur[2] - prev[2]);
+      if (d < 0.024) continue;
+      // Preserve sharp corners even at smaller spacing
+      const v1x = cur[0] - prev[0], v1y = cur[1] - prev[1], v1z = cur[2] - prev[2];
+      const v2x = nxt[0] - cur[0], v2y = nxt[1] - cur[1], v2z = nxt[2] - cur[2];
+      const n1 = Math.hypot(v1x, v1y, v1z) || 1e-6;
+      const n2 = Math.hypot(v2x, v2y, v2z) || 1e-6;
+      const cosA = (v1x * v2x + v1y * v2y + v1z * v2z) / (n1 * n2);
+      if (d >= 0.036 || cosA < 0.88) {
+        kept.push(cur);
+      }
+    }
+    kept.push(rawPts[rawPts.length - 1]);
+    if (kept.length <= maxPts) return kept;
+    const out = [];
+    for (let k = 0; k < maxPts; k++) {
+      const idx = Math.round((k * (kept.length - 1)) / (maxPts - 1));
+      out.push(kept[idx]);
+    }
+    return out;
+  }
+
+  _rebuildTeachVisuals() {
+    if (!this.teachRibbonGroup || !this.teachMarkerGroup) return;
+    const disposeChildren = (grp) => {
+      while (grp.children.length > 0) {
+        const ch = grp.children.pop();
+        if (ch.geometry) ch.geometry.dispose();
+        if (ch.material) ch.material.dispose();
+      }
+    };
+    disposeChildren(this.teachRibbonGroup);
+    disposeChildren(this.teachMarkerGroup);
+    this._teachPickMeshes = [];
+
+    const ptsSrc = this._sketchActive && this._sketchRawPts.length > 0
+      ? this._sketchRawPts.map((p) => ({ pos: p, gripper: 1.0, push_contact: false }))
+      : this.teachWaypoints;
+
+    if (!ptsSrc.length) return;
+
+    const vecs = ptsSrc.map((w) => new THREE.Vector3(w.pos[0], w.pos[1], w.pos[2]));
+    if (vecs.length >= 2) {
+      const curve = new THREE.CatmullRomCurve3(vecs);
+      const segs = Math.max(12, Math.min(96, vecs.length * 4));
+      const tubeGeo = new THREE.TubeGeometry(curve, segs, 0.0048, 8, false);
+      const tubeMat = new THREE.MeshBasicMaterial({
+        color: this._sketchActive ? 0xf59e0b : 0x38bdf8,
+        transparent: true,
+        opacity: 0.92,
+      });
+      this.teachRibbonGroup.add(new THREE.Mesh(tubeGeo, tubeMat));
+    }
+
+    // Draw interactive 3D keyframe beads + vertical tabletop drop stems
+    const beadGeo = new THREE.SphereGeometry(0.0155, 16, 12);
+    const stemMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+    for (let i = 0; i < ptsSrc.length; i++) {
+      const w = ptsSrc[i];
+      const isSel = !this._sketchActive && i === this.selectedTeachIdx;
+      const col = w.push_contact
+        ? 0xf59e0b
+        : ((w.gripper ?? 1.0) < 0.4 ? 0xfb7185 : (i === 0 ? 0x34d399 : 0x38bdf8));
+      const mat = new THREE.MeshStandardMaterial({
+        color: col,
+        emissive: col,
+        emissiveIntensity: isSel ? 0.85 : 0.35,
+        roughness: 0.25,
+        metalness: 0.1,
+      });
+      const bead = new THREE.Mesh(beadGeo.clone(), mat);
+      bead.position.set(w.pos[0], w.pos[1], w.pos[2]);
+      if (isSel) bead.scale.setScalar(1.38);
+      bead.userData.teachIdx = i;
+      this.teachMarkerGroup.add(bead);
+      if (!this._sketchActive) {
+        this._teachPickMeshes.push(bead);
+      }
+
+      // Vertical drop stem to tabletop z=0 for crisp 3D depth perception
+      if (!this._sketchActive || i % 3 === 0 || i === ptsSrc.length - 1) {
+        const stemGeo = new THREE.BufferGeometry().setFromPoints([
+          new THREE.Vector3(w.pos[0], w.pos[1], w.pos[2]),
+          new THREE.Vector3(w.pos[0], w.pos[1], 0.004),
+        ]);
+        this.teachRibbonGroup.add(new THREE.Line(stemGeo, stemMat.clone()));
+      }
+    }
+    beadGeo.dispose();
+    stemMat.dispose();
+  }
+
+  // ------------------------------------------------------------------
+  // 3D Raycasting Object Dragging + 3D Path Sketching + Keyframe Dragging
   // ------------------------------------------------------------------
   _bindInteractions() {
     this.raycaster = new THREE.Raycaster();
@@ -2037,6 +2363,69 @@ export class PhotorealEmbodiedRenderer {
       if (e.button !== 0) return;
       getNDC(e);
       this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+
+      // Mode 1: Freehand 3D Path Sketching
+      if (this.teachMode === 'sketch') {
+        const p = this._intersectTeachPlane();
+        if (p) {
+          this._sketchActive = true;
+          this._sketchRawPts = [p];
+          this._rebuildTeachVisuals();
+        }
+        return;
+      }
+
+      // Mode 2: Interactive 3D Keyframe Drop & Drag
+      if (this.teachMode === 'keyframe') {
+        const kfHits = this.raycaster.intersectObjects(this._teachPickMeshes, false);
+        if (kfHits.length > 0) {
+          const idx = kfHits[0].object.userData.teachIdx;
+          this.selectedTeachIdx = idx;
+          this._draggingKfIdx = idx;
+          this._dragMoved = false;
+          this._dragShiftVertical = Boolean(e.shiftKey);
+          const kf = this.teachWaypoints[idx];
+          // Build drag plane: vertical camera-facing plane if Shift held (for Z elevation), else horizontal @ kf.z (or XZ plane)
+          const scenePos = new THREE.Vector3(kf.pos[0], kf.pos[2], -kf.pos[1]);
+          if (this._dragShiftVertical) {
+            const camDir = new THREE.Vector3();
+            this.mainCamera.getWorldDirection(camDir);
+            camDir.y = 0;
+            if (camDir.lengthSq() < 1e-4) camDir.set(0, 0, -1);
+            camDir.normalize();
+            this._dragPlane.setFromNormalAndCoplanarPoint(camDir, scenePos);
+          } else if (this.teachPlane === 'xz') {
+            this._dragPlane.set(new THREE.Vector3(0, 0, 1), kf.pos[1]);
+          } else {
+            this._dragPlane.set(new THREE.Vector3(0, 1, 0), -kf.pos[2]);
+          }
+          this.mainCanvas.style.cursor = 'grabbing';
+          this._rebuildTeachVisuals();
+          this._notifyTeachChange();
+          return;
+        }
+        // Empty space click -> drop a new 3D keyframe directly on the active guide plane!
+        const p = this._intersectTeachPlane();
+        if (p) {
+          const prevGrip = this.teachWaypoints.length > 0
+            ? this.teachWaypoints[this.teachWaypoints.length - 1].gripper
+            : 1.0;
+          this.teachWaypoints.push({
+            pos: p,
+            gripper: prevGrip,
+            tilt: 0.0,
+            hold_s: 0.12,
+            speed: 0.90,
+            push_contact: false,
+          });
+          this.selectedTeachIdx = this.teachWaypoints.length - 1;
+          this._rebuildTeachVisuals();
+          this._notifyTeachChange();
+        }
+        return;
+      }
+
+      // Mode 0 (Default Orbit): Direct 3D object dragging disturbance
       const hits = this.raycaster.intersectObjects(this.pickableMeshes, false);
       if (hits.length > 0) {
         this.draggingObjId = hits[0].object.userData.objId;
@@ -2047,6 +2436,43 @@ export class PhotorealEmbodiedRenderer {
 
     window.addEventListener('pointermove', (e) => {
       getNDC(e);
+
+      // Active Freehand 3D Sketching
+      if (this._sketchActive) {
+        this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+        const p = this._intersectTeachPlane();
+        if (p) {
+          const last = this._sketchRawPts[this._sketchRawPts.length - 1];
+          if (!last || Math.hypot(p[0] - last[0], p[1] - last[1], p[2] - last[2]) >= 0.018) {
+            this._sketchRawPts.push(p);
+            this._rebuildTeachVisuals();
+          }
+        }
+        return;
+      }
+
+      // Active 3D Keyframe Dragging
+      if (this._draggingKfIdx >= 0 && this._draggingKfIdx < this.teachWaypoints.length) {
+        this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+        const pt3 = new THREE.Vector3();
+        if (this.raycaster.ray.intersectPlane(this._dragPlane, pt3)) {
+          const kf = this.teachWaypoints[this._draggingKfIdx];
+          if (this._dragShiftVertical) {
+            kf.pos[2] = Math.max(0.06, Math.min(0.46, pt3.y));
+          } else if (this.teachPlane === 'xz') {
+            kf.pos[0] = Math.max(-0.45, Math.min(0.45, pt3.x));
+            kf.pos[2] = Math.max(0.06, Math.min(0.46, pt3.y));
+          } else {
+            kf.pos[0] = Math.max(-0.45, Math.min(0.45, pt3.x));
+            kf.pos[1] = Math.max(-0.25, Math.min(0.25, -pt3.z));
+          }
+          this._dragMoved = true;
+          this._rebuildTeachVisuals();
+          this._notifyTeachChange();
+        }
+        return;
+      }
+
       if (this.draggingObjId) {
         const now = performance.now();
         if (now - this.lastDragSendTs > 40) {
@@ -2065,6 +2491,18 @@ export class PhotorealEmbodiedRenderer {
 
       const rect = this.mainCanvas.getBoundingClientRect();
       if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        if (this.teachMode === 'sketch') {
+          this.hoverRing.visible = false;
+          this.mainCanvas.style.cursor = 'crosshair';
+          return;
+        }
+        if (this.teachMode === 'keyframe') {
+          this.hoverRing.visible = false;
+          this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
+          const kfHits = this.raycaster.intersectObjects(this._teachPickMeshes, false);
+          this.mainCanvas.style.cursor = kfHits.length > 0 ? 'move' : 'cell';
+          return;
+        }
         this.raycaster.setFromCamera(this.mouseNDC, this.mainCamera);
         const hits = this.raycaster.intersectObjects(this.pickableMeshes, false);
         if (hits.length > 0) {
@@ -2083,6 +2521,26 @@ export class PhotorealEmbodiedRenderer {
     });
 
     window.addEventListener('pointerup', () => {
+      if (this._sketchActive) {
+        this._sketchActive = false;
+        const simplified = this._simplifySketchPoints(this._sketchRawPts, 28);
+        this.teachWaypoints = simplified.map((p) => ({
+          pos: p,
+          gripper: 1.0,
+          tilt: 0.0,
+          hold_s: 0.05,
+          speed: 0.92,
+          push_contact: false,
+        }));
+        this.selectedTeachIdx = this.teachWaypoints.length > 0 ? this.teachWaypoints.length - 1 : -1;
+        this._sketchRawPts = [];
+        this._rebuildTeachVisuals();
+        this._notifyTeachChange();
+      }
+      if (this._draggingKfIdx >= 0) {
+        this._draggingKfIdx = -1;
+        this.mainCanvas.style.cursor = 'cell';
+      }
       if (this.draggingObjId) {
         this.draggingObjId = null;
         this.controls.enabled = true;
@@ -2415,10 +2873,12 @@ export class PhotorealEmbodiedRenderer {
     const prevReticleVis = this.goalReticle.visible;
     const prevExoRigVis = this.exoRigGroup.visible;
     const prevHelperVis = this.exoHelper.visible;
+    const prevTeachVis = this.teachGroup ? this.teachGroup.visible : false;
     const prevBg = this.scene.background;
 
     this.exoHelper.visible = false;
     this.exoRigGroup.visible = false;
+    if (this.teachGroup) this.teachGroup.visible = false;
     this.jepaGroup.visible = this.sim2realMode === 'jepa_attn';
     this.goalReticle.visible = this.sim2realMode === 'jepa_attn' && prevReticleVis;
 
@@ -2455,6 +2915,7 @@ export class PhotorealEmbodiedRenderer {
     this.goalReticle.visible = prevReticleVis;
     this.exoRigGroup.visible = prevExoRigVis;
     this.exoHelper.visible = prevHelperVis;
+    if (this.teachGroup) this.teachGroup.visible = prevTeachVis;
     this.renderer.setScissorTest(false);
     this.renderer.setViewport(0, 0, this.mainCssW, this.mainCssH);
   }

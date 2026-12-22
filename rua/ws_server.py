@@ -27,6 +27,11 @@ import numpy as np
 from .benchmark_manager import LiveBenchmarkManager
 from .earlybird_asr import pcm16_bytes_to_float32
 from .runtime import RUARuntime
+from .episode import replay
+from .mission import goals_for
+from .table_vision import TableVision
+from .transfer import assessment, audit, rehearse
+from .counterfactual import compare
 from .voice_duplex import (
     AdaptiveVoiceVAD,
     EmbodiedASRNormalizer,
@@ -83,6 +88,7 @@ class WebSocketClient:
         self.asr_vad = AdaptiveVoiceVAD(sample_rate=16000)
         self.asr_continuous_open: bool = False
         self.asr_stream_id: int = 0
+        self.asr_revision: int = 0
         self.asr_latest_stream_id: int = 0
         self.asr_stream_lock = asyncio.Lock()
         self.asr_queue: "asyncio.Queue[Optional[Dict[str, Any]]]" = asyncio.Queue()
@@ -178,6 +184,12 @@ class RUAWebServer:
         self.web_dir = web_dir or (Path(__file__).resolve().parent.parent / "web")
         self._server: Optional[asyncio.AbstractServer] = None
         self._ws_clients: Set[WebSocketClient] = set()
+        self._inspector_lock = asyncio.Lock()
+        self._visual_lock = asyncio.Lock()
+        self.transition_weights = None
+        self.object_world = None
+        self.contact_world = None
+        self.lift_horizon = None
         self.benchmarks = LiveBenchmarkManager(self.web_dir.parent)
         self.benchmarks.set_broadcaster(self._broadcast_ws_json)
 
@@ -235,7 +247,10 @@ class RUAWebServer:
         body = b""
         content_len = int(headers.get("content-length", "0") or "0")
         if content_len > 0:
-            body = await reader.readexactly(min(content_len, 2_000_000))
+            limit = 32_000_000 if path in ("/v1/episode/replay", "/v1/transfer/audit") else 2_000_000
+            if content_len > limit:
+                return None
+            body = await reader.readexactly(content_len)
         return method, path, headers, body
 
     async def _send_http(
@@ -332,6 +347,15 @@ class RUAWebServer:
             await client.send_json(frame)
 
         self.runtime.subscribe(push_frame)
+        # A planner awaiting the LLM must not block a stop/reset on this socket.
+        turns = set()
+
+        def finished(turn):
+            turns.discard(turn)
+            if not turn.cancelled() and turn.exception():
+                asyncio.get_running_loop().call_exception_handler(
+                    {"message": "Transcript processing failed", "exception": turn.exception()})
+
         asr_worker = asyncio.create_task(self._asr_worker_loop(client))
         try:
             # Send initial config + skills + current state immediately
@@ -359,10 +383,20 @@ class RUAWebServer:
                         client.asr_latest_stream_id += 1
                     msg = dict(msg)
                     msg["_stream_id"] = client.asr_latest_stream_id
+                    msg["_revision"] = self.runtime.agent.intent_revision
                     await client.asr_queue.put(msg)
+                elif mtype == "final_transcript":
+                    turn = asyncio.create_task(self._dispatch_ws_message(client, msg))
+                    turns.add(turn)
+                    turn.add_done_callback(finished)
+                    await asyncio.sleep(0)  # start in receive order before reading another frame
                 else:
                     await self._dispatch_ws_message(client, msg)
         finally:
+            for turn in turns:
+                turn.cancel()
+            if turns:
+                await asyncio.gather(*turns, return_exceptions=True)
             await client.asr_queue.put(None)
             asr_worker.cancel()
             try:
@@ -489,7 +523,7 @@ class RUAWebServer:
                                 client.asr_last_eb_conf = sum(float(w.get("conf", 0.0)) for w in words) / float(len(words))
                             gated = _build_confidence_gated_partial(u)
                             if gated:
-                                pres = self.runtime.omni.on_partial_transcript(gated, source="earlybird_29m")
+                                pres = self.runtime.omni.on_partial_transcript(gated, source="earlybird_29m", revision=client.asr_revision)
                                 trig = pres.get("triggered")
                                 if trig:
                                     u["trigger"] = trig
@@ -533,7 +567,7 @@ class RUAWebServer:
                 )
                 ptext = str(fw_part.get("text", "")).strip()
                 if fw_part.get("ok") and ptext:
-                    pres = self.runtime.omni.on_partial_transcript(ptext, source="faster_whisper")
+                    pres = self.runtime.omni.on_partial_transcript(ptext, source="faster_whisper", revision=client.asr_revision)
                     trig = pres.get("triggered")
                     await client.send_json(
                         {
@@ -553,6 +587,9 @@ class RUAWebServer:
 
     async def _dispatch_ws_message(self, client: WebSocketClient, msg: Dict[str, Any]) -> None:
         mtype = msg.get("type", "")
+        if self.runtime.agent.motion_blocked and mtype in {"dexhand_command", "desktop_robot_command", "quadruped_command"}:
+            await client.send_json({"type": "error", "error": "motion_blocked"})
+            return
         if mtype == "vad_start":
             self.runtime.omni.mic_active = True
             res = self.runtime.omni.on_vad_start()
@@ -576,6 +613,7 @@ class RUAWebServer:
             source = str(msg.get("source", "voice"))
             await self.runtime.omni.on_final_transcript(text, source=source)
         elif mtype == "asr_stream_start":
+            client.asr_revision = msg.get("_revision", self.runtime.agent.intent_revision)
             engine = str(msg.get("engine", "earlybird_29m")).strip().lower()
             sr = int(msg.get("sample_rate", 16000) or 16000)
             guess = int(msg.get("guess", 2))
@@ -669,7 +707,7 @@ class RUAWebServer:
                     client.asr_stream_id = client.asr_latest_stream_id
                     await self._dispatch_ws_message(
                         client,
-                        {"type": "asr_stream_start", "engine": engine, "sample_rate": 16000, "guess": 2, "language": language},
+                        {"type": "asr_stream_start", "_revision": msg.get("_revision"), "engine": engine, "sample_rate": 16000, "guess": 2, "language": language},
                     )
                     pcm_i16 = np.clip(ev.audio_samples * 32767.0, -32768, 32767).astype("<i2").tobytes()
                     await self._ingest_asr_pcm_chunk(client, base64.b64encode(pcm_i16).decode("ascii"), 16000, skip_fw_partial=(client.asr_queue.qsize() >= 4))
@@ -695,8 +733,9 @@ class RUAWebServer:
                     final_text = EmbodiedASRNormalizer.normalize(str(final_u.get("text", "")).strip(), source="earlybird_29m")
                     final_u["text"] = final_text
                     omni_res = None
-                    if final_text and dispatch:
-                        omni_res = await self.runtime.omni.on_final_transcript(final_text, source="earlybird_29m")
+                    if final_text and dispatch and client.asr_stream_id == client.asr_latest_stream_id:
+                        omni_res = await self.runtime.omni.on_final_transcript(
+                            final_text, source="earlybird_29m", revision=client.asr_revision)
                     else:
                         self.runtime.omni.on_vad_end()
                     await client.send_json({"type": "asr_stream_update", "stream_id": client.asr_stream_id, **final_u, "omni": omni_res})
@@ -737,8 +776,9 @@ class RUAWebServer:
                         else:
                             err_str = str(fw_res.get("error", ""))
                     omni_res = None
-                    if final_text and dispatch:
-                        omni_res = await self.runtime.omni.on_final_transcript(final_text, source=chosen_engine)
+                    if final_text and dispatch and client.asr_stream_id == client.asr_latest_stream_id:
+                        omni_res = await self.runtime.omni.on_final_transcript(
+                            final_text, source=chosen_engine, revision=client.asr_revision)
                     else:
                         self.runtime.omni.on_vad_end()
                     await client.send_json(
@@ -772,8 +812,9 @@ class RUAWebServer:
                         res = {"ok": True, "engine": "faster_whisper", "text": "", "inference_ms": 0.0}
                     final_text = str(res.get("text", "")).strip() if res.get("ok") else ""
                     omni_res = None
-                    if final_text and dispatch:
-                        omni_res = await self.runtime.omni.on_final_transcript(final_text, source="faster_whisper")
+                    if final_text and dispatch and client.asr_stream_id == client.asr_latest_stream_id:
+                        omni_res = await self.runtime.omni.on_final_transcript(
+                            final_text, source="faster_whisper", revision=client.asr_revision)
                     else:
                         self.runtime.omni.on_vad_end()
                     await client.send_json(
@@ -807,6 +848,11 @@ class RUAWebServer:
         elif mtype == "update_config":
             updated = self.runtime.apply_config_patch(msg.get("patch", {}))
             await client.send_json({"type": "config", "config": updated})
+        elif mtype == "table_frame":
+            rt = self.runtime
+            if rt.table_vision.enabled and rt.cameras.slots["exo"]["mode"] == "browser_webcam":
+                raw = rt.cameras.ingest_jpeg_b64("exo", str(msg.get("jpeg_b64", "")))
+                rt._schedule_table(raw, time.monotonic(), "browser_webcam")
         elif mtype == "vision_frame":
             cam_id = str(msg.get("cam_id", "exo"))
             jpeg_b64 = str(msg.get("jpeg_b64", ""))
@@ -914,10 +960,120 @@ class RUAWebServer:
         payload: Dict[str, Any] = {}
         if body:
             try:
-                payload = json.loads(body.decode("utf-8"))
+                if path in ("/v1/episode/replay", "/v1/transfer/audit"):
+                    payload = await asyncio.to_thread(json.loads, body)
+                else:
+                    payload = json.loads(body.decode("utf-8"))
             except ValueError:
                 await self._send_http(writer, 400, "Bad Request", json.dumps({"error": "Invalid JSON"}).encode("utf-8"))
                 return
+
+        if method == "POST" and self.runtime.agent.motion_blocked and path in {
+            "/v1/dexhand/command", "/v1/desktop_robot/command", "/v1/quadruped/command"
+        }:
+            await self._send_http(writer, 409, "Conflict", b'{"ok":false,"error":"motion_blocked"}')
+            return
+
+        routes = {("/v1/transfer/observe", "GET"), ("/v1/transfer/observe", "POST"),
+                  ("/v1/mission", "GET"), ("/v1/mission", "POST"), ("/v1/mission/cancel", "POST"),
+                  ("/v1/transfer", "GET"), ("/v1/transfer", "POST"), ("/v1/vision/table", "POST"),
+                  ("/v1/vision/table", "GET"), ("/v1/transfer/guard", "POST")}
+        if (path, method) in routes:
+            rt = self.runtime
+            try:
+                if not isinstance(payload, dict):
+                    raise ValueError("Expected JSON object")
+                if path == "/v1/transfer/observe":
+                    if method == "GET":
+                        result = rt.observation_report(full=True)
+                    elif payload.get("action") == "stop":
+                        if rt.trial:
+                            rt.trial.stop("operator_cancelled")
+                        result = rt.observation_report()
+                    elif payload.get("action") == "start":
+                        result = rt.begin_observation(payload["target"])
+                    else:
+                        raise ValueError("Expected start or stop")
+                elif path == "/v1/mission":
+                    result = rt.mission.start(rt, payload) if method == "POST" else rt.mission.snapshot()
+                elif path == "/v1/mission/cancel":
+                    if rt.mission.status != "running" or payload.get("id") != rt.mission.id:
+                        raise RuntimeError("No matching active mission")
+                    rt.mission.cancel(rt)
+                    result = rt.mission.snapshot()
+                elif path == "/v1/transfer/guard":
+                    state = assessment(rt, rt.world_snapshot())
+                    if (payload != {"enable": True} or state["arm"] != "franka_feedback"
+                            or state["peer"] not in ("hil", "physical_declared")
+                            or set(state["blockers"]) - {"nonphysical_or_unknown_peer", "no_goals", "scene_divergence", "no_camera_profile"}):
+                        raise RuntimeError("Require synchronized Franka and backend camera references")
+                    rt.reference_guard = True
+                    result = {"reference_guard": True, "motion_authorized": False}
+                elif path == "/v1/vision/table":
+                    if method == "POST":
+                        if rt.reference_guard:
+                            raise RuntimeError("Reference guard active")
+                        candidate = TableVision.configure(payload)
+                        if candidate.profile and (candidate.profile["origin"] != "captured"
+                                                  or candidate.profile["device"] != rt.cameras.device_id("exo")):
+                            raise ValueError("Profile must match a selected backend camera")
+                        if rt.trial:
+                            rt.trial.stop("profile_changed")
+                        rt.table_vision = candidate
+                    result = dict(**rt.table_vision.snapshot(), anchors=rt.table_vision.anchors)
+                else:
+                    rules = goals_for(payload, rt.env) if method == "POST" else rt.mission.rules
+                    result = assessment(rt, rt.world_snapshot(), rules)
+                encoded = json.dumps(result, allow_nan=False, ensure_ascii=False).encode()
+            except RuntimeError as exc:
+                await self._send_http(writer, 409, "Conflict", json.dumps({"error": str(exc)}).encode())
+                return
+            except (ValueError, TypeError, KeyError, OverflowError, ImportError) as exc:
+                await self._send_http(writer, 400, "Bad Request", json.dumps({"error": str(exc)}).encode())
+                return
+            await self._send_http(writer, 200, "OK", encoded)
+            return
+
+        if path in ("/v1/episode/replay", "/v1/transfer/audit", "/v1/transfer/rehearse") and method == "POST":
+            # JSON only. No client-provided paths, drivers, policy or executable code.
+            if self._inspector_lock.locked():
+                await self._send_http(writer, 409, "Conflict", b'{"error":"Replay in progress"}')
+                return
+            try:
+                if path != "/v1/transfer/rehearse":
+                    trace = payload["episode"]
+                    if len(trace["events"]) > 8192:
+                        raise ValueError("Too many events")
+                async with self._inspector_lock:
+                    if path == "/v1/transfer/rehearse":
+                        rt = self.runtime
+                        goals_for(payload, rt.env)
+                        report = await asyncio.to_thread(rehearse, rt.table_vision.snapshot(), payload,
+                                                         rt.hardware.safety, rt.physics,
+                                                         getattr(rt.env,"lift_thresholds",None))
+                    elif path == "/v1/transfer/audit":
+                        report = await asyncio.to_thread(audit, trace, self.runtime.hardware.safety)
+                    elif payload.get("closed_loop") is True:
+                        report = await asyncio.to_thread(compare, trace, payload.get("disturbance"))
+                    else:
+                        report = await asyncio.to_thread(replay, trace, perturbation=payload.get("disturbance"))
+                    encoded = (await asyncio.to_thread(json.dumps, report, allow_nan=False)).encode()
+            except (ValueError, KeyError, TypeError, AttributeError, IndexError, ArithmeticError) as exc:
+                await self._send_http(writer, 400, "Bad Request", json.dumps({"error": str(exc)}).encode())
+                return
+            await self._send_http(writer, 200, "OK", encoded)
+            return
+
+        if path == "/v1/world" and method == "GET":
+            out = self.runtime.world_snapshot().export()
+            await self._send_http(writer, 200, "OK", json.dumps(out, allow_nan=False).encode())
+            return
+
+        if path == "/v1/episode" and method == "GET":
+            snapshot = self.runtime.episode.export()
+            body = await asyncio.to_thread(json.dumps, snapshot, allow_nan=False)
+            await self._send_http(writer, 200, "OK", body.encode("utf-8"))
+            return
 
         if path == "/v1/config":
             if method == "GET":
@@ -941,7 +1097,60 @@ class RUAWebServer:
             return
 
         if path == "/v1/skills" and method == "GET":
-            out = {"skills": self.runtime.get_skills_schema()}
+            out = {
+                "skills": self.runtime.get_skills_schema(),
+                "execution": self.runtime.agent.skills.catalog(),
+                "custom_skills": self.runtime.agent.custom_skills.list_all(),
+            }
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/skills/custom":
+            if method == "GET":
+                out = {
+                    "ok": True,
+                    "custom_skills": self.runtime.agent.custom_skills.list_all(),
+                    "last_program": list(self.runtime.agent.last_executed_program),
+                }
+            elif method == "POST":
+                cname = str(payload.get("name", "")).strip()
+                desc = str(payload.get("description", "")).strip()
+                aliases = payload.get("aliases") if isinstance(payload.get("aliases"), list) else None
+                raw_prog = payload.get("skills")
+                if (not isinstance(raw_prog, list) or not raw_prog) and payload.get("from_last", True):
+                    raw_prog = list(self.runtime.agent.last_executed_program)
+                try:
+                    entry = self.runtime.agent.custom_skills.save(cname, raw_prog or [], description=desc, aliases=aliases)
+                    out = {
+                        "ok": True,
+                        "skill": entry,
+                        "custom_skills": self.runtime.agent.custom_skills.list_all(),
+                    }
+                except ValueError as exc:
+                    out = {"ok": False, "error": str(exc)}
+            elif method == "DELETE":
+                target_id = str(payload.get("id") or payload.get("name") or "").strip()
+                deleted = self.runtime.agent.custom_skills.delete(target_id)
+                out = {
+                    "ok": deleted,
+                    "custom_skills": self.runtime.agent.custom_skills.list_all(),
+                }
+            else:
+                await self._send_http(writer, 405, "Method Not Allowed", b"{}")
+                return
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/skills/execute" and method == "POST":
+            specs = payload.get("skills") if isinstance(payload.get("skills"), list) else []
+            if not specs and payload.get("name"):
+                specs = [{"name": str(payload["name"]), "args": payload.get("args", {})}]
+            label = str(payload.get("label") or payload.get("name") or "开放式自定义动作")
+            out = self.runtime.agent.execute_skill_program(
+                specs,
+                label=label,
+                is_redirect=bool(payload.get("redirect", False)),
+            )
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 
@@ -1037,6 +1246,7 @@ class RUAWebServer:
             engine = str(payload.get("engine", "auto"))
             language = payload.get("language")
             sample_rate = int(payload.get("sample_rate", 16000) or 16000)
+            revision = self.runtime.agent.intent_revision
             out = await asyncio.to_thread(
                 self.runtime.models.transcribe_audio,
                 raw_audio,
@@ -1046,7 +1256,7 @@ class RUAWebServer:
             )
             if out.get("ok") and out.get("text") and payload.get("dispatch", True):
                 src = str(out.get("engine", "local_asr"))
-                cmd_res = await self.runtime.omni.on_final_transcript(out["text"], source=src)
+                cmd_res = await self.runtime.omni.on_final_transcript(out["text"], source=src, revision=revision)
                 out["omni"] = cmd_res
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
@@ -1250,6 +1460,36 @@ class RUAWebServer:
                 await self._send_http(writer, 200, "OK", json.dumps(bundle, ensure_ascii=False).encode("utf-8"))
             else:
                 await self._send_http(writer, 404, "Not Found", json.dumps({"error": f"No cached trajectory for {key}"}).encode("utf-8"))
+            return
+
+        if path == "/v1/vision/pick" and method == "POST":
+            if self._visual_lock.locked():
+                await self._send_http(writer,409,"Conflict",b'{"error":"Visual simulation busy"}')
+                return
+            async with self._visual_lock:
+                try:
+                    from .visual_pick import experiment
+                    result = await asyncio.to_thread(experiment, payload, self.runtime.models,
+                                                     self.transition_weights,self.object_world,self.contact_world,self.lift_horizon)
+                    encoded = await asyncio.to_thread(json.dumps, result, allow_nan=False)
+                except ImportError:
+                    await self._send_http(writer,400,"Bad Request",b'{"error":"Requires MuJoCo, SciPy and OpenCV"}')
+                    return
+                except (ValueError,TypeError,KeyError) as exc:
+                    await self._send_http(writer,400,"Bad Request",json.dumps({"error":str(exc)}).encode())
+                    return
+                await self._send_http(writer,200,"OK",encoded.encode())
+            return
+
+        if path == "/v1/vision/instances" and method == "GET":
+            result = await self.runtime.scan_instances((query.get("prompt") or [""])[0].strip())
+            await self._send_http(writer, 200, "OK", json.dumps(dict(result, motion_authorized=False), allow_nan=False).encode())
+            return
+
+        if path == "/v1/vision/rgbd" and method == "GET":
+            face = await asyncio.to_thread(self.runtime.cameras.inspect_rgbd, "exo")
+            result = dict(face, frame="camera_optical", motion_authorized=False)
+            await self._send_http(writer, 200, "OK", json.dumps(result, allow_nan=False).encode())
             return
 
         if path in ("/v1/camera/exo.jpg", "/v1/camera/wrist.jpg") and method == "GET":

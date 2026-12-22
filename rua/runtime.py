@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import asyncio
+from copy import deepcopy
+from dataclasses import replace
 import logging
 import time
 from typing import Any, Callable, Coroutine, Dict, List, Optional
 
 from .agent import SKILLS_SCHEMA, DualSpeedAgent
+from .episode import Episode
+from .world import WorldState
+from .mission import Mission
+from .table_vision import TableVision, TAGS
+from .acceptance import VisualTrial
 from .config import RUAConfig, load_config
 from .control_timing import ControlTiming
 from .desktop_robots import DesktopRobotManager
@@ -55,13 +62,42 @@ class _StateStream:
 class RUARuntime:
     """Owns all 4 RUA layers and drives the 25Hz closed-loop control & telemetry stream."""
 
-    def __init__(self, cfg: Optional[RUAConfig] = None) -> None:
+    def __init__(self, cfg: Optional[RUAConfig] = None, *, physics="tabletop", visual_seed=None, clutter=False, dense=False, stack=False, graph=False, spatial=False, semantic=False, vla=False, foundation=False, multitask=False) -> None:
         self.cfg = cfg or load_config()
-        self.env = SimTabletopAdapter()
+        if visual_seed is not None and physics != "mujoco":
+            raise ValueError("Visual experiments require MuJoCo")
+        self.physics = physics
+        self._scan_lock = asyncio.Lock()
+        self._scan_source = None
+        self.last_scan = None
+        if physics == "mujoco":
+            from .panda_sim import PandaSim
+            if visual_seed is None:
+                self.env = PandaSim()
+            else:
+                from .visual_scene import VisualPanda, ClutterPanda, DensePanda, StackPanda, GraphPanda, SpatialPanda, SemanticPanda, VLAPanda, FoundationPanda, MultiPanda
+                self.env = (MultiPanda if multitask else FoundationPanda if foundation else VLAPanda if vla else SemanticPanda if semantic else SpatialPanda if spatial else GraphPanda if graph else StackPanda if stack else DensePanda if dense else ClutterPanda if clutter else VisualPanda)(visual_seed)
+        elif physics == "tabletop":
+            self.env = SimTabletopAdapter()
+        else:
+            raise ValueError("Unknown physics backend")
         self.jepa = ActionConditionedJEPA(self.cfg.jepa)
         self.memory = EmbodiedMemory(max_keyframes=self.cfg.agent.memory_max_keyframes)
         self.llm = OpenAICompatibleBridge(self.cfg.llm)
         self.agent = DualSpeedAgent(self.cfg.agent, self.env, self.jepa, self.memory, self.llm)
+        self.episode = Episode(physics_version=self.env.physics_version)
+        self.episode.visual_seed = visual_seed
+        self.mission = Mission()
+        self.table_vision = TableVision()
+        self.trial = None
+        self._table_job = None
+        self.reference_guard = False
+        self.agent.on_control_event = self.episode.control
+        self.agent.on_verification = self.episode.verification
+        self.agent.on_failure = self.episode.failure
+        self.agent.on_recovery = lambda task, reason, attempt: self.episode.record(
+            "recovery", skill_id=task.skill_id, skill=task.name, phase=task.phase,
+            detail=reason, attempt=attempt)
         self.models = RealModelHub()
         self.cameras = RealCameraManager()
         self.hardware = HardwareRobotManager()
@@ -112,8 +148,9 @@ class RUARuntime:
         self._last_hz_ts: float = time.perf_counter()
         self._last_hz_ticks: int = 0
 
-        # Record initial baseline frame
-        init_obs = self.env.get_observation()
+        self.agent.observe = self._arm_observation
+        self.world = WorldState.capture(self, self._tick_count)
+        init_obs = self.world.observation
         self.jepa.observe_and_learn(init_obs)
         self.memory.record_observation(init_obs, self.jepa.metrics.to_dict(), "", force=True)
         self.memory.record_event("system", "Kinesis 四层具身引擎初始化完成（Franka 7-DOF + DINOv2/JEPA + Omni 全双工）", 0.0)
@@ -147,6 +184,9 @@ class RUARuntime:
             self._demo_task.cancel()
         self._active_demo = ""
         self.reset_vision_sync()
+        self.mission = Mission()
+        self.last_scan = None
+        self.episode.reset()
         self.env.reset()
         self.jepa = ActionConditionedJEPA(self.cfg.jepa)
         self.agent.jepa = self.jepa
@@ -157,9 +197,10 @@ class RUARuntime:
         self.dexhand.reset()
         self.desktop_robot.reset()
         self.quadruped.reset()
-        if self.hardware.fault or self.agent.awaiting_arm_resume:
+        if self.agent.motion_blocked:
             self._hold_on_fault()
-        init_obs = self._arm_observation()
+        self.world = WorldState.capture(self, self._tick_count)
+        init_obs = self.world.observation
         self.jepa.observe_and_learn(init_obs)
         self.memory.record_observation(init_obs, self.jepa.metrics.to_dict(), "", force=True)
         self.memory.record_event("system", "工作空间与 JEPA 世界模型已重置", 0.0)
@@ -169,6 +210,7 @@ class RUARuntime:
         """Switch active multi-terrain simulation environment and adapt all mobile embodiments."""
         res = self.terrain.set_environment(env_id)
         if res.get("ok"):
+            self.agent.invalidate_plans()
             self.reset_vision_sync()
             self.quadruped.on_environment_changed()
             self.desktop_robot.on_environment_changed(self.terrain)
@@ -187,6 +229,8 @@ class RUARuntime:
         res = self.env.inject_disturbance(kind, payload)
         if res.get("ok"):
             obs = self.env.get_observation()
+            params = {k: payload[k] for k in ("obj_id", "active", "x", "y", "z", "oscillate") if k in payload}
+            self.episode.record("disturbance", action=kind, params=params)
             # Force immediate JEPA surprise observation on disturbance!
             self.jepa.observe_and_learn(obs, [0.0, 0.0, 0.0, 0.0])
             desc_map = {
@@ -240,13 +284,27 @@ class RUARuntime:
 
     async def connect_arm(self, driver_id: str, params: Dict[str, Any]) -> Dict[str, Any]:
         """Swap drivers between ticks. A pending handshake must never inherit motion."""
+        if self.physics == "mujoco":
+            return {"ok": False, "error": "MuJoCo runtime is simulation only"}
         if self._connecting_arm is None:
             self._connecting_arm = asyncio.Lock()
         async with self._connecting_arm:
+            if self._demo_task and not self._demo_task.done():
+                self._demo_task.cancel()
+            self._active_demo = ""
+            self.agent.invalidate_plans()
             self.reset_vision_sync()
             current = self.hardware
             if current.driver or self.agent.active_task or self.agent.nudge_target is not None:
                 self.agent.suspend_active("切换机械臂", estop=True)
+            # A bridge switch is a session boundary. Explicit resume must never replay
+            # a suspended simulation (or previous robot) command on the new driver.
+            self.reference_guard = False
+            self.mission.cancel(self, "ARM_CHANGED")
+            self.agent.suspended_task = None
+            self.agent.suspended_queue.clear()
+            self.agent.task_queue.clear()
+            self.agent.pre_attend_target = self.agent.nudge_target = None
             current.disconnect()
             if driver_id == "sim_franka":
                 self.agent.awaiting_arm_resume = False
@@ -268,8 +326,93 @@ class RUARuntime:
                 current.fault = result.get("error") or "connection_failed"
             return result
 
+    def begin_observation(self, target):
+        driver = self.hardware.driver
+        camera = self.table_vision
+        if target not in TAGS.values():
+            raise ValueError("Unknown visual target")
+        if self.trial and self.trial.phase in ("stationary", "tracking"):
+            raise RuntimeError("Observation already running")
+        if (not isinstance(driver, FrankaUDPBridgeAdapter) or not driver.table_frame or not driver.session
+                or driver.peer_kind not in ("hil", "physical_declared")
+                or driver.status()["feedback"]["state"] != "fresh" or self.agent.motion_blocked
+                or self.agent.is_busy() or self.agent.nudge_target is not None):
+            raise RuntimeError("Require an idle synchronized bridge")
+        table = camera.snapshot()
+        if (not camera.profile or camera.profile["origin"] != "captured"
+                or self.cameras.device_id("exo") != camera.profile["device"]
+                or target not in camera.heights or camera.tool_offset is None
+                or target not in table["objects"] or not table.get("tool_xy")
+                or table.get("arm_source") != "franka_feedback"):
+            raise RuntimeError("Require matched calibration, marker heights and paired tool observation")
+        self.trial = VisualTrial(target, driver.peer_kind, driver.session)
+        self.trial_context = dict(device=camera.profile["device"], quality=deepcopy(camera.profile["quality"]),
+                                  heights=camera.heights, tool_offset=camera.tool_offset, anchors=camera.anchors,
+                                  episode_id=self.episode.id)
+        return self.observation_report()
+
+    def observation_report(self, full=False):
+        if not self.trial:
+            return dict(phase="idle", motion_authorized=False, physical_acceptance=False)
+        self.trial.check(getattr(self.hardware.driver, "session", None), time.monotonic())
+        return dict(**self.trial.report(full), context=self.trial_context)
+
+    async def scan_instances(self, prompt=""):
+        from copy import copy
+        from .instances import InstanceTracker, detect, associate
+        async with self._scan_lock:
+            episode = self.episode.id
+            started = time.monotonic()
+            slot = self.cameras.slots["exo"]
+            if slot["mode"] == "realsense":
+                frame = await asyncio.to_thread(self.cameras.inspect_rgbd, "exo", instances=True)
+                source = frame.get("device", "realsense")
+                at = frame.pop("captured_at", time.monotonic())
+                frame.setdefault("instances", [])
+            elif self.physics == "mujoco":
+                source = "panda_overhead"
+                at = self.env.sim_time
+                data = copy(self.env.data)
+                def render():
+                    bgr, depth, k = self.env.rgbd(data)
+                    return dict(detect(bgr, depth, k, 0.), _rgb=bgr[:,:,::-1])
+                frame = await asyncio.to_thread(render)
+            else:
+                return dict(status="no_rgbd", instances=[])
+            rgb = frame.pop("_rgb", None)
+            if prompt and rgb is not None and frame["instances"]:
+                labels = await asyncio.to_thread(self.models.detect_grounding_dino,
+                                                 "instance_snapshot", rgb, prompt[:240])
+                frame["grounding"] = "ready" if labels["ok"] else "unavailable"
+                associate(frame, labels["detections"])
+            age = self.env.sim_time-at if source=="panda_overhead" else time.monotonic()-at
+            if not prompt and age > .25:
+                self.last_scan = None
+                return dict(status="stale", instances=[])
+            if episode != self.episode.id or slot is not self.cameras.slots["exo"]:
+                return dict(status="source_changed", instances=[])
+            key = (episode, source, id(slot))
+            if key != self._scan_source:
+                self._instance_tracker = InstanceTracker()
+                self._scan_source = key
+            # Semantic queries can finish after the stream advances. Keep them off the live track.
+            tracker = deepcopy(self._instance_tracker) if prompt else self._instance_tracker
+            if prompt and tracker.last == at:
+                tracker.last = None
+            result = tracker.update(frame, at)
+            result.update(source=source, frame="camera_optical", motion_authorized=False)
+            if not prompt:
+                self.last_scan = dict(result, received=time.monotonic()-age)
+            else:
+                result["snapshot_only"] = True
+            return result
+
     def reset_vision_sync(self) -> None:
+        self.last_scan = None
+        if self.trial:
+            self.trial.stop("source_reset")
         self.models.vision_sync = VisionSync()
+        self.table_vision.clear()
 
     def _stop_arm(self) -> None:
         self.reset_vision_sync()
@@ -281,12 +424,29 @@ class RUARuntime:
             self.agent.suspend_active("硬件保护：" + self.hardware.fault, estop=True)
 
     def _arm_observation(self) -> Dict[str, Any]:
-        return self.hardware.estimate(self.env.get_observation())
+        return WorldState.capture(self, self._tick_count).observation
 
-    def step_once(self, dt: float = 0.04) -> Dict[str, Any]:
+    def world_snapshot(self):
+        # Reads between ticks must reflect stops, link loss and manual disturbances.
+        state = WorldState.capture(self, self._tick_count)
+        if (state.episode_id == self.world.episode_id and state.sequence == self.world.sequence
+                and state.sources["arm"] == "simulation" and state.observation == self.world.observation):
+            return replace(state, prediction=deepcopy(self.world.prediction))
+        return state
+
+    def step_once(self, dt: float = 0.04, *, visual_cmd=None) -> Dict[str, Any]:
         """Advance the complete 4-layer RUA closed loop by one control step."""
         driver = self.hardware.driver
+        if self.physics == "mujoco" and driver is not None:
+            raise RuntimeError("Cannot dispatch MuJoCo actions to a driver")
         priming = False
+        if self.trial:
+            self.trial.check(getattr(driver, "session", None), time.monotonic())
+        if self.reference_guard and driver is not None:
+            frame = self.table_vision.snapshot()
+            if (not frame["fresh"] or frame.get("arm_source") != "franka_feedback"
+                    or frame.get("mode") not in ("opencv", "realsense")):
+                self.hardware.trip("visual_reference_lost")
         if self.hardware.check_link() or self.agent.awaiting_arm_resume:
             self._hold_on_fault()
         # Establish a matched state before allowing motion from a table-frame bridge.
@@ -298,7 +458,9 @@ class RUARuntime:
             self.hardware.dispatch_step(ActionCommand(source="feedback_probe"), initial["q"], initial["gripper"], dt)
             if self.hardware.fault:
                 self._hold_on_fault()
-        obs = self._arm_observation()
+        before = WorldState.capture(self, self._tick_count)
+        self.mission.advance(self, before)
+        obs = before.observation
         arm = obs["robot"]
         if arm["state_source"] == "franka_feedback" and not self.env.estop_active:
             # Align the twin before the next IK solve and agent phase checks.
@@ -306,12 +468,24 @@ class RUARuntime:
             self.env.ee_vel = list(arm["ee_vel"])
             self.env.gripper = arm["gripper"]
         self.jepa.world_hint = (self.models.vision_sync.hint
-                                if driver is None and self.cfg.jepa.visual_mpc_weight > 0 else None)
-        cmd = ActionCommand() if priming else self.agent.tick(obs, dt)
+                                if driver is None and (self.cfg.jepa.visual_mpc_weight > 0 or self.cfg.jepa.shadow_mode) else None)
+        self.jepa.metrics.visual_mpc = {"applied": False, "changed": False}
+        if visual_cmd is not None:
+            if (self.episode.visual_seed is None or self.physics != "mujoco" or driver is not None
+                    or self.agent.motion_blocked or self.env.estop_active or self.agent.is_busy()
+                    or self.mission.status == "running" or "device_adapter" in before.sources.values()):
+                raise RuntimeError("Visual controller requires an isolated simulation")
+            cmd = visual_cmd
+        else:
+            cmd = ActionCommand() if priming else self.agent.tick(obs, dt)
         if not priming:
             command_at = time.monotonic()
-        next_obs = self.env.step(cmd, dt)
         self._last_cmd_vec = [cmd.dx, cmd.dy, cmd.dz, cmd.gripper_cmd]
+        prediction = {}
+        if before.sources["arm"] == "simulation" and not arm["estop"]:
+            prediction = dict(model="state_jepa", from_seq=before.sequence, to_seq=before.sequence+1,
+                              dt=dt, ee=self.jepa.predict_tcp(obs, self._last_cmd_vec))
+        next_obs = self.env.step(cmd, dt)
 
         # Mirror safe clamped commands to real physical robot driver when connected!
         if self.env.estop_active:
@@ -339,6 +513,12 @@ class RUARuntime:
         )
         self.quadruped.step(dt, arm_estop=self.env.estop_active)
 
+        self.world = WorldState.capture(self, self._tick_count+1, next_obs, prediction)
+        next_obs = self.world.observation
+        shadow = {}
+        if self.cfg.jepa.shadow_mode and driver is None and not self.hardware.fault:
+            shadow = self.jepa.shadow_score(obs, self._last_cmd_vec, next_obs)
+        self.episode.step(dt, cmd, next_obs, None if priming else self.agent.executing_task, shadow, self.world)
         if not self.hardware.fault:
             self.jepa.observe_and_learn(next_obs, self._last_cmd_vec)
         self.memory.record_observation(
@@ -348,7 +528,7 @@ class RUARuntime:
         )
         self.omni.flush_agent_voice_events()
         self._tick_count += 1
-        return next_obs
+        return deepcopy(next_obs)
 
     def _record_vision_state(self, arm, cmd, dt, driver, command_at):
         sync = self.models.vision_sync
@@ -367,8 +547,37 @@ class RUARuntime:
             sync = self.models.vision_sync
         rotation = (self.env.kin.forward_kinematics(arm["joint_angles"])["tcp_rot"]
                     if source == "franka_feedback" else self.env.tcp_rotation)
-        sync.mpc_dt = dt if source == "simulation" and self.cfg.jepa.visual_mpc_weight > 0 else None
+        sync.mpc_dt = dt if source == "simulation" and (self.cfg.jepa.visual_mpc_weight > 0 or self.cfg.jepa.shadow_mode) else None
         sync.record(self._tick_count + 1, at, arm, rotation, cmd, command_at)
+
+    async def read_table(self, raw, at, mode):
+        feedback = self.table_vision
+        sync = self.models.vision_sync
+        slot = self.cameras.slots["exo"]
+        if (not feedback.enabled or mode == "sim_webgl" or not raw
+                or (feedback.at is not None and at <= feedback.at)):
+            return
+        capture = sync.capture(at, "camera_read" if mode != "browser_webcam" else "receive")
+        try:
+            result = await asyncio.to_thread(feedback.measure, raw, self.cameras.device_id("exo"),
+                                             capture.sample.proprio[2] if capture else None)
+        except Exception:
+            result = {"status": "decode_error"}
+        if (feedback is self.table_vision and sync is self.models.vision_sync
+                and slot is self.cameras.slots["exo"] and slot["mode"] == mode):
+            feedback.accept(result, at, mode, capture)
+            # Observe only. No path from a recommendation to live robot dispatch.
+            if self.trial and at >= self.trial.start and self.trial.phase in ("stationary", "tracking"):
+                driver = self.hardware.driver
+                if (not isinstance(driver, FrankaUDPBridgeAdapter) or self.agent.motion_blocked
+                        or driver.status()["feedback"]["state"] != "fresh"):
+                    self.trial.stop("arm_unavailable")
+                else:
+                    self.trial.update(feedback.snapshot(), driver.last_telemetry["ee_pos"], driver.session)
+
+    def _schedule_table(self, raw, at, mode):
+        if self.table_vision.enabled and (self._table_job is None or self._table_job.done()):
+            self._table_job = asyncio.create_task(self.read_table(raw, at, mode))
 
     async def process_vision_frame_async(self, cam_id: str, b64_jpeg: str, *,
                                          control_seq=None, batch=None, stream=None,
@@ -382,6 +591,8 @@ class RUARuntime:
         else:
             raw = self.cameras.ingest_jpeg_b64(cam_id, b64_jpeg)
             clock = "receive"
+        if cam_id == "exo" and slot_mode == "browser_webcam" and stream is None:
+            self._schedule_table(raw, at, slot_mode)
         if raw is None or self._vision_busy.get(cam_id, False):
             return None
         if self.models.models_status["dinov2_jepa"]["status"] != "ready":
@@ -457,12 +668,12 @@ class RUARuntime:
                 if raw_j:
                     images.append((cid, raw_j))
 
-        obs = self.env.get_observation()
+        world = self.world_snapshot()
+        obs = world.observation
         extra_ctx = {
-            "environment": self.terrain.snapshot(),
-            "dexhand": self.dexhand.get_state(),
-            "desktop_robot": self.desktop_robot.get_state(),
-            "quadruped": self.quadruped.get_state(),
+            "environment": world.environment,
+            **world.devices,
+            "state_sources": world.sources,
             "jepa_safety": dict(self.agent.safety_gate_stats),
             "vision_detections": list(getattr(self.models, "latest_detections", {}).get("exo", []))[:6],
         }
@@ -499,19 +710,19 @@ class RUARuntime:
             "cancel_tts": False, "cancel_gen_id": 0,
             "active_gen_id": self.omni.tts_generation_id, "tts_items": [],
         }
-        emb_obs = self._arm_observation()
-        emb_obs["dexhand"] = self.dexhand.get_state()
-        emb_obs["desktop_robot"] = self.desktop_robot.get_state()
-        emb_obs["quadruped"] = self.quadruped.get_state()
-        emb_obs["environment"] = self.terrain.snapshot()
+        world = self.world_snapshot()
+        emb_obs = world.embodiment()
         return {
             "type": "state",
             "server_time": round(time.time(), 3),
             "control_seq": self._tick_count,
             "control_hz": round(self._actual_hz, 1),
             "control_timing": self.timing.snapshot(),
+            "episode": self.episode.summary(),
             "active_demo": self._active_demo,
             "embodiment": emb_obs,
+            "world": world.metadata(),
+            "mission": self.mission.snapshot(),
             "jepa": self.jepa.metrics.to_dict(),
             "agent": self.agent.snapshot(),
             "omni": self.omni.snapshot(),
@@ -544,6 +755,7 @@ class RUARuntime:
         self._loop_task = asyncio.create_task(self._control_loop())
 
     async def stop(self) -> None:
+        self.agent.invalidate_plans()
         self._running = False
         self.reset_vision_sync()
         sends = [stream.task for stream in self._subscribers.values() if stream.task]
@@ -573,6 +785,10 @@ class RUARuntime:
             self.timing.begin(t0, hz)
 
             self.step_once(dt)
+            mode = self.cameras.slots["exo"]["mode"]
+            if self.table_vision.enabled and mode in ("opencv", "realsense"):
+                raw, at = self.cameras.timed_frame("exo")
+                self._schedule_table(raw, at, mode)
 
             now = time.perf_counter()
             if now - self._last_hz_ts >= 1.0:
@@ -592,6 +808,10 @@ class RUARuntime:
     # ------------------------------------------------------------------
 
     async def start_demo(self, scenario_id: str) -> Dict[str, Any]:
+        if self.hardware.driver is not None:
+            return {"ok": False, "error": "simulation_only"}
+        if self.agent.motion_blocked:
+            return {"ok": False, "error": "motion_blocked"}
         if self._demo_task and not self._demo_task.done():
             self._demo_task.cancel()
         self.reset_all()
@@ -646,12 +866,11 @@ class RUARuntime:
                 self.inject_disturbance("spawn_obstacle", {"active": True, "x": 0.04, "y": 0.14, "z": 0.19, "oscillate": True})
 
             elif scenario_id == "pour_and_estop":
-                # Demonstrates Pouring skill + instant Voice E-Stop (safe hold!) + Resume
+                # A demo never grants permission to resume a stopped device.
                 await self.omni.on_final_transcript("把绿色饮料瓶倒进黄色玻璃杯", source="demo_voice")
                 await asyncio.sleep(3.4)
                 await self._stream_simulated_speech(["急停！", "别动！"], "急停！别动！", delay=0.18)
-                await asyncio.sleep(2.3)
-                await self.omni.on_final_transcript("继续", source="demo_voice")
+
 
         except asyncio.CancelledError:
             pass

@@ -1,0 +1,43 @@
+:root{color-scheme:dark;--bg:#080f1b;--card:#101b2b;--edge:#263951;--dim:#9cb0c9;--cyan:#59dbea;--amber:#ffc46b;--red:#ff8994;--green:#53dfb2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#e6efff;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header,header>div,nav,.bar,.bar>div,.row,.row>div,.legend,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.bar{justify-content:space-between}
+header{padding:15px 3vw;background:#0d1828;border-bottom:1px solid var(--edge)}
+.brand{background:#21547a;border:1px solid #347da4;letter-spacing:.5px;border-radius:9px;padding:6px 7px;color:#b2f4ff}
+h1,h2,h3{margin:0}h1{font-size:19px}h1 span{color:#50718e;margin:0 7px}
+small,.bar span,.chart-title,p,footer,details,label{color:var(--dim);font-size:12px}
+small{font-weight:400;margin-left:6px}header small{border:1px solid #2b515e;color:var(--cyan);border-radius:5px;padding:2px 7px}
+h2{font-size:15px}h3{font-size:13px;font-weight:500}
+main{max-width:1480px;padding:0 3vw 20px;margin:auto}
+main>.bar{min-height:56px;padding:10px 0}
+button,input,select{font:inherit;border:1px solid #344960;padding:6px 11px;background:#15263a;color:inherit;border-radius:7px;min-width:0}
+button,select,summary{cursor:pointer}button:hover:not(:disabled),select:hover{border-color:var(--cyan);color:var(--cyan)}
+button:disabled{opacity:.5;cursor:default}.primary,.primary:hover:not(:disabled){background:var(--cyan);color:#03212d;font-weight:600;border-color:transparent}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(356px,1fr);gap:16px;align-items:start}
+.stack{display:grid;min-width:0;gap:16px}article{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px 18px;min-width:0}
+.row{min-height:30px}article button,article select{font-size:12px}
+.legend{color:var(--dim);font-size:12px}.legend span:before{content:"";display:inline-block;width:13px;border-top:2px solid var(--cyan);margin-right:5px;vertical-align:middle}.legend span:nth-child(2):before{border-top:2px dashed var(--amber)}.legend span:last-child:before{border-color:#c49bff}
+canvas{width:100%;display:block;cursor:crosshair}
+#map,#stage{height:clamp(270px,38vh,490px);background:#091523;border-radius:9px;margin:13px 0}
+.values{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.values b{display:block;color:#e4f1ff;font:13px ui-monospace,monospace;margin-top:4px}
+#chart{height:68px}#time{width:100%;padding:0;margin:2px 0 9px;accent-color:var(--cyan);cursor:pointer}
+.chart-title{display:flex;justify-content:space-between;margin:8px 0 0}
+#events{max-height:220px;overflow:auto;margin:12px 0;min-height:62px}
+#events button{display:grid;grid-template-columns:54px 1fr auto;gap:6px;align-items:center;width:100%;text-align:left;background:transparent;border:1px solid transparent;line-height:1.8}
+#events button.selected{background:#1a3045;border-color:#335570}
+#events span{color:var(--dim);font-family:ui-monospace,monospace}
+#events b{font-weight:500;overflow-wrap:anywhere}
+em{font-style:normal;color:var(--dim)}.FAIL,.bad{color:var(--red)!important}.UNKNOWN{color:var(--amber)}.PASS{color:var(--green)}
+#reason{background:#0a1525;border-radius:8px;padding:12px;color:#c7ddf2;overflow-wrap:anywhere;font-size:13px}
+details{margin-top:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto}
+.fields{display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:7px;margin-top:10px}.fields input,.fields select{width:100%;padding:5px;margin-top:3px;color:white}
+p{margin:10px 0 14px}#summary{border-bottom:1px solid var(--edge);padding-bottom:13px}
+#comparison:empty{display:none}#comparison,#message{color:var(--cyan);font-size:13px}footer{margin-top:15px}#name,#message{overflow-wrap:anywhere}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}header{padding:10px 3vw}article{padding:12px}#map,#stage{height:300px}nav button{font-size:12px}#events{max-height:160px}}
+
+[hidden]{display:none!important}
+#stage{cursor:grab;touch-action:none}
+#stage:active{cursor:grabbing}
+#switch{color:var(--cyan);border-color:#297080;width:100%}
