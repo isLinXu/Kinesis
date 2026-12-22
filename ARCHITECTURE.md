@@ -845,3 +845,52 @@ done
 .venv-bench/bin/python -B benchmarks/diagnose_v44.py
 .venv-bench/bin/python -B benchmarks/report_v44.py
 ```
+
+## JEPA v4.5 calibrated evidence and precision placement
+
+The six primary policies share all eight layouts per task. The combo
+policy is the frozen v4.4 physical_skills arm with v4.1 recovery.
+The new observer uses tracked hand-to-object displacement, aperture
+history, inferred grip and support, and previous action-conditioned
+finger load and slip predictions. Measured MuJoCo contacts are used for
+labels and independent audit only. Logistic contact estimation and a
+ridge model of paired recovery returns are fitted on streams 500–505.
+Training includes 160 extra unforced starts on eight tasks (520–539).
+Stream 506 calibrates probabilities and the return intercept, 507
+validates them, and 508 is used for placement development. The recovery
+selector checks bilateral contact probability before comparing the
+return estimate to a threshold dependent on opening. The no_fusion
+arm removes the contact veto only. The value estimator still uses
+multimodal features.
+
+The microwave controller checks local straight-line sweeps of an inflated
+mug envelope against cavity boxes and several door orientations using
+the task yaw prior and estimated handle position. A blocked sweep set
+triggers recentering. These checks are local approximations and do not
+certify a collision-free arm trajectory. See the
+[experiment report](benchmarks/JEPA_V45_REPORT.md).
+
+Use clean v4.5 caches for regeneration and retain all parent inputs.
+Never overwrite an existing seal. Resume only the blind command with
+one writer per suite. Streams 510–517 are reserved for reproduction.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw
+for shard in 0 1 2 3
+do
+    .venv-bench/bin/python -B benchmarks/data_v45.py "$shard"
+done
+for shard in 0 1 2 3
+do
+    .venv-bench/bin/python -B benchmarks/mine_v45.py "$shard"
+    .venv-bench/bin/python -B benchmarks/mine_v45.py "$shard" --natural
+done
+.venv-bench/bin/python -Bm jepa_lab.train_v45
+.venv-bench/bin/python -B benchmarks/run_v45.py dev --suites libero_goal libero_10 libero_object
+.venv-bench/bin/python -B benchmarks/run_v45.py seal
+.venv-bench/bin/python -B benchmarks/run_v45.py blind
+.venv-bench/bin/python -B benchmarks/summarize_v45.py
+.venv-bench/bin/python -B benchmarks/diagnose_v45.py
+.venv-bench/bin/python -B benchmarks/report_v45.py
+.venv-bench/bin/python -B benchmarks/analysis_v45.py
+```
