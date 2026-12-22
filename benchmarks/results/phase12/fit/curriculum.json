@@ -1,0 +1,252 @@
+{
+  "queue": [
+    {
+      "seed": 510089,
+      "target": 5,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": null,
+      "priority": 2
+    },
+    {
+      "seed": 510089,
+      "target": 5,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": null,
+      "priority": 2
+    },
+    {
+      "seed": 510138,
+      "target": 0,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": null,
+      "priority": 2
+    },
+    {
+      "seed": 510138,
+      "target": 0,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": null,
+      "priority": 2
+    },
+    {
+      "seed": 510012,
+      "target": 0,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510013,
+      "target": 1,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510015,
+      "target": 3,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510022,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510027,
+      "target": 3,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510030,
+      "target": 0,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510039,
+      "target": 3,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510060,
+      "target": 0,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510063,
+      "target": 3,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510064,
+      "target": 4,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510070,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510071,
+      "target": 5,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510073,
+      "target": 1,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510076,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510077,
+      "target": 5,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510079,
+      "target": 1,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510088,
+      "target": 4,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510093,
+      "target": 3,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510100,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510105,
+      "target": 3,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510112,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510115,
+      "target": 1,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510116,
+      "target": 2,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510118,
+      "target": 4,
+      "failed": 0.014,
+      "event": "launch",
+      "alternative": 0.007,
+      "priority": 1
+    },
+    {
+      "seed": 510130,
+      "target": 4,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    },
+    {
+      "seed": 510140,
+      "target": 2,
+      "failed": 0.007,
+      "event": "launch",
+      "alternative": 0.014,
+      "priority": 1
+    }
+  ],
+  "wins": {
+    "0.014": 7,
+    "0.007": 19
+  },
+  "skill": {
+    "limit": 0.007,
+    "replans": 1
+  }
+}

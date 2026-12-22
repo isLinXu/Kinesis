@@ -1,0 +1,680 @@
+[
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710100,
+    "selection": 0,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 247,
+    "completed": 1,
+    "side_views": 0,
+    "route": [
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710100,
+    "selection": 0,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 382,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710100,
+    "selection": 0,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 247,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 1,
+    "seed": 710100,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 277,
+    "completed": 0,
+    "side_views": 4,
+    "route": [
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710100,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 490,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710101,
+    "selection": 1,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 415,
+    "completed": 2,
+    "side_views": 0,
+    "route": [
+      null,
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710101,
+    "selection": 1,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 567,
+    "completed": 2,
+    "side_views": 0,
+    "route": [
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710101,
+    "selection": 1,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 415,
+    "completed": 2,
+    "side_views": 5,
+    "route": [
+      null,
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 2,
+    "seed": 710101,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 458,
+    "completed": 1,
+    "side_views": 0,
+    "route": [
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710101,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 666,
+    "completed": 2,
+    "side_views": 4,
+    "route": [
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710102,
+    "selection": 0,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 548,
+    "completed": 3,
+    "side_views": 4,
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710102,
+    "selection": 0,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 683,
+    "completed": 3,
+    "side_views": 8,
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710102,
+    "selection": 0,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 548,
+    "completed": 3,
+    "side_views": 6,
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 3,
+    "seed": 710102,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 578,
+    "completed": 2,
+    "side_views": 5,
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710102,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 791,
+    "completed": 3,
+    "side_views": 10,
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710103,
+    "selection": 1,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 228,
+    "completed": 1,
+    "side_views": 0,
+    "route": [
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710103,
+    "selection": 1,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 380,
+    "completed": 1,
+    "side_views": 0,
+    "route": [
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710103,
+    "selection": 1,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 228,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 1,
+    "seed": 710103,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 271,
+    "completed": 0,
+    "side_views": 0,
+    "route": [
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 1,
+    "seed": 710103,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 479,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710104,
+    "selection": 0,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 409,
+    "completed": 2,
+    "side_views": 0,
+    "route": [
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710104,
+    "selection": 0,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 544,
+    "completed": 2,
+    "side_views": 4,
+    "route": [
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710104,
+    "selection": 0,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 409,
+    "completed": 2,
+    "side_views": 5,
+    "route": [
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 2,
+    "seed": 710104,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 439,
+    "completed": 1,
+    "side_views": 4,
+    "route": [
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 2,
+    "seed": 710104,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 652,
+    "completed": 2,
+    "side_views": 4,
+    "route": [
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710105,
+    "selection": 1,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 553,
+    "completed": 3,
+    "side_views": 4,
+    "route": [
+      null,
+      null,
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710105,
+    "selection": 1,
+    "fault": "drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 705,
+    "completed": 3,
+    "side_views": 6,
+    "route": [
+      null,
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710105,
+    "selection": 1,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 554,
+    "completed": 3,
+    "side_views": 6,
+    "route": [
+      null,
+      null,
+      [
+        0.185,
+        -0.045
+      ]
+    ]
+  },
+  {
+    "replans": 1,
+    "depth": 3,
+    "seed": 710105,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": false,
+    "settled": false,
+    "reason": "retry_budget",
+    "steps": 596,
+    "completed": 2,
+    "side_views": 3,
+    "route": [
+      null,
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710105,
+    "selection": 1,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 804,
+    "completed": 3,
+    "side_views": 10,
+    "route": [
+      null,
+      null,
+      [
+        0.185,
+        -0.045
+      ],
+      [
+        0.12,
+        -0.055
+      ],
+      null
+    ]
+  }
+]

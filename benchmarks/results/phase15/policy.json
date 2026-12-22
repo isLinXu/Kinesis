@@ -1,0 +1,4271 @@
+{
+  "schedule": [
+    4,
+    8
+  ],
+  "history": [
+    {
+      "parent": [],
+      "candidate": [
+        4
+      ],
+      "selected": [
+        4
+      ],
+      "faults": [
+        null,
+        "early"
+      ]
+    },
+    {
+      "parent": [
+        4
+      ],
+      "candidate": [
+        4,
+        8
+      ],
+      "selected": [
+        4,
+        8
+      ],
+      "faults": [
+        null,
+        "early",
+        "late",
+        "twice"
+      ]
+    },
+    {
+      "parent": [
+        4,
+        8
+      ],
+      "candidate": [
+        4,
+        8,
+        12
+      ],
+      "selected": [
+        4,
+        8
+      ],
+      "faults": [
+        null,
+        "early",
+        "late",
+        "twice"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [],
+      "success": true,
+      "reason": "verified",
+      "steps": 333,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 333
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 333,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 333
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910010,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [],
+      "success": false,
+      "reason": "no_contact",
+      "steps": 212,
+      "settled": false,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 339,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 339
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [],
+      "success": true,
+      "reason": "verified",
+      "steps": 330,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 330
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 330,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 330
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910011,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [],
+      "success": false,
+      "reason": "unreachable",
+      "steps": 271,
+      "settled": false,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 337,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 337
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 333,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 333
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 339,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 339
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910010,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": false,
+      "reason": "no_contact",
+      "steps": 212,
+      "settled": false,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 339,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 339
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910010,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": false,
+      "reason": "no_contact",
+      "steps": 217,
+      "settled": false,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 331,
+      "settled": true,
+      "corrections": 2,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.16463,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16463,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 331
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 330,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 330
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 337,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 337
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910011,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": false,
+      "reason": "unreachable",
+      "steps": 271,
+      "settled": false,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 337,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 337
+        }
+      ]
+    },
+    {
+      "verified": false,
+      "seed": 910011,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4
+      ],
+      "success": false,
+      "reason": "no_contact",
+      "steps": 215,
+      "settled": false,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 329,
+      "settled": true,
+      "corrections": 2,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.16463,
+                0.10873
+              ],
+              "corrected": true
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.16463,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 329
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 333,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 180,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16485,
+            0.12451
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 333
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 339,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 180,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 339
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 339,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.16463,
+                0.12451
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 180,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 339
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910010,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 331,
+      "settled": true,
+      "corrections": 2,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "蓝长板",
+          "xy": [
+            -0.18716,
+            0.12149
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1480,
+              1600
+            ],
+            "margin_mm": 19.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 168,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "蓝长板",
+              "红圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 172,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 176,
+              "xy": [
+                0.16463,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 180,
+              "xy": [
+                0.16463,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "红圆柱",
+          "xy": [
+            0.16463,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 331
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": null,
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 330,
+      "settled": true,
+      "corrections": 0,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 178,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.1859,
+            0.10522
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 330
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "early",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 337,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 178,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 337
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "late",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 337,
+      "settled": true,
+      "corrections": 1,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.18743,
+                0.10522
+              ],
+              "corrected": false
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 178,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.2453,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 337
+        }
+      ]
+    },
+    {
+      "verified": true,
+      "seed": 910011,
+      "fault": "twice",
+      "prompt": "把圆柱放在长板右边，圆柱远离长板",
+      "schedule": [
+        4,
+        8,
+        12
+      ],
+      "success": true,
+      "reason": "verified",
+      "steps": 329,
+      "settled": true,
+      "corrections": 2,
+      "motion_authorized": false,
+      "plan": [
+        {
+          "task": "transfer",
+          "tick": 4,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [],
+          "label": "红长板",
+          "xy": [
+            -0.18881,
+            0.10836
+          ],
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "support": {
+            "areas_mm2": [
+              1634,
+              1677
+            ],
+            "margin_mm": 20.0,
+            "stable": true,
+            "contacts": 2
+          }
+        },
+        {
+          "task": "transfer",
+          "tick": 166,
+          "spec": {
+            "goals": [
+              [
+                1,
+                "right",
+                0
+              ],
+              [
+                1,
+                "far",
+                0
+              ]
+            ],
+            "sites": [
+              [
+                -0.26,
+                -0.14
+              ],
+              [
+                0.135,
+                -0.055
+              ]
+            ],
+            "labels": [
+              "红长板",
+              "蓝圆柱"
+            ]
+          },
+          "actions": [
+            "approach",
+            "lower",
+            "close",
+            "lift",
+            "carry",
+            "place",
+            "release",
+            "retreat",
+            "clear_view"
+          ],
+          "checks": [
+            {
+              "tick": 170,
+              "xy": [
+                0.2453,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 174,
+              "xy": [
+                0.16463,
+                0.10873
+              ],
+              "corrected": true
+            },
+            {
+              "tick": 178,
+              "xy": [
+                0.16463,
+                0.11049
+              ],
+              "corrected": false
+            }
+          ],
+          "label": "蓝圆柱",
+          "xy": [
+            0.16463,
+            0.10873
+          ],
+          "dest": [
+            0.135,
+            -0.055
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 329
+        }
+      ]
+    }
+  ]
+}

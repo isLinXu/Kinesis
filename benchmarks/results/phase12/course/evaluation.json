@@ -1,0 +1,885 @@
+{
+  "decision": "candidate",
+  "results": [
+    {
+      "arm": "frozen",
+      "seed": 620000,
+      "fault": null,
+      "selection": 0,
+      "reason": "verified",
+      "steps": 414,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.179,
+            0.12973
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 169,
+          "xy": [
+            -0.1789,
+            0.12979
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 414
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620000,
+      "fault": null,
+      "selection": 0,
+      "reason": "verified",
+      "steps": 414,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.179,
+            0.12973
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 169,
+          "xy": [
+            -0.1789,
+            0.12979
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 414
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620001,
+      "fault": null,
+      "selection": 1,
+      "reason": "verified",
+      "steps": 419,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.18228,
+            0.11823
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 191,
+          "xy": [
+            0.18065,
+            0.11751
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 419
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620001,
+      "fault": null,
+      "selection": 1,
+      "reason": "verified",
+      "steps": 419,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.18228,
+            0.11823
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 191,
+          "xy": [
+            0.18065,
+            0.11751
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 419
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620002,
+      "fault": "occlusion",
+      "selection": 0,
+      "reason": "verified",
+      "steps": 412,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.20795,
+            0.09525
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 165,
+          "xy": [
+            -0.20873,
+            0.09471
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 412
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620002,
+      "fault": "occlusion",
+      "selection": 0,
+      "reason": "verified",
+      "steps": 412,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.20795,
+            0.09525
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 165,
+          "xy": [
+            -0.20873,
+            0.09471
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 412
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620003,
+      "fault": "occlusion",
+      "selection": 1,
+      "reason": "verified",
+      "steps": 419,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.1944,
+            0.1051
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 191,
+          "xy": [
+            0.19484,
+            0.10348
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 419
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620003,
+      "fault": "occlusion",
+      "selection": 1,
+      "reason": "verified",
+      "steps": 419,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.1944,
+            0.1051
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 191,
+          "xy": [
+            0.19484,
+            0.10348
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 419
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620004,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "lost_grip",
+      "steps": 305,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.19708,
+            0.11989
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 168,
+          "xy": [
+            -0.19819,
+            0.12102
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620004,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "verified",
+      "steps": 513,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.19708,
+            0.11989
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 168,
+          "xy": [
+            -0.19819,
+            0.12102
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 345,
+          "xy": [
+            0.11948,
+            -0.05612
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 513
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620005,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "lost_grip",
+      "steps": 300,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.17804,
+            0.11167
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 166,
+          "xy": [
+            -0.17714,
+            0.11052
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620005,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "verified",
+      "steps": 508,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.17804,
+            0.11167
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 166,
+          "xy": [
+            -0.17714,
+            0.11052
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 340,
+          "xy": [
+            0.11948,
+            -0.05612
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 508
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620006,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "lost_grip",
+      "steps": 310,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.20364,
+            0.12646
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 170,
+          "xy": [
+            -0.20345,
+            0.12685
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620006,
+      "fault": "drop",
+      "selection": 0,
+      "reason": "verified",
+      "steps": 518,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.20364,
+            0.12646
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 170,
+          "xy": [
+            -0.20345,
+            0.12685
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 350,
+          "xy": [
+            0.11948,
+            -0.05612
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 518
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620007,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "lost_grip",
+      "steps": 323,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20856,
+            0.13466
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 198,
+          "xy": [
+            0.20871,
+            0.13505
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620007,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "verified",
+      "steps": 531,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20856,
+            0.13466
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 198,
+          "xy": [
+            0.20871,
+            0.13505
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 363,
+          "xy": [
+            0.11948,
+            -0.05262
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 531
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620008,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "lost_grip",
+      "steps": 311,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20364,
+            0.09689
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 192,
+          "xy": [
+            0.20345,
+            0.09672
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620008,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "verified",
+      "steps": 519,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20364,
+            0.09689
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 192,
+          "xy": [
+            0.20345,
+            0.09672
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 351,
+          "xy": [
+            0.11948,
+            -0.05612
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 519
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620009,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "lost_grip",
+      "steps": 311,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20035,
+            0.09853
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 192,
+          "xy": [
+            0.19994,
+            0.10022
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620009,
+      "fault": "drop",
+      "selection": 1,
+      "reason": "verified",
+      "steps": 519,
+      "success": true,
+      "settled": true,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20035,
+            0.09853
+          ]
+        },
+        {
+          "task": "retrieve",
+          "tick": 192,
+          "xy": [
+            0.19994,
+            0.10022
+          ]
+        },
+        {
+          "task": "resume_retrieval",
+          "tick": 351,
+          "xy": [
+            0.11948,
+            -0.05612
+          ]
+        },
+        {
+          "task": "verified",
+          "tick": 519
+        }
+      ],
+      "completed": 2,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620010,
+      "fault": "blind",
+      "selection": 0,
+      "reason": "incomplete_view",
+      "steps": 166,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.16587,
+            0.11496
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620010,
+      "fault": "blind",
+      "selection": 0,
+      "reason": "incomplete_view",
+      "steps": 166,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.16587,
+            0.11496
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620011,
+      "fault": "blind",
+      "selection": 1,
+      "reason": "incomplete_view",
+      "steps": 189,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.18558,
+            0.09854
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620011,
+      "fault": "blind",
+      "selection": 1,
+      "reason": "incomplete_view",
+      "steps": 189,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.18558,
+            0.09854
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620012,
+      "fault": "neighbor",
+      "selection": 0,
+      "reason": "neighbor_changed",
+      "steps": 165,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.19803,
+            0.10182
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620012,
+      "fault": "neighbor",
+      "selection": 0,
+      "reason": "neighbor_changed",
+      "steps": 165,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            -0.19803,
+            0.10182
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "frozen",
+      "seed": 620013,
+      "fault": "neighbor",
+      "selection": 1,
+      "reason": "neighbor_changed",
+      "steps": 194,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20527,
+            0.11167
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    },
+    {
+      "arm": "candidate",
+      "seed": 620013,
+      "fault": "neighbor",
+      "selection": 1,
+      "reason": "neighbor_changed",
+      "steps": 194,
+      "success": false,
+      "settled": false,
+      "plan": [
+        {
+          "task": "uncover",
+          "tick": 4,
+          "xy": [
+            0.20527,
+            0.11167
+          ]
+        }
+      ],
+      "completed": 1,
+      "motion_authorized": false
+    }
+  ]
+}

@@ -1,0 +1,2932 @@
+[
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3020756021344275,
+      "gentle": 0.05311716440023041,
+      "neighbors": [
+        510070,
+        510022,
+        510012,
+        510013,
+        510138,
+        510100,
+        510118
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 407,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7529,
+    "predicted_mm": 0.6876,
+    "seed": 610000,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17738,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.1789,
+          0.10523
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 407
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.25809679312558875,
+      "gentle": 0.046078214665508224
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 407,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7529,
+    "predicted_mm": 0.6876,
+    "seed": 610000,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17738,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.1789,
+          0.10523
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 407
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.25809679312558875,
+      "gentle": 0.046078214665508224
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 407,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7529,
+    "predicted_mm": 0.6876,
+    "seed": 610000,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17738,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.1789,
+          0.10523
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 407
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.16080485487979795,
+      "gentle": 0.05097622640636801,
+      "neighbors": [
+        510012,
+        510013,
+        510070,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 296,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 67,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9051,
+    "predicted_mm": 0.6585,
+    "seed": 610001,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20034,
+          0.09032
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 179,
+        "xy": [
+          0.2017,
+          0.08945
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2844868308269008,
+      "gentle": 0.049808385446507966
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 308,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 68,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.784,
+    "predicted_mm": 0.649,
+    "seed": 610001,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20034,
+          0.09032
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 191,
+        "xy": [
+          0.2017,
+          0.08945
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.23454833732402863,
+      "gentle": 0.042200149682136597
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 12,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 516,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 136,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7503,
+    "predicted_mm": 0.6638,
+    "seed": 610001,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20034,
+          0.09032
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 191,
+        "xy": [
+          0.2017,
+          0.08945
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 348,
+        "xy": [
+          0.11948,
+          -0.05262
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 516
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3117556082149571,
+      "gentle": 0.049073541376169,
+      "neighbors": [
+        510070,
+        510013,
+        510012,
+        510022,
+        510118,
+        510138,
+        510100
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 12,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 394,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8423,
+    "predicted_mm": 0.6898,
+    "seed": 610002,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18331,
+          0.09706
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 152,
+        "xy": [
+          -0.184,
+          0.09646
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 394
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24557348472930798,
+      "gentle": 0.04257121765796415
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 405,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7549,
+    "predicted_mm": 0.6803,
+    "seed": 610002,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18331,
+          0.09706
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.184,
+          0.09646
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 405
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24557348472930798,
+      "gentle": 0.04257121765796415
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 405,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7549,
+    "predicted_mm": 0.6803,
+    "seed": 610002,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18331,
+          0.09706
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.184,
+          0.09646
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 405
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.23132296294016985,
+      "gentle": 0.015911654022508177,
+      "neighbors": [
+        510012,
+        510013,
+        510070,
+        510022,
+        510100
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 420,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 102,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8103,
+    "predicted_mm": 0.6734,
+    "seed": 610003,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17407,
+          0.12183
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 191,
+        "xy": [
+          0.17392,
+          0.12277
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 420
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3028816631628113,
+      "gentle": 0.054020140220068874
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 420,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 102,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8103,
+    "predicted_mm": 0.6734,
+    "seed": 610003,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17407,
+          0.12183
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 191,
+        "xy": [
+          0.17392,
+          0.12277
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 420
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3028816631628113,
+      "gentle": 0.054020140220068874
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 420,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 102,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8103,
+    "predicted_mm": 0.6734,
+    "seed": 610003,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17407,
+          0.12183
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 191,
+        "xy": [
+          0.17392,
+          0.12277
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 420
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.30675226168019953,
+      "gentle": 0.20651838577660458,
+      "neighbors": [
+        510118,
+        510089,
+        510022,
+        510063,
+        510070,
+        510138,
+        510088,
+        510100
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 6,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 295,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.6898,
+    "predicted_mm": 0.6655,
+    "seed": 610004,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17736,
+          0.0922
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17714,
+          0.09296
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24182626566749105,
+      "gentle": 0.04308265868956354
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 6,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 295,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.6898,
+    "predicted_mm": 0.6655,
+    "seed": 610004,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17736,
+          0.0922
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17714,
+          0.09296
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.22119930085637612,
+      "gentle": 0.038902049479559254
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 503,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 134,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.6968,
+    "predicted_mm": 0.6787,
+    "seed": 610004,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.17736,
+          0.0922
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17714,
+          0.09296
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 335,
+        "xy": [
+          0.11948,
+          -0.05612
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 503
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15211950948362996,
+      "gentle": 0.05090877087974632,
+      "neighbors": [
+        510012,
+        510013,
+        510060,
+        510030
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 423,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8199,
+    "predicted_mm": 0.6773,
+    "seed": 610005,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.18618,
+          0.12522
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.18441,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 423
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3032252050242756,
+      "gentle": 0.054422741951965545
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 423,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8199,
+    "predicted_mm": 0.6773,
+    "seed": 610005,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.18618,
+          0.12522
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.18441,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 423
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3032252050242756,
+      "gentle": 0.054422741951965545
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 423,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8199,
+    "predicted_mm": 0.6773,
+    "seed": 610005,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.18618,
+          0.12522
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.18441,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 423
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.17452758285674347,
+      "gentle": 0.062876737862101,
+      "neighbors": [
+        510030,
+        510060,
+        510012,
+        510013,
+        510071
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 14,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 398,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8476,
+    "predicted_mm": 0.6972,
+    "seed": 610006,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18886,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 154,
+        "xy": [
+          -0.18942,
+          0.10706
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 398
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1691469580349511,
+      "gentle": 0.030154369011822082
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 410,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 101,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7593,
+    "predicted_mm": 0.6884,
+    "seed": 610006,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18886,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 166,
+        "xy": [
+          -0.18942,
+          0.10705
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 410
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1691469580349511,
+      "gentle": 0.030154369011822082
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 410,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 101,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7593,
+    "predicted_mm": 0.6884,
+    "seed": 610006,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18886,
+          0.10511
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 166,
+        "xy": [
+          -0.18942,
+          0.10705
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 410
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15610731354701468,
+      "gentle": 0.06491981223251636,
+      "neighbors": [
+        510030,
+        510012,
+        510013,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 313,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 67,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7912,
+    "predicted_mm": 0.6574,
+    "seed": 610007,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20691,
+          0.09889
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.20521,
+          0.09997
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.4668143445546364,
+      "gentle": 0.0919308863811354
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 313,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 67,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7912,
+    "predicted_mm": 0.6574,
+    "seed": 610007,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20691,
+          0.09889
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.20521,
+          0.09997
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.18870929720226184,
+      "gentle": 0.03279807313266489
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 14,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 521,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 0,
+    "changed": 136,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7536,
+    "predicted_mm": 0.6663,
+    "seed": 610007,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20691,
+          0.09889
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.20521,
+          0.09997
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 353,
+        "xy": [
+          0.11948,
+          -0.05612
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 521
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.18515143837282083,
+      "gentle": 0.06318062277109966,
+      "neighbors": [
+        510030,
+        510060,
+        510012,
+        510071
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 409,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7597,
+    "predicted_mm": 0.6868,
+    "seed": 610008,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.19974,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.19979,
+          0.09656
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 409
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15357757673528946,
+      "gentle": 0.02765675421903555
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 409,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7597,
+    "predicted_mm": 0.6868,
+    "seed": 610008,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.19974,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.19979,
+          0.09656
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 409
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15357757673528946,
+      "gentle": 0.02765675421903555
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 409,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7597,
+    "predicted_mm": 0.6868,
+    "seed": 610008,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.19974,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.19979,
+          0.09656
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 409
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.16216199853492122,
+      "gentle": 0.0461800646453429,
+      "neighbors": [
+        510012,
+        510013,
+        510070,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 13,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 414,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 101,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9175,
+    "predicted_mm": 0.6881,
+    "seed": 610009,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20529,
+          0.12153
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 183,
+        "xy": [
+          0.20521,
+          0.12102
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 414
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.23455829468144454,
+      "gentle": 0.04101684644940128
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 12,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 426,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 102,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8311,
+    "predicted_mm": 0.6836,
+    "seed": 610009,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20529,
+          0.12153
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 195,
+        "xy": [
+          0.20521,
+          0.12102
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 426
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.23455829468144454,
+      "gentle": 0.04101684644940128
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 12,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 426,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 102,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8311,
+    "predicted_mm": 0.6836,
+    "seed": 610009,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20529,
+          0.12153
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 195,
+        "xy": [
+          0.20521,
+          0.12102
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 426
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.14988024217586413,
+      "gentle": 0.06509649133460076,
+      "neighbors": [
+        510012,
+        510030,
+        510013,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 6,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 307,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7211,
+    "predicted_mm": 0.6855,
+    "seed": 610010,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18228,
+          0.13137
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 169,
+        "xy": [
+          -0.18065,
+          0.13154
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.5041494437654739,
+      "gentle": 0.10427136128776947
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 6,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 307,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7211,
+    "predicted_mm": 0.6855,
+    "seed": 610010,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18228,
+          0.13137
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 169,
+        "xy": [
+          -0.18065,
+          0.13154
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.30614772100948023,
+      "gentle": 0.05714565689174484
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 515,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 135,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7112,
+    "predicted_mm": 0.6838,
+    "seed": 610010,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.18228,
+          0.13137
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 169,
+        "xy": [
+          -0.18065,
+          0.13154
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 347,
+        "xy": [
+          0.11948,
+          -0.05612
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 515
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.14897600336486308,
+      "gentle": 0.054749998749626196,
+      "neighbors": [
+        510012,
+        510030,
+        510013,
+        510060
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 9,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 410,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9096,
+    "predicted_mm": 0.6833,
+    "seed": 610011,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.19767,
+          0.11022
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 181,
+        "xy": [
+          0.19835,
+          0.1105
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 410
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24389778136826343,
+      "gentle": 0.04329119302411702
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 422,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.823,
+    "predicted_mm": 0.6772,
+    "seed": 610011,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.19767,
+          0.11022
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.19835,
+          0.1105
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 422
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24389778136826343,
+      "gentle": 0.04329119302411702
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 422,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.823,
+    "predicted_mm": 0.6772,
+    "seed": 610011,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.19767,
+          0.11022
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 193,
+        "xy": [
+          0.19835,
+          0.1105
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 422
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1476038805275895,
+      "gentle": 0.056611562773985366,
+      "neighbors": [
+        510012,
+        510030,
+        510013,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 11,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.681,
+    "seed": 610012,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16586,
+          0.1051
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.16487,
+          0.1073
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.31052598523682395,
+      "gentle": 0.05618854256636054
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 11,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.681,
+    "seed": 610012,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16586,
+          0.1051
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.16487,
+          0.1073
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.31052598523682395,
+      "gentle": 0.05618854256636054
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 11,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 99,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.681,
+    "seed": 610012,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16586,
+          0.1051
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 165,
+        "xy": [
+          -0.16487,
+          0.1073
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15358246315386662,
+      "gentle": 0.058938957324378934,
+      "neighbors": [
+        510030,
+        510012,
+        510060,
+        510013
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 5,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 304,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 63,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.794,
+    "predicted_mm": 0.6509,
+    "seed": 610013,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17571,
+          0.10838
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 188,
+        "xy": [
+          0.17539,
+          0.10708
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2870849140882004,
+      "gentle": 0.05109215172739864
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 5,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 304,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 63,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.794,
+    "predicted_mm": 0.6509,
+    "seed": 610013,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17571,
+          0.10838
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 188,
+        "xy": [
+          0.17539,
+          0.10708
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.3013855238980998,
+      "gentle": 0.05465531818706077
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 7,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 512,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 130,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7585,
+    "predicted_mm": 0.6693,
+    "seed": 610013,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.17571,
+          0.10838
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 188,
+        "xy": [
+          0.17539,
+          0.10708
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 344,
+        "xy": [
+          0.11948,
+          -0.05262
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 512
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24785994982801257,
+      "gentle": 0.04248823339516781,
+      "neighbors": [
+        510012,
+        510013,
+        510070,
+        510138,
+        510022,
+        510100
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.6853,
+    "seed": 610014,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.1751,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17523,
+          0.09471
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2303076487006487,
+      "gentle": 0.04053324280727301
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.6853,
+    "seed": 610014,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.1751,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17523,
+          0.09471
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2303076487006487,
+      "gentle": 0.04053324280727301
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 10,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 404,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 100,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7476,
+    "predicted_mm": 0.6853,
+    "seed": 610014,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.1751,
+          0.09525
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 163,
+        "xy": [
+          -0.17523,
+          0.09471
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 404
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.16055263296770034,
+      "gentle": 0.04918661644350661,
+      "neighbors": [
+        510012,
+        510013,
+        510070,
+        510060
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 419,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 2,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9229,
+    "predicted_mm": 0.6952,
+    "seed": 610015,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20365,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 185,
+        "xy": [
+          0.20345,
+          0.13891
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 419
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.25436410730484155,
+      "gentle": 0.0445144898256243
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 5,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 431,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8396,
+    "predicted_mm": 0.6941,
+    "seed": 610015,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20365,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 197,
+        "xy": [
+          0.20345,
+          0.1389
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 431
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.25436410730484155,
+      "gentle": 0.0445144898256243
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 5,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 431,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8396,
+    "predicted_mm": 0.6941,
+    "seed": 610015,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20365,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 197,
+        "xy": [
+          0.20345,
+          0.1389
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 431
+      }
+    ],
+    "fault": null,
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.13723357387080412,
+      "gentle": 0.057390773568328605,
+      "neighbors": [
+        510012,
+        510060,
+        510030,
+        510013
+      ]
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 3,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 305,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7204,
+    "predicted_mm": 0.6809,
+    "seed": 610016,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16752,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 170,
+        "xy": [
+          -0.16662,
+          0.13856
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.20347662374633346,
+      "gentle": 0.036423231171719236
+    },
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 3,
+    "explorations": [],
+    "recovered": 0,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 305,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 66,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7204,
+    "predicted_mm": 0.6809,
+    "seed": 610016,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16752,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 170,
+        "xy": [
+          -0.16662,
+          0.13856
+        ]
+      }
+    ],
+    "fault": "drop",
+    "completed": 1,
+    "settled": false
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.26298172914398704,
+      "gentle": 0.04600800363522787
+    },
+    "side_views": 4,
+    "side_recoveries": 0,
+    "risk_changes": 5,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 513,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 134,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.7142,
+    "predicted_mm": 0.6863,
+    "seed": 610016,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          -0.16752,
+          0.13795
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 170,
+        "xy": [
+          -0.16662,
+          0.13856
+        ]
+      },
+      {
+        "task": "resume_retrieval",
+        "tick": 345,
+        "xy": [
+          0.11948,
+          -0.05612
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 513
+      }
+    ],
+    "fault": "drop",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "baseline",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.15097965737191263,
+      "gentle": 0.05445405196206788,
+      "neighbors": [
+        510012,
+        510013,
+        510030,
+        510060
+      ]
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 427,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.838,
+    "predicted_mm": 0.684,
+    "seed": 610017,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20918,
+          0.12544
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 195,
+        "xy": [
+          0.20887,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 427
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "prediction_only",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2440450036877456,
+      "gentle": 0.0430606006781238
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 427,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.838,
+    "predicted_mm": 0.684,
+    "seed": 610017,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20918,
+          0.12544
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 195,
+        "xy": [
+          0.20887,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 427
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  },
+  {
+    "policy": "candidate",
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.2440450036877456,
+      "gentle": 0.0430606006781238
+    },
+    "side_views": 5,
+    "side_recoveries": 0,
+    "risk_changes": 8,
+    "explorations": [],
+    "recovered": 0,
+    "success": true,
+    "reason": "verified",
+    "steps": 427,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 1,
+    "compensated": 1,
+    "changed": 98,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.838,
+    "predicted_mm": 0.684,
+    "seed": 610017,
+    "plan": [
+      {
+        "task": "uncover",
+        "tick": 4,
+        "xy": [
+          0.20918,
+          0.12544
+        ]
+      },
+      {
+        "task": "retrieve",
+        "tick": 195,
+        "xy": [
+          0.20887,
+          0.12453
+        ]
+      },
+      {
+        "task": "verified",
+        "tick": 427
+      }
+    ],
+    "fault": "occlusion",
+    "completed": 2,
+    "settled": true
+  }
+]

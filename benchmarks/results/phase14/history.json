@@ -1,0 +1,67 @@
+{
+  "domain": "offset_pair_v9",
+  "samples": [
+    [
+      "aligned",
+      810000,
+      0,
+      false
+    ],
+    [
+      "overlap",
+      810000,
+      0,
+      true
+    ],
+    [
+      "aligned",
+      810001,
+      1,
+      false
+    ],
+    [
+      "overlap",
+      810001,
+      1,
+      true
+    ],
+    [
+      "aligned",
+      810002,
+      0,
+      false
+    ],
+    [
+      "overlap",
+      810002,
+      0,
+      true
+    ],
+    [
+      "aligned",
+      810003,
+      1,
+      false
+    ],
+    [
+      "overlap",
+      810003,
+      1,
+      true
+    ]
+  ],
+  "states": {
+    "aligned": {
+      "state": "retired",
+      "trials": 4,
+      "wins": 0,
+      "score": 0.16666666666666666
+    },
+    "overlap": {
+      "state": "active",
+      "trials": 4,
+      "wins": 4,
+      "score": 0.8333333333333334
+    }
+  }
+}

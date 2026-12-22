@@ -1,0 +1,83 @@
+{
+  "shared_completions": 15,
+  "mpc": {
+    "count": 16,
+    "verified": 15,
+    "false_successes": 0,
+    "stopped": [
+      [
+        440009,
+        1,
+        "primary_loss"
+      ]
+    ],
+    "totals": {
+      "side_views": 0,
+      "side_recoveries": 0,
+      "risk_changes": 0
+    },
+    "shared_means": {
+      "steps": 208.53333333333333,
+      "actual_mm": 1.9693333333333334,
+      "peak_held_acceleration": 6.370660212829848
+    }
+  },
+  "risk_mono": {
+    "count": 16,
+    "verified": 15,
+    "false_successes": 0,
+    "stopped": [
+      [
+        440009,
+        1,
+        "primary_loss"
+      ]
+    ],
+    "totals": {
+      "side_views": 0,
+      "side_recoveries": 0,
+      "risk_changes": 79
+    },
+    "shared_means": {
+      "steps": 209.06666666666666,
+      "actual_mm": 2.0806666666666667,
+      "peak_held_acceleration": 6.2593210140530395
+    },
+    "all": {
+      "n": 12736,
+      "coverage": 0.9554020100502513,
+      "rmse_mm": 2.0609965273371462
+    },
+    "held": {
+      "n": 1314,
+      "coverage": 0.9908675799086758,
+      "rmse_mm": 1.647058836090526
+    }
+  },
+  "risk": {
+    "count": 16,
+    "verified": 16,
+    "false_successes": 0,
+    "stopped": [],
+    "totals": {
+      "side_views": 324,
+      "side_recoveries": 62,
+      "risk_changes": 85
+    },
+    "shared_means": {
+      "steps": 198.73333333333332,
+      "actual_mm": 2.08,
+      "peak_held_acceleration": 6.259269307515141
+    },
+    "all": {
+      "n": 12692,
+      "coverage": 0.944453198865427,
+      "rmse_mm": 2.1994162468281218
+    },
+    "held": {
+      "n": 1412,
+      "coverage": 0.9787535410764873,
+      "rmse_mm": 2.1870454361270446
+    }
+  }
+}

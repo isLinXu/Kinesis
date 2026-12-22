@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "baseline": {
+      "count": 18,
+      "success": 12,
+      "false_successes": 0,
+      "common_steps": 410.75,
+      "completed_after_drop": 0
+    },
+    "prediction_only": {
+      "count": 18,
+      "success": 12,
+      "false_successes": 0,
+      "common_steps": 415.6666666666667,
+      "completed_after_drop": 0
+    },
+    "candidate": {
+      "count": 18,
+      "success": 18,
+      "false_successes": 0,
+      "common_steps": 415.6666666666667,
+      "completed_after_drop": 6
+    }
+  },
+  "common": 12,
+  "resume": "candidate",
+  "speed": "retain",
+  "automatic_deployment": false
+}

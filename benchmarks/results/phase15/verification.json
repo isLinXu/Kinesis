@@ -1,0 +1,14 @@
+{
+  "schedule": [
+    4,
+    8
+  ],
+  "training_trials": 28,
+  "generations": 3,
+  "verified": 16,
+  "blind_stops": 4,
+  "corrected_trials": 12,
+  "corrections": 16,
+  "ui_ticks": 330,
+  "simulation_only": true
+}

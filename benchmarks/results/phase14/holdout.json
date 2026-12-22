@@ -1,0 +1,3346 @@
+[
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820000,
+    "skill": "overlap",
+    "goals": [
+      [
+        "L0",
+        "left",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 647,
+    "replans": 0,
+    "completed": 4,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17737,
+          0.0969
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            1
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7253
+        }
+      },
+      {
+        "task": "place",
+        "tick": 143,
+        "name": "L0",
+        "xy": [
+          -0.19293,
+          0.10373
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 320,
+        "name": "R1",
+        "xy": [
+          0.19708,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.7841
+        }
+      },
+      {
+        "task": "place",
+        "tick": 461,
+        "name": "R0",
+        "xy": [
+          0.18591,
+          0.10348
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 647,
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 9
+    },
+    "seed": 820000,
+    "skill": "overlap",
+    "goals": [
+      [
+        "L0",
+        "left",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "shift",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 810,
+    "replans": 1,
+    "completed": 5,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17737,
+          0.0969
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            1
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7253
+        }
+      },
+      {
+        "task": "place",
+        "tick": 143,
+        "name": "L0",
+        "xy": [
+          -0.19293,
+          0.10373
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [
+          "L1"
+        ],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 324,
+        "name": "L1",
+        "xy": [
+          0.13702,
+          -0.05612
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            1
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 483,
+        "name": "R1",
+        "xy": [
+          0.19708,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.7841
+        }
+      },
+      {
+        "task": "place",
+        "tick": 624,
+        "name": "R0",
+        "xy": [
+          0.18591,
+          0.10348
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 810,
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820000,
+    "skill": "overlap",
+    "goals": [
+      [
+        "L0",
+        "left",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 646,
+    "replans": 0,
+    "completed": 4,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17839,
+          0.0969
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            1
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7181
+        }
+      },
+      {
+        "task": "place",
+        "tick": 143,
+        "name": "L0",
+        "xy": [
+          -0.19453,
+          0.10348
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 319,
+        "name": "R1",
+        "xy": [
+          0.19747,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.7799
+        }
+      },
+      {
+        "task": "place",
+        "tick": 460,
+        "name": "R0",
+        "xy": [
+          0.18607,
+          0.10348
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 646,
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "seed": 820000,
+    "skill": "overlap",
+    "goals": [
+      [
+        "L0",
+        "left",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "blind",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 143,
+    "replans": 0,
+    "completed": 1,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17737,
+          0.0969
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            1
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            2
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 1,
+          "R0": 3,
+          "R1": 2
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ]
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820001,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R0",
+        "left",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 733,
+    "replans": 0,
+    "completed": 4,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.18597,
+          0.11352
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.774
+        }
+      },
+      {
+        "task": "place",
+        "tick": 164,
+        "name": "L0",
+        "xy": [
+          -0.18241,
+          0.09822
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 364,
+        "name": "R1",
+        "xy": [
+          0.18393,
+          0.09525
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.74
+        }
+      },
+      {
+        "task": "place",
+        "tick": 522,
+        "name": "R0",
+        "xy": [
+          0.18591,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 733,
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 9
+    },
+    "seed": 820001,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R0",
+        "left",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "shift",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 896,
+    "replans": 1,
+    "completed": 5,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.18597,
+          0.11352
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.774
+        }
+      },
+      {
+        "task": "place",
+        "tick": 164,
+        "name": "L0",
+        "xy": [
+          -0.18241,
+          0.09822
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [
+          "L1"
+        ],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 368,
+        "name": "L1",
+        "xy": [
+          -0.13665,
+          -0.05612
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 527,
+        "name": "R1",
+        "xy": [
+          0.18393,
+          0.09525
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.74
+        }
+      },
+      {
+        "task": "place",
+        "tick": 685,
+        "name": "R0",
+        "xy": [
+          0.18591,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 896,
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820001,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R0",
+        "left",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 733,
+    "replans": 0,
+    "completed": 4,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.18546,
+          0.11496
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7452
+        }
+      },
+      {
+        "task": "place",
+        "tick": 164,
+        "name": "L0",
+        "xy": [
+          -0.18225,
+          0.09822
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 364,
+        "name": "R1",
+        "xy": [
+          0.1829,
+          0.09525
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.74
+        }
+      },
+      {
+        "task": "place",
+        "tick": 522,
+        "name": "R0",
+        "xy": [
+          0.18607,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 733,
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "seed": 820001,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R0",
+        "left",
+        "L0"
+      ],
+      [
+        "R1",
+        "near",
+        "R0"
+      ],
+      [
+        "L1",
+        "near",
+        "L0"
+      ],
+      [
+        "L0",
+        "front",
+        "L1"
+      ],
+      [
+        "R0",
+        "front",
+        "R1"
+      ]
+    ],
+    "fault": "blind",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 164,
+    "replans": 0,
+    "completed": 1,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.18597,
+          0.11352
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            3
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            0
+          ]
+        ],
+        "layout": {
+          "L0": 3,
+          "L1": 2,
+          "R0": 0,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ]
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820002,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 685,
+    "replans": 0,
+    "completed": 4,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.15274,
+          0.11825
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7367
+        }
+      },
+      {
+        "task": "place",
+        "tick": 159,
+        "name": "L0",
+        "xy": [
+          -0.16837,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 336,
+        "name": "R1",
+        "xy": [
+          0.19735,
+          0.10838
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.7284
+        }
+      },
+      {
+        "task": "place",
+        "tick": 498,
+        "name": "R0",
+        "xy": [
+          0.18241,
+          0.11576
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 685,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 9
+    },
+    "seed": 820002,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "shift",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 848,
+    "replans": 1,
+    "completed": 5,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.15274,
+          0.11825
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7367
+        }
+      },
+      {
+        "task": "place",
+        "tick": 159,
+        "name": "L0",
+        "xy": [
+          -0.16837,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [
+          "L1"
+        ],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 340,
+        "name": "L1",
+        "xy": [
+          -0.13665,
+          -0.05612
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 499,
+        "name": "R1",
+        "xy": [
+          0.19735,
+          0.10838
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.7284
+        }
+      },
+      {
+        "task": "place",
+        "tick": 661,
+        "name": "R0",
+        "xy": [
+          0.18241,
+          0.11576
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 848,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820002,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 685,
+    "replans": 0,
+    "completed": 4,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.15212,
+          0.11825
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.6941
+        }
+      },
+      {
+        "task": "place",
+        "tick": 159,
+        "name": "L0",
+        "xy": [
+          -0.16997,
+          0.11225
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 336,
+        "name": "R1",
+        "xy": [
+          0.19787,
+          0.10682
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.6973
+        }
+      },
+      {
+        "task": "place",
+        "tick": 498,
+        "name": "R0",
+        "xy": [
+          0.18256,
+          0.11576
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 685,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "seed": 820002,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "blind",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 159,
+    "replans": 0,
+    "completed": 1,
+    "selection": 0,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.15274,
+          0.11825
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ]
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820003,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 685,
+    "replans": 0,
+    "completed": 4,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17409,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7699
+        }
+      },
+      {
+        "task": "place",
+        "tick": 160,
+        "name": "L0",
+        "xy": [
+          -0.18591,
+          0.10362
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 337,
+        "name": "R1",
+        "xy": [
+          0.20037,
+          0.12482
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.6797
+        }
+      },
+      {
+        "task": "place",
+        "tick": 500,
+        "name": "R0",
+        "xy": [
+          0.19118,
+          0.10874
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 685,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 9
+    },
+    "seed": 820003,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "shift",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 848,
+    "replans": 1,
+    "completed": 5,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17409,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7699
+        }
+      },
+      {
+        "task": "place",
+        "tick": 160,
+        "name": "L0",
+        "xy": [
+          -0.18591,
+          0.10362
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [
+          "L1"
+        ],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 341,
+        "name": "L1",
+        "xy": [
+          -0.13665,
+          -0.05612
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 500,
+        "name": "R1",
+        "xy": [
+          0.20037,
+          0.12482
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.6797
+        }
+      },
+      {
+        "task": "place",
+        "tick": 663,
+        "name": "R0",
+        "xy": [
+          0.19118,
+          0.10874
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 848,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 7
+    },
+    "seed": 820003,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 685,
+    "replans": 0,
+    "completed": 4,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17347,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "L1",
+          "base": "L0",
+          "overlap": 0.7928
+        }
+      },
+      {
+        "task": "place",
+        "tick": 160,
+        "name": "L0",
+        "xy": [
+          -0.18576,
+          0.10173
+        ],
+        "dest": [
+          -0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "place",
+        "tick": 337,
+        "name": "R1",
+        "xy": [
+          0.19935,
+          0.12482
+        ],
+        "dest": [
+          -0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": {
+          "top": "R1",
+          "base": "R0",
+          "overlap": 0.6709
+        }
+      },
+      {
+        "task": "place",
+        "tick": 500,
+        "name": "R0",
+        "xy": [
+          0.18958,
+          0.10874
+        ],
+        "dest": [
+          0.26,
+          -0.14
+        ],
+        "remaining": [
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ],
+        "changed": [],
+        "support": null
+      },
+      {
+        "task": "verified",
+        "tick": 685,
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        }
+      }
+    ],
+    "motion_authorized": false
+  },
+  {
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "seed": 820003,
+    "skill": "overlap",
+    "goals": [
+      [
+        "R1",
+        "left",
+        "L1"
+      ],
+      [
+        "L0",
+        "far",
+        "R0"
+      ]
+    ],
+    "fault": "blind",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 160,
+    "replans": 0,
+    "completed": 1,
+    "selection": 1,
+    "plan": [
+      {
+        "task": "place",
+        "tick": 4,
+        "name": "L1",
+        "xy": [
+          -0.17409,
+          0.09525
+        ],
+        "dest": [
+          0.135,
+          -0.055
+        ],
+        "remaining": [
+          [
+            "L1",
+            2
+          ],
+          [
+            "L0",
+            0
+          ],
+          [
+            "R1",
+            1
+          ],
+          [
+            "R0",
+            3
+          ]
+        ],
+        "layout": {
+          "L0": 0,
+          "L1": 2,
+          "R0": 3,
+          "R1": 1
+        },
+        "actions": [
+          "approach",
+          "lower",
+          "close",
+          "lift",
+          "carry",
+          "place",
+          "release",
+          "retreat",
+          "clear_view"
+        ]
+      }
+    ],
+    "motion_authorized": false
+  }
+]

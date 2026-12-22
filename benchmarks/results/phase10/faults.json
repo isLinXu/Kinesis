@@ -1,0 +1,248 @@
+[
+  {
+    "side_views": 22,
+    "side_recoveries": 3,
+    "risk_changes": 7,
+    "recovered": 5,
+    "success": true,
+    "reason": "verified",
+    "steps": 247,
+    "relocks": 1,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 51,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.0877,
+    "predicted_mm": 0.6054,
+    "seed": 876,
+    "fault": "late_shift",
+    "actual_mm": 3.72,
+    "settled": true,
+    "peak_held_acceleration": 6.464994399011411,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 38
+    },
+    "all": {
+      "n": 988,
+      "rmse_mm": 4.0481010840016225,
+      "coverage": 0.6244939271255061
+    },
+    "held": {
+      "n": 106,
+      "rmse_mm": 6.286540413929194,
+      "coverage": 0.330188679245283
+    }
+  },
+  {
+    "side_views": 24,
+    "side_recoveries": 5,
+    "risk_changes": 5,
+    "recovered": 5,
+    "success": true,
+    "reason": "verified",
+    "steps": 209,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 46,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9749,
+    "predicted_mm": 0.6047,
+    "seed": 876,
+    "fault": "primary_loss",
+    "actual_mm": 4.12,
+    "settled": true,
+    "peak_held_acceleration": 6.519010798611723,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 31
+    },
+    "all": {
+      "n": 836,
+      "rmse_mm": 2.755919534019997,
+      "coverage": 0.8301435406698564
+    },
+    "held": {
+      "n": 106,
+      "rmse_mm": 3.221753969981229,
+      "coverage": 0.9905660377358491
+    }
+  },
+  {
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 0,
+    "recovered": 0,
+    "success": false,
+    "reason": "missing_instance",
+    "steps": 0,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 0,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 0.0,
+    "predicted_mm": 0.0,
+    "seed": 876,
+    "fault": "hide",
+    "actual_mm": 608.7,
+    "settled": false,
+    "peak_held_acceleration": 0.0,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 1
+    }
+  },
+  {
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 0,
+    "recovered": 0,
+    "success": false,
+    "reason": "moved_too_far",
+    "steps": 3,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 3,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 0.2597,
+    "predicted_mm": 0.1525,
+    "seed": 876,
+    "fault": "jump",
+    "actual_mm": 587.26,
+    "settled": false,
+    "peak_held_acceleration": 0.0,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "all": {
+      "n": 12,
+      "rmse_mm": 25.88035835247573,
+      "coverage": 0.4166666666666667
+    }
+  },
+  {
+    "side_views": 5,
+    "side_recoveries": 2,
+    "risk_changes": 0,
+    "recovered": 1,
+    "success": false,
+    "reason": "neighbor_changed",
+    "steps": 32,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 5,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.6966,
+    "predicted_mm": 0.5337,
+    "seed": 876,
+    "fault": "neighbor",
+    "actual_mm": 608.7,
+    "settled": false,
+    "peak_held_acceleration": 0.0,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 7
+    },
+    "all": {
+      "n": 128,
+      "rmse_mm": 3.596129741820064,
+      "coverage": 0.6484375
+    }
+  },
+  {
+    "side_views": 7,
+    "side_recoveries": 1,
+    "risk_changes": 1,
+    "recovered": 1,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 62,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 16,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.2924,
+    "predicted_mm": 0.6984,
+    "seed": 876,
+    "fault": "slip",
+    "actual_mm": 716.9,
+    "settled": false,
+    "peak_held_acceleration": 4.816397590013509,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 10
+    },
+    "all": {
+      "n": 248,
+      "rmse_mm": 7.848233096754113,
+      "coverage": 0.7379032258064516
+    },
+    "held": {
+      "n": 15,
+      "rmse_mm": 30.282193127661902,
+      "coverage": 0.9333333333333333
+    }
+  },
+  {
+    "side_views": 26,
+    "side_recoveries": 1,
+    "risk_changes": 5,
+    "recovered": 3,
+    "success": false,
+    "reason": "placement_unverified",
+    "steps": 203,
+    "relocks": 0,
+    "mode": "risk",
+    "selection": 0,
+    "compensated": 1,
+    "changed": 40,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.0326,
+    "predicted_mm": 0.6121,
+    "seed": 876,
+    "fault": "blind_end",
+    "actual_mm": 4.12,
+    "settled": true,
+    "peak_held_acceleration": 6.519010798611723,
+    "audit": {
+      "verified": false,
+      "settled": true,
+      "frames": 29
+    },
+    "all": {
+      "n": 812,
+      "rmse_mm": 3.043828162004011,
+      "coverage": 0.8522167487684729
+    },
+    "held": {
+      "n": 106,
+      "rmse_mm": 3.221753969981229,
+      "coverage": 0.9905660377358491
+    }
+  }
+]

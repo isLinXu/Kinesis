@@ -1,0 +1,127 @@
+[
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710000,
+    "selection": 0,
+    "fault": null,
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 540,
+    "completed": 3,
+    "side_views": 4,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 6
+    },
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710000,
+    "selection": 0,
+    "fault": "double_drop",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 783,
+    "completed": 3,
+    "side_views": 10,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 10
+    },
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ],
+      [
+        0.185,
+        -0.045
+      ],
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710000,
+    "selection": 0,
+    "fault": "blind",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 151,
+    "completed": 1,
+    "side_views": 2,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "route": [
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710000,
+    "selection": 0,
+    "fault": "neighbor",
+    "success": false,
+    "settled": false,
+    "reason": "incomplete_view",
+    "steps": 151,
+    "completed": 1,
+    "side_views": 0,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "route": [
+      null
+    ]
+  },
+  {
+    "replans": 2,
+    "depth": 3,
+    "seed": 710000,
+    "selection": 0,
+    "fault": "occlusion",
+    "success": true,
+    "settled": true,
+    "reason": "verified",
+    "steps": 540,
+    "completed": 3,
+    "side_views": 6,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 6
+    },
+    "route": [
+      null,
+      null,
+      [
+        0.12,
+        -0.055
+      ]
+    ]
+  }
+]
