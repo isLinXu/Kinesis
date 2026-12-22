@@ -54,6 +54,19 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v4.0 · ContactServo 在 40 项 LIBERO 任务上的表现
+
+两种策略在每项任务的六个新布局上配对评测（流 410–415）。首次达成后开爪保持五步、上撤五步，十步均满足条件才算持续成功。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.9 Adaptive | 164/240 | 133/240 | 24/60 | 27/48 |
+| v4.0 ContactServo | 158/240 | 132/240 | 21/60 | 29/48 |
+
+与 Adaptive 相比，ContactServo 新增 6 次持续成功、丢失 7 次。长程任务净减 3 次，留出指令净增 2 次。FusionServo 同起点对照尚未完成。
+
+[查看 960 个回合](https://islinxu.github.io/Kinesis/jepa-v40/ablation.html) · [配对诊断](./benchmarks/JEPA_V40_DIAGNOSTICS.md) · [逐起点 CSV](./benchmarks/results/v40/paired_diagnostics.csv)
+
 ### JEPA v3.9 · 三种策略在 40 项 LIBERO 任务上的表现
 
 每项任务使用四个新布局（随机流 396 至 399），三种策略共用相同初态。首次达成后开爪，原地保持五步再上撤五步，十步均满足任务条件才算持续成功。本轮起点与 v3.8 原实验不同。

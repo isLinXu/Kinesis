@@ -628,3 +628,52 @@ summary requires local training caches and weights. The offline viewer can
 be regenerated from the validated summary and raw logs alone. See the
 [v3.9 study](benchmarks/JEPA_V39_REPORT.md) and
 [interactive results](benchmarks/results/v39/index.html).
+
+## JEPA v4.0 contact dynamics and residual skill optimization
+
+`ContactServo` extends the v3.9 controller in the simulator. A local network
+predicts next-step external normal load, gripper contact, support and eventual
+subgoal satisfaction. Only the training collector and evaluator call
+`mj_contactForce`. The controller receives RGB, language and proprioception.
+It has no access to measured forces, simulator poses, success labels or the
+disturbance schedule. Force is a sum of unsigned normal loads across the
+robot, so it cannot identify the force vector at a particular fingertip.
+
+Training uses nominal and exploratory rollouts from 22 tasks. The offline
+Q network selects one of three translation gains for selected phases.
+It uses a target network, double Q targets, a conservative log-sum-exp
+penalty and extra weight on unsuccessful trajectories. Forced gripper
+commands have zero TD weight and cut the preceding bootstrap. The head
+for eventual predicate satisfaction is trained separately from immediate
+contact targets within the same network. Verification combines this score
+with the inherited completion estimate, task geometry and observed motion.
+A failed prerequisite permits one budgeted retry before blocking advancement.
+
+To regenerate in a fresh workspace, retain the v3.9 sealed data, local models,
+training caches and prior layouts. Archive the v4.0 model, results and caches
+before starting a new experiment. The seal is exclusive. An exact resume
+uses the blind command alone. Parallel workers must own disjoint suites.
+
+```sh
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v40.py "$shard"
+done
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/mine_v40.py "$shard"
+done
+.venv-bench/bin/python -B -m jepa_lab.train_v40
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v40.py dev --suites libero_goal libero_10
+.venv-bench/bin/python benchmarks/run_v40.py seal
+VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v40.py blind
+.venv-bench/bin/python benchmarks/summarize_v40.py
+.venv-bench/bin/python benchmarks/report_v40.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
+
+Each suite contains 240 episodes. Streams 410–415 pair full v4.0 and
+v3.9 at every reset. Stream 410 adds twelve ablation and stress conditions.
+The report generator uses the local validated summary and checks the
+suite digests. A fresh blind study needs new unused streams and layout
+exclusions for all preceding experiments.
