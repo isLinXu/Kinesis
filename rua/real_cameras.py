@@ -104,6 +104,8 @@ class _RealSenseWorker:
         self._lock = threading.Lock()
         self._latest_jpeg: Optional[bytes] = None
         self._captured_at = 0.0
+        self.serial = None
+        self._rgbd = None
         self._latest_depth_m: float = 0.0
         self._connected: bool = False
         self._error: str = ""
@@ -120,6 +122,7 @@ class _RealSenseWorker:
             config.enable_stream(rs.stream.color, 640, 480, rs.format.bgr8, 30)
             config.enable_stream(rs.stream.depth, 640, 480, rs.format.z16, 30)
             profile = pipeline.start(config)
+            self.serial = profile.get_device().get_info(rs.camera_info.serial_number)
             depth_scale = profile.get_device().first_depth_sensor().get_depth_scale()
             align = rs.align(rs.stream.color)
             self._connected = True
@@ -134,15 +137,23 @@ class _RealSenseWorker:
                 import numpy as np
                 bgr = np.asanyarray(c_frame.get_data())
                 ok, buf = cv2.imencode(".jpg", bgr, [int(cv2.IMWRITE_JPEG_QUALITY), 82])
+                rgbd = None
                 center_d = 0.0
                 if d_frame:
                     depth_raw = np.asanyarray(d_frame.get_data())
                     center_d = float(depth_raw[240, 320]) * float(depth_scale)
+                    intr = c_frame.profile.as_video_stream_profile().intrinsics
+                    # OpenCV accepts forward Brown coefficients, not inverse Brown.
+                    if intr.model == rs.distortion.brown_conrady or not any(intr.coeffs):
+                        k = [[intr.fx, 0, intr.ppx], [0, intr.fy, intr.ppy], [0, 0, 1]]
+                        rgbd = (bgr.copy(), depth_raw.astype(np.float32)*depth_scale,
+                                k, captured_at, np.asarray(intr.coeffs, float))
                 if ok:
                     with self._lock:
                         self._latest_jpeg = buf.tobytes()
                         self._captured_at = captured_at
                         self._latest_depth_m = round(center_d, 3)
+                        self._rgbd = rgbd
             pipeline.stop()
         except Exception as exc:
             self._error = str(exc)[:160]
@@ -162,7 +173,7 @@ class _RealSenseWorker:
             "connected": self._connected,
             "center_depth_m": self._latest_depth_m,
             "error": self._error,
-            "source": "realsense_d435i",
+            "source": "realsense_d435i", "serial": self.serial,
         }
 
     def stop(self) -> None:
@@ -244,6 +255,37 @@ class RealCameraManager:
             return raw
         except Exception:
             return None
+
+    def inspect_rgbd(self, cam_id, *, instances=False):
+        from .rgbd import locate
+        if instances:
+            from .instances import detect as locate
+        slot = self.slots[cam_id]
+        worker = self._workers.get(cam_id)
+        if slot["mode"] != "realsense" or not isinstance(worker, _RealSenseWorker):
+            return {"status": "no_rgbd"}
+        with worker._lock:
+            frame = worker._rgbd
+        if not frame or not worker._connected:
+            return {"status": "unavailable"}
+        bgr, depth, k, at, coeffs = frame
+        result = locate(bgr, depth, k, time.monotonic()-at, coeffs)
+        if slot is not self.slots[cam_id] or worker is not self._workers.get(cam_id) or not worker._connected:
+            return {"status": "source_changed"}
+        if time.monotonic()-at > .12:
+            return {"status": "stale"}
+        if instances:
+            result["_rgb"] = bgr[:,:,::-1]
+        return dict(result, device="realsense:"+worker.serial, captured_at=at)
+
+    def device_id(self, cam_id):
+        slot = self.slots[cam_id]
+        if slot["mode"] == "realsense":
+            serial = getattr(self._workers.get(cam_id), "serial", None)
+            return "realsense:"+serial if serial else None
+        if slot["mode"] == "opencv" and str(slot["source"]).isdigit():
+            return "opencv:"+str(slot["source"])
+        return None
 
     def timed_frame(self, cam_id: str):
         worker = self._workers.get(cam_id)
