@@ -1,0 +1,41 @@
+{
+  "plan": "ec87cd19375bfd1afb01080588b1daa43aa778e1237b1a03565faa1d09db5340",
+  "donors": [
+    "droid_100",
+    "austin_buds_dataset",
+    "taco_play"
+  ],
+  "cache": "9e7bdd1aa6e9549b6bd147e7a50bf8357b81cdf1b7938e6820e057d717f0ed8b",
+  "runs": [
+    {
+      "file": "motion-2501.npz",
+      "digest": "06b2d8a05646d78ad9a01156a673a9af3ab1ffc4dbefa37d155d95e26b5b4c96",
+      "history": [
+        0.008902263827621937,
+        0.002691327827051282,
+        0.0032334073912352324
+      ],
+      "seed": 2501
+    },
+    {
+      "file": "motion-2502.npz",
+      "digest": "95cade0c0e99fc7a7655ad11e24a501b2b7346a78e18494f62b905e86e4a5ebc",
+      "history": [
+        0.003044696757569909,
+        0.0036914872471243143,
+        0.011377441696822643
+      ],
+      "seed": 2502
+    },
+    {
+      "file": "motion-2503.npz",
+      "digest": "7f41ba756bf19d36c1a363945a6ed2872886f7cc78dc7886902b2291a949879e",
+      "history": [
+        0.0120161147788167,
+        0.0036238960456103086,
+        0.0046661365777254105
+      ],
+      "seed": 2503
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "desk": {
+    "source": "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c",
+    "frames": 58,
+    "samples": 59388,
+    "q": 5.720495800126239,
+    "fallback": true,
+    "routed_q": 7.0831822281006
+  },
+  "plant": {
+    "source": "2a5b3db30aaec442c5116fb6269f865a33f22db72263d12fff3675a0342b9bd0",
+    "frames": 113,
+    "samples": 115700,
+    "routed_mm": 5.484969791964899,
+    "routed_coverage": 0.8917372515125324,
+    "mean_mm": 6.447325743563447,
+    "baseline_mm": 5.484969791964899,
+    "p95_mm": 17.77301103875985,
+    "coverage": 0.8268366464995679,
+    "accepted": 89375,
+    "accepted_mm": 2.672846939649916,
+    "accepted_baseline": 1.613111324793436
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "droid_100",
+    "frames": 3072,
+    "sha256": "136ae9bcb1646f35cebbfbb0d959d25876c72055a185ea1311e6723f99f19dbd",
+    "missing": 0
+  },
+  {
+    "name": "utokyo_xarm_pick_and_place",
+    "frames": 6583,
+    "sha256": "7bbdf539a2bb29cdfc334175559b9b9b0f6a46163f9baa3814e5052d4dd5d497",
+    "missing": 0
+  },
+  {
+    "name": "austin_buds_dataset",
+    "frames": 3072,
+    "sha256": "edf8e7eb5475eb61f4c50039178e2ce85cced25a117416e37548d7f43020276e",
+    "missing": 130
+  },
+  {
+    "name": "taco_play",
+    "frames": 3072,
+    "sha256": "acd9483bcb2bb728f30a16cd64d506b9e849582cf2fd2f9577246e8452aa3eea",
+    "missing": 0
+  }
+]

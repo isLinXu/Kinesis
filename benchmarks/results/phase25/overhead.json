@@ -1,0 +1,3915 @@
+{
+  "env": "FetchPickAndPlace-v4",
+  "successes": {
+    "clean": 20,
+    "monitor": 20,
+    "miss": 3,
+    "recover": 0
+  },
+  "rows": [
+    {
+      "seed": 253000,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253000,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253000,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253000,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253001,
+      "mode": "clean",
+      "mm": 6.942747504758248,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 33
+    },
+    {
+      "seed": 253001,
+      "mode": "monitor",
+      "mm": 6.942747504758248,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 33
+    },
+    {
+      "seed": 253001,
+      "mode": "miss",
+      "mm": 6.942747504758248,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253001,
+      "mode": "recover",
+      "mm": 6.942747504758248,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253002,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253002,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253002,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253002,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253003,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253003,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253003,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253003,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253004,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253004,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253004,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253004,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253005,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253005,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253005,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253005,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253006,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253006,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253006,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253006,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253007,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253007,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253007,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253007,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253008,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253008,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253008,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253008,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253009,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253009,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253009,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253009,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253010,
+      "mode": "clean",
+      "mm": 8.407883043157245,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 34
+    },
+    {
+      "seed": 253010,
+      "mode": "monitor",
+      "mm": 8.407883043157245,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 34
+    },
+    {
+      "seed": 253010,
+      "mode": "miss",
+      "mm": 8.407883043157245,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253010,
+      "mode": "recover",
+      "mm": 8.407883043157245,
+      "steps": 15,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253011,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253011,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253011,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253011,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253012,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253012,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253012,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253012,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253013,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253013,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253013,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253013,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253014,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253014,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253014,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253014,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253015,
+      "mode": "clean",
+      "mm": 10.35819682216362,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 35
+    },
+    {
+      "seed": 253015,
+      "mode": "monitor",
+      "mm": 10.35819682216362,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 35
+    },
+    {
+      "seed": 253015,
+      "mode": "miss",
+      "mm": 10.35819682216362,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253015,
+      "mode": "recover",
+      "mm": 10.35819682216362,
+      "steps": 16,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253016,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253016,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253016,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253016,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253017,
+      "mode": "clean",
+      "mm": 5.351493559229353,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 36
+    },
+    {
+      "seed": 253017,
+      "mode": "monitor",
+      "mm": 5.351493559229353,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 36
+    },
+    {
+      "seed": 253017,
+      "mode": "miss",
+      "mm": 5.351493559229353,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253017,
+      "mode": "recover",
+      "mm": 5.351493559229353,
+      "steps": 15,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253018,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253018,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253018,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253018,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253019,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253019,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253019,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253019,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253020,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253020,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253020,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253020,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253021,
+      "mode": "clean",
+      "mm": 9.512787584808283,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 37
+    },
+    {
+      "seed": 253021,
+      "mode": "monitor",
+      "mm": 9.512787584808283,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 37
+    },
+    {
+      "seed": 253021,
+      "mode": "miss",
+      "mm": 9.512787584808283,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 37
+    },
+    {
+      "seed": 253021,
+      "mode": "recover",
+      "mm": 9.512787584808283,
+      "steps": 16,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253022,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253022,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253022,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253022,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253023,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253023,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253023,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253023,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253024,
+      "mode": "clean",
+      "mm": 13.650085431954254,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 50
+    },
+    {
+      "seed": 253024,
+      "mode": "monitor",
+      "mm": 13.650085431954254,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 50
+    },
+    {
+      "seed": 253024,
+      "mode": "miss",
+      "mm": 13.650085431954254,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 50
+    },
+    {
+      "seed": 253024,
+      "mode": "recover",
+      "mm": 13.650085431954254,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 17
+    },
+    {
+      "seed": 253025,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253025,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253025,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253025,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253026,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253026,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253026,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253026,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253027,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253027,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253027,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253027,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253028,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253028,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253028,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253028,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253029,
+      "mode": "clean",
+      "mm": 8.342552111379037,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 35
+    },
+    {
+      "seed": 253029,
+      "mode": "monitor",
+      "mm": 8.342552111379037,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 35
+    },
+    {
+      "seed": 253029,
+      "mode": "miss",
+      "mm": 8.342552111379037,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253029,
+      "mode": "recover",
+      "mm": 8.342552111379037,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253030,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253030,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253030,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253030,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253031,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253031,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253031,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253031,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253032,
+      "mode": "clean",
+      "mm": 0.34282341103104225,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 33
+    },
+    {
+      "seed": 253032,
+      "mode": "monitor",
+      "mm": 0.34282341103104225,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 33
+    },
+    {
+      "seed": 253032,
+      "mode": "miss",
+      "mm": 0.34282341103104225,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253032,
+      "mode": "recover",
+      "mm": 0.34282341103104225,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253033,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253033,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253033,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253033,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253034,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253034,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253034,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253034,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253035,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253035,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253035,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253035,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253036,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253036,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253036,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253036,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253037,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253037,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253037,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253037,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253038,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253038,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253038,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253038,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253039,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253039,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253039,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253039,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253040,
+      "mode": "clean",
+      "mm": 15.467671713674084,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 38
+    },
+    {
+      "seed": 253040,
+      "mode": "monitor",
+      "mm": 15.467671713674084,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 38
+    },
+    {
+      "seed": 253040,
+      "mode": "miss",
+      "mm": 15.467671713674084,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 37
+    },
+    {
+      "seed": 253040,
+      "mode": "recover",
+      "mm": 15.467671713674084,
+      "steps": 16,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253041,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253041,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253041,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253041,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253042,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253042,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253042,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253042,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253043,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253043,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253043,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253043,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253044,
+      "mode": "clean",
+      "mm": 8.718842572504007,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253044,
+      "mode": "monitor",
+      "mm": 8.718842572504007,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253044,
+      "mode": "miss",
+      "mm": 8.718842572504007,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253044,
+      "mode": "recover",
+      "mm": 8.718842572504007,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253045,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253045,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253045,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253045,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253046,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253046,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253046,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253046,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253047,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253047,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253047,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253047,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253048,
+      "mode": "clean",
+      "mm": 16.698845865239587,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253048,
+      "mode": "monitor",
+      "mm": 16.698845865239587,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253048,
+      "mode": "miss",
+      "mm": 16.698845865239587,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253048,
+      "mode": "recover",
+      "mm": 16.698845865239587,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253049,
+      "mode": "clean",
+      "mm": 0.5963945640380109,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253049,
+      "mode": "monitor",
+      "mm": 0.5963945640380109,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253049,
+      "mode": "miss",
+      "mm": 0.5963945640380109,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253049,
+      "mode": "recover",
+      "mm": 0.5963945640380109,
+      "steps": 16,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253050,
+      "mode": "clean",
+      "mm": 11.646899576329378,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253050,
+      "mode": "monitor",
+      "mm": 11.646899576329378,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253050,
+      "mode": "miss",
+      "mm": 11.646899576329378,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253050,
+      "mode": "recover",
+      "mm": 11.646899576329378,
+      "steps": 15,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253051,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253051,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253051,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253051,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253052,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253052,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253052,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253052,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253053,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253053,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253053,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253053,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253054,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253054,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253054,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253054,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253055,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253055,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253055,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253055,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253056,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253056,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253056,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253056,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253057,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253057,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253057,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253057,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253058,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253058,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253058,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253058,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253059,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253059,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253059,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253059,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253060,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253060,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253060,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253060,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253061,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253061,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253061,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253061,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253062,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253062,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253062,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253062,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253063,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253063,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253063,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253063,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253064,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253064,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253064,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253064,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253065,
+      "mode": "clean",
+      "mm": 5.406510041756591,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253065,
+      "mode": "monitor",
+      "mm": 5.406510041756591,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253065,
+      "mode": "miss",
+      "mm": 5.406510041756591,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253065,
+      "mode": "recover",
+      "mm": 5.406510041756591,
+      "steps": 16,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253066,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253066,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253066,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253066,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253067,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253067,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253067,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253067,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253068,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253068,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253068,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253068,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253069,
+      "mode": "clean",
+      "mm": 1.2710322593962,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 29
+    },
+    {
+      "seed": 253069,
+      "mode": "monitor",
+      "mm": 1.2710322593962,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 29
+    },
+    {
+      "seed": 253069,
+      "mode": "miss",
+      "mm": 1.2710322593962,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253069,
+      "mode": "recover",
+      "mm": 1.2710322593962,
+      "steps": 18,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253070,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253070,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253070,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253070,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253071,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253071,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253071,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253071,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253072,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253072,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253072,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253072,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253073,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253073,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253073,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253073,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253074,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253074,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253074,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253074,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253075,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253075,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253075,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253075,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253076,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253076,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253076,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253076,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253077,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253077,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253077,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253077,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253078,
+      "mode": "clean",
+      "mm": 19.498321710860925,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 31
+    },
+    {
+      "seed": 253078,
+      "mode": "monitor",
+      "mm": 19.498321710860925,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 31
+    },
+    {
+      "seed": 253078,
+      "mode": "miss",
+      "mm": 19.498321710860925,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253078,
+      "mode": "recover",
+      "mm": 19.498321710860925,
+      "steps": 15,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253079,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253079,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253079,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253079,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253080,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253080,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253080,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253080,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253081,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253081,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253081,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253081,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253082,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253082,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253082,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253082,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253083,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253083,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253083,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253083,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253084,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253084,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253084,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253084,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253085,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253085,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253085,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253085,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253086,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253086,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253086,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253086,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253087,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253087,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253087,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253087,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253088,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253088,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253088,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253088,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253089,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253089,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253089,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253089,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253090,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253090,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253090,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253090,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253091,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253091,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253091,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253091,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253092,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253092,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253092,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253092,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253093,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253093,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253093,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253093,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253094,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253094,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253094,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253094,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253095,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253095,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253095,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253095,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253096,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253096,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253096,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253096,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253097,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253097,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253097,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253097,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253098,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253098,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253098,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253098,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253099,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253099,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253099,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253099,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253100,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253100,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253100,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253100,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253101,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253101,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253101,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253101,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253102,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253102,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253102,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253102,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253103,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253103,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253103,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253103,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253104,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253104,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253104,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253104,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253105,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253105,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253105,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253105,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253106,
+      "mode": "clean",
+      "mm": 1.8538119748314545,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 29
+    },
+    {
+      "seed": 253106,
+      "mode": "monitor",
+      "mm": 1.8538119748314545,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 29
+    },
+    {
+      "seed": 253106,
+      "mode": "miss",
+      "mm": 1.8538119748314545,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253106,
+      "mode": "recover",
+      "mm": 1.8538119748314545,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253107,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253107,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253107,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253107,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253108,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253108,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253108,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253108,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253109,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253109,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253109,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253109,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253110,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253110,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253110,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253110,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253111,
+      "mode": "clean",
+      "mm": 0.35389106393365477,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253111,
+      "mode": "monitor",
+      "mm": 0.35389106393365477,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 30
+    },
+    {
+      "seed": 253111,
+      "mode": "miss",
+      "mm": 0.35389106393365477,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253111,
+      "mode": "recover",
+      "mm": 0.35389106393365477,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253112,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253112,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253112,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253112,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253113,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253113,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253113,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253113,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253114,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253114,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253114,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253114,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253115,
+      "mode": "clean",
+      "mm": 1.2089696361088644,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 31
+    },
+    {
+      "seed": 253115,
+      "mode": "monitor",
+      "mm": 1.2089696361088644,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 31
+    },
+    {
+      "seed": 253115,
+      "mode": "miss",
+      "mm": 1.2089696361088644,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253115,
+      "mode": "recover",
+      "mm": 1.2089696361088644,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253116,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253116,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253116,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253116,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253117,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253117,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253117,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253117,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253118,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253118,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253118,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253118,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253119,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253119,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253119,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253119,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253120,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253120,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253120,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253120,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253121,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253121,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253121,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253121,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253122,
+      "mode": "clean",
+      "mm": 10.439661892431724,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253122,
+      "mode": "monitor",
+      "mm": 10.439661892431724,
+      "steps": 50,
+      "success": true,
+      "reason": "verified",
+      "fault": false,
+      "retried": false,
+      "stable_steps": 32
+    },
+    {
+      "seed": 253122,
+      "mode": "miss",
+      "mm": 10.439661892431724,
+      "steps": 50,
+      "success": false,
+      "reason": "not_stable",
+      "fault": true,
+      "retried": false,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253122,
+      "mode": "recover",
+      "mm": 10.439661892431724,
+      "steps": 17,
+      "success": false,
+      "reason": "reacquisition_failed",
+      "fault": true,
+      "retried": true,
+      "stable_steps": 0
+    },
+    {
+      "seed": 253123,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253123,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253123,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253123,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253124,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253124,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253124,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253124,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253125,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253125,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253125,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253125,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253126,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253126,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253126,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253126,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253127,
+      "mode": "clean",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253127,
+      "mode": "monitor",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253127,
+      "mode": "miss",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    },
+    {
+      "seed": 253127,
+      "mode": "recover",
+      "reason": "no_surface",
+      "success": false,
+      "steps": 0
+    }
+  ]
+}

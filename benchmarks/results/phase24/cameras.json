@@ -1,0 +1,85 @@
+{
+  "source": "8333d4a2bf570d338d5f0151857d9a09e31ff837373626f171367440179a26d3",
+  "views": [
+    {
+      "key": "droid_1000",
+      "native": [
+        320,
+        180
+      ],
+      "count": 32212,
+      "video": "6ef76cd3ee4b7da229339ff9d4cec03c05b750ce5857f8c0cfc38747815be3d3",
+      "features": "8094b30c3a9f7b9a1155f334eac5ebed1b5505c7ea2b4f2924143da6c3c6da27"
+    },
+    {
+      "key": "droid_1001",
+      "native": [
+        320,
+        180
+      ],
+      "count": 32212,
+      "video": "ca8e4e013dbfd46b5a6c89df299aa806385e1ccd7733d88057a331085ab663bf",
+      "features": "0943543f4a58f5d5e83c67fb04663e5e21e5bcfd1d14e07e95e7b5b0456671f9"
+    },
+    {
+      "key": "utokyo_xarm_pick_and_place0",
+      "native": [
+        224,
+        224
+      ],
+      "count": 7490,
+      "video": "f216d154225fe2cc9006230408a766c1929f424e587887c6b090c20adfa0426e",
+      "features": "0d55c6efee78499c6a7316384bdb47d77f016c6275d5e7edc335dedb03c37e3d"
+    },
+    {
+      "key": "utokyo_xarm_pick_and_place1",
+      "native": [
+        224,
+        224
+      ],
+      "count": 7490,
+      "video": "abc49b6c17127650fc4402e9abf52925e13308ac5173de4df0a3e37bcc2ae645",
+      "features": "1fc823f2e896a333878c42fcb4e68bad2c5acb1dd8122b3b1a484a33da8397a0"
+    },
+    {
+      "key": "austin_buds_dataset0",
+      "native": [
+        128,
+        128
+      ],
+      "count": 34112,
+      "video": "0926112e84ce8b10a9cd99f996536f246c0e5eb6a65f4c7ba03bc52493f7058c",
+      "features": "b434731b04f559fcc7f33749223b55db1c6b10eb63af41fbbdb8c7664eeac496"
+    },
+    {
+      "key": "austin_buds_dataset1",
+      "native": [
+        128,
+        128
+      ],
+      "count": 34112,
+      "video": "9eda8604424efd72e2b0e9e6dfbcf92358928cb93bfdf12ed6146cabca5415a8",
+      "features": "d799ac8758261861f86525c165e403d59ee555292c7855a42849dd7ff7ac4a67"
+    },
+    {
+      "key": "taco_play0",
+      "native": [
+        200,
+        150
+      ],
+      "count": 141372,
+      "video": "8d3889e289cce9c2efb797043653e0e3b742928bc6782f68818a9842dd1be055",
+      "features": "beea54e349ff7b44b82737accf7f3bff54ac32b25329f8aa256fcdeb53720822"
+    },
+    {
+      "key": "taco_play1",
+      "native": [
+        84,
+        84
+      ],
+      "count": 141372,
+      "video": "7e31db937d4ed6033709993ccf4074aa3c76cb6abd69abb9fc69cc84ea15cb08",
+      "features": "bda33a9872063373ccc72251fc323feb1170f47173f3a679271e6f08ecc8266f"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "adapters.json": "57196d6bd71f3f40ce69ed68f147207088214d74eda4386efd4d2ee0e5e96dd1",
+  "capture.json": "d8df505eb194a17e0c8aec00d3d109a29f9d665fb55784f6ee2234ad5543bf9b",
+  "commands.json": "6ec555a9fe2a033ed03da0afb06a7b38f0b715155352b7daf3b30addb5090475",
+  "index.json": "3aabb18b0066f994c68db4125568ecdb69375072f21276e05548381d58dd2acd",
+  "mujoco.json": "e2f5a9930c24e006810b7698bdbe9ed3e1a1e2eec04c80425f43ebced284ca0c",
+  "push.pt": "64958c2826a520959fc1ff8c55331dd66a5c4e909ae546b1cf68d44552c55984",
+  "rapier.json": "9b550b4ff87e354ce8e158177969a1fb0ee93a62e20d87c0b817ddfeb9a3d2b1",
+  "sensor.json": "9fa246e3900c2adbe1b3933cbf04661c29eff6f053df0b04e543ebfa561c19ff",
+  "synthetic.npz": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627"
+}

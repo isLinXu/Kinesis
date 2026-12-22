@@ -1,0 +1,52 @@
+{
+  "plan": "ec87cd19375bfd1afb01080588b1daa43aa778e1237b1a03565faa1d09db5340",
+  "donors": [
+    "droid_100",
+    "austin_buds_dataset",
+    "taco_play"
+  ],
+  "cache": "9e7bdd1aa6e9549b6bd147e7a50bf8357b81cdf1b7938e6820e057d717f0ed8b",
+  "runs": [
+    {
+      "file": "joint-2501.npz",
+      "digest": "31c2f89ddf7177be0ce4aaaa8c7a0c69467ac2927e3e48ace677e578455d60e8",
+      "history": [
+        0.039886366575956345,
+        0.023394042626023293,
+        0.018818724900484085
+      ],
+      "seed": 2501
+    },
+    {
+      "file": "joint-2502.npz",
+      "digest": "87cd07770d4167660ad7d01b925d6265d16787da4be374295a89031c0ae54e3c",
+      "history": [
+        0.02355162426829338,
+        0.01994289830327034,
+        0.029644085094332695
+      ],
+      "seed": 2502
+    },
+    {
+      "file": "joint-2503.npz",
+      "digest": "4cb81078b2ce8c9ee5518572b9a5e8d50124ccea7e1f43d4d4c9572a681978e7",
+      "history": [
+        0.03813459724187851,
+        0.022414512932300568,
+        0.026773404330015182
+      ],
+      "seed": 2503
+    }
+  ],
+  "depth": {
+    "scene": "desk",
+    "archive": "e983d6830916e66dc4a46a71368046b149b283de87769690e7aa4e0b9483530c",
+    "sha256": "61ce8cd0c449651cc3a2415c45d2cf03b4f1bdcba5b871bee4342c47829e90c4",
+    "pairs": 573,
+    "frames": {
+      "rgb": 613,
+      "depth": 595
+    },
+    "max_skew": 0.01974201202392578
+  }
+}

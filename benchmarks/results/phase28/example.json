@@ -1,0 +1,94 @@
+{
+  "robot": "sim_arm",
+  "camera": "sim_rgbd",
+  "clock_id": "monotonic-test",
+  "shape": [
+    24,
+    32
+  ],
+  "K": [
+    [
+      31,
+      0,
+      16
+    ],
+    [
+      0,
+      31,
+      12
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "depth_unit_m": 0.001,
+  "state_convention": "q rad",
+  "action_convention": "tool delta m rad, opening",
+  "sha256": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627",
+  "min_frames": 100,
+  "min_depth": 0.95,
+  "min_coverage": 0.88,
+  "max_gap_ns": 100000000,
+  "state_bounds": [
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "action_bounds": [
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "acceptance.json": "27a9390b14e939d40cb6b39e3e3ac97a7605b97e36c2f47348b42f7ef57b40f2",
+  "example.json": "2b232d89fc3cc64bb35546289b52de5260d43f26efabef8f6bba014db748e7de",
+  "guard.pt": "429df436d2bcec97239f30e3a207beae003f5484fd67c59fad3027a4ab9fcdd8",
+  "mocap_initial.json": "1cceb6e6dde6f57b4d961d6c3d7129ad479395ec41dfaa43f01e78f0e5b8a81d",
+  "mujoco.json": "64c4c3ff390368800f571c9d6cc29103ff8403bd4742098e84b3b522c010e12e",
+  "rapier.json": "67546ab138aa1ba0ad88ac035c2a3ccc88a461586e7688ee0711850c2d46485b",
+  "sample.npz": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627",
+  "servo.pt": "f98b19c03588dc98e3c302e16c49a4277eb58ff799adea9a0e3ea4ea513956cb",
+  "tail.json": "d60a22d376ee4b7a4d2140de410da6170993bf3b4713f25aab78bc38c9848b7a",
+  "transfer.json": "29759133d44bc1bef3cf2e332e94ec5475d985d916cdab3ad1fdb9593650d56f",
+  "transfer.pt": "1f06b3593bfc5c7213b2ee28317d5e260780982e8344bef9c52d880cf061d9a3"
+}

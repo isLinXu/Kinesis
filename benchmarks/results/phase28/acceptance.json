@@ -1,0 +1,43 @@
+{
+  "normal": {
+    "sha256": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627",
+    "source": "synthetic",
+    "frames": 108,
+    "coverage": 0.9,
+    "minimum_depth_fraction": 1.0,
+    "max_gap_ns": 90000107,
+    "reasons": [],
+    "quality_passed": true,
+    "requires_site_review": true,
+    "motion_authorized": false
+  },
+  "strict": {
+    "sha256": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627",
+    "source": "synthetic",
+    "frames": 108,
+    "coverage": 0.9,
+    "minimum_depth_fraction": 1.0,
+    "max_gap_ns": 90000107,
+    "reasons": [
+      "insufficient_frames",
+      "timing_gap"
+    ],
+    "quality_passed": false,
+    "requires_site_review": true,
+    "motion_authorized": false
+  },
+  "range": {
+    "sha256": "52bbac5bf39112d37a8882b9f888cc1cd2a298fabe86ce6a19e45064cecc6627",
+    "source": "synthetic",
+    "frames": 108,
+    "coverage": 0.9,
+    "minimum_depth_fraction": 1.0,
+    "max_gap_ns": 90000107,
+    "reasons": [
+      "action_range"
+    ],
+    "quality_passed": false,
+    "requires_site_review": true,
+    "motion_authorized": false
+  }
+}

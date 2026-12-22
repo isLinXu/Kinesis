@@ -1,0 +1,33 @@
+{
+  "source": "synthetic",
+  "matched": 108,
+  "rejected": 12,
+  "max_age_ns": 9000011,
+  "max_skew_ns": 2000003,
+  "streams": {
+    "rgb": {
+      "ppm": 161.20643057271343,
+      "max_residual_ns": 6286,
+      "received": 120,
+      "internal_gaps": 0
+    },
+    "depth": {
+      "ppm": 81.18713251503706,
+      "max_residual_ns": 6286,
+      "received": 114,
+      "internal_gaps": 5
+    },
+    "state": {
+      "ppm": 1.1806375439515904,
+      "max_residual_ns": 6286,
+      "received": 120,
+      "internal_gaps": 0
+    },
+    "action": {
+      "ppm": -78.81305741130885,
+      "max_residual_ns": 6286,
+      "received": 120,
+      "internal_gaps": 0
+    }
+  }
+}
