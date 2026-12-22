@@ -1,0 +1,241 @@
+task,stream,seed,instruction,v40,v40_steps,v40_retries,v40_final,v39,v39_steps,v39_retries,v39_final,preconditions,success_delta,stable_delta
+libero_10:0,410,41003000,put both the alphabet soup and the tomato sauce in the basket,stable,243,0,11,stable,243,0,11,,0,0
+libero_10:0,411,41103000,put both the alphabet soup and the tomato sauce in the basket,stable,243,0,11,stable,243,0,11,,0,0
+libero_10:0,412,41203000,put both the alphabet soup and the tomato sauce in the basket,stable,243,0,11,stable,243,0,11,,0,0
+libero_10:0,413,41303000,put both the alphabet soup and the tomato sauce in the basket,failed,460,2,10,failed,460,2,10,,0,0
+libero_10:0,414,41403000,put both the alphabet soup and the tomato sauce in the basket,stable,243,0,11,lost_retreat,243,0,11,,0,1
+libero_10:0,415,41503000,put both the alphabet soup and the tomato sauce in the basket,stable,244,0,11,stable,244,0,11,,0,0
+libero_10:1,410,41003050,put both the cream cheese box and the butter in the basket,stable,270,1,11,stable,268,1,11,,0,0
+libero_10:1,411,41103050,put both the cream cheese box and the butter in the basket,stable,270,1,11,stable,268,1,11,,0,0
+libero_10:1,412,41203050,put both the cream cheese box and the butter in the basket,stable,270,1,11,stable,268,1,11,,0,0
+libero_10:1,413,41303050,put both the cream cheese box and the butter in the basket,stable,270,1,11,stable,268,1,11,,0,0
+libero_10:1,414,41403050,put both the cream cheese box and the butter in the basket,failed,460,0,01,failed,460,1,01,,0,0
+libero_10:1,415,41503050,put both the cream cheese box and the butter in the basket,stable,270,1,11,stable,268,0,11,,0,0
+libero_10:2,410,41003100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:2,411,41103100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:2,412,41203100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:2,413,41303100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:2,414,41403100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:2,415,41503100,turn on the stove and put the moka pot on it,failed,460,2,00,failed,460,2,00,blocked_false blocked_false,0,0
+libero_10:3,410,41003150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,1,10,stable,386,1,11,blocked_true,-1,-1
+libero_10:3,411,41103150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,1,10,stable,383,1,11,blocked_true,-1,-1
+libero_10:3,412,41203150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,2,00,failed,460,1,01,blocked_false blocked_false,0,0
+libero_10:3,413,41303150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,1,10,failed,460,1,10,blocked_true,0,0
+libero_10:3,414,41403150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,1,10,stable,383,1,11,blocked_true,-1,-1
+libero_10:3,415,41503150,put the black bowl in the bottom drawer of the cabinet and close it,failed,460,1,00,failed,460,1,00,passed_false,0,0
+libero_10:4,410,41003200,put the white mug on the left plate and put the yellow and white mug on the right plate,stable,278,0,11,stable,278,0,11,,0,0
+libero_10:4,411,41103200,put the white mug on the left plate and put the yellow and white mug on the right plate,failed,460,0,01,stable,279,0,11,,-1,-1
+libero_10:4,412,41203200,put the white mug on the left plate and put the yellow and white mug on the right plate,stable,278,0,11,stable,278,0,11,,0,0
+libero_10:4,413,41303200,put the white mug on the left plate and put the yellow and white mug on the right plate,stable,277,0,11,stable,277,0,11,,0,0
+libero_10:4,414,41403200,put the white mug on the left plate and put the yellow and white mug on the right plate,failed,460,0,01,failed,460,0,01,,0,0
+libero_10:4,415,41503200,put the white mug on the left plate and put the yellow and white mug on the right plate,failed,460,0,01,failed,460,0,01,,0,0
+libero_10:5,410,41003250,pick up the book and place it in the back compartment of the caddy,failed,460,0,0,lost_hold,175,0,0,,-1,0
+libero_10:5,411,41103250,pick up the book and place it in the back compartment of the caddy,lost_hold,168,1,0,lost_hold,168,1,0,,0,0
+libero_10:5,412,41203250,pick up the book and place it in the back compartment of the caddy,lost_hold,168,1,0,lost_hold,168,1,0,,0,0
+libero_10:5,413,41303250,pick up the book and place it in the back compartment of the caddy,lost_hold,174,0,0,lost_hold,173,0,0,,0,0
+libero_10:5,414,41403250,pick up the book and place it in the back compartment of the caddy,lost_hold,169,1,0,lost_hold,168,1,0,,0,0
+libero_10:5,415,41503250,pick up the book and place it in the back compartment of the caddy,failed,460,0,0,failed,460,0,0,,0,0
+libero_10:6,410,41003300,put the white mug on the plate and put the chocolate pudding to the right of the plate,lost_hold,267,0,11,lost_hold,265,0,11,,0,0
+libero_10:6,411,41103300,put the white mug on the plate and put the chocolate pudding to the right of the plate,stable,266,0,11,stable,266,0,11,,0,0
+libero_10:6,412,41203300,put the white mug on the plate and put the chocolate pudding to the right of the plate,stable,269,0,11,stable,268,0,11,,0,0
+libero_10:6,413,41303300,put the white mug on the plate and put the chocolate pudding to the right of the plate,lost_hold,260,0,11,lost_hold,260,0,11,,0,0
+libero_10:6,414,41403300,put the white mug on the plate and put the chocolate pudding to the right of the plate,stable,268,0,11,stable,267,0,11,,0,0
+libero_10:6,415,41503300,put the white mug on the plate and put the chocolate pudding to the right of the plate,stable,267,0,11,stable,267,0,11,,0,0
+libero_10:7,410,41003350,put both the alphabet soup and the cream cheese box in the basket,failed,460,0,01,failed,460,0,01,,0,0
+libero_10:7,411,41103350,put both the alphabet soup and the cream cheese box in the basket,failed,460,0,01,failed,460,0,01,,0,0
+libero_10:7,412,41203350,put both the alphabet soup and the cream cheese box in the basket,stable,247,0,11,stable,240,0,11,,0,0
+libero_10:7,413,41303350,put both the alphabet soup and the cream cheese box in the basket,stable,253,0,11,stable,255,0,11,,0,0
+libero_10:7,414,41403350,put both the alphabet soup and the cream cheese box in the basket,stable,254,0,11,stable,252,0,11,,0,0
+libero_10:7,415,41503350,put both the alphabet soup and the cream cheese box in the basket,stable,251,0,11,stable,251,0,11,,0,0
+libero_10:8,410,41003400,put both moka pots on the stove,failed,460,0,100,failed,460,2,100,blocked_true blocked_true,0,0
+libero_10:8,411,41103400,put both moka pots on the stove,failed,460,0,100,failed,460,2,100,blocked_true blocked_true,0,0
+libero_10:8,412,41203400,put both moka pots on the stove,failed,460,0,100,failed,460,1,110,blocked_true blocked_true,0,0
+libero_10:8,413,41303400,put both moka pots on the stove,failed,460,0,100,failed,460,1,110,blocked_true blocked_true,0,0
+libero_10:8,414,41403400,put both moka pots on the stove,failed,460,0,100,failed,460,2,110,blocked_true blocked_true,0,0
+libero_10:8,415,41503400,put both moka pots on the stove,failed,460,0,100,failed,460,2,110,blocked_true blocked_true,0,0
+libero_10:9,410,41003450,put the yellow and white mug in the microwave and close it,failed,460,0,00,failed,460,0,00,blocked_false,0,0
+libero_10:9,411,41103450,put the yellow and white mug in the microwave and close it,failed,460,0,00,failed,460,0,00,blocked_false,0,0
+libero_10:9,412,41203450,put the yellow and white mug in the microwave and close it,failed,460,0,00,failed,460,1,00,blocked_false,0,0
+libero_10:9,413,41303450,put the yellow and white mug in the microwave and close it,failed,460,0,00,failed,460,0,00,blocked_false,0,0
+libero_10:9,414,41403450,put the yellow and white mug in the microwave and close it,failed,460,1,01,failed,460,1,01,blocked_false,0,0
+libero_10:9,415,41503450,put the yellow and white mug in the microwave and close it,failed,460,0,00,failed,460,0,00,blocked_false,0,0
+libero_goal:0,410,41002000,open the middle drawer of the cabinet,stable,167,1,1,stable,156,1,1,,0,0
+libero_goal:0,411,41102000,open the middle drawer of the cabinet,stable,227,2,1,stable,237,2,1,,0,0
+libero_goal:0,412,41202000,open the middle drawer of the cabinet,stable,279,2,1,stable,217,2,1,,0,0
+libero_goal:0,413,41302000,open the middle drawer of the cabinet,stable,168,1,1,stable,160,1,1,,0,0
+libero_goal:0,414,41402000,open the middle drawer of the cabinet,stable,167,1,1,stable,158,1,1,,0,0
+libero_goal:0,415,41502000,open the middle drawer of the cabinet,stable,223,2,1,stable,220,2,1,,0,0
+libero_goal:1,410,41002050,put the bowl on the stove,stable,102,0,1,stable,103,0,1,,0,0
+libero_goal:1,411,41102050,put the bowl on the stove,stable,103,0,1,stable,104,0,1,,0,0
+libero_goal:1,412,41202050,put the bowl on the stove,lost_hold,101,0,1,stable,102,0,1,,0,-1
+libero_goal:1,413,41302050,put the bowl on the stove,stable,100,0,1,stable,101,0,1,,0,0
+libero_goal:1,414,41402050,put the bowl on the stove,stable,99,0,1,stable,101,0,1,,0,0
+libero_goal:1,415,41502050,put the bowl on the stove,lost_hold,95,0,1,lost_hold,96,0,1,,0,0
+libero_goal:2,410,41002100,put the wine bottle on top of the cabinet,lost_hold,101,0,1,lost_hold,101,0,1,,0,0
+libero_goal:2,411,41102100,put the wine bottle on top of the cabinet,lost_hold,86,0,1,lost_hold,86,0,1,,0,0
+libero_goal:2,412,41202100,put the wine bottle on top of the cabinet,lost_hold,87,0,1,lost_hold,87,0,1,,0,0
+libero_goal:2,413,41302100,put the wine bottle on top of the cabinet,lost_hold,112,0,1,lost_hold,112,0,1,,0,0
+libero_goal:2,414,41402100,put the wine bottle on top of the cabinet,lost_hold,103,0,1,lost_hold,103,0,1,,0,0
+libero_goal:2,415,41502100,put the wine bottle on top of the cabinet,stable,116,0,1,stable,116,0,1,,0,0
+libero_goal:3,410,41002150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,1,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:3,411,41102150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,1,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:3,412,41202150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,0,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:3,413,41302150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,1,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:3,414,41402150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,1,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:3,415,41502150,open the top drawer and put the bowl inside,failed,360,1,?0,failed,360,1,?0,blocked_unknown blocked_unknown,0,0
+libero_goal:4,410,41002200,put the bowl on top of the cabinet,stable,130,0,1,stable,130,0,1,,0,0
+libero_goal:4,411,41102200,put the bowl on top of the cabinet,lost_hold,126,0,1,lost_hold,126,0,1,,0,0
+libero_goal:4,412,41202200,put the bowl on top of the cabinet,lost_hold,132,0,1,lost_hold,132,0,1,,0,0
+libero_goal:4,413,41302200,put the bowl on top of the cabinet,stable,126,0,1,stable,126,0,1,,0,0
+libero_goal:4,414,41402200,put the bowl on top of the cabinet,stable,130,0,1,stable,130,0,1,,0,0
+libero_goal:4,415,41502200,put the bowl on top of the cabinet,stable,128,0,1,stable,128,0,1,,0,0
+libero_goal:5,410,41002250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:5,411,41102250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:5,412,41202250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:5,413,41302250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:5,414,41402250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:5,415,41502250,push the plate to the front of the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:6,410,41002300,put the cream cheese in the bowl,stable,112,0,1,lost_hold,109,0,1,,0,1
+libero_goal:6,411,41102300,put the cream cheese in the bowl,stable,107,0,1,stable,103,0,1,,0,0
+libero_goal:6,412,41202300,put the cream cheese in the bowl,stable,112,0,1,stable,111,0,1,,0,0
+libero_goal:6,413,41302300,put the cream cheese in the bowl,stable,111,0,1,stable,107,0,1,,0,0
+libero_goal:6,414,41402300,put the cream cheese in the bowl,stable,109,0,1,lost_hold,108,0,1,,0,1
+libero_goal:6,415,41502300,put the cream cheese in the bowl,stable,113,0,1,lost_hold,110,0,1,,0,1
+libero_goal:7,410,41002350,turn on the stove,stable,62,1,1,stable,62,1,1,,0,0
+libero_goal:7,411,41102350,turn on the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:7,412,41202350,turn on the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:7,413,41302350,turn on the stove,stable,59,1,1,stable,59,1,1,,0,0
+libero_goal:7,414,41402350,turn on the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:7,415,41502350,turn on the stove,failed,360,0,0,failed,360,0,0,,0,0
+libero_goal:8,410,41002400,put the bowl on the plate,lost_hold,97,0,1,stable,98,0,1,,0,-1
+libero_goal:8,411,41102400,put the bowl on the plate,stable,103,0,1,lost_hold,102,0,1,,0,1
+libero_goal:8,412,41202400,put the bowl on the plate,stable,100,0,1,stable,101,0,1,,0,0
+libero_goal:8,413,41302400,put the bowl on the plate,lost_hold,102,0,1,lost_hold,101,0,1,,0,0
+libero_goal:8,414,41402400,put the bowl on the plate,lost_hold,96,0,1,lost_hold,96,0,1,,0,0
+libero_goal:8,415,41502400,put the bowl on the plate,lost_hold,100,0,1,stable,100,0,1,,0,-1
+libero_goal:9,410,41002450,put the wine bottle on the rack,stable,75,0,1,stable,75,0,1,,0,0
+libero_goal:9,411,41102450,put the wine bottle on the rack,stable,75,0,1,stable,75,0,1,,0,0
+libero_goal:9,412,41202450,put the wine bottle on the rack,lost_retreat,75,0,0,lost_retreat,75,0,0,,0,0
+libero_goal:9,413,41302450,put the wine bottle on the rack,lost_retreat,74,0,1,lost_retreat,74,0,1,,0,0
+libero_goal:9,414,41402450,put the wine bottle on the rack,lost_hold,74,0,1,lost_hold,74,0,1,,0,0
+libero_goal:9,415,41502450,put the wine bottle on the rack,lost_retreat,75,0,0,lost_retreat,75,0,0,,0,0
+libero_object:0,410,41001000,pick up the alphabet soup and place it in the basket,stable,119,0,1,stable,119,0,1,,0,0
+libero_object:0,411,41101000,pick up the alphabet soup and place it in the basket,stable,119,0,1,stable,119,0,1,,0,0
+libero_object:0,412,41201000,pick up the alphabet soup and place it in the basket,stable,118,0,1,stable,118,0,1,,0,0
+libero_object:0,413,41301000,pick up the alphabet soup and place it in the basket,stable,119,0,1,stable,119,0,1,,0,0
+libero_object:0,414,41401000,pick up the alphabet soup and place it in the basket,stable,119,0,1,stable,119,0,1,,0,0
+libero_object:0,415,41501000,pick up the alphabet soup and place it in the basket,stable,119,0,1,stable,119,0,1,,0,0
+libero_object:1,410,41001050,pick up the cream cheese and place it in the basket,stable,190,1,1,stable,189,1,1,,0,0
+libero_object:1,411,41101050,pick up the cream cheese and place it in the basket,stable,195,1,1,stable,190,1,1,,0,0
+libero_object:1,412,41201050,pick up the cream cheese and place it in the basket,stable,195,1,1,stable,191,1,1,,0,0
+libero_object:1,413,41301050,pick up the cream cheese and place it in the basket,stable,191,1,1,stable,185,1,1,,0,0
+libero_object:1,414,41401050,pick up the cream cheese and place it in the basket,stable,197,1,1,stable,193,1,1,,0,0
+libero_object:1,415,41501050,pick up the cream cheese and place it in the basket,stable,199,1,1,stable,197,1,1,,0,0
+libero_object:2,410,41001100,pick up the salad dressing and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:2,411,41101100,pick up the salad dressing and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:2,412,41201100,pick up the salad dressing and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:2,413,41301100,pick up the salad dressing and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:2,414,41401100,pick up the salad dressing and place it in the basket,stable,154,0,1,stable,153,0,1,,0,0
+libero_object:2,415,41501100,pick up the salad dressing and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:3,410,41001150,pick up the bbq sauce and place it in the basket,stable,112,0,1,stable,111,0,1,,0,0
+libero_object:3,411,41101150,pick up the bbq sauce and place it in the basket,stable,112,0,1,stable,112,0,1,,0,0
+libero_object:3,412,41201150,pick up the bbq sauce and place it in the basket,stable,111,0,1,stable,111,0,1,,0,0
+libero_object:3,413,41301150,pick up the bbq sauce and place it in the basket,stable,112,0,1,stable,112,0,1,,0,0
+libero_object:3,414,41401150,pick up the bbq sauce and place it in the basket,stable,111,0,1,stable,111,0,1,,0,0
+libero_object:3,415,41501150,pick up the bbq sauce and place it in the basket,stable,111,0,1,stable,110,0,1,,0,0
+libero_object:4,410,41001200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:4,411,41101200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:4,412,41201200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:4,413,41301200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:4,414,41401200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:4,415,41501200,pick up the ketchup and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:5,410,41001250,pick up the tomato sauce and place it in the basket,stable,113,0,1,stable,112,0,1,,0,0
+libero_object:5,411,41101250,pick up the tomato sauce and place it in the basket,stable,114,0,1,stable,113,0,1,,0,0
+libero_object:5,412,41201250,pick up the tomato sauce and place it in the basket,stable,114,0,1,stable,114,0,1,,0,0
+libero_object:5,413,41301250,pick up the tomato sauce and place it in the basket,stable,110,0,1,stable,109,0,1,,0,0
+libero_object:5,414,41401250,pick up the tomato sauce and place it in the basket,stable,113,0,1,stable,112,0,1,,0,0
+libero_object:5,415,41501250,pick up the tomato sauce and place it in the basket,stable,113,0,1,stable,112,0,1,,0,0
+libero_object:6,410,41001300,pick up the butter and place it in the basket,stable,142,0,1,stable,132,0,1,,0,0
+libero_object:6,411,41101300,pick up the butter and place it in the basket,stable,131,0,1,stable,130,0,1,,0,0
+libero_object:6,412,41201300,pick up the butter and place it in the basket,stable,134,0,1,stable,131,0,1,,0,0
+libero_object:6,413,41301300,pick up the butter and place it in the basket,stable,142,0,1,stable,141,0,1,,0,0
+libero_object:6,414,41401300,pick up the butter and place it in the basket,stable,132,0,1,stable,131,0,1,,0,0
+libero_object:6,415,41501300,pick up the butter and place it in the basket,stable,150,0,1,stable,148,0,1,,0,0
+libero_object:7,410,41001350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:7,411,41101350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:7,412,41201350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:7,413,41301350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:7,414,41401350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:7,415,41501350,pick up the milk and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:8,410,41001400,pick up the chocolate pudding and place it in the basket,stable,125,0,1,stable,125,0,1,,0,0
+libero_object:8,411,41101400,pick up the chocolate pudding and place it in the basket,stable,124,0,1,stable,124,0,1,,0,0
+libero_object:8,412,41201400,pick up the chocolate pudding and place it in the basket,stable,125,0,1,stable,125,0,1,,0,0
+libero_object:8,413,41301400,pick up the chocolate pudding and place it in the basket,stable,123,0,1,stable,123,0,1,,0,0
+libero_object:8,414,41401400,pick up the chocolate pudding and place it in the basket,stable,125,0,1,stable,125,0,1,,0,0
+libero_object:8,415,41501400,pick up the chocolate pudding and place it in the basket,stable,126,0,1,stable,126,0,1,,0,0
+libero_object:9,410,41001450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:9,411,41101450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:9,412,41201450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:9,413,41301450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:9,414,41401450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_object:9,415,41501450,pick up the orange juice and place it in the basket,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:0,410,41000000,pick up the black bowl between the plate and the ramekin and place it on the plate,stable,117,0,1,stable,118,0,1,,0,0
+libero_spatial:0,411,41100000,pick up the black bowl between the plate and the ramekin and place it on the plate,stable,117,0,1,stable,117,0,1,,0,0
+libero_spatial:0,412,41200000,pick up the black bowl between the plate and the ramekin and place it on the plate,stable,112,0,1,stable,112,0,1,,0,0
+libero_spatial:0,413,41300000,pick up the black bowl between the plate and the ramekin and place it on the plate,stable,113,0,1,stable,113,0,1,,0,0
+libero_spatial:0,414,41400000,pick up the black bowl between the plate and the ramekin and place it on the plate,stable,116,0,1,stable,114,0,1,,0,0
+libero_spatial:0,415,41500000,pick up the black bowl between the plate and the ramekin and place it on the plate,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:1,410,41000050,pick up the black bowl next to the ramekin and place it on the plate,stable,135,0,1,stable,135,0,1,,0,0
+libero_spatial:1,411,41100050,pick up the black bowl next to the ramekin and place it on the plate,stable,136,0,1,stable,136,0,1,,0,0
+libero_spatial:1,412,41200050,pick up the black bowl next to the ramekin and place it on the plate,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:1,413,41300050,pick up the black bowl next to the ramekin and place it on the plate,stable,133,0,1,stable,133,0,1,,0,0
+libero_spatial:1,414,41400050,pick up the black bowl next to the ramekin and place it on the plate,stable,136,0,1,stable,136,0,1,,0,0
+libero_spatial:1,415,41500050,pick up the black bowl next to the ramekin and place it on the plate,lost_hold,129,0,1,lost_hold,128,0,1,,0,0
+libero_spatial:2,410,41000100,pick up the black bowl from table center and place it on the plate,stable,111,0,1,lost_hold,109,0,1,,0,1
+libero_spatial:2,411,41100100,pick up the black bowl from table center and place it on the plate,stable,115,0,1,stable,113,0,1,,0,0
+libero_spatial:2,412,41200100,pick up the black bowl from table center and place it on the plate,stable,115,0,1,stable,113,0,1,,0,0
+libero_spatial:2,413,41300100,pick up the black bowl from table center and place it on the plate,stable,116,0,1,stable,113,0,1,,0,0
+libero_spatial:2,414,41400100,pick up the black bowl from table center and place it on the plate,failed,220,0,0,lost_hold,112,0,1,,-1,0
+libero_spatial:2,415,41500100,pick up the black bowl from table center and place it on the plate,stable,118,0,1,stable,115,0,1,,0,0
+libero_spatial:3,410,41000150,pick up the black bowl on the cookie box and place it on the plate,stable,125,0,1,stable,122,0,1,,0,0
+libero_spatial:3,411,41100150,pick up the black bowl on the cookie box and place it on the plate,stable,126,0,1,stable,125,0,1,,0,0
+libero_spatial:3,412,41200150,pick up the black bowl on the cookie box and place it on the plate,stable,122,0,1,stable,120,0,1,,0,0
+libero_spatial:3,413,41300150,pick up the black bowl on the cookie box and place it on the plate,stable,124,0,1,stable,121,0,1,,0,0
+libero_spatial:3,414,41400150,pick up the black bowl on the cookie box and place it on the plate,lost_hold,112,0,1,lost_hold,112,0,1,,0,0
+libero_spatial:3,415,41500150,pick up the black bowl on the cookie box and place it on the plate,stable,122,0,1,stable,118,0,1,,0,0
+libero_spatial:4,410,41000200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:4,411,41100200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,1,0,failed,220,1,0,,0,0
+libero_spatial:4,412,41200200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,0,0,failed,220,1,0,,0,0
+libero_spatial:4,413,41300200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:4,414,41400200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,1,0,failed,220,1,0,,0,0
+libero_spatial:4,415,41500200,pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate,failed,220,1,0,failed,220,1,0,,0,0
+libero_spatial:5,410,41000250,pick up the black bowl on the ramekin and place it on the plate,stable,125,0,1,stable,125,0,1,,0,0
+libero_spatial:5,411,41100250,pick up the black bowl on the ramekin and place it on the plate,stable,126,0,1,stable,127,0,1,,0,0
+libero_spatial:5,412,41200250,pick up the black bowl on the ramekin and place it on the plate,stable,126,0,1,stable,126,0,1,,0,0
+libero_spatial:5,413,41300250,pick up the black bowl on the ramekin and place it on the plate,stable,125,0,1,stable,126,0,1,,0,0
+libero_spatial:5,414,41400250,pick up the black bowl on the ramekin and place it on the plate,lost_hold,123,0,1,lost_hold,122,0,1,,0,0
+libero_spatial:5,415,41500250,pick up the black bowl on the ramekin and place it on the plate,stable,125,0,1,stable,125,0,1,,0,0
+libero_spatial:6,410,41000300,pick up the black bowl next to the cookie box and place it on the plate,stable,133,0,1,stable,130,0,1,,0,0
+libero_spatial:6,411,41100300,pick up the black bowl next to the cookie box and place it on the plate,stable,133,0,1,stable,131,0,1,,0,0
+libero_spatial:6,412,41200300,pick up the black bowl next to the cookie box and place it on the plate,stable,133,0,1,stable,133,0,1,,0,0
+libero_spatial:6,413,41300300,pick up the black bowl next to the cookie box and place it on the plate,stable,135,0,1,stable,135,0,1,,0,0
+libero_spatial:6,414,41400300,pick up the black bowl next to the cookie box and place it on the plate,stable,120,0,1,stable,117,0,1,,0,0
+libero_spatial:6,415,41500300,pick up the black bowl next to the cookie box and place it on the plate,stable,109,0,1,stable,109,0,1,,0,0
+libero_spatial:7,410,41000350,pick up the black bowl on the stove and place it on the plate,stable,121,0,1,stable,119,0,1,,0,0
+libero_spatial:7,411,41100350,pick up the black bowl on the stove and place it on the plate,stable,123,0,1,stable,121,0,1,,0,0
+libero_spatial:7,412,41200350,pick up the black bowl on the stove and place it on the plate,stable,124,0,1,stable,122,0,1,,0,0
+libero_spatial:7,413,41300350,pick up the black bowl on the stove and place it on the plate,stable,120,0,1,stable,118,0,1,,0,0
+libero_spatial:7,414,41400350,pick up the black bowl on the stove and place it on the plate,stable,121,0,1,stable,119,0,1,,0,0
+libero_spatial:7,415,41500350,pick up the black bowl on the stove and place it on the plate,stable,122,0,1,stable,120,0,1,,0,0
+libero_spatial:8,410,41000400,pick up the black bowl next to the plate and place it on the plate,stable,127,0,1,stable,127,0,1,,0,0
+libero_spatial:8,411,41100400,pick up the black bowl next to the plate and place it on the plate,stable,125,0,1,stable,125,0,1,,0,0
+libero_spatial:8,412,41200400,pick up the black bowl next to the plate and place it on the plate,stable,118,0,1,stable,119,0,1,,0,0
+libero_spatial:8,413,41300400,pick up the black bowl next to the plate and place it on the plate,stable,124,0,1,stable,124,0,1,,0,0
+libero_spatial:8,414,41400400,pick up the black bowl next to the plate and place it on the plate,stable,123,0,1,stable,123,0,1,,0,0
+libero_spatial:8,415,41500400,pick up the black bowl next to the plate and place it on the plate,stable,109,0,1,stable,107,0,1,,0,0
+libero_spatial:9,410,41000450,pick up the black bowl on the wooden cabinet and place it on the plate,stable,161,0,1,stable,159,0,1,,0,0
+libero_spatial:9,411,41100450,pick up the black bowl on the wooden cabinet and place it on the plate,stable,151,0,1,stable,151,0,1,,0,0
+libero_spatial:9,412,41200450,pick up the black bowl on the wooden cabinet and place it on the plate,stable,150,0,1,stable,150,0,1,,0,0
+libero_spatial:9,413,41300450,pick up the black bowl on the wooden cabinet and place it on the plate,failed,220,0,0,failed,220,0,0,,0,0
+libero_spatial:9,414,41400450,pick up the black bowl on the wooden cabinet and place it on the plate,stable,163,0,1,stable,163,0,1,,0,0
+libero_spatial:9,415,41500450,pick up the black bowl on the wooden cabinet and place it on the plate,stable,148,0,1,stable,148,0,1,,0,0
