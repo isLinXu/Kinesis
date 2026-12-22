@@ -1,0 +1,22 @@
+{
+  "checkpoint": "a0455c7b8a5d0d11218c3066ce7e02ac73fca619d76dafbd103d5cca976c28f3",
+  "domains": {
+    "droid_100": {
+      "test_frames": 1026,
+      "boundaries": 8
+    },
+    "utokyo_xarm_pick_and_place": {
+      "test_frames": 755,
+      "boundaries": 20
+    },
+    "austin_buds_dataset": {
+      "test_frames": 3389,
+      "boundaries": 10
+    },
+    "taco_play": {
+      "test_frames": 14058,
+      "boundaries": 426
+    }
+  },
+  "sim_test_frames": 6429
+}

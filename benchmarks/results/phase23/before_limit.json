@@ -1,0 +1,2240 @@
+[
+  {
+    "seed": 23000,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        5.578826595031911,
+        11.421278998889317,
+        85.73305225624199
+      ],
+      "blue": [
+        -9.59429480605558,
+        2.651051869390156,
+        -98.52540016779884
+      ],
+      "green": [
+        10.039008887227865,
+        -6.9858215442673215,
+        -165.75335319716055
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 250,
+      "wrist_steps": 19,
+      "reoriented": 1
+    },
+    "steps": 331,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 250,
+    "wrist_steps": 19,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 20.890180526190758,
+        "drift": 0.00017916472867168941
+      },
+      {
+        "task": "checkpoint",
+        "tick": 124,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 124,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 124,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 331,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23001,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -4.176075616563103,
+        -5.33652901340175,
+        -39.490854800089544
+      ],
+      "blue": [
+        10.71008371284848,
+        5.293862105525079,
+        -80.76714370393941
+      ],
+      "green": [
+        -8.347248804657374,
+        10.308093987694424,
+        40.26752428531749
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 28,
+      "accepted": 255,
+      "wrist_steps": 17,
+      "reoriented": 1
+    },
+    "steps": 341,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 255,
+    "wrist_steps": 17,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 18.72821151244128,
+        "drift": 0.0003303028912982664
+      },
+      {
+        "task": "checkpoint",
+        "tick": 138,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 138,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 138,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 341,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23002,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        1.7639234154964933,
+        -8.872502198787162,
+        -75.64708884012352
+      ],
+      "blue": [
+        -9.809816997852177,
+        2.393043703372429,
+        -156.41232263711797
+      ],
+      "green": [
+        0.3838195081157778,
+        7.497314469028086,
+        76.17686688505846
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 260,
+      "wrist_steps": 12,
+      "reoriented": 1
+    },
+    "steps": 338,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 260,
+    "wrist_steps": 12,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 18.41928630583262,
+        "drift": 0.000378549864614953
+      },
+      {
+        "task": "checkpoint",
+        "tick": 128,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 128,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 128,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 338,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23003,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        11.660938049372202,
+        -2.952329409652097,
+        -151.13454163057673
+      ],
+      "blue": [
+        -3.8886185183866795,
+        -1.1589301569849715,
+        -125.52768140295599
+      ],
+      "green": [
+        5.0046922885621195,
+        -4.556032019511154,
+        129.19993358683237
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 247,
+      "wrist_steps": 16,
+      "reoriented": 1
+    },
+    "steps": 325,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 247,
+    "wrist_steps": 16,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 21.493714866819104,
+        "drift": 0.00031906112267087084
+      },
+      {
+        "task": "checkpoint",
+        "tick": 123,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 123,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 123,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 325,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23004,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -1.379810853176961,
+        0.7587655571371918,
+        120.59077464792888
+      ],
+      "blue": [
+        -4.394595721708966,
+        -1.486762235967202,
+        -56.73436303980723
+      ],
+      "green": [
+        -7.569552743110479,
+        -4.133036476261008,
+        -171.80558863754007
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 254,
+      "wrist_steps": 10,
+      "reoriented": 1
+    },
+    "steps": 335,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 254,
+    "wrist_steps": 10,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 18.304248714848086,
+        "drift": 0.00045365184888854383
+      },
+      {
+        "task": "checkpoint",
+        "tick": 128,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 128,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 128,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 335,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23005,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -6.415022913647879,
+        -8.175248495277991,
+        -146.90458608674982
+      ],
+      "blue": [
+        9.582659294570842,
+        -10.199448515485788,
+        -139.38179830646493
+      ],
+      "green": [
+        -2.1904273370567795,
+        2.483064853270231,
+        155.98576558969415
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 254,
+      "wrist_steps": 5,
+      "reoriented": 1
+    },
+    "steps": 339,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 254,
+    "wrist_steps": 5,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 19.905363072592525,
+        "drift": 0.00010630145812734445
+      },
+      {
+        "task": "checkpoint",
+        "tick": 125,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 125,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 125,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 339,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23006,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        9.636035632522942,
+        -1.2057180098032498,
+        -34.48920951534775
+      ],
+      "blue": [
+        6.9007807853843275,
+        6.575911170765779,
+        138.39275667965182
+      ],
+      "green": [
+        -10.957153666329454,
+        3.1133902263158815,
+        162.29056552619852
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 252,
+      "wrist_steps": 10,
+      "reoriented": 1
+    },
+    "steps": 329,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 252,
+    "wrist_steps": 10,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 16.790746436206327,
+        "drift": 0.00034249087579087107
+      },
+      {
+        "task": "checkpoint",
+        "tick": 126,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 126,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 126,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 329,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23007,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -11.563294306746155,
+        -4.651136450157318,
+        124.57056642611526
+      ],
+      "blue": [
+        4.684407377814992,
+        7.742881771184301,
+        -44.995894170121595
+      ],
+      "green": [
+        -2.744667201737231,
+        5.605500455418652,
+        148.2541387541477
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 262,
+      "wrist_steps": 11,
+      "reoriented": 1
+    },
+    "steps": 335,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 262,
+    "wrist_steps": 11,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 19.174894711524164,
+        "drift": 0.0001558845726811964
+      },
+      {
+        "task": "checkpoint",
+        "tick": 125,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 125,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 125,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 335,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23008,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -8.171032697278175,
+        10.077601081973256,
+        -8.453134041456757
+      ],
+      "blue": [
+        7.258132431989063,
+        -0.18507951354681573,
+        108.70308123256582
+      ],
+      "green": [
+        5.772442402059611,
+        -2.8615495336379313,
+        50.58474134106183
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 264,
+      "wrist_steps": 13,
+      "reoriented": 1
+    },
+    "steps": 348,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 264,
+    "wrist_steps": 13,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 18.34956052010599,
+        "drift": 0.00016911534525287106
+      },
+      {
+        "task": "checkpoint",
+        "tick": 135,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 135,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 135,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 348,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23009,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        3.7068337539493923,
+        -7.681244321937849,
+        168.95907422277907
+      ],
+      "blue": [
+        4.949366545311399,
+        -0.7785880108544392,
+        116.65616815244753
+      ],
+      "green": [
+        4.665479075051804,
+        -7.866866237074915,
+        171.62287573629575
+      ]
+    },
+    "expected": "verified",
+    "passed": false,
+    "review": {
+      "verified": false,
+      "completed": 1,
+      "settled": false,
+      "retries": 0,
+      "frames": 21,
+      "accepted": 139,
+      "wrist_steps": 8,
+      "reoriented": 1
+    },
+    "steps": 187,
+    "success": false,
+    "reason": "lost_grip",
+    "completed": 1,
+    "accepted": 139,
+    "wrist_steps": 8,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 20.415539366255473,
+        "drift": 0.00046335731352813137
+      },
+      {
+        "task": "checkpoint",
+        "tick": 126,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 126,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 126,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      }
+    ]
+  },
+  {
+    "seed": 23010,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -2.636399997470879,
+        3.3541226360298895,
+        -98.74422896058634
+      ],
+      "blue": [
+        -2.890962375996799,
+        6.823264160754405,
+        -170.02208096977276
+      ],
+      "green": [
+        7.669050243700479,
+        9.54547098927927,
+        143.24416019786602
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 28,
+      "accepted": 269,
+      "wrist_steps": 15,
+      "reoriented": 1
+    },
+    "steps": 350,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 269,
+    "wrist_steps": 15,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 20.666381741303127,
+        "drift": 0.0002509980079602255
+      },
+      {
+        "task": "checkpoint",
+        "tick": 126,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 126,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 126,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 350,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23011,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -3.4996276746505988,
+        1.3695756290460661,
+        144.34236135531077
+      ],
+      "blue": [
+        -3.674406824061583,
+        1.346067315948864,
+        -166.77116582754687
+      ],
+      "green": [
+        -0.7111496516627609,
+        -6.104824062489208,
+        39.39446373803338
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 255,
+      "wrist_steps": 10,
+      "reoriented": 1
+    },
+    "steps": 330,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 255,
+    "wrist_steps": 10,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 20.634505984582066,
+        "drift": 9.486832980504952e-05
+      },
+      {
+        "task": "checkpoint",
+        "tick": 122,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 122,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 122,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 330,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23012,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -10.260595321872907,
+        -9.521607384992837,
+        17.70253386235227
+      ],
+      "blue": [
+        7.959498164104111,
+        -4.645830370649623,
+        160.01396249643315
+      ],
+      "green": [
+        -3.8429096070869484,
+        -9.733215387147228,
+        -62.39759604500957
+      ]
+    },
+    "expected": "verified",
+    "passed": false,
+    "review": {
+      "verified": false,
+      "completed": 1,
+      "settled": false,
+      "retries": 0,
+      "frames": 21,
+      "accepted": 147,
+      "wrist_steps": 11,
+      "reoriented": 1
+    },
+    "steps": 197,
+    "success": false,
+    "reason": "lost_grip",
+    "completed": 1,
+    "accepted": 147,
+    "wrist_steps": 11,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 19.22682122335992,
+        "drift": 0.0003402939905434628
+      },
+      {
+        "task": "checkpoint",
+        "tick": 132,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 132,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 132,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      }
+    ]
+  },
+  {
+    "seed": 23013,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -0.22094569187814272,
+        0.07775397044389809,
+        -123.23314180003968
+      ],
+      "blue": [
+        2.7372664334477426,
+        3.650047524663421,
+        157.56514584004447
+      ],
+      "green": [
+        8.378012206113615,
+        -0.7830761188577213,
+        -43.75656119618161
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 259,
+      "wrist_steps": 14,
+      "reoriented": 1
+    },
+    "steps": 336,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 259,
+    "wrist_steps": 14,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 18.98933802653791,
+        "drift": 0.0001039230484541375
+      },
+      {
+        "task": "checkpoint",
+        "tick": 124,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 124,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 124,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 336,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23014,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -0.6202323964293468,
+        -5.674281119759075,
+        2.7319480156749476
+      ],
+      "blue": [
+        7.5068834687189945,
+        0.8930629180720393,
+        29.41582487210312
+      ],
+      "green": [
+        -2.390305433385187,
+        -0.362482646466308,
+        148.19002667206624
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 255,
+      "wrist_steps": 9,
+      "reoriented": 1
+    },
+    "steps": 333,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 255,
+    "wrist_steps": 9,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 17.76592658871675,
+        "drift": 0.00011575836902790136
+      },
+      {
+        "task": "checkpoint",
+        "tick": 125,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 125,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 125,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 333,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23015,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        10.506809602161756,
+        9.27640124036289,
+        95.321375510331
+      ],
+      "blue": [
+        4.564592422952703,
+        5.645251098159964,
+        10.412195211940958
+      ],
+      "green": [
+        9.754435676117897,
+        -11.678809639526618,
+        -31.09445726696544
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 247,
+      "wrist_steps": 8,
+      "reoriented": 1
+    },
+    "steps": 327,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 247,
+    "wrist_steps": 8,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 18.538073588680884,
+        "drift": 8.306623862918342e-05
+      },
+      {
+        "task": "checkpoint",
+        "tick": 123,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 123,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 123,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 327,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23016,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -11.446715630190539,
+        10.470992058354113,
+        -44.91658719452853
+      ],
+      "blue": [
+        -0.7887010136618748,
+        6.811042329318629,
+        133.83249352423013
+      ],
+      "green": [
+        -7.992182731066032,
+        3.847222005305844,
+        -19.89506721179293
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 261,
+      "wrist_steps": 13,
+      "reoriented": 1
+    },
+    "steps": 339,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 261,
+    "wrist_steps": 13,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 19.163212329129752,
+        "drift": 0.0004598912915026827
+      },
+      {
+        "task": "checkpoint",
+        "tick": 130,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 130,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 130,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 339,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23017,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        10.128936053969333,
+        11.884105046226535,
+        -53.74699000090692
+      ],
+      "blue": [
+        7.009938939744461,
+        9.116947195298298,
+        174.33029044526754
+      ],
+      "green": [
+        -3.610253705899299,
+        8.671810225016014,
+        115.71990580425526
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 252,
+      "wrist_steps": 12,
+      "reoriented": 1
+    },
+    "steps": 329,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 252,
+    "wrist_steps": 12,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 17.815207860047433,
+        "drift": 0.0003612478373637746
+      },
+      {
+        "task": "checkpoint",
+        "tick": 126,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 126,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 126,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 329,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23018,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -9.719214952329065,
+        -10.932043104978295,
+        69.23009903225206
+      ],
+      "blue": [
+        7.125650554717861,
+        -6.953399853314302,
+        158.35267374881795
+      ],
+      "green": [
+        8.552422522363777,
+        7.076960328440128,
+        -177.2931709621707
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 263,
+      "wrist_steps": 5,
+      "reoriented": 1
+    },
+    "steps": 338,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 263,
+    "wrist_steps": 5,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 19.290816970626743,
+        "drift": 0.0007201388754955593
+      },
+      {
+        "task": "checkpoint",
+        "tick": 129,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 129,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 129,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 338,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23019,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        7.84999275748098,
+        -7.4485598838566025,
+        146.4944930394193
+      ],
+      "blue": [
+        -7.490479809523045,
+        -0.10183368220706424,
+        -67.56917202165705
+      ],
+      "green": [
+        3.0741944124114546,
+        9.357839792933278,
+        -114.59712206249674
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 28,
+      "accepted": 238,
+      "wrist_steps": 13,
+      "reoriented": 1
+    },
+    "steps": 323,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 238,
+    "wrist_steps": 13,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 17.120416739492146,
+        "drift": 0.00013190905958273893
+      },
+      {
+        "task": "checkpoint",
+        "tick": 122,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 122,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 122,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 323,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23020,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        -9.555528030115909,
+        -9.374293220796883,
+        -147.93686528354374
+      ],
+      "blue": [
+        -10.083394893833598,
+        4.151746052409549,
+        -68.14321080512624
+      ],
+      "green": [
+        -3.6344500782280305,
+        7.859114544840281,
+        -110.58083726364738
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 233,
+      "wrist_steps": 17,
+      "reoriented": 1
+    },
+    "steps": 328,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 233,
+    "wrist_steps": 17,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 21.78320566983691,
+        "drift": 0.0007091544260596608
+      },
+      {
+        "task": "checkpoint",
+        "tick": 125,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 125,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 125,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 328,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 23021,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        3.106158403277475,
+        -8.309341414042962,
+        156.62354229016623
+      ],
+      "blue": [
+        -4.221130044512369,
+        -6.103131054640993,
+        -49.15350329331641
+      ],
+      "green": [
+        6.140325637902364,
+        2.841773952326654,
+        -71.99791405143083
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 239,
+      "wrist_steps": 14,
+      "reoriented": 1
+    },
+    "steps": 330,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 239,
+    "wrist_steps": 14,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "blue",
+        "angle": 22.323428762569616,
+        "drift": 0.00021748563170931751
+      },
+      {
+        "task": "checkpoint",
+        "tick": 125,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 125,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 125,
+        "color": "green",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 330,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 23022,
+    "prompt": "检视中间物件；将最左侧物件转运到右区",
+    "fault": "turn",
+    "occlusion": "transient",
+    "poses": {
+      "red": [
+        -8.820257725616932,
+        8.491388951900266,
+        -83.58640333714791
+      ],
+      "blue": [
+        -9.174763253305255,
+        -9.484878997637434,
+        -138.55147313100397
+      ],
+      "green": [
+        -2.1904743661639694,
+        4.821740599579458,
+        -66.49299070617062
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 26,
+      "accepted": 245,
+      "wrist_steps": 13,
+      "reoriented": 1
+    },
+    "steps": 337,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 245,
+    "wrist_steps": 13,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "change_view",
+        "tick": 0,
+        "reason": "insufficient_views"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "green",
+        "angle": 17.921489909737545,
+        "drift": 0.00023280893453646442
+      },
+      {
+        "task": "checkpoint",
+        "tick": 130,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 130,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 130,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 337,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 23023,
+    "prompt": "Review the middle piece; relocate the leftmost object to the right bin",
+    "fault": "turn",
+    "occlusion": "bars",
+    "poses": {
+      "red": [
+        4.30191089432218,
+        -4.290535168685116,
+        -104.39415838996123
+      ],
+      "blue": [
+        1.2467983733422647,
+        -3.275456867009928,
+        -68.19077255387124
+      ],
+      "green": [
+        -7.503120508726138,
+        -8.940342853448627,
+        -54.41954236381122
+      ]
+    },
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "retries": 0,
+      "frames": 24,
+      "accepted": 249,
+      "wrist_steps": 13,
+      "reoriented": 1
+    },
+    "steps": 333,
+    "success": true,
+    "reason": "verified",
+    "completed": 2,
+    "accepted": 249,
+    "wrist_steps": 13,
+    "reoriented": 1,
+    "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "reorient",
+        "tick": 3,
+        "color": "red",
+        "angle": 18.277858693456565,
+        "drift": 0.00020322401432901652
+      },
+      {
+        "task": "checkpoint",
+        "tick": 129,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 129,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 129,
+        "color": "blue",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 333,
+        "color": "blue"
+      }
+    ]
+  }
+]

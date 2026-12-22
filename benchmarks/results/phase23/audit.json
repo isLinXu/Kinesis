@@ -1,0 +1,168 @@
+{
+  "checkpoint": "586c2985e285cb7c4699ea0a3de969da5a829c6c02ab86e7621577494f644014",
+  "domains": {
+    "droid_100": {
+      "rotation_gain": 0.75,
+      "calibrated": {
+        "frames": 1014,
+        "translation_mm": 11.896231651306152,
+        "geodesic_deg": 2.152767352020958
+      },
+      "test_frames": 1026,
+      "boundaries": 8,
+      "transfer_weight": 0.5,
+      "measured": {
+        "frames": 1014,
+        "translation_mm": 11.896231651306152,
+        "geodesic_deg": 2.1314608940397464
+      },
+      "stationary": {
+        "frames": 1014,
+        "translation_mm": 21.367156982421875,
+        "geodesic_deg": 2.887677556809997
+      }
+    },
+    "utokyo_xarm_pick_and_place": {
+      "rotation_gain": 1.0,
+      "calibrated": {
+        "frames": 735,
+        "translation_mm": 18.525959014892578,
+        "geodesic_deg": 2.882704794273217
+      },
+      "test_frames": 755,
+      "boundaries": 20,
+      "transfer_weight": 0.5,
+      "measured": {
+        "frames": 735,
+        "translation_mm": 18.525959014892578,
+        "geodesic_deg": 2.882704794273217
+      },
+      "stationary": {
+        "frames": 735,
+        "translation_mm": 34.05796432495117,
+        "geodesic_deg": 3.4839095948021583
+      }
+    },
+    "austin_buds_dataset": {
+      "rotation_gain": 0.0,
+      "calibrated": {
+        "frames": 3354,
+        "translation_mm": 3.1699438095092773,
+        "geodesic_deg": 0.2681074271698573
+      },
+      "test_frames": 3389,
+      "boundaries": 10,
+      "transfer_weight": 0.5,
+      "measured": {
+        "frames": 3354,
+        "translation_mm": 3.1699438095092773,
+        "geodesic_deg": 0.5027775537701396
+      },
+      "stationary": {
+        "frames": 3354,
+        "translation_mm": 5.153056621551514,
+        "geodesic_deg": 0.2681074271698573
+      }
+    },
+    "taco_play": {
+      "rotation_gain": 1.0,
+      "calibrated": {
+        "frames": 13419,
+        "translation_mm": 7.2874860763549805,
+        "geodesic_deg": 1.4925491974276788
+      },
+      "test_frames": 14058,
+      "boundaries": 426,
+      "transfer_weight": 0.5,
+      "measured": {
+        "frames": 13419,
+        "translation_mm": 7.2874860763549805,
+        "geodesic_deg": 1.4925491974276788
+      },
+      "stationary": {
+        "frames": 13419,
+        "translation_mm": 20.35749053955078,
+        "geodesic_deg": 3.039447808534464
+      }
+    },
+    "panda_sim": {
+      "rotation_gain": 1.0,
+      "calibrated": {
+        "frames": 6229,
+        "translation_mm": 12.40341854095459,
+        "geodesic_deg": 1.2128574974389712
+      },
+      "test_frames": 6429,
+      "boundaries": 0,
+      "transfer_weight": 1.0,
+      "measured": {
+        "frames": 6229,
+        "translation_mm": 12.40341854095459,
+        "geodesic_deg": 1.2128574974389712
+      },
+      "stationary": {
+        "frames": 6229,
+        "translation_mm": 44.190303802490234,
+        "geodesic_deg": 0.6428962151923058
+      }
+    }
+  },
+  "diagnostics": {
+    "all": {
+      "no_language": {
+        "frames": 19228,
+        "valid": 18522,
+        "action": 0.6514562368392944,
+        "chunk": 0.6755667328834534,
+        "xyz_mm": 7.881525039672852,
+        "angle_deg": 1.4677621126174927
+      },
+      "pairs": [
+        {
+          "frames": 19228,
+          "valid": 18522,
+          "action": 0.6373206377029419,
+          "chunk": 0.6585791110992432,
+          "xyz_mm": 7.958068370819092,
+          "angle_deg": 1.480188250541687
+        },
+        {
+          "frames": 19228,
+          "valid": 18522,
+          "action": 0.6368671655654907,
+          "chunk": 0.6569737792015076,
+          "xyz_mm": 7.644752025604248,
+          "angle_deg": 1.4589293003082275
+        }
+      ]
+    },
+    "novel": {
+      "no_language": {
+        "frames": 1620,
+        "valid": 1581,
+        "action": 0.7109399437904358,
+        "chunk": 0.7574106454849243,
+        "xyz_mm": 10.476564407348633,
+        "angle_deg": 1.9815864562988281
+      },
+      "pairs": [
+        {
+          "frames": 1620,
+          "valid": 1581,
+          "action": 0.7244291305541992,
+          "chunk": 0.7689352631568909,
+          "xyz_mm": 11.331120491027832,
+          "angle_deg": 2.168722152709961
+        },
+        {
+          "frames": 1620,
+          "valid": 1581,
+          "action": 0.7249329686164856,
+          "chunk": 0.7668285369873047,
+          "xyz_mm": 10.737579345703125,
+          "angle_deg": 1.9989368915557861
+        }
+      ]
+    }
+  }
+}

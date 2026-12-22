@@ -1,0 +1,45 @@
+{
+  "epoch": 280,
+  "source": "mujoco",
+  "available_skills": {
+    "train": 304,
+    "validation": 40,
+    "test": 40
+  },
+  "corpus_sha256": "a9019059ab81f61367fe276987cc33023abb0c2dbd026dd0082b9c68a510a3f1",
+  "train": {
+    "skills": 304,
+    "steps": 49110,
+    "action_rmse_mm": 0.43037980794906616,
+    "waypoint_rmse_mm": 1.134461760520935,
+    "grip_accuracy": 1.0
+  },
+  "validation": {
+    "skills": 40,
+    "steps": 6496,
+    "action_rmse_mm": 0.4682214558124542,
+    "waypoint_rmse_mm": 1.2935854196548462,
+    "grip_accuracy": 1.0
+  },
+  "test": {
+    "skills": 40,
+    "steps": 6429,
+    "action_rmse_mm": 0.5143700242042542,
+    "waypoint_rmse_mm": 1.4368735551834106,
+    "grip_accuracy": 1.0
+  },
+  "wrong_color": {
+    "skills": 40,
+    "steps": 6429,
+    "action_rmse_mm": 8.52745532989502,
+    "waypoint_rmse_mm": 137.7115936279297,
+    "grip_accuracy": 1.0
+  },
+  "shuffled_view": {
+    "skills": 40,
+    "steps": 6429,
+    "action_rmse_mm": 5.528759479522705,
+    "waypoint_rmse_mm": 80.53302001953125,
+    "grip_accuracy": 1.0
+  }
+}

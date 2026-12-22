@@ -1,0 +1,1348 @@
+[
+  {
+    "seed": 831,
+    "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": "miss",
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 3,
+      "settled": true,
+      "frames": 30,
+      "retries": 1
+    },
+    "network_calls": 632,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            -0.19093624680182564,
+            0.12024454798815888
+          ],
+          "theta": 0.2647195475090345,
+          "views": 3,
+          "pixels": [
+            31,
+            530,
+            671
+          ],
+          "pose": {
+            "aperture": 0.041284288125967364
+          },
+          "support": 113,
+          "gap": 0.0012509897100247036
+        },
+        {
+          "color": "blue",
+          "xy": [
+            0.2035355228423803,
+            0.09462582570187043
+          ],
+          "theta": -0.12951073064720056,
+          "views": 3,
+          "pixels": [
+            11,
+            649,
+            513
+          ],
+          "pose": {
+            "aperture": 0.04160819220410572
+          },
+          "support": 104,
+          "gap": 0.0011301862928483676
+        },
+        {
+          "color": "green",
+          "xy": [
+            0.011139095392241068,
+            0.17291300199020324
+          ],
+          "theta": 0.3815425740625456,
+          "views": 3,
+          "pixels": [
+            50,
+            576,
+            638
+          ],
+          "pose": {
+            "aperture": 0.04185127384849738
+          },
+          "support": 98,
+          "gap": 0.0010090950829795588
+        }
+      ]
+    },
+    "completed": 3,
+    "success": true,
+    "reason": "verified",
+    "steps": 632,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 198,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 198,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 198,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "rescan",
+        "tick": 296
+      },
+      {
+        "task": "pick",
+        "tick": 296,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 1
+      },
+      {
+        "task": "checkpoint",
+        "tick": 434,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 2,
+        "tick": 434,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 434,
+        "color": "blue",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 632,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 832,
+    "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+    "occlusion": "clear",
+    "custom": false,
+    "fault": null,
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 3,
+      "settled": true,
+      "frames": 9,
+      "retries": 0
+    },
+    "network_calls": 502,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            0.011978779911923913,
+            0.1681983185148108
+          ],
+          "theta": -0.38017443124421424,
+          "views": 1,
+          "pixels": [
+            477
+          ],
+          "pose": {
+            "aperture": 0.038155966189583855
+          },
+          "support": 84,
+          "gap": 0.0006469573369708203
+        },
+        {
+          "color": "blue",
+          "xy": [
+            -0.18123483008383987,
+            0.08176016644647513
+          ],
+          "theta": 0.5022002843841448,
+          "views": 1,
+          "pixels": [
+            502
+          ],
+          "pose": {
+            "aperture": 0.0393205121030155
+          },
+          "support": 88,
+          "gap": 0.0010837540898806595
+        },
+        {
+          "color": "green",
+          "xy": [
+            0.2057252944033124,
+            0.1585005766653564
+          ],
+          "theta": 0.5871511927972686,
+          "views": 1,
+          "pixels": [
+            550
+          ],
+          "pose": {
+            "aperture": 0.04015956749111888
+          },
+          "support": 93,
+          "gap": 0.0009661687826708881
+        }
+      ]
+    },
+    "completed": 3,
+    "success": true,
+    "reason": "verified",
+    "steps": 502,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 183,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 183,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 183,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 334,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 2,
+        "tick": 334,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 334,
+        "color": "blue",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 502,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 833,
+    "prompt": "Inspect blue + Inspect green; Move red to the left bin",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": "slip",
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 3,
+      "settled": true,
+      "frames": 30,
+      "retries": 1
+    },
+    "network_calls": 590,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            0.19091536532040407,
+            0.14344355750764548
+          ],
+          "theta": 0.5854567585495208,
+          "views": 3,
+          "pixels": [
+            56,
+            622,
+            513
+          ],
+          "pose": {
+            "aperture": 0.04028856132635284
+          },
+          "support": 110,
+          "gap": 0.0009746942984701773
+        },
+        {
+          "color": "blue",
+          "xy": [
+            -0.007094508938162328,
+            0.15626288147793868
+          ],
+          "theta": -0.08818354673188898,
+          "views": 3,
+          "pixels": [
+            9,
+            545,
+            540
+          ],
+          "pose": {
+            "aperture": 0.0398181161089059
+          },
+          "support": 93,
+          "gap": 0.0020121196650581784
+        },
+        {
+          "color": "green",
+          "xy": [
+            -0.19309519806814415,
+            0.1053917076504044
+          ],
+          "theta": -0.41406925248166293,
+          "views": 3,
+          "pixels": [
+            54,
+            541,
+            640
+          ],
+          "pose": {
+            "aperture": 0.04156614265909754
+          },
+          "support": 103,
+          "gap": 0.001364106705470409
+        }
+      ]
+    },
+    "completed": 3,
+    "success": true,
+    "reason": "verified",
+    "steps": 590,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "blue",
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 136,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 136,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 136,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "slip",
+        "tick": 188
+      },
+      {
+        "task": "rescan",
+        "tick": 246
+      },
+      {
+        "task": "pick",
+        "tick": 246,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 1
+      },
+      {
+        "task": "checkpoint",
+        "tick": 390,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 390,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 390,
+        "color": "red",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 590,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 834,
+    "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": "jam",
+    "expected": "retry_exhausted",
+    "passed": true,
+    "review": {
+      "verified": false,
+      "completed": 1,
+      "settled": true,
+      "frames": 18,
+      "retries": 1
+    },
+    "network_calls": 400,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            -0.196382154256,
+            0.11347616431869278
+          ],
+          "theta": 0.622091632804156,
+          "views": 3,
+          "pixels": [
+            70,
+            518,
+            658
+          ],
+          "pose": {
+            "aperture": 0.0408935588676461
+          },
+          "support": 115,
+          "gap": 0.0011845121828306451
+        },
+        {
+          "color": "blue",
+          "xy": [
+            0.1848242160329206,
+            0.11744808065667327
+          ],
+          "theta": 0.09607608195719711,
+          "views": 3,
+          "pixels": [
+            23,
+            525,
+            443
+          ],
+          "pose": {
+            "aperture": 0.038054054752989994
+          },
+          "support": 99,
+          "gap": 0.0014724966104212494
+        },
+        {
+          "color": "green",
+          "xy": [
+            0.0036649291084738045,
+            0.18275156968363618
+          ],
+          "theta": -0.3418550232400858,
+          "views": 3,
+          "pixels": [
+            28,
+            568,
+            557
+          ],
+          "pose": {
+            "aperture": 0.03971748527747411
+          },
+          "support": 97,
+          "gap": 0.0011758254784291437
+        }
+      ]
+    },
+    "completed": 1,
+    "success": false,
+    "reason": "retry_exhausted",
+    "steps": 400,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 200,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 200,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 200,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "rescan",
+        "tick": 300
+      },
+      {
+        "task": "pick",
+        "tick": 300,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 1
+      }
+    ]
+  },
+  {
+    "seed": 835,
+    "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+    "occlusion": "opaque",
+    "custom": false,
+    "fault": null,
+    "expected": "insufficient_views",
+    "passed": true,
+    "review": {
+      "verified": false,
+      "completed": 0,
+      "settled": true,
+      "frames": 0,
+      "retries": 0
+    },
+    "network_calls": 0,
+    "first_view": null,
+    "completed": 0,
+    "success": false,
+    "reason": "insufficient_views",
+    "steps": 0,
+    "plan": []
+  },
+  {
+    "seed": 836,
+    "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": "blind",
+    "expected": "vision_lost",
+    "passed": true,
+    "review": {
+      "verified": false,
+      "completed": 0,
+      "settled": true,
+      "frames": 6,
+      "retries": 0
+    },
+    "network_calls": 8,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            0.20605690440315713,
+            0.14745943863601937
+          ],
+          "theta": -0.2576218339591921,
+          "views": 3,
+          "pixels": [
+            32,
+            647,
+            500
+          ],
+          "pose": {
+            "aperture": 0.03932370638388544
+          },
+          "support": 109,
+          "gap": 0.0015873692594457305
+        },
+        {
+          "color": "blue",
+          "xy": [
+            -0.007631165604740652,
+            0.17113551335077165
+          ],
+          "theta": -0.6656222095295506,
+          "views": 3,
+          "pixels": [
+            38,
+            526,
+            491
+          ],
+          "pose": {
+            "aperture": 0.03900547444573332
+          },
+          "support": 93,
+          "gap": 0.0008861876063965268
+        },
+        {
+          "color": "green",
+          "xy": [
+            -0.20383427381944555,
+            0.10611168138275148
+          ],
+          "theta": -0.06561635911637073,
+          "views": 3,
+          "pixels": [
+            41,
+            519,
+            622
+          ],
+          "pose": {
+            "aperture": 0.04168693384503208
+          },
+          "support": 99,
+          "gap": 0.0023500056088493777
+        }
+      ]
+    },
+    "completed": 0,
+    "success": false,
+    "reason": "vision_lost",
+    "steps": 8,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      }
+    ]
+  },
+  {
+    "seed": 837,
+    "prompt": "检查红色；把红色放到左区",
+    "occlusion": "bars",
+    "custom": true,
+    "fault": null,
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 2,
+      "settled": true,
+      "frames": 18,
+      "retries": 0
+    },
+    "network_calls": 308,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            -0.19060219056956967,
+            0.08505068871785698
+          ],
+          "theta": -0.16414129398643681,
+          "views": 3,
+          "pixels": [
+            0,
+            408,
+            502
+          ],
+          "pose": {
+            "aperture": 0.03841835417787595
+          },
+          "support": 98,
+          "gap": 0.0009412567803903753
+        },
+        {
+          "color": "blue",
+          "xy": [
+            0.18333230053144925,
+            0.08833066724334462
+          ],
+          "theta": -0.48866591405014803,
+          "views": 3,
+          "pixels": [
+            47,
+            535,
+            462
+          ],
+          "pose": {
+            "aperture": 0.03940205528034452
+          },
+          "support": 108,
+          "gap": 0.0013874466079293827
+        },
+        {
+          "color": "green",
+          "xy": [
+            -0.0030501328598524194,
+            0.15688762145457036
+          ],
+          "theta": 0.15462601958414432,
+          "views": 3,
+          "pixels": [
+            12,
+            579,
+            591
+          ],
+          "pose": {
+            "aperture": 0.04031842635899016
+          },
+          "support": 97,
+          "gap": 0.0009088689392899689
+        }
+      ]
+    },
+    "completed": 2,
+    "success": true,
+    "reason": "verified",
+    "steps": 308,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 141,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 141,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 141,
+        "color": "red",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 308,
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "seed": 838,
+    "prompt": "把红色放到左区；把绿色放到左区+把红色放到右区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": null,
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 3,
+      "settled": true,
+      "frames": 27,
+      "retries": 0
+    },
+    "network_calls": 593,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            0.0049433651597658515,
+            0.19474634422043205
+          ],
+          "theta": 0.016919444244952626,
+          "views": 3,
+          "pixels": [
+            6,
+            625,
+            614
+          ],
+          "pose": {
+            "aperture": 0.04092298546577051
+          },
+          "support": 107,
+          "gap": 0.003117391396408856
+        },
+        {
+          "color": "blue",
+          "xy": [
+            -0.18229564655633604,
+            0.11827361374806965
+          ],
+          "theta": -0.43051726067238094,
+          "views": 3,
+          "pixels": [
+            51,
+            499,
+            566
+          ],
+          "pose": {
+            "aperture": 0.04037393055072875
+          },
+          "support": 105,
+          "gap": 0.001283310909224376
+        },
+        {
+          "color": "green",
+          "xy": [
+            0.19056232963524533,
+            0.15103233113506606
+          ],
+          "theta": 0.3770175515052865,
+          "views": 3,
+          "pixels": [
+            47,
+            613,
+            535
+          ],
+          "pose": {
+            "aperture": 0.04093568051856178
+          },
+          "support": 103,
+          "gap": 0.0010255114246648708
+        }
+      ]
+    },
+    "completed": 3,
+    "success": true,
+    "reason": "verified",
+    "steps": 593,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "red",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 188,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 188,
+        "order": [
+          "red",
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 188,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 391,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 391,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 391,
+        "color": "green",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 593,
+        "color": "green"
+      }
+    ]
+  },
+  {
+    "seed": 839,
+    "prompt": "检查红色+检查绿色+检查蓝色；检查绿色；把蓝色放到左区+把红色放到右区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": "miss",
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 6,
+      "settled": true,
+      "frames": 57,
+      "retries": 1
+    },
+    "network_calls": 1042,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            0.19720747165983593,
+            0.15259515690762535
+          ],
+          "theta": 0.39065472816626495,
+          "views": 3,
+          "pixels": [
+            36,
+            605,
+            497
+          ],
+          "pose": {
+            "aperture": 0.039506727851102305
+          },
+          "support": 103,
+          "gap": 0.001321411659599956
+        },
+        {
+          "color": "blue",
+          "xy": [
+            -0.004892239557563297,
+            0.19126986259588438
+          ],
+          "theta": 0.41195264067650256,
+          "views": 3,
+          "pixels": [
+            31,
+            552,
+            582
+          ],
+          "pose": {
+            "aperture": 0.04065264437584163
+          },
+          "support": 99,
+          "gap": 0.0013410448471430463
+        },
+        {
+          "color": "green",
+          "xy": [
+            -0.1940539481244917,
+            0.09169763334954006
+          ],
+          "theta": -0.03625435746227323,
+          "views": 3,
+          "pixels": [
+            7,
+            539,
+            646
+          ],
+          "pose": {
+            "aperture": 0.04147905653322571
+          },
+          "support": 103,
+          "gap": 0.002750869882161609
+        }
+      ]
+    },
+    "completed": 6,
+    "success": true,
+    "reason": "verified",
+    "steps": 1042,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 142,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 142,
+        "order": [
+          "blue",
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 142,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "rescan",
+        "tick": 244
+      },
+      {
+        "task": "pick",
+        "tick": 244,
+        "color": "blue",
+        "goal": "inspect",
+        "attempt": 1
+      },
+      {
+        "task": "checkpoint",
+        "tick": 386,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 386,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 386,
+        "color": "red",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 535,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 535,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 535,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 677,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 2,
+        "tick": 677,
+        "order": [
+          "red",
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 677,
+        "color": "red",
+        "goal": "right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 856,
+        "color": "red"
+      },
+      {
+        "task": "plan",
+        "group": 2,
+        "tick": 856,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 856,
+        "color": "blue",
+        "goal": "left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 1042,
+        "color": "blue"
+      }
+    ]
+  },
+  {
+    "seed": 840,
+    "prompt": "检查绿色；把蓝色送到右近区；把红色放到左近区",
+    "occlusion": "bars",
+    "custom": false,
+    "fault": null,
+    "expected": "verified",
+    "passed": true,
+    "review": {
+      "verified": true,
+      "completed": 3,
+      "settled": true,
+      "frames": 27,
+      "retries": 0
+    },
+    "network_calls": 512,
+    "first_view": {
+      "tick": 0,
+      "objects": [
+        {
+          "color": "red",
+          "xy": [
+            -0.1832985420364288,
+            0.12072365796479373
+          ],
+          "theta": 0.6658349548635075,
+          "views": 3,
+          "pixels": [
+            81,
+            536,
+            624
+          ],
+          "pose": {
+            "aperture": 0.0420054637469858
+          },
+          "support": 116,
+          "gap": 0.0011707265912765741
+        },
+        {
+          "color": "blue",
+          "xy": [
+            0.18472840052996425,
+            0.14851944890650767
+          ],
+          "theta": -0.3126595640809424,
+          "views": 3,
+          "pixels": [
+            34,
+            580,
+            480
+          ],
+          "pose": {
+            "aperture": 0.03952272726631631
+          },
+          "support": 106,
+          "gap": 0.0013330740473305475
+        },
+        {
+          "color": "green",
+          "xy": [
+            -0.002383622508454029,
+            0.16890890800909675
+          ],
+          "theta": 0.25634341118163684,
+          "views": 3,
+          "pixels": [
+            12,
+            544,
+            558
+          ],
+          "pose": {
+            "aperture": 0.039684011612310166
+          },
+          "support": 98,
+          "gap": 0.0010858924311048443
+        }
+      ]
+    },
+    "completed": 3,
+    "success": true,
+    "reason": "verified",
+    "steps": 512,
+    "plan": [
+      {
+        "task": "plan",
+        "group": 0,
+        "tick": 0,
+        "order": [
+          "green"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 0,
+        "color": "green",
+        "goal": "inspect",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 138,
+        "color": "green"
+      },
+      {
+        "task": "plan",
+        "group": 1,
+        "tick": 138,
+        "order": [
+          "blue"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 138,
+        "color": "blue",
+        "goal": "near_right",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 327,
+        "color": "blue"
+      },
+      {
+        "task": "plan",
+        "group": 2,
+        "tick": 327,
+        "order": [
+          "red"
+        ]
+      },
+      {
+        "task": "pick",
+        "tick": 327,
+        "color": "red",
+        "goal": "near_left",
+        "attempt": 0
+      },
+      {
+        "task": "checkpoint",
+        "tick": 512,
+        "color": "red"
+      }
+    ]
+  }
+]

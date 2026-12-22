@@ -1,0 +1,806 @@
+{
+  "model": "a0455c7b8a5d0d11218c3066ce7e02ac73fca619d76dafbd103d5cca976c28f3",
+  "rows": [
+    {
+      "seed": 921,
+      "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": "miss",
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 3,
+        "settled": true,
+        "frames": 30,
+        "retries": 1,
+        "accepted": 481
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 3,
+      "steps": 635,
+      "proposals": 635,
+      "accepted": 481,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 199,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 199,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 199,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "rescan",
+          "tick": 296
+        },
+        {
+          "task": "pick",
+          "tick": 296,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 1
+        },
+        {
+          "task": "checkpoint",
+          "tick": 423,
+          "color": "green"
+        },
+        {
+          "task": "plan",
+          "group": 2,
+          "tick": 423,
+          "order": [
+            "blue"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 423,
+          "color": "blue",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 635,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "seed": 922,
+      "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": "slip",
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 3,
+        "settled": true,
+        "frames": 30,
+        "retries": 1,
+        "accepted": 435
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 3,
+      "steps": 587,
+      "proposals": 587,
+      "accepted": 435,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 180,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 180,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 180,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "slip",
+          "tick": 228
+        },
+        {
+          "task": "rescan",
+          "tick": 284
+        },
+        {
+          "task": "pick",
+          "tick": 284,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 1
+        },
+        {
+          "task": "checkpoint",
+          "tick": 412,
+          "color": "green"
+        },
+        {
+          "task": "plan",
+          "group": 2,
+          "tick": 412,
+          "order": [
+            "blue"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 412,
+          "color": "blue",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 587,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "seed": 923,
+      "prompt": "Inspect blue + Inspect green; Move red to the left bin",
+      "visibility": "clear",
+      "poses": {},
+      "fault": null,
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 3,
+        "settled": true,
+        "frames": 27,
+        "retries": 0,
+        "accepted": 339
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 3,
+      "steps": 455,
+      "proposals": 455,
+      "accepted": 339,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "blue",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 119,
+          "color": "blue"
+        },
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 119,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 119,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 249,
+          "color": "green"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 249,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 249,
+          "color": "red",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 455,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "seed": 924,
+      "prompt": "检查红色；检查蓝色",
+      "visibility": "transient",
+      "poses": {
+        "red": [
+          8,
+          -7,
+          150
+        ],
+        "blue": [
+          -6,
+          8,
+          -155
+        ]
+      },
+      "fault": null,
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 2,
+        "settled": true,
+        "frames": 20,
+        "retries": 0,
+        "accepted": 191
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 2,
+      "steps": 263,
+      "proposals": 263,
+      "accepted": 191,
+      "plan": [
+        {
+          "task": "change_view",
+          "tick": 0,
+          "reason": "insufficient_views"
+        },
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 133,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 133,
+          "order": [
+            "blue"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 133,
+          "color": "blue",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 263,
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "seed": 925,
+      "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+      "visibility": "opaque",
+      "poses": {},
+      "fault": null,
+      "expected": "insufficient_views",
+      "review": {
+        "verified": false,
+        "completed": 0,
+        "settled": true,
+        "frames": 0,
+        "retries": 0,
+        "accepted": 0
+      },
+      "passed": true,
+      "success": false,
+      "reason": "insufficient_views",
+      "completed": 0,
+      "steps": 0,
+      "proposals": 0,
+      "accepted": 0,
+      "plan": [
+        {
+          "task": "change_view",
+          "tick": 0,
+          "reason": "insufficient_views"
+        }
+      ]
+    },
+    {
+      "seed": 926,
+      "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": "blind",
+      "expected": "vision_lost",
+      "review": {
+        "verified": false,
+        "completed": 0,
+        "settled": true,
+        "frames": 6,
+        "retries": 0,
+        "accepted": 6
+      },
+      "passed": true,
+      "success": false,
+      "reason": "vision_lost",
+      "completed": 0,
+      "steps": 8,
+      "proposals": 8,
+      "accepted": 6,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "right",
+          "attempt": 0
+        }
+      ]
+    },
+    {
+      "seed": 927,
+      "prompt": "把红色放到右区；检查绿色；把蓝色放到左区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": "jam",
+      "expected": "retry_exhausted",
+      "review": {
+        "verified": false,
+        "completed": 1,
+        "settled": true,
+        "frames": 18,
+        "retries": 1,
+        "accepted": 282
+      },
+      "passed": true,
+      "success": false,
+      "reason": "retry_exhausted",
+      "completed": 1,
+      "steps": 393,
+      "proposals": 393,
+      "accepted": 282,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 196,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 196,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 196,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "rescan",
+          "tick": 295
+        },
+        {
+          "task": "pick",
+          "tick": 295,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "seed": 928,
+      "prompt": "把红色放到左区；把绿色放到左区+把红色放到右区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": null,
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 3,
+        "settled": true,
+        "frames": 27,
+        "retries": 0,
+        "accepted": 480
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 3,
+      "steps": 605,
+      "proposals": 605,
+      "accepted": 480,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 188,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 188,
+          "order": [
+            "red",
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 188,
+          "color": "red",
+          "goal": "right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 405,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 405,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 405,
+          "color": "green",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 605,
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "seed": 929,
+      "prompt": "检查蓝色+检查红色+检查绿色；把红色放到左区+把蓝色放到右区",
+      "visibility": "bars",
+      "poses": {},
+      "fault": "miss",
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 5,
+        "settled": true,
+        "frames": 48,
+        "retries": 1,
+        "accepted": 653
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 5,
+      "steps": 889,
+      "proposals": 889,
+      "accepted": 653,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "red",
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "red",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 131,
+          "color": "red"
+        },
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 131,
+          "order": [
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 131,
+          "color": "blue",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "rescan",
+          "tick": 231
+        },
+        {
+          "task": "pick",
+          "tick": 231,
+          "color": "blue",
+          "goal": "inspect",
+          "attempt": 1
+        },
+        {
+          "task": "checkpoint",
+          "tick": 360,
+          "color": "blue"
+        },
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 360,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 360,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 498,
+          "color": "green"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 498,
+          "order": [
+            "blue",
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 498,
+          "color": "blue",
+          "goal": "right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 684,
+          "color": "blue"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 684,
+          "order": [
+            "red"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 684,
+          "color": "red",
+          "goal": "left",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 889,
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "seed": 930,
+      "prompt": "Inspect green; Move blue to the near right bin",
+      "visibility": "bars",
+      "poses": {
+        "green": [
+          -9,
+          8,
+          177
+        ]
+      },
+      "fault": null,
+      "expected": "verified",
+      "review": {
+        "verified": true,
+        "completed": 2,
+        "settled": true,
+        "frames": 18,
+        "retries": 0,
+        "accepted": 235
+      },
+      "passed": true,
+      "success": true,
+      "reason": "verified",
+      "completed": 2,
+      "steps": 312,
+      "proposals": 312,
+      "accepted": 235,
+      "plan": [
+        {
+          "task": "plan",
+          "group": 0,
+          "tick": 0,
+          "order": [
+            "green"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 0,
+          "color": "green",
+          "goal": "inspect",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 121,
+          "color": "green"
+        },
+        {
+          "task": "plan",
+          "group": 1,
+          "tick": 121,
+          "order": [
+            "blue"
+          ]
+        },
+        {
+          "task": "pick",
+          "tick": 121,
+          "color": "blue",
+          "goal": "near_right",
+          "attempt": 0
+        },
+        {
+          "task": "checkpoint",
+          "tick": 312,
+          "color": "blue"
+        }
+      ]
+    }
+  ]
+}

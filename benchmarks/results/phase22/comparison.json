@@ -1,0 +1,60 @@
+{
+  "validation_chunk": {
+    "transfer": 0.6708362996578217,
+    "control": 0.6656389236450195,
+    "delta": 0.005197376012802124,
+    "improved": 0,
+    "pairs": 2
+  },
+  "held_out": {
+    "transfer": 0.6520618200302124,
+    "control": 0.6483209431171417,
+    "delta": 0.0037408769130706787,
+    "improved": 0,
+    "pairs": 2
+  },
+  "novel": {
+    "transfer": 0.7873677015304565,
+    "control": 0.7538134753704071,
+    "delta": 0.03355422616004944,
+    "improved": 1,
+    "pairs": 2
+  },
+  "adaptation": {
+    "transfer": 0.6057523787021637,
+    "control": 0.6099371314048767,
+    "delta": -0.004184752702713013,
+    "improved": 1,
+    "pairs": 2
+  },
+  "domains": {
+    "droid_100": {
+      "transfer": 0.8123959600925446,
+      "control": 0.7648680210113525,
+      "delta": 0.04752793908119202,
+      "improved": 1,
+      "pairs": 2
+    },
+    "utokyo_xarm_pick_and_place": {
+      "transfer": 0.4646807610988617,
+      "control": 0.48242346942424774,
+      "delta": -0.017742708325386047,
+      "improved": 2,
+      "pairs": 2
+    },
+    "austin_buds_dataset": {
+      "transfer": 0.3258153796195984,
+      "control": 0.33165718615055084,
+      "delta": -0.005841806530952454,
+      "improved": 2,
+      "pairs": 2
+    },
+    "taco_play": {
+      "transfer": 0.7042919099330902,
+      "control": 0.7022579908370972,
+      "delta": 0.002033919095993042,
+      "improved": 0,
+      "pairs": 2
+    }
+  }
+}

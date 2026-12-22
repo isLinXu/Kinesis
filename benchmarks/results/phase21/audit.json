@@ -1,0 +1,34 @@
+[
+  {
+    "name": "droid_100",
+    "paired": 32212,
+    "groups": 100,
+    "test_frames": 1026,
+    "boundary_checks": 8,
+    "overlap": 0
+  },
+  {
+    "name": "utokyo_xarm_pick_and_place",
+    "paired": 7490,
+    "groups": 102,
+    "test_frames": 755,
+    "boundary_checks": 20,
+    "overlap": 0
+  },
+  {
+    "name": "austin_buds_dataset",
+    "paired": 34112,
+    "groups": 50,
+    "test_frames": 3389,
+    "boundary_checks": 10,
+    "overlap": 0
+  },
+  {
+    "name": "taco_play",
+    "paired": 141372,
+    "groups": 648,
+    "test_frames": 14058,
+    "boundary_checks": 426,
+    "overlap": 0
+  }
+]

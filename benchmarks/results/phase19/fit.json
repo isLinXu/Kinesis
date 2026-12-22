@@ -1,0 +1,45 @@
+{
+  "train": {
+    "route_accuracy": 1.0,
+    "steps": 8922,
+    "rmse_mm": 0.008043792098760605,
+    "grip_accuracy": 1.0,
+    "contact_f1": 0.9960594773292542,
+    "forecast_mm": 1.141002893447876
+  },
+  "validation": {
+    "route_accuracy": 1.0,
+    "steps": 1058,
+    "rmse_mm": 0.010565275326371193,
+    "grip_accuracy": 1.0,
+    "contact_f1": 0.9978117942810059,
+    "forecast_mm": 1.2144569158554077
+  },
+  "test": {
+    "route_accuracy": 1.0,
+    "steps": 1082,
+    "rmse_mm": 0.0076436493545770645,
+    "grip_accuracy": 1.0,
+    "contact_f1": 0.9939758777618408,
+    "forecast_mm": 1.096601963043213
+  },
+  "without_image": {
+    "route_accuracy": 1.0,
+    "steps": 1082,
+    "rmse_mm": 0.11530638486146927,
+    "grip_accuracy": 1.0,
+    "contact_f1": 0.9969969987869263,
+    "forecast_mm": 2.658426284790039
+  },
+  "without_language": {
+    "route_accuracy": 0.0,
+    "steps": 1082,
+    "rmse_mm": 0.01233668439090252,
+    "grip_accuracy": 1.0,
+    "contact_f1": 0.9929648041725159,
+    "forecast_mm": 1.1890977621078491
+  },
+  "source": "mujoco",
+  "epoch": 25,
+  "parameters": 13889
+}
