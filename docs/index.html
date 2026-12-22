@@ -379,6 +379,25 @@
         </div>
       </div>
 
+      <article id="jepa-v44" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
+        <h3 data-en="JEPA v4.4 · Grasp lifecycle on 40 LIBERO tasks" data-zh="JEPA v4.4 · 40 项 LIBERO 任务上的抓取生命周期评测">JEPA v4.4 · Grasp lifecycle on 40 LIBERO tasks</h3>
+        <p data-en="Each policy ran on the same eight new layouts per task (streams 490–497). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat. The full report also covers v4.2 and ablations." data-zh="每项任务使用八个新布局（流 490–497），各策略共用相同初态。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。完整报告另含 v4.2 对照和消融实验。">Each policy ran on the same eight new layouts per task (streams 490–497). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat. The full report also covers v4.2 and ablations.</p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead><tr><th data-en="Policy" data-zh="策略">Policy</th><th data-en="First success" data-zh="首次达成">First success</th><th data-en="Sustained" data-zh="持续成功">Sustained</th><th data-en="LIBERO-10 sustained" data-zh="长程持续成功">LIBERO-10 sustained</th><th data-en="Held-out instructions sustained" data-zh="留出指令持续成功">Held-out instructions sustained</th></tr></thead>
+            <tbody>
+              <tr><td>v4.1 ReviewServo</td><td>224/320</td><td>170/320</td><td>35/80</td><td>29/64</td></tr>
+              <tr><td>v4.3 Causal</td><td>195/320</td><td>181/320</td><td>36/80</td><td>42/64</td></tr>
+              <tr><td>v4.4 Lifecycle</td><td>217/320</td><td>196/320</td><td>41/80</td><td>44/64</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-en="ReviewServo reached the goal most often. Lifecycle sustained success most often, gaining 26 episodes over ReviewServo and 15 over Causal. Only the sustained gain over ReviewServo was statistically significant in unadjusted task-level tests. Retrying an empty grasp restored all eight cream cheese basket placements lost by Causal." data-zh="ReviewServo 首次达成最多。Lifecycle 持续成功最多，比 ReviewServo 多 26 次，比 Causal 多 15 次。按任务进行置换检验，持续成功仅相对 ReviewServo 的增益达到统计显著，未作多重比较校正。奶油奶酪入篮任务通过空夹后重试，从 Causal 的 0/8 恢复到 8/8。">ReviewServo reached the goal most often. Lifecycle sustained success most often, gaining 26 episodes over ReviewServo and 15 over Causal. Only the sustained gain over ReviewServo was statistically significant in unadjusted task-level tests. Retrying an empty grasp restored all eight cream cheese basket placements lost by Causal.</p>
+        <a href="./jepa-v44/index.html" data-en="Explore 3,200 episodes ↗" data-zh="查看 3,200 个回合 ↗">Explore 3,200 episodes ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/JEPA_V44_REPORT.md" data-en="Diagnostics ↗" data-zh="配对诊断 ↗">Diagnostics ↗</a>
+        · <a href="https://github.com/isLinXu/Kinesis/blob/main/benchmarks/results/v44/paired_diagnostics.csv" data-en="Paired CSV ↗" data-zh="逐起点 CSV ↗">Paired CSV ↗</a>
+      </article>
+
       <article id="jepa-v43" class="layer-card" style="margin-bottom:28px;scroll-margin-top:96px">
         <h3 data-en="JEPA v4.3 · Recovery timing on 40 LIBERO tasks" data-zh="JEPA v4.3 · 40 项 LIBERO 任务上的恢复时机评测">JEPA v4.3 · Recovery timing on 40 LIBERO tasks</h3>
         <p data-en="The three policies ran on the same eight new layouts per task (streams 470–477). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat." data-zh="三种策略共用每项任务的八个新布局（流 470–477）。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。">The three policies ran on the same eight new layouts per task (streams 470–477). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat.</p>

@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v4.4 · 40 项 LIBERO 任务上的抓取生命周期评测
+
+每项任务使用八个新布局（流 490–497），各策略共用相同初态。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。完整报告另含 v4.2 对照和消融实验。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 ReviewServo | 224/320 | 170/320 | 35/80 | 29/64 |
+| v4.3 Causal | 195/320 | 181/320 | 36/80 | 42/64 |
+| v4.4 Lifecycle | 217/320 | 196/320 | 41/80 | 44/64 |
+
+ReviewServo 首次达成最多。Lifecycle 持续成功最多，比 ReviewServo 多 26 次，比 Causal 多 15 次。按任务进行置换检验，持续成功仅相对 ReviewServo 的增益达到统计显著，未作多重比较校正。奶油奶酪入篮任务通过空夹后重试，从 Causal 的 0/8 恢复到 8/8。
+
+[查看 3,200 个回合](https://islinxu.github.io/Kinesis/jepa-v44/index.html) · [配对诊断](./benchmarks/JEPA_V44_REPORT.md) · [逐起点 CSV](./benchmarks/results/v44/paired_diagnostics.csv)
+
 ### JEPA v4.3 · 40 项 LIBERO 任务上的恢复时机评测
 
 三种策略共用每项任务的八个新布局（流 470–477）。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。

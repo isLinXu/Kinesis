@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v4.4 · Grasp lifecycle on 40 LIBERO tasks
+
+Each policy ran on the same eight new layouts per task (streams 490–497). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat. The full report also covers v4.2 and ablations.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 ReviewServo | 224/320 | 170/320 | 35/80 | 29/64 |
+| v4.3 Causal | 195/320 | 181/320 | 36/80 | 42/64 |
+| v4.4 Lifecycle | 217/320 | 196/320 | 41/80 | 44/64 |
+
+ReviewServo reached the goal most often. Lifecycle sustained success most often, gaining 26 episodes over ReviewServo and 15 over Causal. Only the sustained gain over ReviewServo was statistically significant in unadjusted task-level tests. Retrying an empty grasp restored all eight cream cheese basket placements lost by Causal.
+
+[Explore 3,200 episodes](https://islinxu.github.io/Kinesis/jepa-v44/index.html) · [Diagnostics](./benchmarks/JEPA_V44_REPORT.md) · [Paired CSV](./benchmarks/results/v44/paired_diagnostics.csv)
+
 ### JEPA v4.3 · Recovery timing on 40 LIBERO tasks
 
 The three policies ran on the same eight new layouts per task (streams 470–477). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat.
