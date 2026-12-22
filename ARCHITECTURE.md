@@ -724,3 +724,44 @@ VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/p
 .venv-bench/bin/python benchmarks/report_v41.py
 .venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## JEPA v4.2 physical verification and contact skills
+
+PhysicalServo combines the inherited hierarchy with estimated cavity
+clearances, a projected RGB burner indicator and three independently
+resampled contact and Q networks. It uses geometric priors for appliances.
+The controller never receives simulator predicates or measured contacts.
+The audit uses MuJoCo contact forces and contact-point body Jacobians.
+Slip labels use tangential relative speed above 0.03 m/s. A drop requires
+an elevated target with bilateral contact over two steps, followed by
+two steps with neither finger loaded and at least 25 mm change in the
+hand-to-target vector during lift, transport or retry. Reacquisition
+requires a second elevated bilateral grasp of that same target.
+
+Regeneration requires all frozen v4.1 inputs and clean v4.2 caches and
+outputs. The data generator excludes the archived v3.8 through v4.1 layouts.
+Streams 440–443 train the ensemble, 444 validates predictions and 445 is
+for development. The eight blind streams 450–457 pair four controllers.
+The first two add ablations and disturbances. The blind runner resumes
+from complete episodes. Only use parallel workers on disjoint suites.
+Use new streams and extend the archived layout exclusions for any new
+blind experiment.
+
+```sh
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v42.py "$shard"
+done
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/mine_v42.py "$shard"
+done
+.venv-bench/bin/python -Bm jepa_lab.train_v42
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v42.py dev --suites libero_goal libero_10
+.venv-bench/bin/python benchmarks/run_v42.py seal
+VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v42.py blind
+.venv-bench/bin/python benchmarks/summarize_v42.py
+.venv-bench/bin/python benchmarks/diagnose_v42.py
+.venv-bench/bin/python benchmarks/report_v42.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
