@@ -1,0 +1,358 @@
+{
+  "baseline": {
+    "task": {
+      "inspect": [
+        0,
+        4
+      ],
+      "left": [
+        1,
+        5
+      ],
+      "near_left": [
+        2,
+        5
+      ],
+      "near_right": [
+        3,
+        5
+      ],
+      "right": [
+        3,
+        5
+      ]
+    },
+    "family": {
+      "bevel": [
+        4,
+        5
+      ],
+      "hexagon": [
+        3,
+        7
+      ],
+      "hull": [
+        2,
+        5
+      ],
+      "round": [
+        0,
+        7
+      ]
+    },
+    "fault": {
+      "None": [
+        5,
+        10
+      ],
+      "blind": [
+        0,
+        4
+      ],
+      "obstacle": [
+        4,
+        10
+      ]
+    },
+    "successes": 9,
+    "trials": 20,
+    "reviewed": 24,
+    "blind_stops": 4
+  },
+  "side_camera": {
+    "task": {
+      "inspect": [
+        3,
+        4
+      ],
+      "left": [
+        4,
+        5
+      ],
+      "near_left": [
+        4,
+        5
+      ],
+      "near_right": [
+        4,
+        5
+      ],
+      "right": [
+        4,
+        5
+      ]
+    },
+    "family": {
+      "bevel": [
+        4,
+        5
+      ],
+      "hexagon": [
+        5,
+        7
+      ],
+      "hull": [
+        4,
+        5
+      ],
+      "round": [
+        6,
+        7
+      ]
+    },
+    "fault": {
+      "None": [
+        10,
+        10
+      ],
+      "blind": [
+        0,
+        4
+      ],
+      "obstacle": [
+        9,
+        10
+      ]
+    },
+    "successes": 19,
+    "trials": 20,
+    "reviewed": 24,
+    "blind_stops": 4
+  },
+  "timed_reruns": [
+    {
+      "seed": 193037,
+      "object": 1,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 243,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0945
+    },
+    {
+      "seed": 193079,
+      "object": 3,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 257,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0869
+    },
+    {
+      "seed": 195063,
+      "object": 1,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the red block",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 242,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0955
+    },
+    {
+      "seed": 196036,
+      "object": 0,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the red block",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 166,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0833
+    }
+  ],
+  "red_transfer": {
+    "task": {
+      "inspect": [
+        2,
+        2
+      ],
+      "left": [
+        2,
+        2
+      ],
+      "near_left": [
+        2,
+        2
+      ],
+      "near_right": [
+        2,
+        2
+      ],
+      "right": [
+        2,
+        2
+      ]
+    },
+    "family": {
+      "bevel": [
+        2,
+        2
+      ],
+      "hexagon": [
+        2,
+        2
+      ],
+      "hull": [
+        2,
+        2
+      ],
+      "round": [
+        4,
+        4
+      ]
+    },
+    "fault": {
+      "None": [
+        5,
+        5
+      ],
+      "obstacle": [
+        5,
+        5
+      ]
+    },
+    "successes": 10,
+    "trials": 10,
+    "reviewed": 10,
+    "blind_stops": 0
+  },
+  "new_scenes": {
+    "task": {
+      "inspect": [
+        2,
+        2
+      ],
+      "left": [
+        2,
+        2
+      ],
+      "near_left": [
+        2,
+        2
+      ],
+      "near_right": [
+        2,
+        2
+      ],
+      "right": [
+        2,
+        2
+      ]
+    },
+    "family": {
+      "bevel": [
+        3,
+        3
+      ],
+      "hexagon": [
+        3,
+        3
+      ],
+      "hull": [
+        2,
+        2
+      ],
+      "round": [
+        2,
+        2
+      ]
+    },
+    "fault": {
+      "None": [
+        5,
+        5
+      ],
+      "obstacle": [
+        5,
+        5
+      ]
+    },
+    "successes": 10,
+    "trials": 10,
+    "reviewed": 10,
+    "blind_stops": 0
+  },
+  "integrated": {
+    "task": {
+      "inspect": [
+        8,
+        8
+      ],
+      "left": [
+        8,
+        9
+      ],
+      "near_left": [
+        8,
+        9
+      ],
+      "near_right": [
+        8,
+        9
+      ],
+      "right": [
+        8,
+        9
+      ]
+    },
+    "family": {
+      "bevel": [
+        9,
+        10
+      ],
+      "hexagon": [
+        11,
+        12
+      ],
+      "hull": [
+        8,
+        9
+      ],
+      "round": [
+        12,
+        13
+      ]
+    },
+    "fault": {
+      "None": [
+        20,
+        20
+      ],
+      "blind": [
+        0,
+        4
+      ],
+      "obstacle": [
+        20,
+        20
+      ]
+    },
+    "successes": 40,
+    "trials": 40,
+    "reviewed": 44,
+    "blind_stops": 4
+  },
+  "failures": [],
+  "min_clearance": 0.0717
+}

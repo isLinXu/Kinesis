@@ -1,0 +1,210 @@
+{
+  "metrics": {
+    "task": {
+      "inspect": [
+        2,
+        2
+      ],
+      "left": [
+        2,
+        2
+      ],
+      "near_left": [
+        2,
+        2
+      ],
+      "near_right": [
+        2,
+        2
+      ],
+      "right": [
+        2,
+        2
+      ]
+    },
+    "family": {
+      "bevel": [
+        3,
+        3
+      ],
+      "hexagon": [
+        3,
+        3
+      ],
+      "hull": [
+        2,
+        2
+      ],
+      "round": [
+        2,
+        2
+      ]
+    },
+    "fault": {
+      "None": [
+        5,
+        5
+      ],
+      "obstacle": [
+        5,
+        5
+      ]
+    },
+    "successes": 10,
+    "trials": 10,
+    "reviewed": 10,
+    "blind_stops": 0
+  },
+  "rows": [
+    {
+      "seed": 196000,
+      "object": 0,
+      "task": "left",
+      "fault": null,
+      "prompt": "帮我把红色物体送去左区",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 169,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 196004,
+      "object": 1,
+      "task": "right",
+      "fault": null,
+      "prompt": "Bring the blue piece to the right bin",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 165,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 196009,
+      "object": 2,
+      "task": "near_left",
+      "fault": null,
+      "prompt": "帮我把黄色物体送去左近区",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 195,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 196013,
+      "object": 3,
+      "task": "near_right",
+      "fault": null,
+      "prompt": "Bring the red piece to the near right bin",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 195,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 196018,
+      "object": 0,
+      "task": "inspect",
+      "fault": null,
+      "prompt": "检查绿色物体",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 129,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 196022,
+      "object": 0,
+      "task": "left",
+      "fault": "obstacle",
+      "prompt": "Bring the green piece to the left bin",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 190,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.1396
+    },
+    {
+      "seed": 196027,
+      "object": 1,
+      "task": "right",
+      "fault": "obstacle",
+      "prompt": "帮我把红色物体送去右区",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 188,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.1401
+    },
+    {
+      "seed": 196031,
+      "object": 2,
+      "task": "near_left",
+      "fault": "obstacle",
+      "prompt": "Bring the blue piece to the near left bin",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 220,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0986
+    },
+    {
+      "seed": 196032,
+      "object": 3,
+      "task": "near_right",
+      "fault": "obstacle",
+      "prompt": "帮我把黄色物体送去右近区",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 220,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.1396
+    },
+    {
+      "seed": 196036,
+      "object": 0,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the red block",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 166,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0833
+    }
+  ]
+}

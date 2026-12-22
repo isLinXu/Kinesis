@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "task": {
+      "inspect": [
+        1,
+        1
+      ]
+    },
+    "family": {
+      "bevel": [
+        1,
+        1
+      ]
+    },
+    "fault": {
+      "obstacle": [
+        1,
+        1
+      ]
+    },
+    "successes": 1,
+    "trials": 1,
+    "reviewed": 1,
+    "blind_stops": 0
+  },
+  "rows": [
+    {
+      "seed": 196036,
+      "object": 0,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the red block",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 166,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0833
+    }
+  ]
+}

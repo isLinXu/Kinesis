@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "source": "kinematic_teacher",
+  "scale": 100000,
+  "tasks": [
+    "left",
+    "right",
+    "near_left",
+    "near_right",
+    "inspect"
+  ],
+  "stages": [
+    "approach",
+    "lower",
+    "close",
+    "lift",
+    "carry",
+    "place",
+    "release",
+    "retreat",
+    "clear_view",
+    "settle"
+  ],
+  "columns": [
+    "episode",
+    "phase",
+    "x",
+    "y",
+    "z",
+    "dx",
+    "dy",
+    "dz",
+    "grip",
+    "end"
+  ],
+  "shards": [
+    {
+      "file": "train-180000.npz",
+      "split": "train",
+      "start": 180000,
+      "count": 256,
+      "steps": 44894
+    },
+    {
+      "file": "train-180256.npz",
+      "split": "train",
+      "start": 180256,
+      "count": 256,
+      "steps": 45416
+    },
+    {
+      "file": "train-180512.npz",
+      "split": "train",
+      "start": 180512,
+      "count": 256,
+      "steps": 45077
+    },
+    {
+      "file": "train-180768.npz",
+      "split": "train",
+      "start": 180768,
+      "count": 256,
+      "steps": 45110
+    },
+    {
+      "file": "train-181024.npz",
+      "split": "train",
+      "start": 181024,
+      "count": 256,
+      "steps": 45282
+    },
+    {
+      "file": "train-181280.npz",
+      "split": "train",
+      "start": 181280,
+      "count": 256,
+      "steps": 44986
+    },
+    {
+      "file": "train-181536.npz",
+      "split": "train",
+      "start": 181536,
+      "count": 256,
+      "steps": 45116
+    },
+    {
+      "file": "train-181792.npz",
+      "split": "train",
+      "start": 181792,
+      "count": 256,
+      "steps": 44849
+    },
+    {
+      "file": "train-182048.npz",
+      "split": "train",
+      "start": 182048,
+      "count": 256,
+      "steps": 45247
+    },
+    {
+      "file": "train-182304.npz",
+      "split": "train",
+      "start": 182304,
+      "count": 256,
+      "steps": 44704
+    },
+    {
+      "file": "train-182560.npz",
+      "split": "train",
+      "start": 182560,
+      "count": 256,
+      "steps": 45418
+    },
+    {
+      "file": "train-182816.npz",
+      "split": "train",
+      "start": 182816,
+      "count": 256,
+      "steps": 44640
+    },
+    {
+      "file": "train-183072.npz",
+      "split": "train",
+      "start": 183072,
+      "count": 256,
+      "steps": 45074
+    },
+    {
+      "file": "train-183328.npz",
+      "split": "train",
+      "start": 183328,
+      "count": 256,
+      "steps": 45683
+    },
+    {
+      "file": "train-183584.npz",
+      "split": "train",
+      "start": 183584,
+      "count": 256,
+      "steps": 44957
+    },
+    {
+      "file": "train-183840.npz",
+      "split": "train",
+      "start": 183840,
+      "count": 256,
+      "steps": 45622
+    },
+    {
+      "file": "train-184096.npz",
+      "split": "train",
+      "start": 184096,
+      "count": 256,
+      "steps": 45520
+    },
+    {
+      "file": "train-184352.npz",
+      "split": "train",
+      "start": 184352,
+      "count": 256,
+      "steps": 45092
+    },
+    {
+      "file": "train-184608.npz",
+      "split": "train",
+      "start": 184608,
+      "count": 256,
+      "steps": 44984
+    },
+    {
+      "file": "train-184864.npz",
+      "split": "train",
+      "start": 184864,
+      "count": 256,
+      "steps": 45283
+    },
+    {
+      "file": "train-185120.npz",
+      "split": "train",
+      "start": 185120,
+      "count": 256,
+      "steps": 45098
+    },
+    {
+      "file": "train-185376.npz",
+      "split": "train",
+      "start": 185376,
+      "count": 256,
+      "steps": 44597
+    },
+    {
+      "file": "train-185632.npz",
+      "split": "train",
+      "start": 185632,
+      "count": 256,
+      "steps": 45049
+    },
+    {
+      "file": "train-185888.npz",
+      "split": "train",
+      "start": 185888,
+      "count": 256,
+      "steps": 45242
+    },
+    {
+      "file": "train-186144.npz",
+      "split": "train",
+      "start": 186144,
+      "count": 256,
+      "steps": 44830
+    },
+    {
+      "file": "train-186400.npz",
+      "split": "train",
+      "start": 186400,
+      "count": 256,
+      "steps": 44777
+    },
+    {
+      "file": "train-186656.npz",
+      "split": "train",
+      "start": 186656,
+      "count": 256,
+      "steps": 44979
+    },
+    {
+      "file": "train-186912.npz",
+      "split": "train",
+      "start": 186912,
+      "count": 256,
+      "steps": 45434
+    },
+    {
+      "file": "train-187168.npz",
+      "split": "train",
+      "start": 187168,
+      "count": 256,
+      "steps": 45313
+    },
+    {
+      "file": "train-187424.npz",
+      "split": "train",
+      "start": 187424,
+      "count": 256,
+      "steps": 44855
+    },
+    {
+      "file": "train-187680.npz",
+      "split": "train",
+      "start": 187680,
+      "count": 256,
+      "steps": 45209
+    },
+    {
+      "file": "train-187936.npz",
+      "split": "train",
+      "start": 187936,
+      "count": 256,
+      "steps": 45216
+    },
+    {
+      "file": "validation-190000.npz",
+      "split": "validation",
+      "start": 190000,
+      "count": 256,
+      "steps": 45075
+    },
+    {
+      "file": "validation-190256.npz",
+      "split": "validation",
+      "start": 190256,
+      "count": 256,
+      "steps": 45695
+    },
+    {
+      "file": "test-191000.npz",
+      "split": "test",
+      "start": 191000,
+      "count": 256,
+      "steps": 45190
+    },
+    {
+      "file": "test-191256.npz",
+      "split": "test",
+      "start": 191256,
+      "count": 256,
+      "steps": 44960
+    }
+  ]
+}
