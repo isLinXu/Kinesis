@@ -677,3 +677,50 @@ v3.9 at every reset. Stream 410 adds twelve ablation and stress conditions.
 The report generator uses the local validated summary and checks the
 suite digests. A fresh blind study needs new unused streams and layout
 exclusions for all preceding experiments.
+
+## JEPA v4.1 adaptive verification and tool-frame dynamics
+
+The three controllers run under one frozen v4.1 driver. ReviewServo uses
+the v3.9 hierarchy with v4.0 axis refinement, a new prerequisite rule and
+a separately trained dynamics and gain model. The gate combines completion
+estimates from the v3.9 and v4.1 encoders. At low scores it checks appearance
+in camera views and tests estimated travel or horizontal distance to the
+destination. The same tracker is used for visual review and control.
+
+Streams 420–423 provide nominal, exploratory and forced-opening trajectories.
+Gripper overrides have zero Q weight and interrupt bootstrapping. Recovery,
+early release persistence and terminal rewards shape conservative offline
+double Q learning. The gain residual is bounded. The contact target sums
+external forces on gripper bodies and moments about the tool origin,
+including the moment arm, expressed in the post-step EEF frame.
+Simulator contact data is restricted to training and scoring.
+Teacher stream 381 adds completion labels. Calibration combines stream 424
+and historical training streams 382 and 383. These older trajectories were
+seen by inherited components. Stream 425 is for development. The primary
+evaluation pairs three controllers across streams 430–435. The extra
+conditions use stream 430 alone.
+
+Preserve all parent inputs and the v4.0 manifest. The following commands
+describe regeneration with empty v4.1 directories. To resume, run only
+the blind command with the original sealed inputs. Workers may own
+disjoint suites using the --suites option. Reusing the same layouts after
+tuning would be a replication rather than a fresh blind evaluation.
+
+```sh
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/data_v41.py "$shard"
+done
+for shard in 0 1 2 3
+do
+    MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/mine_v41.py "$shard"
+done
+.venv-bench/bin/python -Bm jepa_lab.train_v41
+MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v41.py dev --suites libero_goal libero_10
+.venv-bench/bin/python benchmarks/run_v41.py seal
+VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw .venv-bench/bin/python benchmarks/run_v41.py blind
+.venv-bench/bin/python benchmarks/summarize_v41.py
+.venv-bench/bin/python benchmarks/diagnose_v41.py
+.venv-bench/bin/python benchmarks/report_v41.py
+.venv-bench/bin/python -B -m unittest discover -s tests -p 'test_*.py'
+```
