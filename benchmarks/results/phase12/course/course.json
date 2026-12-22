@@ -1,0 +1,84 @@
+{
+  "evidence": [
+    610001,
+    610004,
+    610007,
+    610010,
+    610013,
+    610016
+  ],
+  "resume": "retrieve",
+  "replans": 1,
+  "lessons": [
+    {
+      "seed": 620000,
+      "selection": 0,
+      "fault": null
+    },
+    {
+      "seed": 620001,
+      "selection": 1,
+      "fault": null
+    },
+    {
+      "seed": 620002,
+      "selection": 0,
+      "fault": "occlusion"
+    },
+    {
+      "seed": 620003,
+      "selection": 1,
+      "fault": "occlusion"
+    },
+    {
+      "seed": 620004,
+      "selection": 0,
+      "fault": "drop"
+    },
+    {
+      "seed": 620005,
+      "selection": 0,
+      "fault": "drop"
+    },
+    {
+      "seed": 620006,
+      "selection": 0,
+      "fault": "drop"
+    },
+    {
+      "seed": 620007,
+      "selection": 1,
+      "fault": "drop"
+    },
+    {
+      "seed": 620008,
+      "selection": 1,
+      "fault": "drop"
+    },
+    {
+      "seed": 620009,
+      "selection": 1,
+      "fault": "drop"
+    },
+    {
+      "seed": 620010,
+      "selection": 0,
+      "fault": "blind"
+    },
+    {
+      "seed": 620011,
+      "selection": 1,
+      "fault": "blind"
+    },
+    {
+      "seed": 620012,
+      "selection": 0,
+      "fault": "neighbor"
+    },
+    {
+      "seed": 620013,
+      "selection": 1,
+      "fault": "neighbor"
+    }
+  ]
+}

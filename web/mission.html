@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>任务与迁移 · Kinesis</title>
+<link rel="stylesheet" href="inspector.css">
+<style>
+main{max-width:1250px}.layout{grid-template-columns:minmax(0,1.4fr) minmax(350px,1fr)}
+a{color:var(--cyan);text-decoration:none}.goal{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;border-top:1px solid var(--edge);padding:12px 0}
+.goal label{white-space:nowrap}.goal select{width:100%;padding:6px}
+.actions{margin-top:15px}.values{margin:15px 0}.values b{color:var(--cyan);font-size:16px}ol{padding-left:24px;line-height:2}
+#scene{display:block;width:100%;background:#091523;border-radius:10px;margin-top:14px}#notes{line-height:1.8}
+#flags{color:var(--amber)}.badges{display:flex;flex-wrap:wrap;gap:8px}.badges span{font-size:12px;padding:4px 8px;border-radius:5px;background:#203349;color:#bed3e8}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.goal{font-size:12px;gap:4px}.goal select{font-size:12px;padding:6px 1px}}
+#servoPlot{width:100%;background:#091523;border-radius:8px;margin-top:12px;display:block}
+#trialFrame{width:100%;accent-color:var(--cyan)}#cameraInfo,#trialState{overflow-wrap:anywhere}
+#contactPlot{width:100%;background:#091523;border-radius:8px}
+#contactStats>div{min-width:0}
+#contactStats b{font-variant-numeric:tabular-nums}
+#rgbdState{overflow-wrap:anywhere}
+#proposals{width:100%;display:block;background:#091523;border-radius:8px;margin-top:12px}
+#scanInfo{min-height:18px}
+#pickPanel .actions{margin:10px 0}
+#pickPanel input{min-width:0;flex:1}
+#pickPanel select{max-width:100%}
+#pickFrames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#pickPanel [hidden],#pickFrames[hidden],#pickStats[hidden]{display:none}
+#pickFrames figure{position:relative;margin:0;overflow:hidden;border-radius:8px;background:#091523}
+#pickFrames img{width:100%;display:block;image-rendering:pixelated}
+#pickFrames figcaption{position:absolute;left:6px;top:5px;font-size:12px;background:#081a2adc;padding:2px 6px;border-radius:4px}
+#pickFrames button{position:absolute;width:15%;height:22%;transform:translate(-50%,-50%);padding:0;border:2px dashed white;background:transparent}
+#pickInput:has(button:nth-of-type(4)) button{width:8%;height:13%;min-height:0;min-width:0}
+#pickFrames button.chosen{border:3px solid var(--cyan);box-shadow:0 0 0 2px #073747}
+#pickFrames button:disabled{opacity:1}
+#pickResult{color:var(--cyan);overflow-wrap:anywhere}
+@media(max-width:500px){#pickFrames{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><strong class="brand">KN</strong><h1>Kinesis <span>/</span> 任务与迁移</h1></div><nav><a href="inspector.html" target="_blank" rel="noopener">回合检查器 ↗</a></nav></header>
+<main>
+<div class="bar"><b>桌面任务工作台 · <span id="backend">读取后端</span></b><div id="message" role="status">正在连接…</div></div>
+<section class="layout">
+<div class="stack">
+<article>
+<div class="row"><h2>目标与先后顺序</h2><small>仅仿真执行</small></div>
+<p>为物体指定目的地。依赖项会先完成，已在目标区的物体会跳过。</p>
+<div class="goal"><small>物体</small><small>目标区</small><small>等待完成</small><small>先巡检</small></div>
+<div id="goals"></div>
+<div class="actions"><button class="primary" id="run">启动仿真任务</button><button id="cancel" disabled>取消并保持</button></div>
+</article>
+<article>
+<div class="row"><h2>视觉自主抓放</h2><small>独立 MuJoCo · 未登记物体</small></div>
+<div id="pickPanel">
+<div class="actions"><label>场景 <input type="number" id="pickSeed" min="0" max="999999" value="876" style="width:86px"></label>
+<select id="pickLayout" aria-label="物块布局"><option value="pair">双物块</option><option value="clutter">四物块跟踪</option><option value="dense">六物块交错</option><option value="stack">双堆叠 · 取底层</option><option value="graph">任务图 · 多层取件</option><option value="spatial">偏移堆叠 · 四物重排</option><option value="semantic">中文指令 · 双支座</option><option value="vla">VLA · 旋转抓取</option><option value="foundation">Qwen3-VL · 斜面抓取</option><option value="multitask">多任务 · 异形抓取</option></select>
+<button id="pickPreview">读取场景</button><button id="pickNext">换一组</button></div>
+<div id="pickFrames" hidden>
+<figure id="pickInput"><img id="pickBefore" alt="抓取前的顶视相机"><figcaption>点选物块</figcaption></figure>
+<figure><img id="pickAfter" alt="抓放后的顶视相机" hidden style="display:none"><figcaption>放置后</figcaption></figure>
+</div>
+<div class="actions"><input id="pickPrompt" aria-label="开放词汇选取目标" placeholder="例如 purple square" maxlength="100"><button id="pickFind">按词选取</button></div>
+<div class="actions">
+<select id="pickPolicy" aria-label="决策策略"><option value="jepa">JEPA 预测</option><option value="servo">位置伺服</option><option id="calibrated" value="calibrated" disabled>校准 JEPA</option><option id="mpcPolicy" value="mpc" disabled>五步 MPC</option><option id="riskPolicy" value="risk" disabled>物体风险 MPC</option><option id="contactPolicy" value="contact" disabled>接触感知 MPC</option></select>
+<select id="pickFault" aria-label="实验扰动"><option value="">无扰动</option><option value="shift">起步前移位 18 mm</option><option value="late_shift">接近中移位 18 mm</option><option value="jump">移位 65 mm</option><option id="earlyOpen" value="early_open" disabled>起提时夹爪短暂松开</option><option value="slip">模拟滑落</option><option value="primary_loss">主相机单帧丢失</option><option value="neighbor">邻物移位 22 mm</option><option value="blind_end">遮挡验收画面</option></select>
+<input id="vlaGoal" aria-label="中英文抓放指令" maxlength="160" value="麻烦把红色的那根挪到右边，谢谢" hidden>
+<select id="vlaFault" aria-label="抓放扰动" hidden><option value="">无扰动</option><option value="shift">目标移位</option><option value="obstacle">移动障碍物</option><option value="combined">移位与动态避障</option><option value="blind">视觉中断</option></select>
+<input id="semanticGoal" aria-label="空间指令" maxlength="120" value="把圆柱放在长板右边，圆柱远离长板" hidden>
+<select id="semanticFault" aria-label="接近阶段扰动" hidden><option value="">无扰动</option><option value="early">接近初期移位</option><option value="late">接近后移位</option><option value="twice">连续两次移位</option><option value="blind">跟踪相机失明</option></select>
+<select id="spatialFault" aria-label="重排扰动" hidden><option value="">无扰动</option><option value="shift">已放物块移位</option><option value="occlusion">主视遮挡</option><option value="blind">首次搬运后失明</option></select>
+<select id="stackFault" aria-label="堆叠扰动" hidden><option value="">无扰动</option><option value="drop">中转时失抓</option><option id="doubleDrop" value="double_drop" hidden>连续两次失抓</option><option value="occlusion">主视遮挡</option><option value="blind">移障后失明</option><option value="neighbor">邻物移位</option></select>
+<button class="primary" id="pickRun" disabled>抓放到 B 区</button><button id="pickSave" hidden>下载回合</button></div>
+<div id="pickStats" class="values" hidden><div>执行步数<b id="pickSteps"></b></div><div>单步预测误差<b id="pickError"></b></div><div>重新定位<b id="pickRelock"></b></div></div>
+<p id="pickResult" role="status">读取场景后，点选目标或输入描述。使用放置后的三帧图像确认结果。</p>
+</div>
+</article>
+<article>
+<div class="row"><h2>执行进度</h2><b id="status">—</b></div>
+<div class="values"><div>已确认目标<b id="done">—</b></div><div>重新规划<b id="repairs">—</b></div><div>稳定观测<b id="stable">—</b></div></div>
+<ol id="steps"></ol>
+<p id="reason"></p>
+<button id="audit">检查当前回合的迁移限制</button><p id="auditResult">读取完整仿真回合，检查速度、单步位移、工作空间和技能验证。</p>
+</article>
+<article>
+<div class="row"><h2>夹持与失败复盘</h2><small>MuJoCo · 离线评估</small></div>
+<div class="actions"><button id="normalSet" class="primary">独立场景</button><button id="reverseSet">大小与重量关系反转</button></div>
+<div id="contactStats" class="values">
+<div>固定低力<b id="fixedLow">—</b></div><div>固定高力<b id="fixedHigh">—</b></div><div>经验复用<b id="retrieved">—</b></div>
+</div>
+<p id="efforts"></p>
+<svg id="contactPlot" viewBox="0 0 510 155" aria-label="同一场景下物块中心离桌高度，纵轴单位毫米，横轴单位秒"></svg>
+<p id="diagnosis"></p>
+</article>
+<article>
+<div class="row"><h2>视觉闭环回放</h2><small>合成图像 · 本机 UDP 模拟桥</small></div>
+<div class="actions"><button id="shift" class="primary">目标移位</button><button id="occlusion">目标遮挡</button><span id="trialEnd"></span></div>
+<svg id="servoPlot" viewBox="0 0 540 160" aria-label="工具与目标之间的平面误差曲线，单位毫米"></svg>
+<input id="trialFrame" type="range" value="0" min="0" max="1" aria-label="查看视觉控制样本"/>
+<div class="values"><div>样本<b id="frameNo">—</b></div><div>平面误差<b id="xyError">—</b></div><div>修正量 XY · mm<b id="delta">—</b></div></div>
+<p id="caseInfo"></p>
+</article>
+</div>
+<div class="stack">
+<article>
+<div class="row"><h2>多物体跟踪</h2><button id="scan">开始观测</button></div>
+<p id="scanInfo">读取 MuJoCo 顶视图或 RealSense。仅跟踪几何轮廓，不自动分配任务。</p>
+<svg id="proposals" viewBox="0 0 304 192" aria-label="实例检测框与轨迹编号" hidden style="display:none"></svg>
+<div class="badges" id="tracks"></div>
+<p id="tactile"></p>
+<div class="actions"><input style="min-width:0;flex:1" id="vocabulary" aria-label="查询物体" maxlength="240" placeholder="blue square. red circle."><button id="queryObjects">按词查找</button></div>
+<p id="labels" role="status">可选 · 在单帧上使用 Grounding-DINO，未匹配对象保留未知标签。</p>
+</article>
+<article>
+<div class="row"><h2>外部相机 · 平面标记</h2><a href="markers.svg" target="_blank" rel="noopener">打印标记 ↗</a></div>
+<p>先在 Studio 选择外部相机。青色点表示来自相机的稳定位置，虚线框表示目标区。单位为米。</p>
+<div class="badges" id="vision"></div>
+<svg id="scene" viewBox="0 0 540 330" aria-label="相机标记坐标"></svg>
+<p id="notes"></p>
+<div class="actions"><button id="enable">启用默认标定</button><button id="rehearse" disabled>按标记独立预演</button><button id="save" hidden>保存预演回合</button></div>
+<p id="report"></p>
+</article>
+<article>
+<div class="row"><h2>相机标定与静态验收</h2><a href="checkerboard.svg" target="_blank" rel="noopener">标定板 ↗</a></div>
+<p id="cameraInfo"></p>
+<div class="actions"><button id="loadRig">导入标定 JSON</button><input id="rig" type="file" accept=".json" hidden><a id="capture" href="/v1/camera/exo.jpg" download="calibration.jpg" hidden>保存当前帧</a></div>
+<p>在固定姿态下核对工具标记与机械臂反馈。仅计算建议修正量，不会从这里发送动作或授权真机。</p>
+<div class="actions"><select id="trialTarget" aria-label="观察目标"></select><button id="observe" disabled>开始只读观测</button><button id="endTrial" disabled>结束观测</button><button id="saveTrial" disabled>导出记录</button></div>
+<p id="trialState"></p>
+</article>
+<article>
+<div class="row"><h2>RGB-D 顶面位姿</h2><small>RealSense · 只读</small></div>
+<p>仅适用于单个蓝色长方体。输出相机坐标系下的顶面中心与长轴，方向存在 180° 对称性。</p>
+<button id="rgbd">读取一帧</button><p id="rgbdState" role="status">等待读取</p>
+</article>
+<article><div class="row"><h2>迁移检查</h2><small>只读 · 不下发动作</small></div>
+<div class="values"><div>桥接类型<b id="peer">—</b></div><div>机械臂反馈<b id="arm">—</b></div></div>
+<p id="flags"></p><div id="shadow"></div>
+<p>相机只提供标记平面的 XY 位置。预演使用独立仿真，不证明物体高度、夹持或真机任务成功。</p></article>
+</div>
+</section>
+<footer>取消运行中的动作会保持停止状态。请在 Studio 检查后手动恢复。关闭本页不会暂停任务。</footer>
+</main><script type="module" src="mission.js"></script>
+</body></html>

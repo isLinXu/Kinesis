@@ -1,0 +1,601 @@
+{
+  "checks": 13,
+  "passed": 13,
+  "fixed_stable": 0,
+  "closed_stable": 11,
+  "cases": [
+    {
+      "case": "push_descend",
+      "hz": 10,
+      "disturbance": {
+        "tick": 18,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 50,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 86,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0021,lateral_m=0.0031",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          27,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "push_sweep",
+      "hz": 10,
+      "disturbance": {
+        "tick": 32,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 50,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 97,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0022,lateral_m=0.0031",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          41,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "push_descend",
+      "hz": 25,
+      "disturbance": {
+        "tick": 29,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 86,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 143,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0080,lateral_m=0.0115",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          38,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "push_sweep",
+      "hz": 25,
+      "disturbance": {
+        "tick": 53,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 86,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 167,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0080,lateral_m=0.0116",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          62,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "small_shift",
+      "hz": 25,
+      "disturbance": {
+        "tick": 48,
+        "obj_id": "blue_cube",
+        "x": -0.06,
+        "y": 0.09
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 86,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 145,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=-0.0053,lateral_m=0.0033",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          48,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "unreachable",
+      "hz": 25,
+      "disturbance": {
+        "tick": 35,
+        "obj_id": "blue_cube",
+        "x": 0.4,
+        "y": -0.22
+      },
+      "expected": "PUSH_GOAL_OUT_OF_REACH",
+      "passed": true,
+      "original_end": 86,
+      "fixed_stable": false,
+      "stable": false,
+      "outcome": {
+        "tick": 44,
+        "skill": "push_object",
+        "status": "FAIL",
+        "detail": "PUSH_GOAL_OUT_OF_REACH",
+        "audit": "FAIL",
+        "post": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": []
+    },
+    {
+      "case": "blocked",
+      "hz": 25,
+      "disturbance": {
+        "tick": 35,
+        "obj_id": "blue_cube",
+        "x": -0.23,
+        "y": 0.09
+      },
+      "expected": "PUSH_APPROACH_BLOCKED",
+      "passed": true,
+      "original_end": 86,
+      "fixed_stable": false,
+      "stable": false,
+      "outcome": {
+        "tick": 49,
+        "skill": "push_object",
+        "status": "FAIL",
+        "detail": "PUSH_APPROACH_BLOCKED",
+        "audit": "FAIL",
+        "post": [
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL",
+          "FAIL"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          44,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "push_descend",
+      "hz": 60,
+      "disturbance": {
+        "tick": 66,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 193,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 327,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0101,lateral_m=0.0128",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          75,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "push_sweep",
+      "hz": 60,
+      "disturbance": {
+        "tick": 120,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 193,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 385,
+        "skill": "push_object",
+        "status": "PASS",
+        "detail": "along_error_m=0.0099,lateral_m=0.0130",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          129,
+          "PUSH_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "pick_object_before_grasp",
+      "hz": 25,
+      "disturbance": {
+        "tick": 15,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 95,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 91,
+        "skill": "pick_object",
+        "status": "PASS",
+        "detail": "lifted",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          24,
+          "GRASP_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "pick_object_slip",
+      "hz": 25,
+      "disturbance": {
+        "tick": 94,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 95,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 141,
+        "skill": "pick_object",
+        "status": "PASS",
+        "detail": "lifted",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          94,
+          "REGRASP_AFTER_SLIP"
+        ]
+      ]
+    },
+    {
+      "case": "pick_and_place_before_grasp",
+      "hz": 25,
+      "disturbance": {
+        "tick": 15,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 190,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 177,
+        "skill": "pick_and_place",
+        "status": "PASS",
+        "detail": "inside=True",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          24,
+          "GRASP_RELOCALIZED"
+        ]
+      ]
+    },
+    {
+      "case": "pick_and_place_slip",
+      "hz": 25,
+      "disturbance": {
+        "tick": 126,
+        "obj_id": "blue_cube",
+        "x": 0.16,
+        "y": 0.04
+      },
+      "expected": "PASS",
+      "passed": true,
+      "original_end": 190,
+      "fixed_stable": false,
+      "stable": true,
+      "outcome": {
+        "tick": 236,
+        "skill": "pick_and_place",
+        "status": "PASS",
+        "detail": "inside=True",
+        "audit": "PASS",
+        "post": [
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS",
+          "PASS"
+        ]
+      },
+      "other_displacement_mm": {
+        "red_mug": 0.0,
+        "green_bottle": 0.0,
+        "yellow_glass": 0.0,
+        "orange_apple": 0.0
+      },
+      "recovery": [
+        [
+          126,
+          "REGRASP_AFTER_SLIP"
+        ]
+      ]
+    }
+  ]
+}

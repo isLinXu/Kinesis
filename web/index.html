@@ -42,8 +42,10 @@
       <button class="btn-demo" data-demo="barge_in_redirect">② 半途打断 · 语音改目标</button>
       <button class="btn-demo" data-demo="mid_task_qa">③ 任务不停机 · 只读问答</button>
       <button class="btn-demo" data-demo="jepa_disturbance">④ 物理扰动 · JEPA 绕障重规划</button>
-      <button class="btn-demo" data-demo="pour_and_estop">⑤ 倾倒技能 · 急停防跌落续做</button>
+      <button class="btn-demo" data-demo="pour_and_estop">⑤ 倾倒急停 · 手动继续</button>
       <div class="demo-spacer"></div>
+      <a id="open-mission" href="/mission.html" target="_blank" rel="noopener" class="btn-demo" style="text-decoration:none;color:#a7f3d0">任务与迁移 ↗</a>
+      <a id="open-inspector" href="/inspector.html" target="_blank" rel="noopener" class="btn-demo" style="text-decoration:none;color:#67e8f9">回合检查器 ↗</a>
       <span id="active-demo-badge" class="demo-running hidden">演示运行中</span>
     </section>
 
@@ -80,6 +82,24 @@
             <label class="s2r-check"><input type="checkbox" id="chk-frustum" /><span>视锥</span></label>
             <button id="btn-toggle-dual-focus" class="s2r-pill">⊞ 放大</button>
           </div>
+          <div class="s2r-group" id="teach-toolbar" style="flex-wrap:wrap;width:100%;padding-top:4px;border-top:1px solid rgba(148,163,184,0.16);">
+            <span class="s2r-label">3D 示教：</span>
+            <button class="s2r-pill active" data-teach-mode="orbit" title="正常旋转缩放视角与拖拽物体">🖱 视角</button>
+            <button class="s2r-pill" data-teach-mode="sketch" title="按住左键直接在 3D 画布手绘任意连续轨迹">✏️ 手绘路径</button>
+            <button class="s2r-pill" data-teach-mode="keyframe" title="左键点击放点、拖拽调位置、Shift+拖拽调高度 Z">📍 关键帧</button>
+            <button id="btn-teach-plane" class="s2r-pill" title="切换水平桌面平面 (XY) 或空中竖直写字平面 (XZ)">平面:XY</button>
+            <label class="s2r-check" title="水平手绘/放点高度 Z (米)" style="gap:4px;">
+              <span id="teach-z-label" class="mono-dim" style="font-size:11px;">Z=0.24m</span>
+              <input id="rng-teach-z" type="range" min="0.06" max="0.44" step="0.02" value="0.24" style="width:58px;" />
+            </label>
+            <button id="btn-teach-sample-ee" class="s2r-pill" title="记录当前 Franka 机械臂末端 3D 位姿为关键帧">📌 采当前位</button>
+            <button id="btn-teach-kf-grip" class="s2r-pill hidden" title="切换选中关键帧的夹爪开合状态">夹爪:开</button>
+            <button id="btn-teach-kf-push" class="s2r-pill hidden" title="切换选中关键帧是否开启物理推触">推触:关</button>
+            <button id="btn-teach-kf-del" class="s2r-pill hidden" title="删除当前选中关键帧">🗑</button>
+            <button id="btn-teach-run" class="s2r-pill s2r-accent" title="通过 JEPA MPC + CBF 立即执行 3D 示教轨迹">▶ 执行(<span id="teach-pt-count">0</span>)</button>
+            <button id="btn-teach-save" class="s2r-pill" title="将当前 3D 手绘/关键帧轨迹存为可语音复现的自定义技能">💾 存技能</button>
+            <button id="btn-teach-clear" class="s2r-pill" title="清空 3D 画布示教路径">↺ 清空</button>
+          </div>
         </div>
 
         <!-- Primary Photoreal WebGL2 3D Lab Viewport -->
@@ -107,7 +127,7 @@
             <span><i class="swatch swatch-elite"></i>JEPA 最优轨迹</span>
             <span><i class="swatch swatch-cand"></i>CEM 候选</span>
             <span><i class="swatch swatch-coll"></i>碰撞淘汰</span>
-            <span class="hint-text">左键拖空白旋转 · 右键平移 · 滚轮缩放 · 左键直拖物体扰动</span>
+            <span class="hint-text" id="hud-canvas-hint">左键拖空白旋转 · 右键平移 · 滚轮缩放 · 左键直拖物体扰动（切至✏️手绘/📍关键帧可直接在3D画布示教）</span>
           </div>
         </div>
 
@@ -181,7 +201,7 @@
               <input
                 id="input-command"
                 type="text"
-                placeholder="输入或说出指令，例如：Pick up the red mug and put it on coaster B / 把红色杯子放到B区杯垫 / Stop!"
+                placeholder="输入任意自然语言或开放动作：在空中画个爱心 / 把蓝块往右推12厘米 / 把红杯放到桌面正中央 / 交换红杯和蓝块 / 让宇树狗走正方形 / 保存为 迎宾舞"
                 autocomplete="off"
               />
               <div id="partial-preview" class="partial-preview hidden"></div>
@@ -215,6 +235,16 @@
             <button class="qpill qpill-hand" data-cmd="用灵巧手轻捏黄色玻璃杯放到B区杯垫">🖐 灵巧手轻捏黄杯</button>
             <button class="qpill" data-cmd="把最靠近红色杯子的物体放到没放东西的空区域">🎯 空间关系+空区</button>
             <button class="qpill" data-cmd="整理桌面，但别动蓝色方块">🚫 否定约束整理</button>
+            <button class="qpill qpill-hand" data-cmd="在空中画个爱心">✨ 空中画爱心</button>
+            <button class="qpill qpill-hand" data-cmd="画一个圆圈">⭕ 空中画圆</button>
+            <button class="qpill qpill-hand" data-cmd="画个五角星">⭐ 画五角星</button>
+            <button class="qpill qpill-hand" data-cmd="机械臂挥手打招呼">👋 机械臂挥手</button>
+            <button class="qpill qpill-warn" data-cmd="把蓝色方块往右推12厘米">👉 推蓝块右移12cm</button>
+            <button class="qpill" data-cmd="交换红色马克杯和蓝色方块的位置">🔄 互换红杯蓝块</button>
+            <button class="qpill" data-cmd="把所有物体排成一排">📐 全部排成一排</button>
+            <button class="qpill qpill-duck" data-cmd="让小黄鸭走到红色杯子旁边">🦆 小黄鸭找红杯</button>
+            <button class="qpill qpill-duck" data-cmd="让宇树机器狗走一个正方形">🐕 Go2 走正方形</button>
+            <button class="qpill qpill-hand" data-cmd="灵巧手弹钢琴波浪指">🎹 灵巧手弹钢琴</button>
           </div>
         </div>
       </section>
@@ -271,7 +301,7 @@
           <div id="tab-duplex" class="tab-pane active">
             <div class="rua-cog-bar">
               <span id="cog-gate" class="cog-pill ok">🛡️ 门控: SAFE</span>
-              <span id="cog-verify" class="cog-pill">✅ 校验: 0/0 · 自愈 0</span>
+              <span id="cog-verify" class="cog-pill">校验待命</span>
               <span id="cog-lessons" class="cog-pill">🧠 经验: 0</span>
               <span id="cog-ground" class="cog-pill mono-dim">🎯 锚定: -</span>
             </div>
@@ -475,9 +505,23 @@
             <div id="mem-events" class="trace-list tall-list"></div>
           </div>
 
-          <!-- Tab 3: Skills Schema & DAL Info -->
+          <!-- Tab 3: Skills Schema, Open-Motion Composer & DAL Info -->
           <div id="tab-skills" class="tab-pane">
-            <div class="sub-head">已注册具身技能协议 (/v1/skills)</div>
+            <div class="sub-head">✨ 开放式自定义动作工坊（非预设任意动作 / 技能记忆）</div>
+            <div class="dal-box" style="margin-bottom:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input id="input-custom-skill-name" type="text" placeholder="新技能名称（如：迎宾舞）" style="flex:1;padding:6px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.28);background:rgba(15,23,42,0.7);color:#f1f5f9;font-size:12px;" />
+                <button id="btn-save-last-skill" class="btn btn-primary btn-sm" title="将刚执行的动作序列保存为可语音/文本复用的自定义技能">💾 保存上次动作</button>
+              </div>
+              <div id="custom-skills-list" class="skills-list" style="max-height:130px;overflow-y:auto;"></div>
+              <textarea id="input-open-motion-json" rows="5" style="width:100%;padding:6px 8px;border-radius:6px;border:1px solid rgba(148,163,184,0.28);background:rgba(8,14,28,0.85);color:#cbd5e1;font-family:monospace;font-size:11px;resize:vertical;">[{"name":"draw_shape","args":{"shape":"heart","plane":"xz","radius":0.10}},{"name":"desktop_robot_action","args":{"action":"spin"}},{"name":"dexhand_gesture","args":{"gesture":"piano_wave"}}]</textarea>
+              <div style="display:flex;gap:6px;">
+                <button id="btn-run-open-motion" class="btn btn-success btn-sm" style="flex:1;">▶ 执行自定义动作 JSON</button>
+                <button id="btn-save-open-motion" class="btn btn-ghost btn-sm">＋ 存为自定义技能</button>
+              </div>
+              <div id="open-motion-status" class="mono-dim" style="font-size:11px;">支持任意 3D 关键帧轨迹 (execute_trajectory)、形状绘制、物理推动、任意坐标放置、自定义六指关节与四足多航点编排。</div>
+            </div>
+            <div class="sub-head">已注册具身技能协议 (/v1/skills · 含开放合成原语)</div>
             <div id="skills-list" class="skills-list"></div>
             <div class="sub-head">统一设备抽象层（DAL）硬件/仿真迁移接口</div>
             <div class="dal-box">
@@ -757,6 +801,9 @@
 
         <div class="form-section">
           <div class="form-title">JEPA 潜在世界模型与 CEM MPC</div>
+          <label><input id="cfg-shadow" type="checkbox" /> JEPA 旁路评估（仿真中只记录视觉建议）</label>
+          <a href="/inspector.html?example" target="_blank" rel="noopener">检查示例回合 ↗</a>
+          <a id="episode-export" href="/v1/episode" download="kinesis-episode.json">下载当前回合</a>
           <label>视觉世界模型辅助排序（仅仿真，0 关闭，1 最大）
             <input id="cfg-visual-mpc" type="number" min="0" max="1" step="0.1" />
           </label>

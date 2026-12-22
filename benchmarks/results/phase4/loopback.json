@@ -1,0 +1,10 @@
+{
+  "peer": "hil",
+  "source": "synthetic_jpeg",
+  "controls": 3,
+  "inherited_tasks": false,
+  "stable_markers": 5,
+  "fault": "visual_reference_lost",
+  "stop_confirmed": true,
+  "motion_authorized": false
+}

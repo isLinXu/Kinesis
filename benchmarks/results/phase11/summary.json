@@ -1,0 +1,201 @@
+{
+  "paired": {
+    "count": 24,
+    "shared": 19,
+    "risk": {
+      "success": 19,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 530006,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530013,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530016,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530017,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530023,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 0,
+      "gentle": 0,
+      "shared_means": {
+        "steps": 196.21052631578948,
+        "peak_n": 17.979073684210526,
+        "actual_mm": 2.8747368421052633
+      }
+    },
+    "contact": {
+      "success": 20,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 530006,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530016,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530017,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530023,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 0,
+      "gentle": 19,
+      "shared_means": {
+        "steps": 210,
+        "peak_n": 17.66458947368421,
+        "actual_mm": 2.0473684210526315
+      }
+    },
+    "rescued": [
+      530013
+    ],
+    "regressions": [],
+    "decision": "candidate",
+    "prediction": {
+      "n": 738,
+      "rigid": 0.0003644239151278759,
+      "relative": 0.0002588735166710199,
+      "previous": 0.9004933403132472,
+      "force": 0.6146039083791671
+    }
+  },
+  "confirmation": {
+    "count": 18,
+    "shared": 17,
+    "risk": {
+      "success": 17,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 540012,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 0,
+      "gentle": 0,
+      "shared_means": {
+        "steps": 193.23529411764707,
+        "peak_n": 17.87295294117647,
+        "actual_mm": 2.5958823529411763
+      }
+    },
+    "contact": {
+      "success": 17,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 540012,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 2,
+      "gentle": 13,
+      "shared_means": {
+        "steps": 209.1764705882353,
+        "peak_n": 17.969582352941178,
+        "actual_mm": 2.4358823529411766
+      }
+    },
+    "rescued": [],
+    "regressions": [],
+    "decision": "retain",
+    "prediction": {
+      "n": 513,
+      "rigid": 0.0003887769155368312,
+      "relative": 0.0003060298698409892,
+      "previous": 0.515316063028133,
+      "force": 0.49932563325490853
+    }
+  },
+  "recovery": {
+    "count": 6,
+    "shared": 0,
+    "risk": {
+      "success": 0,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 530000,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530001,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530002,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530003,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530004,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530005,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 0,
+      "gentle": 0,
+      "shared_means": {}
+    },
+    "contact": {
+      "success": 3,
+      "false_success": 0,
+      "failures": [
+        {
+          "seed": 530002,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530004,
+          "reason": "lost_grip"
+        },
+        {
+          "seed": 530005,
+          "reason": "lost_grip"
+        }
+      ],
+      "retries": 3,
+      "gentle": 6,
+      "shared_means": {}
+    },
+    "rescued": [
+      530000,
+      530001,
+      530003
+    ],
+    "regressions": [],
+    "decision": "retain",
+    "prediction": {
+      "n": 73,
+      "rigid": 0.0009502226736121288,
+      "relative": 0.0009221001744592339,
+      "previous": 2.233262028685197,
+      "force": 3.883719976440948
+    }
+  },
+  "default": "retain"
+}

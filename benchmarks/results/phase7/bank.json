@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "physics_version": 3,
+  "rows": [
+    {
+      "id": "ea97334ccc3f4f1ea5c5a72bd90de1a7",
+      "stable": true,
+      "failures": [],
+      "loads": {
+        "blue_cube": 23.655,
+        "red_mug": 25.01145
+      }
+    },
+    {
+      "id": "067fa16e7313434fbb505be62bd5c498",
+      "stable": true,
+      "failures": [],
+      "loads": {
+        "blue_cube": 23.586,
+        "red_mug": 25.01145
+      }
+    },
+    {
+      "id": "083629a93d994e12969657e39c5a4020",
+      "stable": true,
+      "failures": [
+        "REGRASP_AFTER_SLIP"
+      ],
+      "loads": {}
+    }
+  ]
+}

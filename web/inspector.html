@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回合检查器 · Kinesis</title>
+<link rel="stylesheet" href="inspector.css">
+</head>
+<body>
+<header><div><strong class="brand">KN</strong><h1>Kinesis <span>/</span> 回合检查器</h1><small>离线分析</small></div>
+<nav><button id="live">读取工作台快照</button><button id="demo">载入示例</button><button id="open">打开 JSON</button><input type="file" id="file" accept=".json" hidden><button id="download" disabled>保存回合</button></nav></header>
+<main>
+<div class="bar"><div><b id="name">正在读取…</b><span id="info"></span></div><div id="message" role="status"></div></div>
+<section class="layout">
+<div class="stack">
+<article>
+<div class="row"><div><button id="spatial" disabled>三维场景</button><button id="plan" class="primary">俯视轨迹</button><button id="home" hidden>复位视角</button></div><div class="legend"><span>末端观测</span><span>JEPA 单步预测</span><span>扰动后物体</span></div></div>
+<canvas id="stage" hidden aria-label="三维回放，可拖动旋转和滚轮缩放"></canvas>
+<canvas id="map" aria-label="俯视图，点击可编辑扰动物体的位置"></canvas>
+<div class="values"><div>末端位置 XYZ<b id="ee">—</b></div><div>三维预测误差<b id="error">—</b></div><div>夹爪开度<b id="grip">—</b></div><div>机械臂状态来源<b id="source">—</b></div></div>
+</article>
+<article>
+<div class="row"><h2>时间轴 <small id="clock"></small></h2><div><button id="prev" title="上一步">‹</button><button class="primary" id="play">播放</button><button id="next" title="下一步">›</button><select id="speed" aria-label="回放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
+<div class="chart-title"><span>末端预测误差 · mm</span><span id="peak"></span></div>
+<canvas id="chart" aria-label="末端预测误差时间序列"></canvas>
+<input id="time" aria-label="选择控制步" type="range" min="0" max="0" value="0">
+<div class="bar"><b id="phase">—</b><span id="step"></span></div>
+</article>
+</div>
+<div class="stack">
+<article>
+<div class="row"><h2>事件与失败定位</h2><button id="jump">下一处异常 ↗</button></div>
+<div id="events"></div>
+<div id="reason">选择事件以查看证据</div>
+<details><summary>状态来源与事件证据</summary><pre id="evidence"></pre></details>
+</article>
+<article>
+<div class="row"><h2>仿真复核</h2><button id="audit">复核原回合</button></div>
+<p id="summary">在新仿真中逐步校验指令、观测和完成条件。</p>
+<div class="row"><h3>移动物体</h3><button id="use">取当前步</button></div>
+<div class="fields"><label>物体<select id="object"></select></label><label>步号<input type="number" id="tick" min="0" step="1"></label><label>X · m<input type="number" id="x" step=".01" min="-.47" max=".47"></label><label>Y · m<input type="number" id="y" step=".01" min="-.27" max=".27"></label></div>
+<p>俯视图可点击选点。闭环对照会在独立仿真中重新执行所选步的推动、抓取或抓放技能，结束后再观察 10 步。</p>
+<div class="actions"><button class="primary" id="loop">闭环对照</button><button id="branch">固定命令</button><button id="clear">清除对比</button></div>
+<p id="comparison" role="status"></p>
+<button id="switch" hidden>查看闭环回合</button>
+</article>
+</div>
+</section>
+<footer>← / → 逐步查看　·　空格播放或暂停　·　复核时将回合发送至当前 Kinesis 服务。工作台仍独立运行。</footer>
+</main>
+<script type="module" src="inspector.js"></script>
+</body>
+</html>

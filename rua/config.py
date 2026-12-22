@@ -68,6 +68,7 @@ class JEPAConfig:
     obstacle_weight: float = 4.5
     smoothness_weight: float = 0.08
     visual_mpc_weight: float = 0.0
+    shadow_mode: bool = False
 
 
 @dataclass
@@ -117,6 +118,8 @@ class RUAConfig:
                     continue  # Ignore masked placeholder
                 current = getattr(target, key)
                 try:
+                    if key == "shadow_mode" and not isinstance(val, bool):
+                        continue
                     if isinstance(current, bool):
                         cast_val = bool(val)
                     elif isinstance(current, int):

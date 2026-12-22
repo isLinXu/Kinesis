@@ -334,6 +334,7 @@ class DesktopRobotManager:
         self.look_at_target: Optional[str] = None
         self.look_at_pos: Optional[List[float]] = None
         self._nav_goal: Optional[List[float]] = None
+        self._nav_waypoints: List[List[float]] = []
 
         # Onboard sensors (BNO055 IMU, foot switches, 8x8 ToF LiDAR, NP-F550 battery)
         self.imu: Dict[str, float] = {"roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": round(math.degrees(self.yaw), 1), "gyro_z": 0.0}
@@ -360,6 +361,7 @@ class DesktopRobotManager:
         self.vel = [0.0, 0.0, 0.0]
         self.active_behavior = "idle"
         self._nav_goal = None
+        self._nav_waypoints = []
 
     def reset(self) -> None:
         self.pos = list(self._active_home_pos)
@@ -648,9 +650,56 @@ class DesktopRobotManager:
             gy = _clamp(float(cmd["target_pos"][1]), self.safety.y_bounds[0], self.safety.y_bounds[1])
             self.active_behavior = "navigate"
             self._nav_goal = [gx, gy, 0.0]
-            self._behavior_timer = 6.0
+            self._nav_waypoints = []
+            self._behavior_timer = max(6.0, duration)
             self.emotion = "happy"
             self.last_status_note = f"小黄鸭步行前往桌面坐标 ({gx:.2f}, {gy:.2f})"
+        elif action == "walk_to_object":
+            target_id = str(cmd.get("target", "red_mug"))
+            if scene_objects and target_id in scene_objects:
+                obj = scene_objects[target_id]
+                opos = list(obj["pos"]) if isinstance(obj, dict) else list(obj.pos)
+                label = obj["name_zh"] if isinstance(obj, dict) else obj.name_zh
+                # Stand politely 13cm beside the object without knocking it over
+                dx_o = self.pos[0] - opos[0]
+                dy_o = self.pos[1] - opos[1]
+                d_o = math.hypot(dx_o, dy_o) or 1.0
+                gx = _clamp(opos[0] + (dx_o / d_o) * 0.13, self.safety.x_bounds[0], self.safety.x_bounds[1])
+                gy = _clamp(opos[1] + (dy_o / d_o) * 0.13, self.safety.y_bounds[0], self.safety.y_bounds[1])
+                self.active_behavior = "navigate"
+                self._nav_goal = [gx, gy, 0.0]
+                self._nav_waypoints = []
+                self.look_at_target = target_id
+                self._behavior_timer = 7.0
+                self.emotion = "curious"
+                self.last_status_note = f"小黄鸭自主步行前往「{label}」旁 ({gx:.2f}, {gy:.2f})"
+            else:
+                self.last_status_note = f"未找到物体 {target_id}，小黄鸭保持原地"
+        elif action in ("follow_waypoints", "circle", "square", "triangle", "figure8"):
+            from .motion_composer import generate_mobile_waypoints
+
+            wps = cmd.get("waypoints")
+            if isinstance(wps, list) and wps:
+                clean_wps = [
+                    [
+                        _clamp(float(p[0]), self.safety.x_bounds[0], self.safety.x_bounds[1]),
+                        _clamp(float(p[1]), self.safety.y_bounds[0], self.safety.y_bounds[1]),
+                    ]
+                    for p in wps[:24]
+                    if isinstance(p, (list, tuple)) and len(p) >= 2
+                ]
+            else:
+                rad = float(cmd.get("radius", 0.12) or 0.12)
+                cx = float(cmd.get("center", [0.0, 0.0])[0]) if isinstance(cmd.get("center"), list) else self.pos[0] * 0.5
+                cy = float(cmd.get("center", [0.0, 0.0])[1]) if isinstance(cmd.get("center"), list) else self.pos[1] * 0.5
+                clean_wps = generate_mobile_waypoints(action, (cx, cy), rad, self.safety.x_bounds, self.safety.y_bounds)
+            if clean_wps:
+                self._nav_waypoints = clean_wps[1:]
+                self._nav_goal = [clean_wps[0][0], clean_wps[0][1], 0.0]
+                self.active_behavior = "navigate"
+                self._behavior_timer = max(14.0, len(clean_wps) * 2.5)
+                self.emotion = "happy"
+                self.last_status_note = f"小黄鸭启动自定义路径「{action}」（{len(clean_wps)} 个桌面航点）"
 
         return {"ok": True, "action": action, "note": self.last_status_note, "state": self.get_state()}
 
@@ -712,20 +761,24 @@ class DesktopRobotManager:
                 if self.emotion not in ("neutral",):
                     self.emotion = "neutral"
 
-        # Autonomous point-to-point desktop navigation (e.g. home / walk_to)
+        # Autonomous point-to-point & multi-waypoint desktop navigation (home / walk_to / follow_waypoints)
         if self.active_behavior == "navigate" and self._nav_goal is not None:
             dx = self._nav_goal[0] - self.pos[0]
             dy = self._nav_goal[1] - self.pos[1]
             dist = math.hypot(dx, dy)
-            if dist < 0.025:
-                yaw_err = _wrap_angle(self.HOME_YAW - self.yaw)
-                if abs(yaw_err) < 0.08:
-                    self.cmd_vel = [0.0, 0.0, 0.0]
-                    self.active_behavior = "idle"
-                    self._nav_goal = None
-                    self._behavior_timer = 0.0
+            if dist < 0.030:
+                if self._nav_waypoints:
+                    nxt = self._nav_waypoints.pop(0)
+                    self._nav_goal = [float(nxt[0]), float(nxt[1]), 0.0]
                 else:
-                    self.cmd_vel = [0.0, 0.0, _clamp(yaw_err * 2.2, -1.2, 1.2)]
+                    yaw_err = _wrap_angle(self.HOME_YAW - self.yaw)
+                    if abs(yaw_err) < 0.08:
+                        self.cmd_vel = [0.0, 0.0, 0.0]
+                        self.active_behavior = "idle"
+                        self._nav_goal = None
+                        self._behavior_timer = 0.0
+                    else:
+                        self.cmd_vel = [0.0, 0.0, _clamp(yaw_err * 2.2, -1.2, 1.2)]
             else:
                 goal_yaw = math.atan2(dy, dx)
                 yaw_err = _wrap_angle(goal_yaw - self.yaw)

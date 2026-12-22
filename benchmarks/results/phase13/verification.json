@@ -1,0 +1,8 @@
+{
+  "simulation_only": true,
+  "verified": 48,
+  "double_recovery": 12,
+  "stopped_controls": 12,
+  "replays": 5,
+  "motion_authorized": false
+}

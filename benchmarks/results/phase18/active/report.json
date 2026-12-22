@@ -1,0 +1,424 @@
+{
+  "metrics": {
+    "task": {
+      "inspect": [
+        3,
+        4
+      ],
+      "left": [
+        4,
+        5
+      ],
+      "near_left": [
+        4,
+        5
+      ],
+      "near_right": [
+        4,
+        5
+      ],
+      "right": [
+        4,
+        5
+      ]
+    },
+    "family": {
+      "bevel": [
+        4,
+        5
+      ],
+      "hexagon": [
+        5,
+        7
+      ],
+      "hull": [
+        4,
+        5
+      ],
+      "round": [
+        6,
+        7
+      ]
+    },
+    "fault": {
+      "None": [
+        10,
+        10
+      ],
+      "blind": [
+        0,
+        4
+      ],
+      "obstacle": [
+        9,
+        10
+      ]
+    },
+    "successes": 19,
+    "trials": 20,
+    "reviewed": 24,
+    "blind_stops": 4
+  },
+  "rows": [
+    {
+      "seed": 193000,
+      "object": 0,
+      "task": "left",
+      "fault": null,
+      "prompt": "帮我把红色物体送去左区",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 167,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193005,
+      "object": 0,
+      "task": "right",
+      "fault": "obstacle",
+      "prompt": "Bring the blue piece to the right bin",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 213,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0816
+    },
+    {
+      "seed": 193010,
+      "object": 0,
+      "task": "near_left",
+      "fault": null,
+      "prompt": "帮我把绿色物体送去左近区",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 174,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193015,
+      "object": 0,
+      "task": "near_right",
+      "fault": "obstacle",
+      "prompt": "Bring the yellow piece to the near right bin",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 225,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.086
+    },
+    {
+      "seed": 193016,
+      "object": 0,
+      "task": "inspect",
+      "fault": null,
+      "prompt": "检查红色物体",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 132,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193021,
+      "object": 1,
+      "task": "left",
+      "fault": "obstacle",
+      "prompt": "Bring the green piece to the left bin",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 216,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0862
+    },
+    {
+      "seed": 193026,
+      "object": 1,
+      "task": "right",
+      "fault": null,
+      "prompt": "帮我把黄色物体送去右区",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 166,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193031,
+      "object": 1,
+      "task": "near_left",
+      "fault": "obstacle",
+      "prompt": "Bring the red piece to the near left bin",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 229,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0911
+    },
+    {
+      "seed": 193032,
+      "object": 1,
+      "task": "near_right",
+      "fault": null,
+      "prompt": "帮我把蓝色物体送去右近区",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 174,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193037,
+      "object": 1,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 166,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0896
+    },
+    {
+      "seed": 193042,
+      "object": 2,
+      "task": "left",
+      "fault": null,
+      "prompt": "帮我把红色物体送去左区",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 183,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193047,
+      "object": 2,
+      "task": "right",
+      "fault": "obstacle",
+      "prompt": "Bring the blue piece to the right bin",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 215,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.1158
+    },
+    {
+      "seed": 193048,
+      "object": 2,
+      "task": "near_left",
+      "fault": null,
+      "prompt": "帮我把绿色物体送去左近区",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 195,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193053,
+      "object": 2,
+      "task": "near_right",
+      "fault": "obstacle",
+      "prompt": "Bring the yellow piece to the near right bin",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 227,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.1139
+    },
+    {
+      "seed": 193058,
+      "object": 2,
+      "task": "inspect",
+      "fault": null,
+      "prompt": "检查红色物体",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 143,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193063,
+      "object": 3,
+      "task": "left",
+      "fault": "obstacle",
+      "prompt": "Bring the green piece to the left bin",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 216,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0717
+    },
+    {
+      "seed": 193064,
+      "object": 3,
+      "task": "right",
+      "fault": null,
+      "prompt": "帮我把黄色物体送去右区",
+      "review": true,
+      "family": "bevel",
+      "success": true,
+      "reason": "verified",
+      "steps": 183,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193069,
+      "object": 3,
+      "task": "near_left",
+      "fault": "obstacle",
+      "prompt": "Bring the red piece to the near left bin",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 229,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.074
+    },
+    {
+      "seed": 193074,
+      "object": 3,
+      "task": "near_right",
+      "fault": null,
+      "prompt": "帮我把蓝色物体送去右近区",
+      "review": true,
+      "family": "hull",
+      "success": true,
+      "reason": "verified",
+      "steps": 195,
+      "lifted": true,
+      "settled": true,
+      "clearance": 1.0
+    },
+    {
+      "seed": 193079,
+      "object": 3,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": false,
+      "reason": "collision",
+      "steps": 125,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0429
+    },
+    {
+      "seed": 194000,
+      "object": 0,
+      "task": "left",
+      "fault": "blind",
+      "prompt": "帮我把红色物体送去左区",
+      "review": true,
+      "family": "hexagon",
+      "success": false,
+      "reason": "vision_lost",
+      "steps": 8,
+      "lifted": false,
+      "settled": false,
+      "clearance": 1.0
+    },
+    {
+      "seed": 194001,
+      "object": 1,
+      "task": "right",
+      "fault": "blind",
+      "prompt": "帮我把绿色物体送去右区",
+      "review": true,
+      "family": "bevel",
+      "success": false,
+      "reason": "vision_lost",
+      "steps": 8,
+      "lifted": false,
+      "settled": false,
+      "clearance": 1.0
+    },
+    {
+      "seed": 194002,
+      "object": 2,
+      "task": "near_left",
+      "fault": "blind",
+      "prompt": "帮我把红色物体送去左近区",
+      "review": true,
+      "family": "round",
+      "success": false,
+      "reason": "vision_lost",
+      "steps": 8,
+      "lifted": false,
+      "settled": false,
+      "clearance": 1.0
+    },
+    {
+      "seed": 194003,
+      "object": 3,
+      "task": "near_right",
+      "fault": "blind",
+      "prompt": "帮我把绿色物体送去右近区",
+      "review": true,
+      "family": "hull",
+      "success": false,
+      "reason": "vision_lost",
+      "steps": 8,
+      "lifted": false,
+      "settled": false,
+      "clearance": 1.0
+    }
+  ]
+}

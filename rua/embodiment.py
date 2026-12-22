@@ -101,7 +101,7 @@ class DynamicObstacle:
 
 @dataclass
 class ActionCommand:
-    """Standardized 4D continuous end-effector delta command (+ optional wrist tilt)."""
+    """Standardized 4D continuous end-effector delta command (+ optional wrist tilt & contact push)."""
 
     dx: float = 0.0
     dy: float = 0.0
@@ -109,6 +109,7 @@ class ActionCommand:
     gripper_cmd: float = 0.0  # -1 close, 0 hold, +1 open (or target delta)
     tilt: float = 0.0  # wrist pour tilt radians
     source: str = "idle"  # "jepa_mpc" | "fast_reflex" | "manual" | "estop"
+    push_contact: bool = False  # Enable physical non-prehensile push/tap impulse on ungrasped objects
 
 
 class RobotAdapter(ABC):
@@ -143,6 +144,10 @@ class SimTabletopAdapter(RobotAdapter):
     EE_Z_BOUNDS = (0.045, 0.52)
 
     BASE_POS = (float(BASE_POS[0]), float(BASE_POS[1]), float(BASE_POS[2]))
+    PHYSICS_VERSION = 2
+    physics_version = PHYSICS_VERSION
+    PUSH_RADIUS = .052
+    VELOCITY_RESPONSE = 16.0
     MAX_EE_SPEED = 0.52  # m/s
 
     def __init__(self) -> None:
@@ -383,7 +388,7 @@ class SimTabletopAdapter(RobotAdapter):
             vz = (cmd.dz * scale) / max(dt, 1e-3)
 
             # First-order physical inertia lag
-            alpha = min(1.0, dt * 16.0)
+            alpha = min(1.0, dt * self.VELOCITY_RESPONSE)
             self.ee_vel[0] += (vx - self.ee_vel[0]) * alpha
             self.ee_vel[1] += (vy - self.ee_vel[1]) * alpha
             self.ee_vel[2] += (vz - self.ee_vel[2]) * alpha
@@ -395,10 +400,10 @@ class SimTabletopAdapter(RobotAdapter):
             # Wrist tilt smoothing
             self.wrist_tilt += (cmd.tilt - self.wrist_tilt) * min(1.0, dt * 10.0)
 
-            # Gripper actuation
+            # Gripper actuation (suppress accidental grasp while performing non-prehensile push_contact!)
             if abs(cmd.gripper_cmd) > 1e-3:
                 self.gripper = max(0.0, min(1.0, self.gripper + cmd.gripper_cmd * dt * 3.8))
-                if self.gripper < 0.38 and self.held_object_id is None:
+                if self.gripper < 0.38 and self.held_object_id is None and not cmd.push_contact:
                     self._attempt_grasp()
                 elif self.gripper > 0.62 and self.held_object_id is not None:
                     self._release_held()
@@ -422,7 +427,9 @@ class SimTabletopAdapter(RobotAdapter):
                 self.ee_pos[1] += (ody / odist) * push
                 self.ee_pos[2] = max(self.EE_Z_BOUNDS[0], self.ee_pos[2] + (odz / odist) * push)
 
-        # Update object physics (grasped follow + gravity + stacking support)
+        # Update object physics (grasped follow + non-prehensile push contact + gravity + stacking support)
+        ee_lat_speed = math.hypot(self.ee_vel[0], self.ee_vel[1])
+        allow_push = bool(cmd.push_contact) and self.held_object_id is None and not self.estop_active
         for oid, obj in self.objects.items():
             if obj.grasped and oid == self.held_object_id:
                 obj.pos[0] = self.ee_pos[0]
@@ -430,14 +437,34 @@ class SimTabletopAdapter(RobotAdapter):
                 obj.pos[2] = max(obj.height * 0.5, self.ee_pos[2] - obj.height * 0.12)
                 obj.vel = list(self.ee_vel)
             else:
+                if allow_push and self.ee_pos[2] <= obj.pos[2] + obj.height * 0.65 + 0.068:
+                    cdx = obj.pos[0] - self.ee_pos[0]
+                    cdy = obj.pos[1] - self.ee_pos[1]
+                    cdist = math.hypot(cdx, cdy)
+                    contact_r = obj.radius + self.PUSH_RADIUS
+                    if 1e-5 < cdist < contact_r:
+                        nx, ny = cdx / cdist, cdy / cdist
+                        overlap = contact_r - cdist
+                        obj.pos[0] = max(self.TABLE_X_BOUNDS[0] + 0.04, min(self.TABLE_X_BOUNDS[1] - 0.04, obj.pos[0] + nx * overlap * 0.92))
+                        obj.pos[1] = max(self.TABLE_Y_BOUNDS[0] + 0.04, min(self.TABLE_Y_BOUNDS[1] - 0.04, obj.pos[1] + ny * overlap * 0.92))
+                        push_v = max(0.10, ee_lat_speed * 0.98)
+                        obj.vel[0] = nx * push_v
+                        obj.vel[1] = ny * push_v
                 # Support height: table (0.0) or another object directly underneath (stacking!)
                 support_z = 0.0
                 for other_id, other in self.objects.items():
                     if other_id == oid or other.grasped:
                         continue
                     horiz = math.hypot(obj.pos[0] - other.pos[0], obj.pos[1] - other.pos[1])
-                    if horiz < (obj.radius + other.radius) * 0.62 and obj.pos[2] >= other.pos[2] + other.height * 0.35:
-                        support_z = max(support_z, other.pos[2] + other.height * 0.5)
+                    if horiz >= (obj.radius + other.radius) * 0.62:
+                        continue
+                    top = other.pos[2] + other.height * 0.5
+                    # A lateral overlap must not lift a standing bottle onto a passing cube.
+                    # Retain the old centre-height rule only for legacy command traces.
+                    above = (obj.pos[2] >= other.pos[2] + other.height * 0.35
+                             if self.physics_version == 1 else obj.pos[2] - obj.height * 0.5 >= top - .005)
+                    if above:
+                        support_z = max(support_z, top)
 
                 rest_z = support_z + obj.height * 0.5
                 if obj.pos[2] > rest_z + 1e-4:

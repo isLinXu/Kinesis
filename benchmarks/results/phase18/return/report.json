@@ -1,0 +1,77 @@
+{
+  "metrics": {
+    "task": {
+      "inspect": [
+        3,
+        3
+      ]
+    },
+    "family": {
+      "hexagon": [
+        2,
+        2
+      ],
+      "round": [
+        1,
+        1
+      ]
+    },
+    "fault": {
+      "obstacle": [
+        3,
+        3
+      ]
+    },
+    "successes": 3,
+    "trials": 3,
+    "reviewed": 3,
+    "blind_stops": 0
+  },
+  "rows": [
+    {
+      "seed": 193037,
+      "object": 1,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 243,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0945
+    },
+    {
+      "seed": 193079,
+      "object": 3,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the green block",
+      "review": true,
+      "family": "hexagon",
+      "success": true,
+      "reason": "verified",
+      "steps": 257,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0869
+    },
+    {
+      "seed": 195063,
+      "object": 1,
+      "task": "inspect",
+      "fault": "obstacle",
+      "prompt": "Inspect the red block",
+      "review": true,
+      "family": "round",
+      "success": true,
+      "reason": "verified",
+      "steps": 242,
+      "lifted": true,
+      "settled": true,
+      "clearance": 0.0955
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "verified": false,
+    "frames": 62,
+    "failure": {
+      "phase": "settle",
+      "tick": 224,
+      "obstacle": null,
+      "target": [
+        0.0,
+        -0.02,
+        0.38
+      ]
+    },
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 66,
+        "center": [
+          -0.03346,
+          -0.04803,
+          0.128
+        ],
+        "clearance": 0.11957
+      }
+    ],
+    "seed": 161003,
+    "fault": "obstacle",
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 224,
+    "reason": "placement_unverified",
+    "success": false,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 0.136
+  }
+]

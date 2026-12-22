@@ -59,6 +59,7 @@ class FrankaHILController:
         if mtype == "ping":
             return {
                 "type": "pong",
+                "peer_kind": "hil",
                 "supports_seq": True,
                 "session": self.session,
                 "frame": "kinesis_table_m",

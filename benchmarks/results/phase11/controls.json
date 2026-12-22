@@ -1,0 +1,277 @@
+[
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.16280208612103178,
+      "gentle": 0.06185402427604373,
+      "neighbors": [
+        510030,
+        510012,
+        510060,
+        510013
+      ]
+    },
+    "side_views": 25,
+    "side_recoveries": 10,
+    "risk_changes": 3,
+    "recovered": 7,
+    "success": true,
+    "reason": "verified",
+    "steps": 255,
+    "relocks": 1,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 52,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8699,
+    "predicted_mm": 0.6389,
+    "seed": 530000,
+    "fault": "late_shift",
+    "actual_mm": 5.3,
+    "settled": true,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 39
+    },
+    "peak_n": 19.7085,
+    "interaction": {
+      "n": 35,
+      "rigid_sse": 1.6905211133223923e-09,
+      "relative_sse": 1.8252626806533587e-06,
+      "previous_sse": 0.07273854000000002,
+      "force_sse": 1.9715593908061655
+    }
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1488366805435096,
+      "gentle": 0.0636294815573855,
+      "neighbors": [
+        510030,
+        510060,
+        510012
+      ]
+    },
+    "side_views": 27,
+    "side_recoveries": 16,
+    "risk_changes": 3,
+    "recovered": 11,
+    "success": true,
+    "reason": "verified",
+    "steps": 233,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 46,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.786,
+    "predicted_mm": 0.6558,
+    "seed": 530000,
+    "fault": "primary_loss",
+    "actual_mm": 5.43,
+    "settled": true,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 34
+    },
+    "peak_n": 19.9125,
+    "interaction": {
+      "n": 36,
+      "rigid_sse": 1.5195826550384732e-09,
+      "relative_sse": 1.5244899353115836e-06,
+      "previous_sse": 0.29050608000000067,
+      "force_sse": 1.5894153864034666
+    }
+  },
+  {
+    "retry": null,
+    "lift_choice": null,
+    "side_views": 0,
+    "side_recoveries": 0,
+    "risk_changes": 0,
+    "recovered": 0,
+    "success": false,
+    "reason": "missing_instance",
+    "steps": 0,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 0,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 0.0,
+    "predicted_mm": 0.0,
+    "seed": 530000,
+    "fault": "hide",
+    "actual_mm": 636.99,
+    "settled": false,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 1
+    },
+    "peak_n": 0
+  },
+  {
+    "retry": null,
+    "lift_choice": null,
+    "side_views": 1,
+    "side_recoveries": 0,
+    "risk_changes": 0,
+    "recovered": 0,
+    "success": false,
+    "reason": "ambiguous_target",
+    "steps": 3,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 3,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 0.2597,
+    "predicted_mm": 0.1525,
+    "seed": 530000,
+    "fault": "jump",
+    "actual_mm": 611.7,
+    "settled": false,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    },
+    "peak_n": 0
+  },
+  {
+    "retry": null,
+    "lift_choice": null,
+    "side_views": 5,
+    "side_recoveries": 6,
+    "risk_changes": 0,
+    "recovered": 3,
+    "success": false,
+    "reason": "neighbor_changed",
+    "steps": 32,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 5,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.8071,
+    "predicted_mm": 0.6387,
+    "seed": 530000,
+    "fault": "neighbor",
+    "actual_mm": 636.99,
+    "settled": false,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 7
+    },
+    "peak_n": 0
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1488366805435096,
+      "gentle": 0.0636294815573855,
+      "neighbors": [
+        510030,
+        510060,
+        510012
+      ]
+    },
+    "side_views": 8,
+    "side_recoveries": 7,
+    "risk_changes": 1,
+    "recovered": 4,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 72,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 17,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.0328,
+    "predicted_mm": 0.7794,
+    "seed": 530000,
+    "fault": "slip",
+    "actual_mm": 741.79,
+    "settled": false,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 11
+    },
+    "peak_n": 19.9125,
+    "interaction": {
+      "n": 16,
+      "rigid_sse": 8.326154115920733e-10,
+      "relative_sse": 1.5026470340021197e-06,
+      "previous_sse": 0.2590776700000003,
+      "force_sse": 1.4066585047779658
+    }
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.1488366805435096,
+      "gentle": 0.0636294815573855,
+      "neighbors": [
+        510030,
+        510060,
+        510012
+      ]
+    },
+    "side_views": 29,
+    "side_recoveries": 8,
+    "risk_changes": 3,
+    "recovered": 4,
+    "success": false,
+    "reason": "placement_unverified",
+    "steps": 227,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 40,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.8351,
+    "predicted_mm": 0.6632,
+    "seed": 530000,
+    "fault": "blind_end",
+    "actual_mm": 5.43,
+    "settled": true,
+    "audit": {
+      "verified": false,
+      "settled": true,
+      "frames": 32
+    },
+    "peak_n": 19.9125,
+    "interaction": {
+      "n": 36,
+      "rigid_sse": 1.5195826550384732e-09,
+      "relative_sse": 1.5244899353115836e-06,
+      "previous_sse": 0.29050608000000067,
+      "force_sse": 1.5894153864034666
+    }
+  }
+]

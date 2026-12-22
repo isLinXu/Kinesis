@@ -1,0 +1,22 @@
+{
+  "verified": 12,
+  "replanned": 4,
+  "blind_stops": 4,
+  "skills": {
+    "aligned": {
+      "state": "retired",
+      "trials": 4,
+      "wins": 0,
+      "score": 0.16666666666666666
+    },
+    "overlap": {
+      "state": "active",
+      "trials": 4,
+      "wins": 4,
+      "score": 0.8333333333333334
+    }
+  },
+  "simulation_only": true,
+  "motion_authorized": false,
+  "ui_ticks": 809
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 172000,
+    "prompt": "请把蓝色积木放到右侧",
+    "colors": [
+      "red",
+      "blue"
+    ],
+    "scores": [
+      3e-06,
+      1.9e-05,
+      5e-06,
+      0.999973,
+      0.0
+    ]
+  },
+  {
+    "seed": 172001,
+    "prompt": "Move the blue bar to the left bin",
+    "colors": [
+      "blue",
+      "green"
+    ],
+    "scores": [
+      0.858732,
+      0.141136,
+      9.2e-05,
+      3.2e-05,
+      7e-06
+    ]
+  },
+  {
+    "seed": 172002,
+    "prompt": "Place the yellow piece in the right bin",
+    "colors": [
+      "green",
+      "yellow"
+    ],
+    "scores": [
+      4e-06,
+      2e-05,
+      1.3e-05,
+      0.999963,
+      0.0
+    ]
+  },
+  {
+    "seed": 172003,
+    "prompt": "把黄色那根送去左边",
+    "colors": [
+      "yellow",
+      "red"
+    ],
+    "scores": [
+      0.896086,
+      0.099414,
+      0.001229,
+      0.00315,
+      0.000121
+    ]
+  }
+]

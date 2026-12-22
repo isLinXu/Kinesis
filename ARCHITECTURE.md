@@ -1,5 +1,7 @@
 # Kinesis: 面向具身智能的实时全双工世界模型机器人智能体架构设计
 
+工程实现与复现指南 · [第一阶段执行与验证](docs/KINESIS_PHASE1_ZH.md) · [第二阶段统一状态、技能引擎与回合检查器](docs/KINESIS_PHASE2_ZH.md) · [第三阶段三维复盘与闭环恢复](docs/KINESIS_PHASE3_ZH.md) · [第四阶段相机反馈、多目标任务与迁移检查](docs/KINESIS_PHASE4_ZH.md) · [第五阶段相机标定与闭环验收](docs/KINESIS_PHASE5_ZH.md) · [第六阶段接触仿真、RGB-D 与失败复用](docs/KINESIS_PHASE6_ZH.md) · [第七阶段统一 Panda 仿真、多物体感知与策略评估](docs/KINESIS_PHASE7_ZH.md) · [第八阶段视觉自主抓放与世界模型校准](docs/KINESIS_PHASE8_ZH.md) · [第九阶段多步 MPC、持续跟踪与长期经验](docs/KINESIS_PHASE9_ZH.md) · [第十阶段物体动力学、风险 MPC 与多视角回放](docs/KINESIS_PHASE10_ZH.md) · [第十一阶段接触动力学与失败经验复用](docs/KINESIS_PHASE11_ZH.md) · [第十二阶段多步接触、堆叠取件与任务恢复](docs/KINESIS_PHASE12_ZH.md) · [第十三阶段任务图规划与自主技能发现](docs/KINESIS_PHASE13_ZH.md) · [第十四阶段空间推理、多目标重排与持续技能学习](docs/KINESIS_PHASE14_ZH.md) · [第十五阶段中文任务、双支撑与运动中视觉修正](docs/KINESIS_PHASE15_ZH.md) · [第十六阶段视觉语言动作策略、点云抓取与动态避障](docs/KINESIS_PHASE16_ZH.md) · [第十七阶段多模态模型、斜面抓取与离线策略学习](docs/KINESIS_PHASE17_ZH.md) · [第十八阶段多任务示范、全程策略与异形抓取](docs/KINESIS_PHASE18_ZH.md)
+
 ## 1. RUA（Robot-Using Agent）的形式化定义
 
 > **Kinesis** 是面向连续物理时空、部分可观测多视角感知与多具身硬件协同的**实时全双工具身机器人智能体（Robot-Using Agent, RUA）**，统一融合了 **Omni 全双工流式交互（含 Earlybird-29M 80ms 预测式 ASR）**、**Kinesis-JEPA v2 潜在空间世界模型（EMA + VICReg + Roll-JEPA 4×4 BPTT + ZT-CTA 切空间）**、**双速具身智能体与时空记忆**，以及**面向 7-DOF 机械臂 / 5 指灵巧手 / NVIDIA Microduck 桌面机器人的三通道统一设备抽象层（DAL）**。

@@ -1,0 +1,167 @@
+[
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.014,
+      "normal": 0.015804055147781694,
+      "gentle": 0.09563835566510377,
+      "neighbors": [
+        510130,
+        510064
+      ]
+    },
+    "side_views": 7,
+    "side_recoveries": 10,
+    "risk_changes": 1,
+    "recovered": 5,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 54,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 0,
+    "compensated": 0,
+    "changed": 16,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.5275,
+    "predicted_mm": 0.7501,
+    "seed": 530006,
+    "fault": "primary_loss",
+    "actual_mm": 624.74,
+    "settled": false,
+    "peak_n": 16.1695
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.24815098094674007,
+      "gentle": 0.058239361887875006,
+      "neighbors": [
+        510073,
+        510140,
+        510015,
+        510105,
+        510093,
+        510076,
+        510116
+      ]
+    },
+    "side_views": 15,
+    "side_recoveries": 3,
+    "risk_changes": 3,
+    "recovered": 1,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 150,
+    "relocks": 1,
+    "mode": "contact",
+    "selection": 4,
+    "compensated": 0,
+    "changed": 26,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9578,
+    "predicted_mm": 0.5134,
+    "seed": 530016,
+    "fault": "late_shift",
+    "actual_mm": 4.87,
+    "settled": false,
+    "peak_n": 21.6219,
+    "interaction": {
+      "n": 34,
+      "rigid_sse": 2.212106732061307e-05,
+      "relative_sse": 1.1662840199594109e-05,
+      "previous_sse": 3.9488441300000034,
+      "force_sse": 1.2668382529653035
+    }
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.007,
+      "normal": 0.21404883140716757,
+      "gentle": 0.13011121027931832,
+      "neighbors": [
+        510105,
+        510140,
+        510077,
+        510015,
+        510039,
+        510116,
+        510093,
+        510088
+      ]
+    },
+    "side_views": 18,
+    "side_recoveries": 12,
+    "risk_changes": 3,
+    "recovered": 5,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 137,
+    "relocks": 0,
+    "mode": "contact",
+    "selection": 5,
+    "compensated": 0,
+    "changed": 20,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9143,
+    "predicted_mm": 0.7295,
+    "seed": 530017,
+    "fault": "primary_loss",
+    "actual_mm": 3.03,
+    "settled": false,
+    "peak_n": 21.7892,
+    "interaction": {
+      "n": 38,
+      "rigid_sse": 1.5240046368617672e-05,
+      "relative_sse": 8.02191267926348e-06,
+      "previous_sse": 54.590905440000036,
+      "force_sse": 23.859114909370323
+    }
+  },
+  {
+    "retry": null,
+    "lift_choice": {
+      "limit": 0.014,
+      "normal": 0.08060681533017186,
+      "gentle": 0.05008700311675033,
+      "neighbors": [
+        510130,
+        510076,
+        510073
+      ]
+    },
+    "side_views": 15,
+    "side_recoveries": 5,
+    "risk_changes": 6,
+    "recovered": 4,
+    "success": false,
+    "reason": "lost_grip",
+    "steps": 156,
+    "relocks": 1,
+    "mode": "contact",
+    "selection": 5,
+    "compensated": 0,
+    "changed": 30,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 4.3493,
+    "predicted_mm": 0.6367,
+    "seed": 530023,
+    "fault": "late_shift",
+    "actual_mm": 2.53,
+    "settled": true,
+    "peak_n": 30.9566,
+    "interaction": {
+      "n": 19,
+      "rigid_sse": 3.362690680759354e-05,
+      "relative_sse": 9.266843024522593e-06,
+      "previous_sse": 494.61115179000006,
+      "force_sse": 227.3508360287649
+    }
+  }
+]

@@ -131,10 +131,14 @@ class FrankaPandaKinematics:
         target_pos: List[float],
         wrist_tilt: float = 0.0,
         iters: int = 8,
+        rotation=None,
     ) -> Tuple[np.ndarray, Dict[str, np.ndarray]]:
         """Solve smooth 7-DOF Franka IK via Nullspace Damped Least-Squares Jacobian."""
         p_des = np.asarray(target_pos, dtype=np.float64)
-        R_des = self._desired_tcp_rotation(p_des, wrist_tilt)
+        R_des = self._desired_tcp_rotation(p_des, wrist_tilt) if rotation is None else np.asarray(rotation,float)
+        if rotation is not None and (R_des.shape!=(3,3) or not np.isfinite(R_des).all()
+                or not np.allclose(R_des.T@R_des,np.eye(3),atol=1e-5) or np.linalg.det(R_des)<.999):
+            raise ValueError("invalid tool rotation")
 
         q = self.q.copy()
         damping = 0.045

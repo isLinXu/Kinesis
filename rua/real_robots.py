@@ -110,6 +110,7 @@ class FrankaUDPBridgeAdapter(PhysicalRobotDriver):
 
         self._supports_seq = False
         self.table_frame = False
+        self.peer_kind = "unknown"
         self.session = None
         self.velocity = [0.0] * 3
         self._feedback_at: Optional[float] = None
@@ -130,7 +131,7 @@ class FrankaUDPBridgeAdapter(PhysicalRobotDriver):
         return {**super().status(), "feedback": {
             "state": state, "age_ms": None if age is None else round(age, 2),
             "consecutive_misses": self._misses, "timeouts": self._timeouts,
-            "sequence_supported": self._supports_seq,
+            "sequence_supported": self._supports_seq, "peer_kind": self.peer_kind,
             "max_joint_error_rad": self._joint_error,
         }}
 
@@ -175,6 +176,8 @@ class FrankaUDPBridgeAdapter(PhysicalRobotDriver):
             if resp.get("estop"):
                 raise ValueError("Bridge stop latched: " + str(resp.get("stop_reason", "estop")))
             self.session = resp.get("session")
+            self.peer_kind = ("hil" if resp.get("peer_kind") == "hil" or "HIL" in str(resp.get("robot", "")).upper()
+                              else "physical_declared" if resp.get("peer_kind") == "physical" else "unknown")
             self._supports_seq = resp.get("supports_seq") is True
             self.table_frame = self._supports_seq and resp.get("frame") == "kinesis_table_m"
             if self.table_frame:

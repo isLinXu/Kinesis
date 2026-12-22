@@ -1,0 +1,530 @@
+[
+  {
+    "review": {
+      "verified": false,
+      "settled": false,
+      "frames": 3
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        0.18575,
+        0.1058,
+        0.09485
+      ],
+      "rotation": [
+        [
+          -0.69043984,
+          0.70608347,
+          0.15728623
+        ],
+        [
+          0.71243937,
+          0.70140905,
+          -0.02134209
+        ],
+        [
+          -0.12539128,
+          0.09732147,
+          -0.98732242
+        ]
+      ],
+      "aperture": 0.05248,
+      "points": 682
+    },
+    "seed": 172000,
+    "fault": "blind",
+    "steps": 8,
+    "reason": "vision_lost",
+    "settled": false,
+    "success": false,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 8,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 46
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        0.18575,
+        0.1058,
+        0.09485
+      ],
+      "rotation": [
+        [
+          -0.69043984,
+          0.70608347,
+          0.15728623
+        ],
+        [
+          0.71243937,
+          0.70140905,
+          -0.02134209
+        ],
+        [
+          -0.12539128,
+          0.09732147,
+          -0.98732242
+        ]
+      ],
+      "aperture": 0.05248,
+      "points": 682
+    },
+    "seed": 172000,
+    "fault": null,
+    "steps": 162,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 21,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 53
+    },
+    "splines": 30,
+    "pose": {
+      "tcp": [
+        0.18575,
+        0.1058,
+        0.09485
+      ],
+      "rotation": [
+        [
+          -0.69043984,
+          0.70608347,
+          0.15728623
+        ],
+        [
+          0.71243937,
+          0.70140905,
+          -0.02134209
+        ],
+        [
+          -0.12539128,
+          0.09732147,
+          -0.98732242
+        ]
+      ],
+      "aperture": 0.05248,
+      "points": 682
+    },
+    "seed": 172000,
+    "fault": "obstacle",
+    "steps": 189,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 0.14,
+    "motion_authorized": false,
+    "attention_steps": 21,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": false,
+      "settled": false,
+      "frames": 3
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        -0.19318,
+        0.10701,
+        0.09446
+      ],
+      "rotation": [
+        [
+          0.3974452,
+          0.90292393,
+          0.16360223
+        ],
+        [
+          0.9101228,
+          -0.41063262,
+          0.05529314
+        ],
+        [
+          0.11710591,
+          0.12692212,
+          -0.98497562
+        ]
+      ],
+      "aperture": 0.05932,
+      "points": 679
+    },
+    "seed": 172001,
+    "fault": "blind",
+    "steps": 8,
+    "reason": "vision_lost",
+    "settled": false,
+    "success": false,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 8,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 48
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        -0.19318,
+        0.10701,
+        0.09446
+      ],
+      "rotation": [
+        [
+          0.3974452,
+          0.90292393,
+          0.16360223
+        ],
+        [
+          0.9101228,
+          -0.41063262,
+          0.05529314
+        ],
+        [
+          0.11710591,
+          0.12692212,
+          -0.98497562
+        ]
+      ],
+      "aperture": 0.05932,
+      "points": 679
+    },
+    "seed": 172001,
+    "fault": null,
+    "steps": 163,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 20,
+    "fallback": 1
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 53
+    },
+    "splines": 29,
+    "pose": {
+      "tcp": [
+        -0.19318,
+        0.10701,
+        0.09446
+      ],
+      "rotation": [
+        [
+          0.3974452,
+          0.90292393,
+          0.16360223
+        ],
+        [
+          0.9101228,
+          -0.41063262,
+          0.05529314
+        ],
+        [
+          0.11710591,
+          0.12692212,
+          -0.98497562
+        ]
+      ],
+      "aperture": 0.05932,
+      "points": 679
+    },
+    "seed": 172001,
+    "fault": "obstacle",
+    "steps": 190,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 0.1337,
+    "motion_authorized": false,
+    "attention_steps": 20,
+    "fallback": 1
+  },
+  {
+    "review": {
+      "verified": false,
+      "settled": false,
+      "frames": 3
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        0.20124,
+        0.10012,
+        0.09499
+      ],
+      "rotation": [
+        [
+          -0.39312174,
+          0.91323097,
+          -0.10707236
+        ],
+        [
+          0.91257636,
+          0.40176243,
+          0.07610082
+        ],
+        [
+          0.11251528,
+          -0.06779482,
+          -0.99133454
+        ]
+      ],
+      "aperture": 0.05297,
+      "points": 663
+    },
+    "seed": 172002,
+    "fault": "blind",
+    "steps": 8,
+    "reason": "vision_lost",
+    "settled": false,
+    "success": false,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 8,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 47
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        0.20124,
+        0.10012,
+        0.09499
+      ],
+      "rotation": [
+        [
+          -0.39312174,
+          0.91323097,
+          -0.10707236
+        ],
+        [
+          0.91257636,
+          0.40176243,
+          0.07610082
+        ],
+        [
+          0.11251528,
+          -0.06779482,
+          -0.99133454
+        ]
+      ],
+      "aperture": 0.05297,
+      "points": 663
+    },
+    "seed": 172002,
+    "fault": null,
+    "steps": 163,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 20,
+    "fallback": 1
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 53
+    },
+    "splines": 29,
+    "pose": {
+      "tcp": [
+        0.20124,
+        0.10012,
+        0.09499
+      ],
+      "rotation": [
+        [
+          -0.39312174,
+          0.91323097,
+          -0.10707236
+        ],
+        [
+          0.91257636,
+          0.40176243,
+          0.07610082
+        ],
+        [
+          0.11251528,
+          -0.06779482,
+          -0.99133454
+        ]
+      ],
+      "aperture": 0.05297,
+      "points": 663
+    },
+    "seed": 172002,
+    "fault": "obstacle",
+    "steps": 190,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 0.1406,
+    "motion_authorized": false,
+    "attention_steps": 20,
+    "fallback": 1
+  },
+  {
+    "review": {
+      "verified": false,
+      "settled": false,
+      "frames": 3
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        -0.18167,
+        0.1251,
+        0.09515
+      ],
+      "rotation": [
+        [
+          0.35094514,
+          0.93589296,
+          -0.03068998
+        ],
+        [
+          0.93019846,
+          -0.34467056,
+          0.12622615
+        ],
+        [
+          0.10755623,
+          -0.07284623,
+          -0.99152664
+        ]
+      ],
+      "aperture": 0.04897,
+      "points": 590
+    },
+    "seed": 172003,
+    "fault": "blind",
+    "steps": 8,
+    "reason": "vision_lost",
+    "settled": false,
+    "success": false,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 8,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 47
+    },
+    "splines": 0,
+    "pose": {
+      "tcp": [
+        -0.18167,
+        0.1251,
+        0.09515
+      ],
+      "rotation": [
+        [
+          0.35094514,
+          0.93589296,
+          -0.03068998
+        ],
+        [
+          0.93019846,
+          -0.34467056,
+          0.12622615
+        ],
+        [
+          0.10755623,
+          -0.07284623,
+          -0.99152664
+        ]
+      ],
+      "aperture": 0.04897,
+      "points": 590
+    },
+    "seed": 172003,
+    "fault": null,
+    "steps": 166,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 1.0,
+    "motion_authorized": false,
+    "attention_steps": 21,
+    "fallback": 0
+  },
+  {
+    "review": {
+      "verified": true,
+      "settled": true,
+      "frames": 54
+    },
+    "splines": 31,
+    "pose": {
+      "tcp": [
+        -0.18167,
+        0.1251,
+        0.09515
+      ],
+      "rotation": [
+        [
+          0.35094514,
+          0.93589296,
+          -0.03068998
+        ],
+        [
+          0.93019846,
+          -0.34467056,
+          0.12622615
+        ],
+        [
+          0.10755623,
+          -0.07284623,
+          -0.99152664
+        ]
+      ],
+      "aperture": 0.04897,
+      "points": 590
+    },
+    "seed": 172003,
+    "fault": "obstacle",
+    "steps": 193,
+    "reason": "verified",
+    "settled": true,
+    "success": true,
+    "clearance": 0.1346,
+    "motion_authorized": false,
+    "attention_steps": 21,
+    "fallback": 0
+  }
+]

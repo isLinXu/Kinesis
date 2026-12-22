@@ -274,6 +274,20 @@ class ActionConditionedJEPA:
             grad_W2 = (err.T @ h) / n_samples
             self.W2 -= 0.08 * np.clip(grad_W2, -0.5, 0.5)
 
+    def predict_tcp(self, before, action):
+        """One-step Cartesian readout with the same origin correction as CEM."""
+        z = self.encode_context(self.state_vector_from_obs(before))
+        future, _ = self.predict_next(z, np.asarray(action, dtype=np.float64))
+        return (np.asarray(before["robot"]["ee_pos"]) + self.W_probe @ (future-z)).tolist()
+
+    def shadow_score(self, before, action, after):
+        """Score the observed transition with pre-update weights, without sampling or learning."""
+        z = self.encode_context(self.state_vector_from_obs(before))
+        predicted, _ = self.predict_next(z, np.asarray(action, dtype=np.float64))
+        target = self.encode_target(self.state_vector_from_obs(after))
+        return {"latent_rmse": float(np.sqrt(np.mean((predicted-target)**2))),
+                "visual": dict(self.metrics.visual_mpc)}
+
     def observe_and_learn(self, obs: Dict[str, Any], executed_action: Optional[List[float]] = None) -> Dict[str, Any]:
         """Compute current latent z_t, measure JEPA Surprise E_t, and run 1 online SGD step."""
         s_t = self.state_vector_from_obs(obs)
@@ -562,9 +576,15 @@ class ActionConditionedJEPA:
 
             if (iteration == iters - 1 and self.world_hint is not None
                     and obs["robot"].get("state_source") == "simulation"):
-                total_cost, self.metrics.visual_mpc = rerank(
+                adjusted, info = rerank(
                     self.world_hint, samples, total_cost, coll_cost, bound_cost, ee_curr,
-                    ee_goal, dt, self.cfg.visual_mpc_weight, elites_n)
+                    ee_goal, dt, self.cfg.visual_mpc_weight or (1. if self.cfg.shadow_mode else 0.), elites_n)
+                if self.cfg.shadow_mode:
+                    self.metrics.visual_mpc = {**info, "shadow": True,
+                        "would_apply": info["applied"], "would_change": info["changed"],
+                        "applied": False, "changed": False}
+                else:
+                    total_cost, self.metrics.visual_mpc = adjusted, info
             elite_idx = np.argsort(total_cost)[:elites_n]
             elite_samples = samples[elite_idx]
             mean = 0.72 * np.mean(elite_samples, axis=0) + 0.28 * mean

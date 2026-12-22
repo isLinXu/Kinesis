@@ -1,0 +1,329 @@
+{
+  "sources": [
+    610000
+  ],
+  "macros": {
+    "free-clear": {
+      "actions": [
+        "approach",
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "above-free": {
+      "actions": [
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "free-open": {
+      "actions": [
+        "approach",
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "aligned-free": {
+      "actions": [
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "above-clear": {
+      "actions": [
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "free-down": {
+      "actions": [
+        "approach",
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place"
+      ],
+      "support": 2
+    },
+    "aligned-clear": {
+      "actions": [
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "held-free": {
+      "actions": [
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "above-open": {
+      "actions": [
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "free-arrived": {
+      "actions": [
+        "approach",
+        "lower",
+        "close",
+        "lift",
+        "carry"
+      ],
+      "support": 2
+    },
+    "raised-free": {
+      "actions": [
+        "carry",
+        "place",
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "aligned-open": {
+      "actions": [
+        "close",
+        "lift",
+        "carry",
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "held-clear": {
+      "actions": [
+        "lift",
+        "carry",
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "above-down": {
+      "actions": [
+        "lower",
+        "close",
+        "lift",
+        "carry",
+        "place"
+      ],
+      "support": 2
+    },
+    "free-raised": {
+      "actions": [
+        "approach",
+        "lower",
+        "close",
+        "lift"
+      ],
+      "support": 2
+    },
+    "raised-clear": {
+      "actions": [
+        "carry",
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "aligned-down": {
+      "actions": [
+        "close",
+        "lift",
+        "carry",
+        "place"
+      ],
+      "support": 2
+    },
+    "held-open": {
+      "actions": [
+        "lift",
+        "carry",
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "above-arrived": {
+      "actions": [
+        "lower",
+        "close",
+        "lift",
+        "carry"
+      ],
+      "support": 2
+    },
+    "arrived-free": {
+      "actions": [
+        "place",
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "free-held": {
+      "actions": [
+        "approach",
+        "lower",
+        "close"
+      ],
+      "support": 2
+    },
+    "raised-open": {
+      "actions": [
+        "carry",
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "aligned-arrived": {
+      "actions": [
+        "close",
+        "lift",
+        "carry"
+      ],
+      "support": 2
+    },
+    "held-down": {
+      "actions": [
+        "lift",
+        "carry",
+        "place"
+      ],
+      "support": 2
+    },
+    "above-raised": {
+      "actions": [
+        "lower",
+        "close",
+        "lift"
+      ],
+      "support": 2
+    },
+    "arrived-clear": {
+      "actions": [
+        "place",
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "down-free": {
+      "actions": [
+        "release",
+        "retreat",
+        "clear_view"
+      ],
+      "support": 2
+    },
+    "free-aligned": {
+      "actions": [
+        "approach",
+        "lower"
+      ],
+      "support": 2
+    },
+    "raised-down": {
+      "actions": [
+        "carry",
+        "place"
+      ],
+      "support": 2
+    },
+    "aligned-raised": {
+      "actions": [
+        "close",
+        "lift"
+      ],
+      "support": 2
+    },
+    "held-arrived": {
+      "actions": [
+        "lift",
+        "carry"
+      ],
+      "support": 2
+    },
+    "above-held": {
+      "actions": [
+        "lower",
+        "close"
+      ],
+      "support": 2
+    },
+    "arrived-open": {
+      "actions": [
+        "place",
+        "release"
+      ],
+      "support": 2
+    },
+    "down-clear": {
+      "actions": [
+        "release",
+        "retreat"
+      ],
+      "support": 2
+    },
+    "open-free": {
+      "actions": [
+        "retreat",
+        "clear_view"
+      ],
+      "support": 3
+    }
+  }
+}

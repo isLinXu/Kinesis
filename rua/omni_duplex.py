@@ -82,6 +82,8 @@ DESKTOP_ROBOT_MARKERS = [
 DEXHAND_MARKERS = [
     "灵巧手", "五指", "手势", "dexhand", "dexterous hand", "inspire", "leap hand",
     "比耶", "ok手势", "比个ok", "握拳", "包络抓", "三指", "捏取", "平行夹爪",
+    "点赞", "竖大拇指", "大拇指", "摇滚", "比6", "比个6", "手指比心", "弹钢琴", "波浪指",
+    "比数字", "thumbs up", "rock on", "piano wave", "count ",
     "hand wave", "hand pinch", "hand open", "hand point", "hand ok", "hand peace",
     "hand fist", "hand grasp", "power grasp", "tripod grasp",
 ]
@@ -100,7 +102,11 @@ ENVIRONMENT_KEYWORDS = [
 ARM_MANIP_VERBS = [
     "放到", "放进", "搬到", "移到", "改放", "改拿", "改把", "别拿", "换成",
     "堆叠", "叠到", "倒进", "倒入", "整理桌面", "分类整理", "抓起", "拿起",
+    "画圆", "画个", "画一", "画心", "爱心", "五角星", "正方形", "三角形", "8字", "八字", "螺旋", "折线", "彩虹",
+    "推", "滑到", "敲", "点按", "摇晃", "摇一摇", "晃一晃", "挥手", "招手", "点头", "扫描桌面",
+    "交换", "互换", "对调", "排成", "摆成", "围成", "移动到", "坐标", "保存为", "存为技能", "自定义",
     "put ", "place ", "move ", "stack ", "pour ", "sort ", "pick ", "grab ", "set ", "tidy ", "clear ", "bring ",
+    "draw ", "push ", "slide ", "tap ", "knock ", "shake ", "wave ", "swap ", "arrange ", "line up", "orbit ", "trace ",
 ]
 COMPOUND_CONNECTORS = ["然后", "再把", "再让", "同时", "顺便", "并且", "并让", "一边", "and then", "while", "also", ";", "；"]
 
@@ -409,10 +415,13 @@ class OmniDuplexEngine:
                 return True
         return False
 
-    def on_partial_transcript(self, partial_text: str, source: str = "voice") -> Dict[str, Any]:
+    def on_partial_transcript(self, partial_text: str, source: str = "voice", *, revision: Optional[int] = None) -> Dict[str, Any]:
         """Act-Before-Finish: react to streaming partial utterances in <20ms."""
         t0 = time.perf_counter()
         normalized = EmbodiedASRNormalizer.normalize(partial_text, source=source)
+        if (revision is not None and revision != self.agent.intent_revision
+                and not self._has_active_stop_intent(normalized, partial=True)):
+            return {"triggered": None, "stale": True}
         self.partial_transcript = normalized
         self.vad_speaking = bool(self.partial_transcript)
         triggered = None
@@ -477,7 +486,7 @@ class OmniDuplexEngine:
         low = text.lower().strip()
 
         # Check resume first
-        if any(k == low or (k in low and len(low) <= 14) for k in RESUME_KEYWORDS):
+        if low.strip(" ，。！,.!") in RESUME_KEYWORDS:
             return "RESUME"
 
         # Explicit read-only / non-action Q&A guard ("不用动手直接告诉我", "回答我就行别停下手里的活")
@@ -498,8 +507,22 @@ class OmniDuplexEngine:
         has_compound = any(c in low for c in COMPOUND_CONNECTORS)
         secondary_hits = int(has_env_switch) + int(has_quad_ref) + int(has_desktop_ref) + int(has_dexhand_ref)
 
+        # Check saved custom skill match first (always route through DualSpeedAgent!)
+        has_custom_skill = self.agent.custom_skills.match_utterance(text) is not None
+        if has_custom_skill and not is_qa:
+            return "REDIRECT" if self.agent.is_busy() else "NEW_TASK"
+
         # Single-channel fast path ONLY when exclusively one secondary device/terrain is addressed
-        if secondary_hits == 1 and not has_arm_action and not has_compound and not is_qa:
+        # AND no open-ended custom geometry/coordinate/LLM synthesis is needed!
+        has_open_secondary = any(
+            k in low
+            for k in (
+                "正方形", "三角形", "圆圈", "画圆", "8字", "八字", "航点", "坐标", "旁边", "附近",
+                "自定义", "关节", "[", "(", "（", "square", "triangle", "circle", "figure8", "waypoint",
+                "sequence", "custom",
+            )
+        )
+        if secondary_hits == 1 and not has_arm_action and not has_compound and not is_qa and not has_open_secondary:
             if has_env_switch:
                 return "ENVIRONMENT_SWITCH"
             if has_quad_ref:
@@ -509,8 +532,8 @@ class OmniDuplexEngine:
             if has_dexhand_ref:
                 return "DEXHAND_CMD"
 
-        # Compound / cross-embodiment mission -> route directly into unified DualSpeedAgent planner!
-        if (secondary_hits >= 2 or (secondary_hits >= 1 and has_arm_action)) and not is_qa:
+        # Compound / cross-embodiment / open-secondary mission -> route directly into unified DualSpeedAgent planner!
+        if (secondary_hits >= 2 or (secondary_hits >= 1 and (has_arm_action or has_open_secondary))) and not is_qa:
             return "REDIRECT" if self.agent.is_busy() else "NEW_TASK"
 
         # Check pure stop/pause (negation-safe! Never triggers on '别停下' or '别动任何杯子')
@@ -527,8 +550,16 @@ class OmniDuplexEngine:
         if is_qa and not is_imperative:
             return "READ_ONLY_QA"
 
-        # Check Fast-Loop direct nudge
-        if any(m in low for m in NUDGE_MARKERS) and not is_imperative:
+        # Check Fast-Loop direct nudge (ONLY for short directional micro-nudges WITHOUT explicit distance/object/push/coords!)
+        has_explicit_measure = bool(re.search(r"\d+\s*(?:cm|mm|m|厘米|毫米|公分|米)", low))
+        if (
+            any(m in low for m in NUDGE_MARKERS)
+            and not is_imperative
+            and not has_target
+            and not has_explicit_measure
+            and "(" not in low
+            and "（" not in low
+        ):
             return "DIRECT_NUDGE"
 
         # If robot is already busy (or paused from partial stop), new command is a REDIRECT / BARGE-IN
@@ -537,10 +568,12 @@ class OmniDuplexEngine:
 
         return "NEW_TASK"
 
-    async def on_final_transcript(self, text: str, source: str = "voice") -> Dict[str, Any]:
+    async def on_final_transcript(self, text: str, source: str = "voice", *, revision: Optional[int] = None) -> Dict[str, Any]:
         """Process finalized utterance through the Full-Duplex Intent Arbiter."""
         t0 = time.perf_counter()
         cleaned = EmbodiedASRNormalizer.normalize(text, source=source)
+        if revision is not None and revision != self.agent.intent_revision and self._classify_intent(cleaned) != "HARD_STOP":
+            return {"ok": False, "stale": True, "intent": "STALE_ASR"}
         was_partial_stop = self._partial_stop_latched
         self.partial_transcript = ""
         self.vad_speaking = False
@@ -580,7 +613,7 @@ class OmniDuplexEngine:
 
         # 1. HARD STOP (synchronized across Arm + Dexterous Hand + Desktop Robot)
         if intent == "HARD_STOP":
-            if not was_partial_stop:
+            if not was_partial_stop or not self.env.estop_active or source == "button":
                 self.barge_in_count += 1
                 self.agent.suspend_active(f"语音安全急停：{cleaned}", estop=True)
             if self.dexhand is not None:
@@ -601,6 +634,9 @@ class OmniDuplexEngine:
             self._enqueue_tts(reply, "ESTOP", priority="critical")
             self.update_state_machine()
             return {"ok": True, "intent": intent, "reply": reply, "latency_ms": ms, "already_halted": was_partial_stop}
+
+        if self.agent.motion_blocked and intent not in ("RESUME", "READ_ONLY_QA"):
+            return {"ok": False, "intent": intent, "reply": "保持中，请先确认设备状态并明确说「继续」。"}
 
         # 1A. ENVIRONMENT / TERRAIN SWITCH — instant world switch!
         if intent == "ENVIRONMENT_SWITCH" and self.on_env_change is not None:
@@ -682,7 +718,7 @@ class OmniDuplexEngine:
                 and self.llm.is_remote_enabled()
                 and (wants_visual_vlm or (live_imgs and not any(m in low_q for m in QUADRUPED_MARKERS + DESKTOP_ROBOT_MARKERS + DEXHAND_MARKERS)))
             ):
-                obs = self.env.get_observation()
+                obs = self.agent.observe()
                 extra_ctx = {
                     "environment": self.terrain.snapshot() if self.terrain is not None else {},
                     "dexhand": self.dexhand.get_state() if self.dexhand is not None else {},
@@ -742,7 +778,7 @@ class OmniDuplexEngine:
                         f"{'已挂载于机械臂法兰' if hs['mounted_on_arm'] else '待机未挂载'}。"
                     )
                 else:
-                    obs = self.env.get_observation()
+                    obs = self.agent.observe()
                     extra_ctx = {
                         "environment": self.terrain.snapshot() if self.terrain is not None else {},
                         "safety_gate": dict(self.agent.safety_gate_stats),
@@ -784,6 +820,8 @@ class OmniDuplexEngine:
         if is_redirect:
             self.barge_in_count += 1
         plan_out = await self.agent.plan_and_dispatch(cleaned, is_redirect=is_redirect)
+        if plan_out.get("stale"):
+            return {**plan_out, "intent": "STALE_PLAN"}
         final_intent = str(plan_out.get("intent_override") or intent)
         self.last_intent = final_intent
         ms = (time.perf_counter() - t0) * 1000.0
@@ -934,6 +972,26 @@ class OmniDuplexEngine:
             gesture = "pinch"
         elif any(k in low for k in ["握拳", "拳头", "fist"]):
             gesture = "fist"
+        elif any(k in low for k in ["点赞", "竖大拇指", "大拇指", "thumbs up", "thumb up"]):
+            gesture = "thumbs_up"
+        elif any(k in low for k in ["摇滚", "rock"]):
+            gesture = "rock"
+        elif any(k in low for k in ["比6", "比个6", "六", "shaka", "call six"]):
+            gesture = "call_six"
+        elif any(k in low for k in ["比心", "finger heart", "heart pinch"]):
+            gesture = "heart_pinch"
+        elif any(k in low for k in ["弹钢琴", "波浪指", "钢琴", "piano"]):
+            gesture = "piano_wave"
+        elif any(k in low for k in ["数字1", "比1", "比个1", "count 1", "one finger"]):
+            gesture = "count_1"
+        elif any(k in low for k in ["数字2", "比2", "比个2", "count 2", "two finger"]):
+            gesture = "count_2"
+        elif any(k in low for k in ["数字3", "比3", "比个3", "count 3", "three finger"]):
+            gesture = "count_3"
+        elif any(k in low for k in ["数字4", "比4", "比个4", "count 4", "four finger"]):
+            gesture = "count_4"
+        elif any(k in low for k in ["数字5", "比5", "比个5", "count 5", "five finger"]):
+            gesture = "count_5"
         elif any(k in low for k in ["包络", "握紧", "抓紧", "power", "grasp"]):
             gesture = "power_grasp"
 

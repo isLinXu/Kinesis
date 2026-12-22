@@ -14,13 +14,28 @@ from rua.runtime import RUARuntime
 from rua.ws_server import RUAWebServer
 
 
-async def _serve(host: str, port: int, open_browser: bool) -> None:
+async def _serve(host: str, port: int, open_browser: bool, physics="tabletop", lift_bank=None, transition_bank=None, object_world=None, contact_world=None, lift_horizon=None) -> None:
     cfg = load_config()
     cfg.server.host = host
     cfg.server.port = port
 
-    runtime = RUARuntime(cfg)
+    runtime = RUARuntime(cfg, physics=physics)
+    if lift_bank:
+        from rua.tactile import LiftBank
+        runtime.env.lift_thresholds = LiftBank.load(lift_bank).thresholds()
     server = RUAWebServer(runtime)
+    if transition_bank:
+        from rua.transition_bank import TransitionBank
+        server.transition_weights = TransitionBank.load(transition_bank).weights()
+    if object_world:
+        from rua.object_world import ObjectWorld
+        server.object_world = ObjectWorld.load(object_world)
+    if contact_world:
+        from rua.contact_world import ContactModel
+        server.contact_world = ContactModel.load(contact_world)
+    if lift_horizon:
+        from rua.contact_horizon import LiftHorizon
+        server.lift_horizon = LiftHorizon.load(lift_horizon)
     bound_host, bound_port = await server.start()
     url = f"http://{bound_host}:{bound_port}"
 
@@ -58,10 +73,24 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1", help="Bind address (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8790, help="HTTP/WS port (default: 8790)")
     parser.add_argument("--open", action="store_true", help="Open the 3D Studio in your default browser")
+    parser.add_argument("--physics", choices=("tabletop", "mujoco"), default="tabletop")
+    parser.add_argument("--lift-bank", help="Frozen Panda simulation contact bank")
+    parser.add_argument("--transition-bank", help="Optional visual pick JEPA calibration")
+    parser.add_argument("--object-world", help="Optional four-object risk MPC checkpoint")
+    parser.add_argument("--contact-world",help="Optional Panda pad-based lift policy")
+    parser.add_argument("--lift-horizon",help="Five-step contact skill for simulated stack retrieval")
     args = parser.parse_args()
+    if args.lift_horizon and not args.object_world:
+        parser.error("--lift-horizon requires --object-world")
+    if args.contact_world and not args.object_world:
+        parser.error("--contact-world requires --object-world")
+    if args.object_world and not args.transition_bank:
+        parser.error("--object-world requires --transition-bank")
+    if args.lift_bank and args.physics != "mujoco":
+        parser.error("--lift-bank requires --physics mujoco")
 
     try:
-        asyncio.run(_serve(args.host, args.port, args.open))
+        asyncio.run(_serve(args.host, args.port, args.open, args.physics, args.lift_bank, args.transition_bank, args.object_world, args.contact_world, args.lift_horizon))
     except KeyboardInterrupt:
         sys.exit(0)
 

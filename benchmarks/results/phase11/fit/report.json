@@ -1,0 +1,860 @@
+{
+  "training": 144,
+  "training_failures": [
+    21.0,
+    9.0
+  ],
+  "test": 48,
+  "lift_steps": 2227,
+  "rigid_mm": 0.521413347120993,
+  "model_mm": 0.3716533570595422,
+  "previous_n": 0.9162681561984293,
+  "model_n": 0.801822656973159,
+  "rows": [
+    {
+      "seed": 510144,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.061737772970619435,
+        "gentle": 0.0904922523343198,
+        "neighbors": [
+          510071,
+          510060,
+          510064
+        ]
+      }
+    },
+    {
+      "seed": 510145,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2540168336816926,
+        "gentle": 0.09600441209204547,
+        "neighbors": [
+          510039,
+          510077,
+          510015,
+          510093,
+          510112,
+          510105,
+          510140,
+          510027
+        ]
+      }
+    },
+    {
+      "seed": 510146,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.13077395502935757,
+        "gentle": 0.01471259246085232,
+        "neighbors": [
+          510100,
+          510013,
+          510116
+        ]
+      }
+    },
+    {
+      "seed": 510147,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.06543105343001879,
+        "gentle": 0.01245056780390404,
+        "neighbors": [
+          510073
+        ]
+      }
+    },
+    {
+      "seed": 510148,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.12647647569325457,
+        "gentle": 0.013446579010106884,
+        "neighbors": [
+          510100,
+          510013,
+          510079
+        ]
+      }
+    },
+    {
+      "seed": 510149,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.06235981109620393,
+        "gentle": 0.07911888419299233,
+        "neighbors": [
+          510060,
+          510071
+        ]
+      }
+    },
+    {
+      "seed": 510150,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.04849018313044571,
+        "gentle": 0.013659094373583952,
+        "neighbors": [
+          510071
+        ]
+      }
+    },
+    {
+      "seed": 510151,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.048916241968289295,
+        "gentle": 0.14939113633135737,
+        "neighbors": [
+          510130,
+          510064,
+          510115
+        ]
+      }
+    },
+    {
+      "seed": 510152,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.25619481743148625,
+        "gentle": 0.04827525733808114,
+        "neighbors": [
+          510100,
+          510013,
+          510022,
+          510012,
+          510070,
+          510138
+        ]
+      }
+    },
+    {
+      "seed": 510153,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.06412401188602929,
+        "gentle": 0.12115991153298712,
+        "neighbors": [
+          510130,
+          510064,
+          510115
+        ]
+      }
+    },
+    {
+      "seed": 510154,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2221552127729652,
+        "gentle": 0.1805607117810064,
+        "neighbors": [
+          510112,
+          510039,
+          510089,
+          510063,
+          510077,
+          510118,
+          510088,
+          510022
+        ]
+      }
+    },
+    {
+      "seed": 510155,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.24275316482065243,
+        "gentle": 0.0720699335628457,
+        "neighbors": [
+          510039,
+          510112,
+          510077,
+          510015,
+          510093,
+          510105
+        ]
+      }
+    },
+    {
+      "seed": 510156,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.13930167563035462,
+        "gentle": 0.05785720870077537,
+        "neighbors": [
+          510012,
+          510030,
+          510060,
+          510013
+        ]
+      }
+    },
+    {
+      "seed": 510157,
+      "normal": true,
+      "gentle": false,
+      "policy": false,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.17981888071368818,
+        "gentle": 0.05226778143134068,
+        "neighbors": [
+          510116,
+          510100,
+          510140,
+          510073,
+          510079
+        ]
+      }
+    },
+    {
+      "seed": 510158,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.3148452818079837,
+        "gentle": 0.1742707999334824,
+        "neighbors": [
+          510100,
+          510022,
+          510088,
+          510079,
+          510138,
+          510070,
+          510089,
+          510116,
+          510063
+        ]
+      }
+    },
+    {
+      "seed": 510159,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.0581139715290941,
+        "gentle": 0.11412777039307209,
+        "neighbors": [
+          510130,
+          510064,
+          510115
+        ]
+      }
+    },
+    {
+      "seed": 510160,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.056834891612718375,
+        "gentle": 0.09948756573014755,
+        "neighbors": [
+          510064,
+          510130,
+          510115
+        ]
+      }
+    },
+    {
+      "seed": 510161,
+      "normal": true,
+      "gentle": false,
+      "policy": false,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.08178876905956423,
+        "gentle": 0.013882496876860422,
+        "neighbors": [
+          510071,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510162,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.08612020435960732,
+        "gentle": 0.014319866446041989,
+        "neighbors": [
+          510100,
+          510013
+        ]
+      }
+    },
+    {
+      "seed": 510163,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.194205052842448,
+        "gentle": 0.093250818373085,
+        "neighbors": [
+          510079,
+          510088,
+          510073,
+          510015,
+          510138,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510164,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.09139040050100714,
+        "gentle": 0.011998370179431601,
+        "neighbors": [
+          510073,
+          510076
+        ]
+      }
+    },
+    {
+      "seed": 510165,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2536487988678645,
+        "gentle": 0.10034873882840352,
+        "neighbors": [
+          510116,
+          510140,
+          510088,
+          510105,
+          510079,
+          510100,
+          510073,
+          510015
+        ]
+      }
+    },
+    {
+      "seed": 510166,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.047923208547107694,
+        "gentle": 0.014078398010777676,
+        "neighbors": [
+          510071
+        ]
+      }
+    },
+    {
+      "seed": 510167,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.13657479994425248,
+        "gentle": 0.014263755099171856,
+        "neighbors": [
+          510079,
+          510073,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510168,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.06951790103265319,
+        "gentle": 0.04546547632131699,
+        "neighbors": [
+          510073,
+          510140
+        ]
+      }
+    },
+    {
+      "seed": 510169,
+      "normal": false,
+      "gentle": false,
+      "policy": false,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.297322094209362,
+        "gentle": 0.2210722983840997,
+        "neighbors": [
+          510063,
+          510089,
+          510118,
+          510022,
+          510088,
+          510070,
+          510138,
+          510079,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510170,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.23819363341282404,
+        "gentle": 0.10303860564831187,
+        "neighbors": [
+          510039,
+          510077,
+          510015,
+          510112,
+          510093,
+          510105,
+          510140
+        ]
+      }
+    },
+    {
+      "seed": 510171,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.015487829372256125,
+        "gentle": 0.1015434464882164,
+        "neighbors": [
+          510130,
+          510064
+        ]
+      }
+    },
+    {
+      "seed": 510172,
+      "normal": false,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.23770876005351166,
+        "gentle": 0.04832936758259846,
+        "neighbors": [
+          510015,
+          510093,
+          510073,
+          510105,
+          510140,
+          510076
+        ]
+      }
+    },
+    {
+      "seed": 510173,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.0996123367072719,
+        "gentle": 0.012545535269952932,
+        "neighbors": [
+          510073,
+          510076
+        ]
+      }
+    },
+    {
+      "seed": 510174,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.09832345225797273,
+        "gentle": 0.013899794727138851,
+        "neighbors": [
+          510079,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510175,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.21383269004862457,
+        "gentle": 0.11215474928906961,
+        "neighbors": [
+          510138,
+          510079,
+          510088,
+          510100,
+          510022,
+          510070
+        ]
+      }
+    },
+    {
+      "seed": 510176,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.22537630332337052,
+        "gentle": 0.10982301305797813,
+        "neighbors": [
+          510105,
+          510077,
+          510140,
+          510015,
+          510039,
+          510093,
+          510116
+        ]
+      }
+    },
+    {
+      "seed": 510177,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.25807894245006924,
+        "gentle": 0.09864291873797591,
+        "neighbors": [
+          510039,
+          510077,
+          510112,
+          510015,
+          510093,
+          510105,
+          510027,
+          510140
+        ]
+      }
+    },
+    {
+      "seed": 510178,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.26820353831388516,
+        "gentle": 0.10268219495939451,
+        "neighbors": [
+          510100,
+          510088,
+          510022,
+          510138,
+          510079,
+          510070,
+          510013
+        ]
+      }
+    },
+    {
+      "seed": 510179,
+      "normal": false,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2312056936835233,
+        "gentle": 0.014375848287058032,
+        "neighbors": [
+          510076,
+          510093,
+          510015,
+          510027,
+          510073
+        ]
+      }
+    },
+    {
+      "seed": 510180,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.17384480090231866,
+        "gentle": 0.09183760262168418,
+        "neighbors": [
+          510079,
+          510138,
+          510088,
+          510100,
+          510073
+        ]
+      }
+    },
+    {
+      "seed": 510181,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.08012061176082276,
+        "gentle": 0.013102742690462328,
+        "neighbors": [
+          510076,
+          510073
+        ]
+      }
+    },
+    {
+      "seed": 510182,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.05649791193994878,
+        "gentle": 0.046055313275027536,
+        "neighbors": [
+          510073,
+          510140
+        ]
+      }
+    },
+    {
+      "seed": 510183,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2097116251775944,
+        "gentle": 0.08171217077333284,
+        "neighbors": [
+          510015,
+          510093,
+          510073,
+          510079,
+          510105,
+          510140,
+          510088
+        ]
+      }
+    },
+    {
+      "seed": 510184,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.07566364723457616,
+        "gentle": 0.05093601417358423,
+        "neighbors": [
+          510060,
+          510012,
+          510013
+        ]
+      }
+    },
+    {
+      "seed": 510185,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.24868599068780042,
+        "gentle": 0.04810710795218686,
+        "neighbors": [
+          510027,
+          510076,
+          510093,
+          510015,
+          510105,
+          510140
+        ]
+      }
+    },
+    {
+      "seed": 510186,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2903863040073861,
+        "gentle": 0.06402635743499777,
+        "neighbors": [
+          510070,
+          510138,
+          510022,
+          510013,
+          510012,
+          510118,
+          510100
+        ]
+      }
+    },
+    {
+      "seed": 510187,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.014,
+        "normal": 0.06734859225374694,
+        "gentle": 0.04354828554472465,
+        "neighbors": [
+          510071,
+          510064
+        ]
+      }
+    },
+    {
+      "seed": 510188,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.34497944218899024,
+        "gentle": 0.20190906863884556,
+        "neighbors": [
+          510022,
+          510089,
+          510088,
+          510063,
+          510100,
+          510138,
+          510116,
+          510118,
+          510079,
+          510070
+        ]
+      }
+    },
+    {
+      "seed": 510189,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.2315652846664526,
+        "gentle": 0.07495740290012454,
+        "neighbors": [
+          510112,
+          510077,
+          510039,
+          510105,
+          510015,
+          510093
+        ]
+      }
+    },
+    {
+      "seed": 510190,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.21596006486007124,
+        "gentle": 0.10857256158212832,
+        "neighbors": [
+          510079,
+          510138,
+          510088,
+          510100,
+          510022,
+          510070
+        ]
+      }
+    },
+    {
+      "seed": 510191,
+      "normal": true,
+      "gentle": true,
+      "policy": true,
+      "choice": {
+        "limit": 0.007,
+        "normal": 0.08391997589699772,
+        "gentle": 0.013585283207809393,
+        "neighbors": [
+          510071,
+          510073
+        ]
+      }
+    }
+  ],
+  "normal": 45,
+  "gentle": 45,
+  "policy": 45,
+  "brier": 0.06100751756461595,
+  "constant_brier": 0.06206597222222223
+}

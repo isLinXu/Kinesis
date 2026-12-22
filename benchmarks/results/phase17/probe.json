@@ -1,0 +1,450 @@
+[
+  {
+    "seed": 171000,
+    "color": "red",
+    "action_mm": 0.0455,
+    "tcp_mm": 0.6463,
+    "normal_deg": 0.0691
+  },
+  {
+    "seed": 171000,
+    "color": "blue",
+    "action_mm": 0.0967,
+    "tcp_mm": 0.9747,
+    "normal_deg": 0.0738
+  },
+  {
+    "seed": 171001,
+    "color": "blue",
+    "action_mm": 0.089,
+    "tcp_mm": 0.4712,
+    "normal_deg": 0.013
+  },
+  {
+    "seed": 171001,
+    "color": "green",
+    "action_mm": 0.059,
+    "tcp_mm": 0.4558,
+    "normal_deg": 0.0078
+  },
+  {
+    "seed": 171002,
+    "color": "green",
+    "action_mm": 0.0792,
+    "tcp_mm": 0.573,
+    "normal_deg": 0.087
+  },
+  {
+    "seed": 171002,
+    "color": "yellow",
+    "action_mm": 0.0625,
+    "tcp_mm": 0.6492,
+    "normal_deg": 0.0375
+  },
+  {
+    "seed": 171003,
+    "color": "yellow",
+    "action_mm": 0.0765,
+    "tcp_mm": 0.5577,
+    "normal_deg": 0.0532
+  },
+  {
+    "seed": 171003,
+    "color": "red",
+    "action_mm": 0.0339,
+    "tcp_mm": 0.5269,
+    "normal_deg": 0.0603
+  },
+  {
+    "seed": 171004,
+    "color": "red",
+    "action_mm": 0.0369,
+    "tcp_mm": 0.5317,
+    "normal_deg": 0.0229
+  },
+  {
+    "seed": 171004,
+    "color": "blue",
+    "action_mm": 0.0679,
+    "tcp_mm": 0.6076,
+    "normal_deg": 0.0862
+  },
+  {
+    "seed": 171005,
+    "color": "blue",
+    "action_mm": 0.1042,
+    "tcp_mm": 0.5634,
+    "normal_deg": 0.0142
+  },
+  {
+    "seed": 171005,
+    "color": "green",
+    "action_mm": 0.0962,
+    "tcp_mm": 0.6068,
+    "normal_deg": 0.0444
+  },
+  {
+    "seed": 171006,
+    "color": "green",
+    "action_mm": 0.0427,
+    "tcp_mm": 0.5126,
+    "normal_deg": 0.0769
+  },
+  {
+    "seed": 171006,
+    "color": "yellow",
+    "action_mm": 0.1382,
+    "tcp_mm": 0.9987,
+    "normal_deg": 0.0969
+  },
+  {
+    "seed": 171007,
+    "color": "yellow",
+    "action_mm": 0.0926,
+    "tcp_mm": 0.7308,
+    "normal_deg": 0.0357
+  },
+  {
+    "seed": 171007,
+    "color": "red",
+    "action_mm": 0.0463,
+    "tcp_mm": 0.5384,
+    "normal_deg": 0.0218
+  },
+  {
+    "seed": 171008,
+    "color": "red",
+    "action_mm": 0.0864,
+    "tcp_mm": 0.5522,
+    "normal_deg": 0.0177
+  },
+  {
+    "seed": 171008,
+    "color": "blue",
+    "action_mm": 0.1486,
+    "tcp_mm": 0.5335,
+    "normal_deg": 0.0061
+  },
+  {
+    "seed": 171009,
+    "color": "blue",
+    "action_mm": 0.0454,
+    "tcp_mm": 0.518,
+    "normal_deg": 0.0192
+  },
+  {
+    "seed": 171009,
+    "color": "green",
+    "action_mm": 0.1446,
+    "tcp_mm": 0.6074,
+    "normal_deg": 0.0376
+  },
+  {
+    "seed": 171010,
+    "color": "green",
+    "action_mm": 0.0587,
+    "tcp_mm": 0.648,
+    "normal_deg": 0.0331
+  },
+  {
+    "seed": 171010,
+    "color": "yellow",
+    "action_mm": 0.1001,
+    "tcp_mm": 0.5781,
+    "normal_deg": 0.0309
+  },
+  {
+    "seed": 171011,
+    "color": "yellow",
+    "action_mm": 0.1003,
+    "tcp_mm": 0.3979,
+    "normal_deg": 0.0054
+  },
+  {
+    "seed": 171011,
+    "color": "red",
+    "action_mm": 0.0951,
+    "tcp_mm": 0.4679,
+    "normal_deg": 0.0359
+  },
+  {
+    "seed": 171012,
+    "color": "red",
+    "action_mm": 0.1048,
+    "tcp_mm": 0.4935,
+    "normal_deg": 0.0141
+  },
+  {
+    "seed": 171012,
+    "color": "blue",
+    "action_mm": 0.088,
+    "tcp_mm": 0.5662,
+    "normal_deg": 0.0181
+  },
+  {
+    "seed": 171013,
+    "color": "blue",
+    "action_mm": 0.1274,
+    "tcp_mm": 0.7772,
+    "normal_deg": 0.0483
+  },
+  {
+    "seed": 171013,
+    "color": "green",
+    "action_mm": 0.1532,
+    "tcp_mm": 0.6892,
+    "normal_deg": 0.071
+  },
+  {
+    "seed": 171014,
+    "color": "green",
+    "action_mm": 0.1336,
+    "tcp_mm": 0.5462,
+    "normal_deg": 0.0255
+  },
+  {
+    "seed": 171014,
+    "color": "yellow",
+    "action_mm": 0.1142,
+    "tcp_mm": 0.3776,
+    "normal_deg": 0.0164
+  },
+  {
+    "seed": 171015,
+    "color": "yellow",
+    "action_mm": 0.0122,
+    "tcp_mm": 0.5913,
+    "normal_deg": 0.0275
+  },
+  {
+    "seed": 171015,
+    "color": "red",
+    "action_mm": 0.1275,
+    "tcp_mm": 0.6561,
+    "normal_deg": 0.037
+  },
+  {
+    "seed": 171016,
+    "color": "red",
+    "action_mm": 0.042,
+    "tcp_mm": 0.6001,
+    "normal_deg": 0.0186
+  },
+  {
+    "seed": 171016,
+    "color": "blue",
+    "action_mm": 0.0151,
+    "tcp_mm": 0.9063,
+    "normal_deg": 0.0823
+  },
+  {
+    "seed": 171017,
+    "color": "blue",
+    "action_mm": 0.1679,
+    "tcp_mm": 0.9274,
+    "normal_deg": 0.0864
+  },
+  {
+    "seed": 171017,
+    "color": "green",
+    "action_mm": 0.0213,
+    "tcp_mm": 0.5471,
+    "normal_deg": 0.0321
+  },
+  {
+    "seed": 171018,
+    "color": "green",
+    "action_mm": 0.0513,
+    "tcp_mm": 0.0526,
+    "normal_deg": 0.0
+  },
+  {
+    "seed": 171018,
+    "color": "yellow",
+    "action_mm": 0.0991,
+    "tcp_mm": 0.5221,
+    "normal_deg": 0.0483
+  },
+  {
+    "seed": 171019,
+    "color": "yellow",
+    "action_mm": 0.0706,
+    "tcp_mm": 0.8965,
+    "normal_deg": 0.0622
+  },
+  {
+    "seed": 171019,
+    "color": "red",
+    "action_mm": 0.0241,
+    "tcp_mm": 0.576,
+    "normal_deg": 0.0344
+  },
+  {
+    "seed": 171020,
+    "color": "red",
+    "action_mm": 0.054,
+    "tcp_mm": 0.6899,
+    "normal_deg": 0.0287
+  },
+  {
+    "seed": 171020,
+    "color": "blue",
+    "action_mm": 0.0654,
+    "tcp_mm": 0.561,
+    "normal_deg": 0.0251
+  },
+  {
+    "seed": 171021,
+    "color": "blue",
+    "action_mm": 0.1603,
+    "tcp_mm": 0.6033,
+    "normal_deg": 0.0397
+  },
+  {
+    "seed": 171021,
+    "color": "green",
+    "action_mm": 0.0328,
+    "tcp_mm": 0.5665,
+    "normal_deg": 0.0299
+  },
+  {
+    "seed": 171022,
+    "color": "green",
+    "action_mm": 0.0351,
+    "tcp_mm": 0.7098,
+    "normal_deg": 0.0289
+  },
+  {
+    "seed": 171022,
+    "color": "yellow",
+    "action_mm": 0.027,
+    "tcp_mm": 0.5698,
+    "normal_deg": 0.0408
+  },
+  {
+    "seed": 171023,
+    "color": "yellow",
+    "action_mm": 0.0943,
+    "tcp_mm": 0.6134,
+    "normal_deg": 0.0294
+  },
+  {
+    "seed": 171023,
+    "color": "red",
+    "action_mm": 0.1504,
+    "tcp_mm": 0.5191,
+    "normal_deg": 0.0475
+  },
+  {
+    "seed": 171024,
+    "color": "red",
+    "action_mm": 0.1185,
+    "tcp_mm": 0.9725,
+    "normal_deg": 0.0899
+  },
+  {
+    "seed": 171024,
+    "color": "blue",
+    "action_mm": 0.0275,
+    "tcp_mm": 0.5697,
+    "normal_deg": 0.0244
+  },
+  {
+    "seed": 171025,
+    "color": "blue",
+    "action_mm": 0.0504,
+    "tcp_mm": 0.8353,
+    "normal_deg": 0.0787
+  },
+  {
+    "seed": 171025,
+    "color": "green",
+    "action_mm": 0.1072,
+    "tcp_mm": 0.9793,
+    "normal_deg": 0.07
+  },
+  {
+    "seed": 171026,
+    "color": "green",
+    "action_mm": 0.0724,
+    "tcp_mm": 0.6644,
+    "normal_deg": 0.0319
+  },
+  {
+    "seed": 171026,
+    "color": "yellow",
+    "action_mm": 0.0494,
+    "tcp_mm": 0.5185,
+    "normal_deg": 0.0772
+  },
+  {
+    "seed": 171027,
+    "color": "yellow",
+    "action_mm": 0.0623,
+    "tcp_mm": 0.8276,
+    "normal_deg": 0.111
+  },
+  {
+    "seed": 171027,
+    "color": "red",
+    "action_mm": 0.0367,
+    "tcp_mm": 0.6482,
+    "normal_deg": 0.0243
+  },
+  {
+    "seed": 171028,
+    "color": "red",
+    "action_mm": 0.0443,
+    "tcp_mm": 0.5315,
+    "normal_deg": 0.0395
+  },
+  {
+    "seed": 171028,
+    "color": "blue",
+    "action_mm": 0.0582,
+    "tcp_mm": 0.6555,
+    "normal_deg": 0.0466
+  },
+  {
+    "seed": 171029,
+    "color": "blue",
+    "action_mm": 0.0692,
+    "tcp_mm": 0.8289,
+    "normal_deg": 0.0491
+  },
+  {
+    "seed": 171029,
+    "color": "green",
+    "action_mm": 0.0486,
+    "tcp_mm": 0.6439,
+    "normal_deg": 0.0073
+  },
+  {
+    "seed": 171030,
+    "color": "green",
+    "action_mm": 0.1182,
+    "tcp_mm": 0.6426,
+    "normal_deg": 0.0351
+  },
+  {
+    "seed": 171030,
+    "color": "yellow",
+    "action_mm": 0.0468,
+    "tcp_mm": 0.5949,
+    "normal_deg": 0.0432
+  },
+  {
+    "seed": 171031,
+    "color": "yellow",
+    "action_mm": 0.0713,
+    "tcp_mm": 0.5761,
+    "normal_deg": 0.0342
+  },
+  {
+    "seed": 171031,
+    "color": "red",
+    "action_mm": 0.1323,
+    "tcp_mm": 0.9102,
+    "normal_deg": 0.1137
+  }
+]

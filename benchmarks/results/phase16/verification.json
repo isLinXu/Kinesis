@@ -1,0 +1,11 @@
+{
+  "simulation_only": true,
+  "language_cases": 240,
+  "transfer_trials": 20,
+  "verified": 16,
+  "blind_stops": 4,
+  "detours": 8,
+  "relocks": 8,
+  "minimum_tcp_clearance_m": 0.1166,
+  "ui_steps": 241
+}

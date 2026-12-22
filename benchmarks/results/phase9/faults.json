@@ -1,0 +1,98 @@
+[
+  {
+    "seed": 0,
+    "selection": 0,
+    "fault": null,
+    "reason": "verified",
+    "steps": 210,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 31
+    }
+  },
+  {
+    "seed": 3,
+    "selection": 3,
+    "fault": null,
+    "reason": "verified",
+    "steps": 171,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 26
+    }
+  },
+  {
+    "seed": 1,
+    "selection": 1,
+    "fault": "late_shift",
+    "reason": "verified",
+    "steps": 232,
+    "audit": {
+      "verified": true,
+      "settled": true,
+      "frames": 36
+    }
+  },
+  {
+    "seed": 0,
+    "selection": 0,
+    "fault": "neighbor",
+    "reason": "neighbor_changed",
+    "steps": 7,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 3
+    }
+  },
+  {
+    "seed": 2,
+    "selection": 2,
+    "fault": "hide",
+    "reason": "missing_instance",
+    "steps": 0,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 1
+    }
+  },
+  {
+    "seed": 3,
+    "selection": 3,
+    "fault": "jump",
+    "reason": "moved_too_far",
+    "steps": 3,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 2
+    }
+  },
+  {
+    "seed": 1,
+    "selection": 1,
+    "fault": "slip",
+    "reason": "lost_grip",
+    "steps": 56,
+    "audit": {
+      "verified": false,
+      "settled": false,
+      "frames": 9
+    }
+  },
+  {
+    "seed": 2,
+    "selection": 2,
+    "fault": "blind_end",
+    "reason": "placement_unverified",
+    "steps": 165,
+    "audit": {
+      "verified": false,
+      "settled": true,
+      "frames": 24
+    }
+  }
+]

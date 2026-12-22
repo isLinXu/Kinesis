@@ -5,7 +5,7 @@ Kinesis RUA v2 unifies:
   2. Semantic, Spatial, Anaphoric, Property & Negation Grounding via EmbodiedGrounder
   3. Pre-Condition Auto-Repair (safe setdown before switching objects, active memory priors, fragile force/speed guard)
   4. JEPA Pre-Execution Safety Gate (hypothetical CEM rollout screening + obstacle yield + risk-adaptive speed damping)
-  5. Closed-Loop Post-Condition Verification & Autonomous Root-Cause Recovery (zero fake-success guarantee)
+  5. Closed-Loop Post-Condition Verification & Autonomous Root-Cause Recovery
 """
 
 from __future__ import annotations
@@ -13,16 +13,30 @@ from __future__ import annotations
 import math
 import re
 import time
+import uuid
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Callable, Deque, Dict, List, Optional, Tuple
 
+from .skills import default_engine
+from .verification import goal_for
 from .config import AgentConfig
 from .embodiment import ActionCommand, SimTabletopAdapter
 from .grounding import EmbodiedGrounder
 from .jepa import ActionConditionedJEPA
 from .llm_bridge import OpenAICompatibleBridge
 from .memory import EmbodiedMemory
+from .motion_composer import (
+    CustomSkillStore,
+    detect_shape_keyword,
+    generate_shape_waypoints,
+    parse_direction_vector,
+    parse_distance_m,
+    parse_repeat_count,
+    parse_save_skill_name,
+    parse_xyz_coords,
+    sanitize_waypoints,
+)
 
 
 SKILLS_SCHEMA: List[Dict[str, Any]] = [
@@ -120,6 +134,60 @@ SKILLS_SCHEMA: List[Dict[str, Any]] = [
         "args": {},
         "loop": "slow+verify",
     },
+    {
+        "name": "execute_trajectory",
+        "description": "Open-ended 3D Cartesian keyframe trajectory executor guarded by JEPA CEM MPC + CBF safety filter (supports ANY novel arm motion).",
+        "args": {"label": "string", "waypoints": "list[{pos, gripper?, tilt?, hold_s?, speed?, push_contact?}]", "relative": "optional_bool", "repeat": "optional_int"},
+        "loop": "slow+jepa+cbf",
+    },
+    {
+        "name": "move_to_pose",
+        "description": "Move Franka end-effector to any exact 3D coordinate, relative displacement (cm/m), or object-relative offset.",
+        "args": {"pos": "optional_vec3", "delta": "optional_vec3", "relative_to_obj": "optional_obj_id", "offset": "optional_vec3", "tilt": "optional_float", "gripper": "optional_float"},
+        "loop": "fast+jepa+cbf",
+    },
+    {
+        "name": "place_at_pos",
+        "description": "Pick any object (or place currently held object) onto ANY arbitrary open tabletop coordinate or spatial relation (not limited to preset zones).",
+        "args": {"obj_id": "optional_obj_id", "pos": "vec2_or_vec3", "label": "optional_string"},
+        "loop": "slow+jepa+verify",
+    },
+    {
+        "name": "push_object",
+        "description": "Non-prehensile physical pushing/sliding of an object in any direction or toward a target coordinate/zone.",
+        "args": {"obj_id": "string", "direction": "optional_vec2_or_str", "target_pos": "optional_vec2", "zone_id": "optional_zone_id", "distance_m": "optional_float"},
+        "loop": "slow+jepa+contact",
+    },
+    {
+        "name": "draw_shape",
+        "description": "Synthesize & execute parametric 3D shapes or expressive gestures (circle, square, triangle, figure8, heart, star, spiral, zigzag, arc, wave, nod, shake, orbit, tap, scan_table).",
+        "args": {"shape": "string", "center": "optional_vec3", "around_obj_id": "optional_obj_id", "radius": "optional_float", "plane": "optional_xy_xz_yz", "repeat": "optional_int", "hold_obj_id": "optional_obj_id"},
+        "loop": "slow+jepa+cbf",
+    },
+    {
+        "name": "swap_objects",
+        "description": "Safely swap the 3D tabletop positions of two objects using an automatic collision-free staging spot.",
+        "args": {"obj_a": "string", "obj_b": "string"},
+        "loop": "slow+jepa+verify",
+    },
+    {
+        "name": "arrange_line",
+        "description": "Choreograph multiple objects into a clean line, column, or circular formation across the tabletop.",
+        "args": {"obj_ids": "optional_list[string]", "formation": "optional_line_column_circle", "spacing": "optional_float"},
+        "loop": "slow+jepa+verify",
+    },
+    {
+        "name": "save_custom_skill",
+        "description": "Save the last executed or provided multi-step skill program as a reusable named custom skill.",
+        "args": {"name": "string", "description": "optional_string", "skills": "optional_list[skill]"},
+        "loop": "slow+memory",
+    },
+    {
+        "name": "run_custom_skill",
+        "description": "Replay any previously saved user-taught custom skill by name.",
+        "args": {"name": "string"},
+        "loop": "slow+jepa+dal",
+    },
 ]
 
 _ENVIRONMENT_KEYWORDS_MAP = [
@@ -134,6 +202,8 @@ _ENVIRONMENT_KEYWORDS_MAP = [
 _DEXHAND_MARKERS = [
     "灵巧手", "五指", "手势", "dexhand", "dexterous hand", "inspire", "leap hand",
     "比耶", "ok手势", "比个ok", "握拳", "包络抓", "三指", "捏取", "轻捏", "精密捏", "平行夹爪",
+    "点赞", "竖大拇指", "大拇指", "摇滚", "比6", "比个6", "手指比心", "弹钢琴", "波浪指", "比数字",
+    "thumbs up", "rock on", "piano wave", "count ",
     "hand wave", "hand pinch", "hand open", "hand point", "hand ok", "hand peace",
     "hand fist", "hand grasp", "power grasp", "tripod grasp",
 ]
@@ -157,6 +227,9 @@ class SkillTask:
     retries: int = 0
     max_retries: int = 4
     verify_attempts: int = 0
+    skill_id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    verify_ticks: int = 0
+    stable_ticks: int = 0
     started_at: float = field(default_factory=time.time)
     target_ee: List[float] = field(default_factory=lambda: [0.0, -0.02, 0.30])
     target_gripper: float = 1.0
@@ -178,6 +251,7 @@ class SkillTask:
 
     def to_dict(self) -> Dict[str, Any]:
         return {
+            "skill_id": self.skill_id,
             "name": self.name,
             "args": self.args,
             "description": self.description,
@@ -185,6 +259,8 @@ class SkillTask:
             "phase": self.phase,
             "retries": self.retries,
             "verify_attempts": self.verify_attempts,
+            "verify_ticks": self.verify_ticks,
+            "stable_ticks": self.stable_ticks,
             "gentle_mode": self.gentle_mode,
             "speed_scale": round(self.speed_scale, 2),
             "grounding_note": self.grounding_note,
@@ -239,6 +315,7 @@ class TrackedObjectState:
             "zone": self.zone,
             "visible": self.visible,
             "missing_ticks": self.missing_ticks,
+            "outlier_streak": self.outlier_streak,
         }
 
 
@@ -314,8 +391,16 @@ class DualSpeedAgent:
     ) -> None:
         self.cfg = cfg
         self.env = env
+        self.observe = env.get_observation
         self.on_arm_stop: Callable[[], None] = lambda: None
         self.hardware_fault: Callable[[], str] = lambda: ""
+        self.on_control_event = lambda *args: None
+        self.on_verification = lambda *args: None
+        self.on_recovery = lambda *args: None
+        self.on_failure = lambda *args: None
+        self.skills = default_engine()
+        self.intent_revision = 0
+        self.paused = False
         self.awaiting_arm_resume = False
         self.jepa = jepa
         self.memory = memory
@@ -329,6 +414,7 @@ class DualSpeedAgent:
         self.cameras: Any = None
 
         self.active_task: Optional[SkillTask] = None
+        self.executing_task: Optional[SkillTask] = None
         self.task_queue: Deque[SkillTask] = deque()
         self.suspended_task: Optional[SkillTask] = None
         self.suspended_queue: List[SkillTask] = []
@@ -357,6 +443,7 @@ class DualSpeedAgent:
             "last_note": "JEPA 预执行安全门控待命",
         }
         self.verification_stats: Dict[str, Any] = {
+            "unknown_checks": 0,
             "passed_checks": 0,
             "failed_checks": 0,
             "recoveries": 0,
@@ -388,6 +475,8 @@ class DualSpeedAgent:
             "cbf_interventions": 0,
             "zone_evictions": 0,
         }
+        self.custom_skills = CustomSkillStore()
+        self.last_executed_program: List[Dict[str, Any]] = []
         self._seed_object_catalog()
 
     def bind_embodiments(
@@ -416,7 +505,19 @@ class DualSpeedAgent:
         if cameras is not None:
             self.cameras = cameras
 
+    @property
+    def motion_blocked(self) -> bool:
+        return bool(self.paused or self.env.estop_active or self.hardware_fault() or self.awaiting_arm_resume)
+
+    def invalidate_plans(self) -> int:
+        # Runs on the runtime event loop. Never reuse a revision across a reset.
+        self.intent_revision += 1
+        self.on_control_event("revision", self.intent_revision)
+        return self.intent_revision
+
     def reset(self) -> None:
+        self.invalidate_plans()
+        self.executing_task = None
         self.active_task = None
         self.task_queue.clear()
         self.suspended_task = None
@@ -437,6 +538,7 @@ class DualSpeedAgent:
             "last_note": "JEPA 预执行安全门控待命",
         }
         self.verification_stats = {
+            "unknown_checks": 0,
             "passed_checks": 0,
             "failed_checks": 0,
             "recoveries": 0,
@@ -1071,7 +1173,7 @@ class DualSpeedAgent:
 
     def fast_pre_attend(self, partial_text: str) -> Optional[str]:
         """Act-Before-Finish streaming reflex: pre-orient & pre-warm JEPA on partial speech."""
-        if self.active_task is not None or self.env.estop_active:
+        if self.active_task is not None or self.motion_blocked:
             return None
         t0 = time.perf_counter()
         raw_obj = self._tracked_env_view().resolve_object(partial_text)
@@ -1084,7 +1186,7 @@ class DualSpeedAgent:
             ]
             self.pre_attend_label = raw_obj.name_zh
             self.pre_attend_until = time.time() + 2.8
-            obs = self._build_filtered_obs(self.env.get_observation())
+            obs = self._build_filtered_obs(self.observe())
             self.jepa.build_goal_latent(obs, self.pre_attend_target, self.env.gripper)
             ms = (time.perf_counter() - t0) * 1000.0
             self._log_fast("PRE-ATTEND", f"流式预瞄「{raw_obj.name_zh}」并预热 JEPA 目标潜变量", ms)
@@ -1093,31 +1195,29 @@ class DualSpeedAgent:
 
     def fast_direct_nudge(self, text: str) -> Optional[str]:
         """System-1 fast directional nudge or release, guarded by JEPA Pre-Execution Safety Gate."""
-        if self.hardware_fault() or self.awaiting_arm_resume:
+        if self.motion_blocked:
             return "机械臂保护中，未执行微调。请检查硬件连接和暂停状态。"
         t0 = time.perf_counter()
         low = text.lower()
 
         if any(k in low for k in ["松开", "放下", "放开", "release", "drop", "open"]):
-            self.active_task = None
+            self.invalidate_plans()
+            self.nudge_target = self.pre_attend_target = None
             self.task_queue.clear()
-            self.env.clear_estop()
-            self.env.step(ActionCommand(gripper_cmd=1.0, source="fast_reflex"), 0.25)
-            ms = (time.perf_counter() - t0) * 1000.0
-            self._log_fast("GRIP-OPEN", "快通道直接松开夹爪", ms)
-            return "已松开夹爪。"
+            self.active_task = SkillTask("release_gripper", description="松开夹爪")
+            return "正在松开夹爪。"
 
         delta, mag_tag = EmbodiedGrounder.parse_nudge_delta(text)
         dx, dy, dz = delta
         if abs(dx) + abs(dy) + abs(dz) > 1e-4:
-            self.env.clear_estop()
+            self.invalidate_plans()
             cur = list(self.env.ee_pos)
             candidate = [
                 max(-0.48, min(0.48, cur[0] + dx)),
                 max(-0.28, min(0.28, cur[1] + dy)),
                 max(0.07, min(0.48, cur[2] + dz)),
             ]
-            obs = self.env.get_observation()
+            obs = self.observe()
             gate = self._evaluate_safety_gate(obs, candidate, self.env.gripper, context="fast_nudge")
             if gate["verdict"] in ("BLOCKED", "CAUTION"):
                 self.safety_gate_stats["interventions"] += 1
@@ -1137,10 +1237,14 @@ class DualSpeedAgent:
     def suspend_active(self, reason: str, estop: bool = True) -> None:
         """Safe mid-motion interrupt: freeze motion, keep fragile grip, preserve task stack."""
         t0 = time.perf_counter()
+        self.invalidate_plans()
+        self.paused = True
         if estop:
             self.env.emergency_stop(keep_grip=True)
             self.on_arm_stop()
+            self.on_control_event("stop", self.intent_revision)
         if self.active_task is not None:
+            self.active_task.stable_ticks = 0
             self.suspended_task = self.active_task
             self.suspended_queue = list(self.task_queue)
             self.active_task = None
@@ -1154,9 +1258,14 @@ class DualSpeedAgent:
     def resume_suspended(self) -> Tuple[bool, str]:
         if self.hardware_fault():
             return False, "硬件保护已锁定，请检查网桥并重新连接设备。"
+        if not self.motion_blocked and not self.has_suspended():
+            return False, "当前没有暂停的任务。"
+        self.invalidate_plans()
+        self.paused = False
         was_waiting = self.awaiting_arm_resume
         self.awaiting_arm_resume = False
         self.env.clear_estop()
+        self.on_control_event("resume", self.intent_revision)
         if self.suspended_task is not None:
             self.active_task = self.suspended_task
             self.task_queue = deque(self.suspended_queue)
@@ -1167,7 +1276,7 @@ class DualSpeedAgent:
             return True, f"已解除安全保持，继续执行：{self.active_task.description}。"
         if was_waiting:
             return True, "已确认机械臂连接，开始同步状态。"
-        return False, "当前没有暂停的任务，机械臂已解除急停并待命。"
+        return True, "已解除保持，机械臂待命。"
 
     # ------------------------------------------------------------------
     # Slow Loop (System 2): Unified Multi-Embodiment Skill Builder & Parser
@@ -1294,17 +1403,26 @@ class DualSpeedAgent:
         elif name == "release_gripper":
             return SkillTask(name="release_gripper", args={}, description="打开夹爪释放物体", embodiment="arm")
         elif name == "dexhand_gesture":
-            gesture = str(args.get("gesture", "open"))
-            clean_args: Dict[str, Any] = {"gesture": gesture}
+            clean_args: Dict[str, Any] = {}
             if "mount" in args:
                 clean_args["mount"] = bool(args["mount"])
             if args.get("force_limit") is not None:
                 clean_args["force_limit"] = float(args["force_limit"])
-            fl_note = f" (力限{int(clean_args['force_limit'] * 100)}%)" if "force_limit" in clean_args else ""
+            if isinstance(args.get("sequence"), list) and args["sequence"]:
+                clean_args["sequence"] = list(args["sequence"])
+                desc = f"灵巧手执行自定义序列（{len(clean_args['sequence'])} 帧）"
+            elif isinstance(args.get("targets"), list) and len(args["targets"]) >= 6:
+                clean_args["targets"] = [max(0.0, min(1.0, float(v))) for v in args["targets"][:6]]
+                desc = f"灵巧手自定义 6-DOF 指节姿态"
+            else:
+                gesture = str(args.get("gesture", "open"))
+                clean_args["gesture"] = gesture
+                fl_note = f" (力限{int(clean_args['force_limit'] * 100)}%)" if "force_limit" in clean_args else ""
+                desc = f"灵巧手执行「{gesture}」{fl_note}"
             return SkillTask(
                 name="dexhand_gesture",
                 args=clean_args,
-                description=f"灵巧手执行「{gesture}」{fl_note}",
+                description=desc,
                 embodiment="dexhand",
                 concurrent=concurrent,
                 grounding_note=grounding_note,
@@ -1316,6 +1434,9 @@ class DualSpeedAgent:
             if tgt:
                 repaired = self._repair_obj_id(tgt) or str(tgt)
                 clean_args["target"] = repaired
+            for extra_k in ("target_pos", "waypoints", "head", "beak", "emotion", "vel", "duration", "radius", "center", "colorway"):
+                if extra_k in args and args[extra_k] is not None:
+                    clean_args[extra_k] = args[extra_k]
             tgt_note = f" → {objs[clean_args['target']].name_zh}" if clean_args.get("target") in objs else ""
             return SkillTask(
                 name="desktop_robot_action",
@@ -1328,8 +1449,9 @@ class DualSpeedAgent:
         elif name == "quadruped_action":
             action = str(args.get("action", "walk_forward"))
             clean_args = {"action": action}
-            if "duration" in args:
-                clean_args["duration"] = float(args["duration"])
+            for extra_k in ("duration", "target_pos", "waypoints", "vel", "radius", "center"):
+                if extra_k in args and args[extra_k] is not None:
+                    clean_args[extra_k] = args[extra_k]
             return SkillTask(
                 name="quadruped_action",
                 args=clean_args,
@@ -1355,7 +1477,334 @@ class DualSpeedAgent:
                 description="执行全工作台状态与后置条件巡检",
                 embodiment="system",
             )
+        elif name == "execute_trajectory":
+            rel = bool(args.get("relative", False))
+            wps = sanitize_waypoints(args.get("waypoints"), cur_ee=self.env.ee_pos, relative=rel)
+            if not wps:
+                return None
+            reps = max(1, min(4, int(args.get("repeat", 1) or 1)))
+            label = str(args.get("label", "") or f"自定义 3D 轨迹 ({len(wps)} 点)")
+            return SkillTask(
+                name="execute_trajectory",
+                args={"waypoints": wps, "repeat": reps, "label": label, "_wp_idx": 0, "_rep_done": 0, "_hold_t": 0.0},
+                description=label,
+                embodiment="arm",
+                grounding_note=grounding_note or "open_trajectory",
+            )
+        elif name == "move_to_pose":
+            cur = list(self.env.ee_pos)
+            target: Optional[List[float]] = None
+            label = str(args.get("label", "") or "")
+            raw_pos = args.get("pos")
+            raw_delta = args.get("delta")
+            rel_oid = self._repair_obj_id(args.get("relative_to_obj"))
+            raw_off = args.get("offset")
+            if rel_oid and rel_oid in objs:
+                base = list(objs[rel_oid].pos)
+                off = list(raw_off) if isinstance(raw_off, (list, tuple)) and len(raw_off) >= 3 else [0.0, 0.0, 0.14]
+                target = [base[0] + float(off[0]), base[1] + float(off[1]), base[2] + float(off[2])]
+                if not label:
+                    label = f"移动至「{objs[rel_oid].name_zh}」相对位姿"
+            elif isinstance(raw_pos, (list, tuple)) and len(raw_pos) >= 2:
+                z_val = float(raw_pos[2]) if len(raw_pos) >= 3 else cur[2]
+                target = [float(raw_pos[0]), float(raw_pos[1]), z_val]
+                if not label:
+                    label = f"移动末端至 ({target[0]:.2f}, {target[1]:.2f}, {target[2]:.2f})"
+            elif isinstance(raw_delta, (list, tuple)) and len(raw_delta) >= 2:
+                dz = float(raw_delta[2]) if len(raw_delta) >= 3 else 0.0
+                target = [cur[0] + float(raw_delta[0]), cur[1] + float(raw_delta[1]), cur[2] + dz]
+                if not label:
+                    label = f"相对移动 (Δx={float(raw_delta[0])*100:+.0f}cm, Δy={float(raw_delta[1])*100:+.0f}cm, Δz={dz*100:+.0f}cm)"
+            if target is None:
+                return None
+            clean = sanitize_waypoints([{
+                "pos": target,
+                "tilt": args.get("tilt", 0.0),
+                "gripper": args.get("gripper"),
+                "speed": args.get("speed", 0.90),
+            }], cur_ee=cur)
+            if not clean:
+                return None
+            wp0 = clean[0]
+            return SkillTask(
+                name="move_to_pose",
+                args={
+                    "pos": wp0["pos"],
+                    "tilt": wp0["tilt"],
+                    "gripper": wp0.get("gripper"),
+                    "speed": wp0["speed"],
+                    "label": label,
+                },
+                description=label,
+                embodiment="arm",
+                grounding_note=grounding_note or "open_pose",
+            )
+        elif name == "place_at_pos":
+            oid = self._repair_obj_id(args.get("obj_id")) or self.env.held_object_id
+            raw_pos = args.get("pos")
+            if oid not in objs or not isinstance(raw_pos, (list, tuple)) or len(raw_pos) < 2:
+                return None
+            px = max(-0.44, min(0.44, float(raw_pos[0])))
+            py = max(-0.24, min(0.24, float(raw_pos[1])))
+            label = str(args.get("label", "") or f"({px:.2f}, {py:.2f})")
+            return SkillTask(
+                name="place_at_pos",
+                args={"obj_id": oid, "pos": [round(px, 4), round(py, 4), 0.0], "label": label},
+                description=f"将「{objs[oid].name_zh}」放到 {label}",
+                embodiment="arm",
+                grounding_note=grounding_note or "open_place",
+            )
+        elif name == "push_object":
+            oid = self._repair_obj_id(args.get("obj_id"))
+            if oid not in objs:
+                return None
+            obj = objs[oid]
+            dist_m = max(0.04, min(0.30, float(args.get("distance_m", 0.12) or 0.12)))
+            vx, vy = 1.0, 0.0
+            zid = self._repair_zone_id(args.get("zone_id"))
+            raw_tp = args.get("target_pos")
+            raw_dir = args.get("direction", args.get("dir_xy"))
+            dir_label = ""
+            if zid and zid in zones:
+                zc = zones[zid].center
+                dx, dy = zc[0] - obj.pos[0], zc[1] - obj.pos[1]
+                d = math.hypot(dx, dy)
+                if d > 1e-3:
+                    vx, vy = dx / d, dy / d
+                    dist_m = max(0.05, min(0.38, d))
+                dir_label = f"至「{zones[zid].name_zh}」"
+            elif isinstance(raw_tp, (list, tuple)) and len(raw_tp) >= 2:
+                dx, dy = float(raw_tp[0]) - obj.pos[0], float(raw_tp[1]) - obj.pos[1]
+                d = math.hypot(dx, dy)
+                if d > 1e-3:
+                    vx, vy = dx / d, dy / d
+                    dist_m = max(0.04, min(0.36, d))
+                dir_label = f"至 ({float(raw_tp[0]):.2f}, {float(raw_tp[1]):.2f})"
+            elif isinstance(raw_dir, (list, tuple)) and len(raw_dir) >= 2:
+                dx, dy = float(raw_dir[0]), float(raw_dir[1])
+                d = math.hypot(dx, dy)
+                if d > 1e-3:
+                    vx, vy = dx / d, dy / d
+                    if args.get("distance_m") is None:
+                        dist_m = max(0.04, min(0.30, d))
+                dir_label = f"{int(round(dist_m * 100))}cm"
+            else:
+                ds = str(raw_dir or "right").strip().lower()
+                dir_map = {
+                    "right": (1.0, 0.0, "向右"),
+                    "left": (-1.0, 0.0, "向左"),
+                    "forward": (0.0, 1.0, "向前"),
+                    "front": (0.0, 1.0, "向前"),
+                    "backward": (0.0, -1.0, "向后"),
+                    "back": (0.0, -1.0, "向后"),
+                }
+                vx, vy, d_zh = dir_map.get(ds, (1.0, 0.0, "向右"))
+                dir_label = f"{d_zh} {int(round(dist_m * 100))}cm"
+            return SkillTask(
+                name="push_object",
+                args={
+                    "obj_id": oid,
+                    "dir_xy": [round(vx, 4), round(vy, 4)],
+                    "distance_m": round(dist_m, 4),
+                    "zone_id": zid,
+                    "_start_obj_pos": list(obj.pos),
+                },
+                description=f"推动「{obj.name_zh}」{dir_label}",
+                embodiment="arm",
+                grounding_note=grounding_note or "non_prehensile_push",
+            )
+        elif name == "save_custom_skill":
+            sname = str(args.get("name", "")).strip()
+            if not sname:
+                return None
+            return SkillTask(
+                name="save_custom_skill",
+                args={
+                    "name": sname,
+                    "description": str(args.get("description", "")),
+                    "skills": args.get("skills"),
+                },
+                description=f"保存自定义技能「{sname}」",
+                embodiment="system",
+                grounding_note=grounding_note or "custom_skill_save",
+            )
         return None
+
+    def _expand_skill_spec(
+        self,
+        name: str,
+        args: Dict[str, Any],
+        grounding_note: str = "",
+        concurrent: bool = False,
+        _depth: int = 0,
+    ) -> List[SkillTask]:
+        """Expand both primitive and compound open-ended skill specs into executable SkillTasks."""
+        if _depth > 2:
+            return []
+        objs = self._all_tracked_objects()
+        args = dict(args or {})
+
+        if name == "sort_workspace":
+            canonical_sort = {
+                "red_mug": "coaster_b",
+                "blue_cube": "tray_a",
+                "green_bottle": "recycle_c",
+                "yellow_glass": "coaster_b",
+                "orange_apple": "tray_a",
+            }
+            excl = {self._repair_obj_id(x) or str(x) for x in (args.get("exclude_obj_ids") or [])}
+            out_s: List[SkillTask] = []
+            for oid, dst_z in canonical_sort.items():
+                if oid in excl:
+                    continue
+                cur_obj = objs.get(oid)
+                if cur_obj is not None and cur_obj.zone != dst_z:
+                    sk_s = self._make_skill("pick_and_place", {"obj_id": oid, "zone_id": dst_z}, grounding_note=grounding_note or "sort_workspace")
+                    if sk_s:
+                        out_s.append(sk_s)
+            return out_s
+
+        if name == "draw_shape":
+            shape = str(args.get("shape", "circle")).strip().lower()
+            around_oid = self._repair_obj_id(args.get("around_obj_id") or args.get("obj_id"))
+            hold_oid = self._repair_obj_id(args.get("hold_obj_id"))
+            center = args.get("center")
+            plane = str(args.get("plane", "xz" if shape in ("heart", "star", "arc") else "xy"))
+            radius = float(args.get("radius", 0.095) or 0.095)
+            repeat = max(1, min(4, int(args.get("repeat", 1) or 1)))
+
+            if around_oid and around_oid in objs and not center:
+                o = objs[around_oid]
+                if shape in ("tap", "poke", "press", "knock"):
+                    center = [o.pos[0], o.pos[1], o.pos[2] + o.height * 0.55]
+                else:
+                    center = [o.pos[0], o.pos[1], max(0.24, o.pos[2] + o.height + 0.10)]
+            if not center:
+                center = [0.0, 0.02, 0.28 if plane == "xz" else 0.25]
+
+            shape_zh_map = {
+                "circle": "画圆", "orbit": "绕物巡视", "square": "画正方形", "triangle": "画三角形",
+                "figure8": "画 8 字", "heart": "空中画爱心", "star": "画五角星", "spiral": "螺旋轨迹",
+                "zigzag": "折线轨迹", "arc": "彩虹弧线", "wave": "机械臂挥手致意", "nod": "机械臂点头",
+                "shake": "摇晃互动", "tap": "轻敲点按", "scan_table": "全桌面扫描",
+            }
+            label_base = shape_zh_map.get(shape, f"自定义轨迹({shape})")
+            if hold_oid and hold_oid in objs:
+                label = f"拿起「{objs[hold_oid].name_zh}」执行{label_base}"
+            elif around_oid and around_oid in objs:
+                label = f"围绕「{objs[around_oid].name_zh}」执行{label_base}"
+            else:
+                label = f"执行开放动作「{label_base}」"
+
+            out_d: List[SkillTask] = []
+            grip_override: Optional[float] = None
+            if hold_oid and hold_oid in objs:
+                if self.env.held_object_id != hold_oid:
+                    sk_p = self._make_skill("pick_object", {"obj_id": hold_oid}, grounding_note=grounding_note or "draw_hold_pick")
+                    if sk_p:
+                        out_d.append(sk_p)
+                grip_override = 0.0
+            wps = generate_shape_waypoints(
+                shape=shape,
+                center=center,
+                radius=radius,
+                plane=plane,
+                repeat=repeat,
+                gripper=grip_override,
+            )
+            sk_t = self._make_skill(
+                "execute_trajectory",
+                {"label": label, "waypoints": wps, "repeat": 1},
+                grounding_note=grounding_note or f"draw_shape:{shape}",
+            )
+            if sk_t:
+                out_d.append(sk_t)
+            return out_d
+
+        if name == "swap_objects":
+            oa = self._repair_obj_id(args.get("obj_a") or args.get("obj1"))
+            ob = self._repair_obj_id(args.get("obj_b") or args.get("obj2"))
+            if oa not in objs or ob not in objs or oa == ob:
+                return []
+            pos_a = [objs[oa].pos[0], objs[oa].pos[1], 0.0]
+            pos_b = [objs[ob].pos[0], objs[ob].pos[1], 0.0]
+            # Pick a temporary open spot clear of all objects
+            tmp_spot = [0.0, -0.02, 0.0]
+            best_d = -1.0
+            for tx in (-0.18, 0.0, 0.16, -0.32, 0.24):
+                for ty in (-0.12, 0.0, 0.14):
+                    if math.hypot(tx, ty + 0.44) < 0.27:
+                        continue
+                    md = min(math.hypot(tx - o.pos[0], ty - o.pos[1]) - o.radius for o in objs.values())
+                    if md > best_d:
+                        best_d = md
+                        tmp_spot = [tx, ty, 0.0]
+            seq_sw = [
+                self._make_skill("place_at_pos", {"obj_id": oa, "pos": tmp_spot, "label": "临时暂存点"}, grounding_note="swap_stage"),
+                self._make_skill("place_at_pos", {"obj_id": ob, "pos": pos_a, "label": f"「{objs[oa].name_zh}」原位"}, grounding_note="swap_b_to_a"),
+                self._make_skill("place_at_pos", {"obj_id": oa, "pos": pos_b, "label": f"「{objs[ob].name_zh}」原位"}, grounding_note="swap_a_to_b"),
+            ]
+            return [s for s in seq_sw if s is not None]
+
+        if name == "arrange_line":
+            raw_ids = args.get("obj_ids")
+            if isinstance(raw_ids, list) and raw_ids:
+                target_ids = [self._repair_obj_id(x) for x in raw_ids]
+                target_ids = [x for x in target_ids if x in objs]
+            else:
+                target_ids = [oid for oid in objs.keys()]
+            if not target_ids:
+                return []
+            formation = str(args.get("formation", "line")).strip().lower()
+            spacing = max(0.095, min(0.16, float(args.get("spacing", 0.115) or 0.115)))
+            n = len(target_ids)
+            slots: List[Tuple[float, float]] = []
+            if formation == "column":
+                y0 = -0.5 * (n - 1) * min(0.095, spacing)
+                for i in range(n):
+                    slots.append((0.0, max(-0.22, min(0.22, y0 + i * min(0.095, spacing)))))
+            elif formation == "circle":
+                rad = 0.14
+                for i in range(n):
+                    th = 2.0 * math.pi * i / max(1, n)
+                    slots.append((rad * math.cos(th), rad * math.sin(th)))
+            else:
+                x0 = -0.5 * (n - 1) * spacing
+                for i in range(n):
+                    slots.append((max(-0.40, min(0.40, x0 + i * spacing)), 0.02))
+            form_zh = {"line": "横排队列", "column": "纵列队形", "circle": "环形阵型"}.get(formation, "整齐队形")
+            out_arr: List[SkillTask] = []
+            for idx_o, (oid, (sx, sy)) in enumerate(zip(target_ids, slots)):
+                sk_a = self._make_skill(
+                    "place_at_pos",
+                    {"obj_id": oid, "pos": [round(sx, 3), round(sy, 3), 0.0], "label": f"{form_zh} #{idx_o + 1}"},
+                    grounding_note=f"arrange_{formation}",
+                )
+                if sk_a:
+                    out_arr.append(sk_a)
+            return out_arr
+
+        if name == "run_custom_skill":
+            cname = str(args.get("name", "")).strip()
+            entry = self.custom_skills.get(cname)
+            if not entry:
+                return []
+            out_c: List[SkillTask] = []
+            for sub in entry.get("skills", []):
+                if isinstance(sub, dict) and sub.get("name"):
+                    out_c.extend(
+                        self._expand_skill_spec(
+                            str(sub["name"]),
+                            sub.get("args", {}) if isinstance(sub.get("args"), dict) else {},
+                            grounding_note=f"custom_skill:{entry['name']}",
+                            concurrent=concurrent,
+                            _depth=_depth + 1,
+                        )
+                    )
+            return out_c
+
+        sk = self._make_skill(name, args, grounding_note=grounding_note, concurrent=concurrent)
+        return [sk] if sk is not None else []
 
     @staticmethod
     def _parse_env_id(clause_low: str) -> Optional[str]:
@@ -1392,6 +1841,19 @@ class DualSpeedAgent:
             return {"action": "jump"}
         if any(k in clause_low for k in ["扭腰", "摇尾巴", "跳舞", "wiggle", "dance"]):
             return {"action": "wiggle"}
+        coords = parse_xyz_coords(clause_low)
+        if coords is not None:
+            return {"action": "walk_to", "target_pos": [coords[0], coords[1]]}
+        if any(k in clause_low for k in ["正方形", "方形", "square"]):
+            return {"action": "square"}
+        if any(k in clause_low for k in ["三角形", "三角", "triangle"]):
+            return {"action": "triangle"}
+        if any(k in clause_low for k in ["8字", "八字", "figure8", "figure 8"]):
+            return {"action": "figure8"}
+        if any(k in clause_low for k in ["转一圈", "转圈", "spin"]):
+            return {"action": "spin"}
+        if any(k in clause_low for k in ["圆圈", "画圆", "绕圈", "circle"]):
+            return {"action": "circle"}
         if any(k in clause_low for k in ["后退", "往后", "back"]):
             return {"action": "walk_backward", "duration": 2.2}
         if any(k in clause_low for k in ["左转", "往左", "turn left"]):
@@ -1413,6 +1875,21 @@ class DualSpeedAgent:
             if oids:
                 return {"action": "look_at", "target": oids[0]}
             return {"action": "look_at", "target": "arm_ee"}
+        coords = parse_xyz_coords(clause)
+        if coords is not None:
+            return {"action": "walk_to", "target_pos": [coords[0], coords[1]]}
+        if any(k in low for k in ["旁边", "附近", "面前", "到", "走近", "walk to"]) and any(k in low for k in ["走", "去", "过来", "walk", "go"]):
+            oids, _ = EmbodiedGrounder.resolve_objects(clause, self._tracked_env_view(), self.memory, self.models, excluded)
+            if oids:
+                return {"action": "walk_to_object", "target": oids[0]}
+        if any(k in low for k in ["正方形", "方形", "square"]):
+            return {"action": "square"}
+        if any(k in low for k in ["三角形", "三角", "triangle"]):
+            return {"action": "triangle"}
+        if any(k in low for k in ["圆圈", "画圆", "绕一圈", "绕桌", "circle"]):
+            return {"action": "circle"}
+        if any(k in low for k in ["转圈", "转一圈", "spin"]):
+            return {"action": "spin"}
         if any(k in low for k in ["跳舞", "dance"]):
             return {"action": "dance"}
         if any(k in low for k in ["打招呼", "问好", "招手", "greet", "hello", "hi", "wave"]):
@@ -1465,8 +1942,36 @@ class DualSpeedAgent:
             args["gesture"] = "wave"
         elif any(k in clause_low for k in ["握拳", "拳头", "fist"]):
             args["gesture"] = "fist"
+        elif any(k in clause_low for k in ["点赞", "竖大拇指", "大拇指", "thumbs up", "thumb up"]):
+            args["gesture"] = "thumbs_up"
+        elif any(k in clause_low for k in ["摇滚", "rock"]):
+            args["gesture"] = "rock"
+        elif any(k in clause_low for k in ["比6", "比个6", "shaka", "call six"]):
+            args["gesture"] = "call_six"
+        elif any(k in clause_low for k in ["比心", "finger heart", "heart pinch"]):
+            args["gesture"] = "heart_pinch"
+        elif any(k in clause_low for k in ["弹钢琴", "波浪指", "钢琴", "piano"]):
+            args["gesture"] = "piano_wave"
+        elif any(k in clause_low for k in ["数字1", "比1", "比个1", "count 1"]):
+            args["gesture"] = "count_1"
+        elif any(k in clause_low for k in ["数字2", "比2", "比个2", "count 2"]):
+            args["gesture"] = "count_2"
+        elif any(k in clause_low for k in ["数字3", "比3", "比个3", "count 3"]):
+            args["gesture"] = "count_3"
+        elif any(k in clause_low for k in ["数字4", "比4", "比个4", "count 4"]):
+            args["gesture"] = "count_4"
+        elif any(k in clause_low for k in ["数字5", "比5", "比个5", "count 5"]):
+            args["gesture"] = "count_5"
         else:
-            args["gesture"] = "open"
+            m_arr = re.search(r"\[([0-9.,\s]+)\]", clause_low)
+            if m_arr:
+                vals = [float(x) for x in re.findall(r"\d+(?:\.\d+)?", m_arr.group(1))]
+                if len(vals) >= 6:
+                    args["targets"] = [max(0.0, min(1.0, v)) for v in vals[:6]]
+                else:
+                    args["gesture"] = "open"
+            else:
+                args["gesture"] = "open"
         if any(k in clause_low for k in ["轻", "易碎", "玻璃", "gentle", "fragile"]):
             args["force_limit"] = min(float(args.get("force_limit", 0.35)), 0.35)
         return args
@@ -1477,6 +1982,25 @@ class DualSpeedAgent:
         cleaned_text, excluded_objs = EmbodiedGrounder.extract_exclusions(text, tracked_env)
         low = cleaned_text.lower().strip()
         grounding_methods: List[str] = []
+
+        # Quick check: save last executed motion as a reusable custom skill ("把刚才的动作保存为 迎宾舞")
+        save_name = parse_save_skill_name(text)
+        if save_name:
+            sk_sv = self._make_skill("save_custom_skill", {"name": save_name}, grounding_note="nl_save_custom_skill")
+            return [sk_sv] if sk_sv else []
+
+        # Quick check: replay a user-saved custom skill by name
+        matched_custom = self.custom_skills.match_utterance(text)
+        if matched_custom is not None:
+            expanded = self._expand_skill_spec("run_custom_skill", {"name": matched_custom["name"]}, grounding_note=f"custom_skill:{matched_custom['name']}")
+            if expanded:
+                self.last_grounding = {
+                    "utterance": text,
+                    "method": f"custom_skill:{matched_custom['name']}",
+                    "exclusions": [],
+                    "embodiments": list(dict.fromkeys(s.embodiment for s in expanded)),
+                }
+                return expanded
 
         # Quick check for workspace verification
         if any(k in low for k in ["验证工作台", "检查状态", "verify workspace"]):
@@ -1620,6 +2144,137 @@ class DualSpeedAgent:
             zone_id, zone_reason = EmbodiedGrounder.resolve_zone(clause, tracked_env, self.memory)
             g_note = f"{obj_reason}|{zone_reason}"
 
+            # 5A) Open-Ended Swap Two Objects ("交换红杯和蓝块的位置")
+            if any(k in cl for k in ["交换", "互换", "对调", "swap"]) and len(obj_ids) >= 2:
+                sw_skills = self._expand_skill_spec("swap_objects", {"obj_a": obj_ids[0], "obj_b": obj_ids[1]}, grounding_note=g_note)
+                if sw_skills:
+                    skills.extend(sw_skills)
+                    embodiments_used.append("arm")
+                    grounding_methods.append(f"swap:{obj_ids[0]}<->{obj_ids[1]}")
+                continue
+
+            # 5B) Open-Ended Multi-Object Formation Choreography ("排成一排", "摆成一列", "围成一个圈")
+            if any(k in cl for k in ["排成一排", "摆成一排", "排成一行", "排成一列", "摆成一列", "围成一圈", "围成一个圈", "整齐排列", "line up", "arrange"]):
+                formation = "column" if any(k in cl for k in ["一列", "纵列", "column"]) else ("circle" if any(k in cl for k in ["一圈", "圆圈", "circle"]) else "line")
+                arr_ids = obj_ids if len(obj_ids) >= 2 else [oid for oid in tracked_env.objects.keys() if oid not in set(excluded_objs)]
+                arr_skills = self._expand_skill_spec("arrange_line", {"obj_ids": arr_ids, "formation": formation}, grounding_note=f"arrange:{formation}")
+                if arr_skills:
+                    skills.extend(arr_skills)
+                    embodiments_used.append("arm")
+                    grounding_methods.append(f"arrange:{formation}")
+                continue
+
+            # 5C) Non-Prehensile Push / Slide ("把蓝块往右推12厘米", "把苹果推到A区托盘")
+            if any(k in cl for k in ["推", "滑到", "滑向", "拨到", "push", "slide"]) and obj_ids:
+                dist_m = parse_distance_m(clause, default_m=0.12)
+                push_args: Dict[str, Any] = {"obj_id": obj_ids[0], "distance_m": dist_m}
+                coords_p = parse_xyz_coords(clause)
+                if zone_id is not None:
+                    push_args["zone_id"] = zone_id
+                elif coords_p is not None:
+                    push_args["target_pos"] = [coords_p[0], coords_p[1]]
+                else:
+                    dvec = parse_direction_vector(clause, dist_m=dist_m)
+                    if dvec is not None and (abs(dvec[0]) > 1e-4 or abs(dvec[1]) > 1e-4):
+                        push_args["direction"] = [dvec[0], dvec[1]]
+                    else:
+                        push_args["direction"] = "right"
+                sk_push = self._make_skill("push_object", push_args, grounding_note=f"push|{g_note}")
+                if sk_push:
+                    skills.append(sk_push)
+                    embodiments_used.append("arm")
+                    grounding_methods.append(f"push:{obj_ids[0]}")
+                continue
+
+            # 5D) Tap / Knock / Poke ("轻轻敲两下蓝块", "点按红杯")
+            if any(k in cl for k in ["敲", "点按", "碰一下", "戳一下", "tap", "knock", "poke"]) and obj_ids:
+                reps = parse_repeat_count(clause, default_n=2)
+                tap_skills = self._expand_skill_spec("draw_shape", {"shape": "tap", "around_obj_id": obj_ids[0], "repeat": reps}, grounding_note=f"tap|{g_note}")
+                if tap_skills:
+                    skills.extend(tap_skills)
+                    embodiments_used.append("arm")
+                    grounding_methods.append(f"tap:{obj_ids[0]}x{reps}")
+                continue
+
+            # 5E) Shake / Wave / Nod / Orbit / Draw Geometric Shapes ("画圆", "画爱心", "画五角星", "摇一摇红杯", "挥手")
+            shape_hit = detect_shape_keyword(clause)
+            if shape_hit is not None and zone_id is None:
+                reps = parse_repeat_count(clause, default_n=1)
+                sh_args: Dict[str, Any] = {"shape": shape_hit, "repeat": reps}
+                if shape_hit in ("shake",) and obj_ids:
+                    sh_args["hold_obj_id"] = obj_ids[0]
+                elif obj_ids and any(k in cl for k in ["绕", "围绕", "上方", "around", "above", "orbit"]):
+                    sh_args["around_obj_id"] = obj_ids[0]
+                elif obj_ids and any(k in cl for k in ["拿着", "抓着", "拿起", "holding", "with"]):
+                    sh_args["hold_obj_id"] = obj_ids[0]
+                coords_sh = parse_xyz_coords(clause)
+                if coords_sh is not None:
+                    sh_args["center"] = [coords_sh[0], coords_sh[1], coords_sh[2] if len(coords_sh) >= 3 else 0.26]
+                if any(k in cl for k in ["竖直", "立面", "空中", "前面", "vertical", "in the air"]) and shape_hit in ("circle", "square", "triangle", "heart", "star", "figure8"):
+                    sh_args["plane"] = "xz"
+                sh_skills = self._expand_skill_spec("draw_shape", sh_args, grounding_note=f"shape:{shape_hit}")
+                if sh_skills:
+                    skills.extend(sh_skills)
+                    embodiments_used.append("arm")
+                    grounding_methods.append(f"shape:{shape_hit}")
+                continue
+
+            # 5F) Open-Space / Relative-Coordinate Placement ("把红杯放到桌子中间", "把绿瓶放到蓝块左边10厘米", "把苹果放到红杯和蓝块中间", "把红杯放到 (0.1, -0.05)")
+            if zone_id is None and any(k in cl for k in ["放到", "放在", "摆到", "放至", "移到", "place", "put"]):
+                place_oid = obj_ids[0] if obj_ids else self.env.held_object_id
+                target_xy: Optional[List[float]] = None
+                place_label = ""
+                coords_pl = parse_xyz_coords(clause)
+                if coords_pl is not None:
+                    target_xy = [coords_pl[0], coords_pl[1]]
+                    place_label = f"坐标 ({coords_pl[0]:.2f}, {coords_pl[1]:.2f})"
+                elif any(k in cl for k in ["桌子中间", "桌子正中", "桌面中间", "桌面中央", "正中央", "正中间", "table center", "center of table"]):
+                    target_xy = [0.0, 0.02]
+                    place_label = "桌面正中央"
+                elif len(obj_ids) >= 3 and any(k in cl for k in ["中间", "之间", "between"]):
+                    oa, ob = tracked_env.objects[obj_ids[1]], tracked_env.objects[obj_ids[2]]
+                    target_xy = [(oa.pos[0] + ob.pos[0]) * 0.5, (oa.pos[1] + ob.pos[1]) * 0.5]
+                    place_label = f"「{oa.name_zh}」与「{ob.name_zh}」中间"
+                elif len(obj_ids) >= 2:
+                    ref_o = tracked_env.objects[obj_ids[1]]
+                    dist_m = parse_distance_m(clause, default_m=0.11)
+                    dvec = parse_direction_vector(clause, dist_m=dist_m)
+                    if dvec is not None and (abs(dvec[0]) > 1e-4 or abs(dvec[1]) > 1e-4):
+                        target_xy = [ref_o.pos[0] + dvec[0], ref_o.pos[1] + dvec[1]]
+                        place_label = f"「{ref_o.name_zh}」偏移 ({dvec[0]*100:+.0f}cm, {dvec[1]*100:+.0f}cm)"
+                    elif any(k in cl for k in ["旁边", "附近", "next to", "beside"]):
+                        target_xy = [ref_o.pos[0] + 0.11, ref_o.pos[1]]
+                        place_label = f"「{ref_o.name_zh}」旁边"
+                if place_oid and target_xy is not None:
+                    sk_pl = self._make_skill("place_at_pos", {"obj_id": place_oid, "pos": target_xy, "label": place_label}, grounding_note=f"open_place|{g_note}")
+                    if sk_pl:
+                        skills.append(sk_pl)
+                        embodiments_used.append("arm")
+                        grounding_methods.append(f"place_at_pos:{place_oid}")
+                    continue
+
+            # 5G) Arbitrary 3D Pose / Relative Offset Move ("移动到 (0.15, 0.1, 0.25)", "向右移动12厘米", "移到红杯上方10厘米")
+            if zone_id is None and any(k in cl for k in ["移动", "移到", "抬高", "降低", "坐标", "move to", "go to", "shift", "lift", "lower", "向右", "向左", "向前", "向后", "向上", "向下"]):
+                coords_mv = parse_xyz_coords(clause)
+                dist_m = parse_distance_m(clause, default_m=0.10)
+                dvec = parse_direction_vector(clause, dist_m=dist_m)
+                mv_args: Optional[Dict[str, Any]] = None
+                if coords_mv is not None:
+                    mv_args = {"pos": [coords_mv[0], coords_mv[1], coords_mv[2] if len(coords_mv) >= 3 else self.env.ee_pos[2]]}
+                elif any(k in cl for k in ["桌子中间", "桌面中央", "正中央", "table center"]):
+                    mv_args = {"pos": [0.0, 0.02, 0.26], "label": "移至桌面正中央上方"}
+                elif obj_ids and dvec is not None:
+                    mv_args = {"relative_to_obj": obj_ids[0], "offset": [dvec[0], dvec[1], max(0.10, dvec[2] if dvec[2] > 0 else 0.14)]}
+                elif dvec is not None:
+                    mv_args = {"delta": dvec}
+                if mv_args is not None:
+                    sk_mv = self._make_skill("move_to_pose", mv_args, grounding_note="open_pose")
+                    if sk_mv:
+                        skills.append(sk_mv)
+                        embodiments_used.append("arm")
+                        grounding_methods.append("move_to_pose")
+                    continue
+
             if not obj_ids and zone_id is None:
                 # Pure dexhand gesture (already appended above)
                 continue
@@ -1709,57 +2364,7 @@ class DualSpeedAgent:
         return skills
 
     def _execute_non_arm_skill(self, sk: SkillTask) -> Tuple[bool, str]:
-        """Execute environment / quadruped / desktop_robot / dexhand / verify skills immediately via DAL."""
-        if sk.name == "switch_environment":
-            env_id = sk.args.get("env_id", "optical_lab")
-            if self.on_env_change is not None:
-                res = self.on_env_change(env_id)
-                if res.get("ok"):
-                    info = res["environment"]
-                    msg = f"切换地形至「{info['name_zh']}」"
-                    self._log_slow("ENV-SWITCH", msg)
-                    return True, msg
-                return False, f"地形切换失败：{res.get('error', '')}"
-            return False, "未绑定地形环境控制器"
-
-        if sk.name == "quadruped_action" and self.quadruped is not None:
-            res = self.quadruped.apply_command(sk.args)
-            note = res.get("note", sk.description)
-            self._log_slow("UNITREE-GO2", note)
-            self.memory.record_event("quadruped", f"多体编排·Go2：{note}", self.env.sim_time)
-            self.parallel_tasks.append({"embodiment": "quadruped", "desc": note, "ts": round(time.time(), 2)})
-            return bool(res.get("ok", True)), note
-
-        if sk.name == "desktop_robot_action" and self.desktop_robot is not None:
-            res = self.desktop_robot.apply_command(sk.args)
-            note = res.get("note", sk.description)
-            self._log_slow("MICRODUCK", note)
-            self.memory.record_event("desktop_robot", f"多体编排·小黄鸭：{note}", self.env.sim_time)
-            self.parallel_tasks.append({"embodiment": "desktop", "desc": note, "ts": round(time.time(), 2)})
-            return bool(res.get("ok", True)), note
-
-        if sk.name == "dexhand_gesture" and self.dexhand is not None:
-            cmd = dict(sk.args)
-            explicit_fl = cmd.get("force_limit")
-            if "mount" in cmd:
-                cmd["mounted_on_arm"] = bool(cmd.pop("mount"))
-            res = self.dexhand.apply_command(cmd)
-            if explicit_fl is not None:
-                self.dexhand.apply_command({"force_limit": float(explicit_fl)})
-            note = res.get("note") or f"灵巧手执行「{res.get('label_zh', cmd.get('gesture', 'custom'))}」"
-            self._log_slow("DEXHAND", note)
-            self.memory.record_event("dexhand", f"多体编排·灵巧手：{note}", self.env.sim_time)
-            self.parallel_tasks.append({"embodiment": "dexhand", "desc": note, "ts": round(time.time(), 2)})
-            return bool(res.get("ok", True)), note
-
-        if sk.name == "verify_workspace":
-            obs = self.env.get_observation()
-            placed = [f"{o['name_zh']}@{o['zone']}" for o in obs["objects"].values() if o.get("zone")]
-            note = f"工作台巡检完成：已归位物体 {', '.join(placed) or '无'}；障碍物={'激活' if obs['obstacle']['active'] else '无'}"
-            self._log_slow("VERIFY-WS", note)
-            return True, note
-
-        return False, f"不支持的非机械臂技能：{sk.name}"
+        return self.skills.dispatch(self, sk)
 
     def _hydrate_arm_task_priors(self, task: SkillTask) -> None:
         """Apply fragile guards, active memory lessons, and discourse focus onto an arm SkillTask."""
@@ -1808,7 +2413,7 @@ class DualSpeedAgent:
             return skills
         held = self.env.held_object_id
         first = skills[0]
-        if held and first.embodiment == "arm" and first.name in ("pick_and_place", "pick_object", "stack_object", "pour_into", "evict_from_zone"):
+        if held and first.embodiment == "arm" and first.name in ("pick_and_place", "pick_object", "stack_object", "pour_into", "evict_from_zone", "place_at_pos", "push_object"):
             target_oid = first.args.get("obj_id") or first.args.get("src_obj_id")
             held_obj = self._get_tracked_obj(held)
             if target_oid and held != target_oid and held_obj is not None:
@@ -1827,15 +2432,10 @@ class DualSpeedAgent:
 
     async def plan_and_dispatch(self, user_text: str, is_redirect: bool = False) -> Dict[str, Any]:
         """Slow-loop planning: uses OpenAI-compatible VLM if configured, else unified multi-embodiment planner."""
-        if self.hardware_fault() or self.awaiting_arm_resume:
+        if self.motion_blocked:
             return {"ok": False, "skills": [], "reply": "机械臂保护中，请检查硬件连接和暂停状态。"}
-        self.env.clear_estop()
-        self.pre_attend_target = None
-        self.nudge_target = None
-        self.suspended_task = None
-        self.suspended_queue = []
-
-        raw_obs = self.env.get_observation()
+        revision = self.invalidate_plans()
+        raw_obs = self.observe()
         self._update_perception_tracks(raw_obs, dt=0.04)
         obs = self._build_filtered_obs(raw_obs, dt=0.04)
         extra_ctx = {
@@ -1874,6 +2474,9 @@ class DualSpeedAgent:
             extra_ctx=extra_ctx,
             images=live_images or None,
         )
+        # No await between this commit check and dispatch, including side devices.
+        if revision != self.intent_revision or self.motion_blocked:
+            return {"ok": False, "stale": True, "skills": [], "reply": "计划已失效。"}
         if remote_res and isinstance(remote_res, dict):
             rem_intent = str(remote_res.get("intent", "TASK") or "TASK").upper()
             reply = str(remote_res.get("reply", "") or "")
@@ -1890,15 +2493,16 @@ class DualSpeedAgent:
                     "skills": [],
                 }
             if rem_intent == "RESUME":
-                ok_res, res_msg = self.resume_suspended()
+                # Only the explicit operator intent handler can resume.
+                ok_res, res_msg = False, "请明确说「继续」以恢复。"
                 return {
                     "ok": ok_res,
                     "intent_override": "RESUME",
                     "planner": planner_src,
-                    "reply": reply or res_msg,
+                    "reply": res_msg,
                     "skills": [],
                 }
-            if rem_intent == "READ_ONLY_QA" and not raw_skills:
+            if rem_intent == "READ_ONLY_QA":
                 self._log_slow("VLM-QA", f"远端多模态只读回复（{planner_src}）：{reply[:60]}")
                 return {
                     "ok": True,
@@ -1908,35 +2512,13 @@ class DualSpeedAgent:
                     "skills": [],
                 }
 
-            canonical_sort = {
-                "red_mug": "coaster_b",
-                "blue_cube": "tray_a",
-                "green_bottle": "recycle_c",
-                "yellow_glass": "coaster_b",
-                "orange_apple": "tray_a",
-            }
             for item in raw_skills:
                 if not isinstance(item, dict):
                     continue
                 sname = str(item.get("name", ""))
                 sargs = item.get("args", {}) if isinstance(item.get("args"), dict) else {}
-                if sname == "sort_workspace":
-                    excl = {
-                        self._repair_obj_id(x) or str(x)
-                        for x in (sargs.get("exclude_obj_ids") or [])
-                    }
-                    for oid, dst_z in canonical_sort.items():
-                        if oid in excl:
-                            continue
-                        cur_obj = self._all_tracked_objects().get(oid)
-                        if cur_obj is not None and cur_obj.zone != dst_z:
-                            sk_s = self._make_skill("pick_and_place", {"obj_id": oid, "zone_id": dst_z}, grounding_note="remote_vlm_sort")
-                            if sk_s:
-                                skills.append(sk_s)
-                    continue
-                sk = self._make_skill(sname, sargs, grounding_note="remote_vlm")
-                if sk:
-                    skills.append(sk)
+                expanded = self._expand_skill_spec(sname, sargs, grounding_note="remote_vlm")
+                skills.extend(expanded)
 
         if not skills:
             skills = self._parse_local_skills(user_text)
@@ -1946,9 +2528,18 @@ class DualSpeedAgent:
             return {
                 "ok": False,
                 "planner": planner_src,
-                "reply": "我没完全听清目标物体、区域或设备。你可以说：'把最靠近红杯的物体放到空区域'、'整理桌面但别动蓝块' 或 '切到台阶让宇树狗爬台阶'。",
+                "reply": "我没完全听清指令。除标准抓取整理外，你也可以尝试任意开放动作：'在空中画个爱心'、'把蓝块往右推12厘米'、'把红杯放到桌面正中央'、'交换红杯和蓝块'、'让宇树狗走正方形' 或 '把刚才的动作保存为 迎宾舞'。",
                 "skills": [],
             }
+
+        self.pre_attend_target = self.nudge_target = None
+        # Remember executable program so users can immediately teach/save it as a named custom skill!
+        if skills and not all(s.name == "save_custom_skill" for s in skills):
+            self.last_executed_program = [
+                {"name": s.name, "args": {k: v for k, v in s.args.items() if not str(k).startswith("_")}}
+                for s in skills
+                if s.name not in ("save_custom_skill", "safe_setdown")
+            ]
 
         # Partition skills: execute synchronous barrier env switches & concurrent non-arm embodiment tasks immediately!
         arm_skills: List[SkillTask] = []
@@ -1958,8 +2549,10 @@ class DualSpeedAgent:
         for sk in skills:
             if sk.embodiment != "arm":
                 ok_side, note_side = self._execute_non_arm_skill(sk)
-                if ok_side:
-                    dispatched_notes.append(note_side)
+                if not ok_side:
+                    return {"ok": False, "reply": note_side, "skills": all_planned_dicts,
+                            "completed_side_actions": dispatched_notes}
+                dispatched_notes.append(note_side)
             else:
                 arm_skills.append(sk)
 
@@ -1998,6 +2591,70 @@ class DualSpeedAgent:
             "skills": all_planned_dicts,
             "grounding": dict(self.last_grounding),
         }
+
+    def execute_skill_program(
+        self,
+        skill_specs: List[Dict[str, Any]],
+        label: str = "自定义动作程序",
+        is_redirect: bool = False,
+    ) -> Dict[str, Any]:
+        """Directly compile & dispatch an arbitrary structured list of skill specs (REST / UI / Custom Skills)."""
+        if self.motion_blocked:
+            return {"ok": False, "skills": [], "reply": "机械臂保护中，请检查硬件连接和暂停状态。"}
+        raw_obs = self.observe()
+        self._update_perception_tracks(raw_obs, dt=0.04)
+
+        skills: List[SkillTask] = []
+        for item in (skill_specs or []):
+            if not isinstance(item, dict) or not item.get("name"):
+                continue
+            sname = str(item["name"])
+            sargs = item.get("args", {}) if isinstance(item.get("args"), dict) else {}
+            skills.extend(self._expand_skill_spec(sname, sargs, grounding_note=f"program:{label}"))
+
+        if not skills:
+            return {"ok": False, "skills": [], "reply": "未解析到有效动作步骤，请检查 JSON 参数。"}
+
+        self.invalidate_plans()
+        self.pre_attend_target = self.nudge_target = None
+        if not all(s.name == "save_custom_skill" for s in skills):
+            self.last_executed_program = [
+                {"name": s.name, "args": {k: v for k, v in s.args.items() if not str(k).startswith("_")}}
+                for s in skills
+                if s.name not in ("save_custom_skill", "safe_setdown")
+            ]
+
+        arm_skills: List[SkillTask] = []
+        dispatched_notes: List[str] = []
+        all_planned_dicts = [s.to_dict() for s in skills]
+        for sk in skills:
+            if sk.embodiment != "arm":
+                ok_side, note_side = self._execute_non_arm_skill(sk)
+                if not ok_side:
+                    return {"ok": False, "reply": note_side, "skills": all_planned_dicts,
+                            "completed_side_actions": dispatched_notes}
+                dispatched_notes.append(note_side)
+            else:
+                arm_skills.append(sk)
+
+        if arm_skills:
+            arm_skills = self._inject_precondition_setdown(arm_skills)
+            for sk in arm_skills:
+                self._hydrate_arm_task_priors(sk)
+            if is_redirect:
+                self.active_task = None
+                self.task_queue.clear()
+            for sk in arm_skills:
+                self.task_queue.append(sk)
+            if self.active_task is None and self.task_queue:
+                self.active_task = self.task_queue.popleft()
+                self.active_task.last_progress_ee = list(self.env.ee_pos)
+                self.memory.record_event("skill", f"开始：{self.active_task.description}", self.env.sim_time)
+
+        summary = dispatched_notes + [s.description for s in arm_skills[:3]]
+        reply = f"已启动「{label}」：" + " → ".join(summary[:4]) + "。"
+        self._log_slow("OPEN-MOTION", reply)
+        return {"ok": True, "reply": reply, "skills": all_planned_dicts}
 
     # ------------------------------------------------------------------
     # Real-time 25Hz Control Tick: Crowded-Zone Eviction + Verify-Reflect-Recover + JEPA Safety Gate
@@ -2162,52 +2819,8 @@ class DualSpeedAgent:
         slot, _, _ = self._find_free_place_slot(zone_id, obj_id, margin_extra=0.020)
         return slot
 
-    def _verify_postcondition(self, task: SkillTask, obs: Dict[str, Any]) -> Tuple[bool, str]:
-        """Strict physical post-condition assertion before any skill can be marked SKILL-DONE."""
-        held = obs["robot"].get("held_object")
-        objs = self._all_tracked_objects()
-        zones = self.env.zones
-
-        if task.name == "evict_from_zone":
-            oid = task.args.get("obj_id")
-            fzid = task.args.get("from_zone_id")
-            if not oid or oid not in objs or fzid not in zones:
-                return True, "no_evict_check"
-            obj = objs[oid]
-            still_in = (obj.zone == fzid) or zones[fzid].contains(obj.pos)
-            if held is None and not still_in:
-                return True, f"verified:evicted({obj.name_zh}∉{zones[fzid].name_zh})"
-            return False, f"evict_miss:{obj.name_zh}(still_in={still_in}, held={held})"
-
-        if task.name in ("pick_and_place", "place_held"):
-            oid = task.args.get("obj_id") or task.args.get("_resolved_obj_id")
-            zid = task.args.get("zone_id")
-            if not oid or oid not in objs or zid not in zones:
-                return True, "no_target_check"
-            obj = objs[oid]
-            in_zone = (obj.zone == zid) or zones[zid].contains(obj.pos)
-            if held is None and in_zone:
-                return True, f"verified:{obj.name_zh}∈{zones[zid].name_zh}"
-            return False, f"postcondition_miss:{obj.name_zh}(zone={obj.zone}, expected={zid}, held={held})"
-
-        if task.name == "stack_object":
-            oid = task.args.get("obj_id")
-            tid = task.args.get("target_obj_id")
-            if oid in objs and tid in objs:
-                obj = objs[oid]
-                tgt = objs[tid]
-                dxy = math.hypot(obj.pos[0] - tgt.pos[0], obj.pos[1] - tgt.pos[1])
-                if held is None and dxy < (obj.radius + tgt.radius) * 0.80 and obj.pos[2] >= tgt.pos[2] + tgt.height * 0.35:
-                    return True, f"verified:stacked(dxy={dxy:.3f}m, z={obj.pos[2]:.3f}m)"
-                return False, f"stack_miss(dxy={dxy:.3f}m, az={obj.pos[2]:.3f}, bz={tgt.pos[2]:.3f})"
-
-        if task.name == "pick_object":
-            oid = task.args.get("obj_id")
-            if held == oid:
-                return True, f"verified:holding({oid})"
-            return False, f"pick_miss(held={held}, expected={oid})"
-
-        return True, "verified:ok"
+    def _recover_verification(self, task, sample, detail):
+        return self.skills.recover(self, task, sample, detail)
 
     def _handle_jepa_surprise_reflection(self, obs: Dict[str, Any], surprise: float) -> None:
         """Slow-loop closed-loop reflection when JEPA Surprise spikes or slip occurs."""
@@ -2238,6 +2851,14 @@ class DualSpeedAgent:
         obj_label = obj_tr.name_zh if obj_tr is not None else str(oid or "目标物体")
 
         if slip or (task.phase in ("lift", "transit", "descend_place", "pour_move", "pour_tilt") and oid and held != oid):
+            if task.name not in ("pick_object", "pick_and_place", "stack_object", "pour_into",
+                                 "place_at_pos", "evict_from_zone", "place_held"):
+                return
+            if task.retries >= task.max_retries:
+                task.failure_reason = "REGRASP_LIMIT"
+                return
+            task.verify_ticks = task.stable_ticks = 0
+            self.on_recovery(task, "REGRASP_AFTER_SLIP", task.retries + 1)
             task.phase = "approach_above"
             task.phase_timer = 0.0
             task.retries += 1
@@ -2269,7 +2890,11 @@ class DualSpeedAgent:
             shifted = True
             if isinstance(anchor, list) and len(anchor) >= 2:
                 shifted = math.hypot(obj_tr.pos[0] - anchor[0], obj_tr.pos[1] - anchor[1]) > 0.045
-            if shifted:
+            if shifted and not obj_tr.outlier_streak:
+                if task.retries >= task.max_retries:
+                    task.failure_reason = "REGRASP_LIMIT"
+                    return
+                self.on_recovery(task, "GRASP_RELOCALIZED", task.retries + 1)
                 task.args["_grasp_anchor_pos"] = list(obj_tr.pos)
                 task.phase = "approach_above"
                 task.phase_timer = 0.0
@@ -2316,457 +2941,19 @@ class DualSpeedAgent:
         r = float(obstacle.get("radius", 0.075)) + margin
         return self._dist3(pt, op) < r
 
-    def _advance_skill_phase(self, task: SkillTask, obs: Dict[str, Any], dt: float) -> str:
-        """Advance hierarchical skill state machine. Returns 'running' | 'done' | 'failed' | 'evicted_preempt'."""
-        task.phase_timer += dt
-        ee = obs["robot"]["ee_pos"]
-        held = obs["robot"].get("held_object")
-        grip = obs["robot"]["gripper"]
-        objs = self._all_tracked_objects()
-
-        # --- SAFE SETDOWN (gently lowers held object onto table BEFORE opening jaws!) ---
-        if task.name == "safe_setdown":
-            oid = task.args.get("obj_id") or held
-            obj = objs.get(oid) if oid else None
-            safe_z = (obj.height * 0.5 + 0.025) if obj else 0.075
-            if task.phase == "init":
-                task.phase = "lower"
-                task.phase_timer = 0.0
-                task.target_ee = [ee[0], ee[1], safe_z]
-                task.target_gripper = 0.0
-            elif task.phase == "lower":
-                task.target_ee = [task.target_ee[0], task.target_ee[1], safe_z]
-                task.target_gripper = 0.0
-                if ee[2] <= safe_z + 0.028 or task.phase_timer > 2.4:
-                    task.phase = "open"
-                    task.phase_timer = 0.0
-                    task.target_gripper = 1.0
-            elif task.phase == "open":
-                task.target_ee = [ee[0], ee[1], ee[2]]
-                task.target_gripper = 1.0
-                if (held is None and grip > 0.72) or task.phase_timer > 0.65:
-                    task.phase = "lift_clear"
-                    task.phase_timer = 0.0
-                    task.target_ee = [ee[0], ee[1], 0.28]
-            elif task.phase == "lift_clear":
-                task.target_gripper = 1.0
-                if ee[2] >= 0.24 or task.phase_timer > 1.2:
-                    return "done"
-            return "running"
-
-        # --- MOVE HOME / RELEASE ---
-        if task.name == "move_home":
-            task.phase = "transit_home"
-            task.target_ee = [0.0, -0.02, 0.30]
-            task.target_gripper = 1.0 if held is None else 0.0
-            task.target_tilt = 0.0
-            return "done" if self._dist3(ee, task.target_ee) < 0.022 else "running"
-
-        if task.name == "release_gripper":
-            task.phase = "open"
-            task.target_ee = list(ee)
-            task.target_gripper = 1.0
-            return "done" if grip > 0.82 else "running"
-
-        # --- INSPECT OBJECT ---
-        if task.name == "inspect_object":
-            oid = task.args["obj_id"]
-            obj = self._get_tracked_obj(oid)
-            if obj is None:
-                task.failure_reason = "TARGET_OBJECT_UNKNOWN"
-                return "failed"
-            self.memory.note_reference(obj_id=oid, task_summary=task.description)
-            if task.phase == "init":
-                task.phase = "hover_inspect"
-                task.phase_timer = 0.0
-            if task.phase == "hover_inspect":
-                task.target_ee = [obj.pos[0], obj.pos[1], obj.pos[2] + obj.height * 0.5 + 0.14]
-                task.target_gripper = 1.0 if held is None else 0.0
-                if self._dist3(ee, task.target_ee) < 0.028 and task.phase_timer > 0.9:
-                    frag = "易碎品（需低速轻抓）" if obj.fragile else "非易碎品"
-                    self.emit_voice(
-                        f"巡检完成：{obj.name_zh}，{frag}，质量 {obj.mass:.2f} 千克，位于 ({obj.pos[0]:.2f}, {obj.pos[1]:.2f})。",
-                        "INSPECT",
-                    )
-                    return "done"
-            return "running"
-
-        # --- PICK OBJECT / PICK AND PLACE / EVICT / STACK / POUR ---
-        oid = task.args.get("obj_id") or task.args.get("src_obj_id") or task.args.get("_resolved_obj_id")
-        if task.name == "place_held":
-            if not oid:
-                oid = held
-                if oid:
-                    task.args["_resolved_obj_id"] = oid
-            if not oid:
-                task.failure_reason = "NO_OBJECT_HELD"
-                self.emit_voice("当前夹爪为空，无法执行放置。", "STATUS")
-                return "failed"
-            if task.phase == "init":
-                task.phase = "transit" if held == oid else "approach_above"
-                task.phase_timer = 0.0
-
-        obj = self._get_tracked_obj(oid)
-        if obj is None:
-            task.failure_reason = "TARGET_OBJECT_UNKNOWN"
-            return "failed"
-
-        # If target object has never been seen yet in this episode (e.g. tick-0 occlusion), wait briefly for first lock!
-        if obj.seen_count == 0 and held != oid:
-            task.target_ee = [ee[0], ee[1], max(0.30, ee[2])]
-            task.target_gripper = 1.0
-            if task.phase_timer > 1.2:
-                # Proceed using catalog fallback if occluded longer than 1.2s
-                obj.seen_count = 1
-            else:
-                return "running"
-
-        # P1-A: Crowded-Zone Auto-Eviction Preemption!
-        # Before picking target object for pick_and_place, verify target zone has a collision-free slot.
-        if (
-            task.name == "pick_and_place"
-            and task.phase == "init"
-            and held != oid
-            and int(task.args.get("_evictions_done", 0)) < 2
-        ):
-            zid = task.args["zone_id"]
-            _, is_free, best_gap = self._find_free_place_slot(zid, oid, margin_extra=0.015)
-            if not is_free:
-                evict_oid = self._choose_eviction_occupant(zid, oid)
-                if evict_oid is not None:
-                    stage_pos = self._find_free_table_spot(evict_oid, zid, self.env.zones[zid].center)
-                    evict_task = self._make_skill(
-                        "evict_from_zone",
-                        {"obj_id": evict_oid, "from_zone_id": zid, "stage_pos": stage_pos},
-                        grounding_note=f"crowded_zone_evict(gap={best_gap:.3f}m)",
-                    )
-                    if evict_task is not None:
-                        self._hydrate_arm_task_priors(evict_task)
-                        task.args["_evictions_done"] = int(task.args.get("_evictions_done", 0)) + 1
-                        self.task_queue.appendleft(task)
-                        self.active_task = evict_task
-                        self.active_task.last_progress_ee = list(self.env.ee_pos)
-                        self._perception_stats["zone_evictions"] += 1
-                        self._log_slow(
-                            "CROWD-EVICT",
-                            f"目标区「{self.env.zones[zid].name_zh}」拥挤 (max_gap={best_gap:.3f}m)，先腾挪「{objs[evict_oid].name_zh}」至安全空位",
-                        )
-                        self.memory.record_event("skill", f"满区腾挪：{evict_task.description}", self.env.sim_time)
-                        return "evicted_preempt"
-
-        duck_active = self._get_microduck_obstacle() is not None
-        has_sphere_obs = self._obs_track.active
-        safe_hover_z = min(0.45, max(0.34 if has_sphere_obs else (0.31 if duck_active else 0.26), 0.30 + task.carry_z_bonus))
-
-        # Yield-Obstacle Phase: pre-position safely HIGH directly above the target and wait for obstacle/Microduck to clear!
-        if task.phase == "yield_obstacle":
-            task.yield_timer += dt
-            # Bidirectional multi-embodiment coordination: if an idle Microduck is parked on top of the
-            # manipulation point, politely command it to step aside instead of aborting!
-            duck = self.desktop_robot
-            duck_ob = self._get_microduck_obstacle()
-            if (
-                duck is not None
-                and duck_ob is not None
-                and getattr(duck, "active_behavior", "idle") in ("idle", "look_at", "nod", "curious", "greet", "quack", "crouch")
-            ):
-                chk0 = list(task.args.get("_yield_check_pt", [obj.pos[0], obj.pos[1], 0.08]))
-                if math.hypot(chk0[0] - duck_ob["pos"][0], chk0[1] - duck_ob["pos"][1]) < 0.165:
-                    bx_lo, bx_hi = duck.safety.x_bounds
-                    by_lo, by_hi = duck.safety.y_bounds
-                    escape_spot = None
-                    for cand_x in (-0.42, -0.34, 0.0, 0.34, 0.42):
-                        for cand_y in (-0.16, 0.21, -0.02, 0.14):
-                            cx_c = max(bx_lo, min(bx_hi, cand_x))
-                            cy_c = max(by_lo, min(by_hi, cand_y))
-                            if math.hypot(cx_c - chk0[0], cy_c - chk0[1]) >= 0.23 and math.hypot(cx_c, cy_c + 0.34) >= 0.21:
-                                escape_spot = [cx_c, cy_c]
-                                break
-                        if escape_spot is not None:
-                            break
-                    if escape_spot is not None:
-                        duck.apply_command({"action": "walk_to", "target_pos": escape_spot})
-                        self._log_slow("MULTI-YIELD", f"协调桌面小黄鸭主动避让至 ({escape_spot[0]:.2f}, {escape_spot[1]:.2f})")
-
-            ret_phase = str(task.args.get("_yield_return_phase", "descend_grasp"))
-            if ret_phase in ("approach_above", "descend_grasp"):
-                check_pt = [obj.pos[0], obj.pos[1], max(0.05, obj.pos[2] + obj.height * 0.14 + task.grasp_z_offset)]
-                task.args["_yield_check_pt"] = list(check_pt)
-            else:
-                check_pt = list(task.args.get("_yield_check_pt", [obj.pos[0], obj.pos[1], obj.pos[2] + obj.height * 0.14]))
-            hover_z = max(0.36 if has_sphere_obs else 0.30, safe_hover_z)
-            # Pre-position overhead at safe altitude (above Microduck 0.25m & obstacle) so descent is instant once clear!
-            task.target_ee = [check_pt[0], check_pt[1], min(0.45, hover_z)]
-            task.target_gripper = 0.0 if held == oid else 1.0
-            if not self._is_point_blocked_by_obstacle(check_pt, obs, margin=0.042):
-                task.phase = ret_phase
-                task.phase_timer = 0.0
-                task.yield_timer = 0.0
-                self._log_slow("SAFETY-RESUME", f"障碍物/协同设备已让开，恢复阶段 {ret_phase}（「{obj.name_zh}」）")
-                return "running"
-            if task.yield_timer > 4.0:
-                task.failure_reason = "TARGET_BLOCKED_BY_OBSTACLE"
-                return "failed"
-            return "running"
-
-        if task.phase == "init":
-            task.args["_grasp_anchor_pos"] = list(obj.pos)
-            task.args["_spiral_idx"] = 0
-            if held == oid:
-                task.phase = "lift"
-            else:
-                task.phase = "approach_above"
-            task.phase_timer = 0.0
-
-        # Tactile micro-spiral search offsets when retrying missed grasps under systematic sensor bias
-        _SPIRAL_OFFSETS = [
-            (0.0, 0.0),
-            (0.0, 0.0),
-            (0.034, 0.0),
-            (-0.034, 0.0),
-            (0.0, 0.034),
-            (0.0, -0.034),
-            (0.026, 0.026),
-        ]
-        sp_idx = min(len(_SPIRAL_OFFSETS) - 1, int(task.args.get("_spiral_idx", 0)))
-        sp_ox, sp_oy = _SPIRAL_OFFSETS[sp_idx]
-        grasp_pt = [
-            max(-0.48, min(0.48, obj.pos[0] + sp_ox)),
-            max(-0.28, min(0.28, obj.pos[1] + sp_oy)),
-            max(0.05, obj.pos[2] + obj.height * 0.14 + task.grasp_z_offset),
-        ]
-
-        # Pre-grasp obstacle/Microduck safety yield: allow high-altitude approach_above to pre-position overhead,
-        # and yield strictly before descending into a blocked grasp point!
-        if task.phase in ("descend_grasp", "close_grip") and held != oid:
-            if self._is_point_blocked_by_obstacle(grasp_pt, obs, margin=0.048):
-                self.safety_gate_stats["interventions"] += 1
-                self.safety_gate_stats["yields"] += 1
-                self.safety_gate_stats["last_verdict"] = "BLOCKED"
-                self.safety_gate_stats["last_risk"] = 0.95
-                self.safety_gate_stats["last_note"] = f"目标「{obj.name_zh}」被障碍物/小黄鸭占据，悬停让行"
-                task.args["_yield_return_phase"] = "descend_grasp"
-                task.args["_yield_check_pt"] = list(grasp_pt)
-                task.phase = "yield_obstacle"
-                task.phase_timer = 0.0
-                task.yield_timer = 0.0
-                self._log_slow("SAFETY-YIELD", f"安全门控：目标「{obj.name_zh}」上方存在障碍物/协同机器人，抬高悬停让行")
-                self.memory.record_event("safety_gate", f"目标「{obj.name_zh}」被障碍物封堵，悬停让行", self.env.sim_time)
-                return "running"
-
-        if task.phase == "approach_above":
-            above_z = max(0.36 if has_sphere_obs else (0.29 if duck_active else 0.21), obj.pos[2] + obj.height * 0.5 + 0.12)
-            task.target_ee = [grasp_pt[0], grasp_pt[1], above_z]
-            task.target_gripper = 1.0
-            task.target_tilt = 0.0
-            d_xy_ab = math.hypot(ee[0] - task.target_ee[0], ee[1] - task.target_ee[1])
-            if (d_xy_ab < 0.028 and abs(ee[2] - above_z) < 0.048) or task.phase_timer > 2.4:
-                task.phase = "descend_grasp"
-                task.phase_timer = 0.0
-
-        elif task.phase == "descend_grasp":
-            task.target_ee = grasp_pt
-            task.target_gripper = 1.0
-            if self._dist3(ee, task.target_ee) < 0.022 or task.phase_timer > 2.6:
-                task.phase = "close_grip"
-                task.phase_timer = 0.0
-
-        elif task.phase == "close_grip":
-            task.target_ee = grasp_pt
-            task.target_gripper = 0.0
-            if held == oid:
-                task.phase = "lift"
-                task.phase_timer = 0.0
-                task.args["_spiral_idx"] = 0
-                self._log_fast("GRASP-OK", f"触觉力反馈确认抓牢「{obj.name_zh}」", 4.0)
-            elif held is not None and held != oid:
-                # Wrong object grasped under severe noise/misdetection -> safely release & retry on tracked pose
-                task.target_gripper = 1.0
-                task.phase = "approach_above"
-                task.phase_timer = 0.0
-                task.retries += 1
-                self._log_slow("REFLECT-WRONG-GRASP", f"触觉校验抓偏至 {held}，立即释放重抓「{obj.name_zh}」")
-            elif (grip < 0.16 and task.phase_timer > 0.35) or task.phase_timer > 1.1:
-                # Strict grasp verification + tactile spiral micro-search recovery!
-                if task.retries < max(task.max_retries, 6):
-                    task.retries += 1
-                    task.args["_spiral_idx"] = int(task.args.get("_spiral_idx", 0)) + 1
-                    task.grasp_z_offset = max(-0.020, task.grasp_z_offset - 0.004)
-                    task.phase = "approach_above"
-                    task.phase_timer = 0.0
-                    self.verification_stats["recoveries"] += 1
-                    self._log_slow("REFLECT-RETRY", f"抓取校验未闭合到「{obj.name_zh}」，螺旋触觉微调重试 #{task.retries}")
-                else:
-                    task.failure_reason = "GRASP_VERIFICATION_FAILED"
-                    return "failed"
-
-        elif task.phase == "lift":
-            if held != oid:
-                task.phase = "approach_above"
-                task.phase_timer = 0.0
-                task.retries += 1
-                self.verification_stats["recoveries"] += 1
-                self._log_slow("REFLECT-REGRASP", f"抬升校验发现「{obj.name_zh}」未在夹爪中，重新抓取")
-                return "running"
-            base_carry_z = 0.37 if has_sphere_obs else (0.29 if duck_active else 0.24)
-            carry_z = min(0.45, base_carry_z + task.carry_z_bonus)
-            task.target_ee = [obj.pos[0], obj.pos[1], carry_z]
-            task.target_gripper = 0.0
-            if ee[2] >= carry_z - 0.036 or task.phase_timer > 1.8:
-                if task.name == "pick_object":
-                    return "done"
-                task.phase = "transit" if task.name != "pour_into" else "pour_move"
-                task.phase_timer = 0.0
-
-        elif task.phase == "transit":
-            if held != oid:
-                task.phase = "approach_above"
-                task.phase_timer = 0.0
-                task.retries += 1
-                self.verification_stats["recoveries"] += 1
-                self._log_slow("REFLECT-REGRASP", f"搬运途中「{obj.name_zh}」脱落，自动折返重抓")
-                return "running"
-            base_carry_z = 0.37 if has_sphere_obs else (0.29 if duck_active else 0.24)
-            carry_z = min(0.45, base_carry_z + task.carry_z_bonus)
-            if task.name == "evict_from_zone":
-                sp = task.args["stage_pos"]
-                # If Microduck walked onto staging spot, dynamically pick another clear staging spot!
-                if self._is_point_blocked_by_obstacle([sp[0], sp[1], 0.08], obs, margin=0.04):
-                    sp = self._find_free_table_spot(oid, task.args["from_zone_id"], ee)
-                    task.args["stage_pos"] = sp
-                task.target_ee = [sp[0], sp[1], carry_z]
-            elif task.name in ("pick_and_place", "place_held"):
-                slot = self._place_slot(task.args["zone_id"], oid)
-                task.args["_chosen_slot"] = slot
-                task.target_ee = [slot[0], slot[1], carry_z]
-            elif task.name == "stack_object":
-                tgt = self._get_tracked_obj(task.args["target_obj_id"])
-                if tgt is None:
-                    task.failure_reason = "STACK_TARGET_UNKNOWN"
-                    return "failed"
-                task.target_ee = [tgt.pos[0], tgt.pos[1], max(carry_z, tgt.pos[2] + tgt.height + 0.12)]
-            task.target_gripper = 0.0
-            if math.hypot(ee[0] - task.target_ee[0], ee[1] - task.target_ee[1]) < 0.028 or task.phase_timer > 4.2:
-                task.phase = "descend_place"
-                task.phase_timer = 0.0
-
-        elif task.phase == "descend_place":
-            if held != oid:
-                task.phase = "approach_above"
-                task.phase_timer = 0.0
-                task.retries += 1
-                self.verification_stats["recoveries"] += 1
-                return "running"
-            if task.name == "evict_from_zone":
-                sp = task.args["stage_pos"]
-                drop_z = obj.height * 0.5 + 0.02
-                place_pt = [sp[0], sp[1], drop_z]
-            elif task.name in ("pick_and_place", "place_held"):
-                slot = self._place_slot(task.args["zone_id"], oid)
-                drop_z = obj.height * 0.5 + 0.02
-                place_pt = [slot[0], slot[1], drop_z]
-            elif task.name == "stack_object":
-                tgt = self._get_tracked_obj(task.args["target_obj_id"])
-                if tgt is None:
-                    task.failure_reason = "STACK_TARGET_UNKNOWN"
-                    return "failed"
-                drop_z = tgt.pos[2] + tgt.height * 0.5 + obj.height * 0.62 + 0.015
-                place_pt = [tgt.pos[0], tgt.pos[1], drop_z]
-            else:
-                place_pt = list(task.target_ee)
-
-            # Pre-place safety yield: if fast obstacle or Microduck is right under the drop spot, hover & wait!
-            if self._is_point_blocked_by_obstacle(place_pt, obs, margin=0.048):
-                self.safety_gate_stats["interventions"] += 1
-                self.safety_gate_stats["yields"] += 1
-                task.args["_yield_return_phase"] = "descend_place"
-                task.args["_yield_check_pt"] = list(place_pt)
-                task.phase = "yield_obstacle"
-                task.phase_timer = 0.0
-                task.yield_timer = 0.0
-                self._log_slow("SAFETY-YIELD", f"放置点被障碍物/小黄鸭占据，抬高悬停等待清空")
-                return "running"
-
-            task.target_ee = place_pt
-            task.target_gripper = 0.0
-            # Strict fragile/table height guard: NEVER release mid-air on timer expiration if pushed high by CBF!
-            is_stack = task.name == "stack_object"
-            safe_release_z = (place_pt[2] + 0.035) if is_stack else min(0.122, place_pt[2] + 0.040)
-            at_safe_z = ee[2] <= safe_release_z
-            if (self._dist3(ee, task.target_ee) < 0.026 and at_safe_z) or (at_safe_z and task.phase_timer > 2.6):
-                task.phase = "release_open"
-                task.phase_timer = 0.0
-            elif task.phase_timer > 5.0 and not at_safe_z:
-                # Re-attempt clean transit/descent rather than dropping mid-air!
-                task.phase = "transit"
-                task.phase_timer = 0.0
-
-        elif task.phase == "release_open":
-            is_stack_rel = task.name == "stack_object"
-            # Strict mid-air release guard: if CBF pushed the arm upward before jaws opened,
-            # re-close immediately and descend back to table instead of dropping a fragile object mid-air!
-            if held is not None and not is_stack_rel and ee[2] > 0.125:
-                task.target_ee = [ee[0], ee[1], max(0.055, obj.height * 0.5 + 0.02)]
-                task.target_gripper = 0.0
-                task.phase = "descend_place"
-                task.phase_timer = 0.0
-                return "running"
-            task.target_ee = [ee[0], ee[1], ee[2]]
-            task.target_gripper = 1.0
-            if held is None and grip > 0.72:
-                task.phase = "retreat"
-                task.phase_timer = 0.0
-
-        elif task.phase == "retreat":
-            retreat_z = 0.31 if duck_active else 0.26
-            task.target_ee = [ee[0], ee[1], retreat_z]
-            task.target_gripper = 1.0
-            if ee[2] >= retreat_z - 0.03 or task.phase_timer > 1.2:
-                return "done"
-
-        # --- POURING SUB-PHASES ---
-        elif task.phase == "pour_move":
-            dst = self._get_tracked_obj(task.args["dst_obj_id"])
-            if dst is None:
-                task.failure_reason = "POUR_TARGET_UNKNOWN"
-                return "failed"
-            task.target_ee = [dst.pos[0] - 0.075, dst.pos[1], dst.pos[2] + dst.height + 0.12]
-            task.target_gripper = 0.0
-            task.target_tilt = 0.0
-            if self._dist3(ee, task.target_ee) < 0.028 or task.phase_timer > 3.2:
-                task.phase = "pour_tilt"
-                task.phase_timer = 0.0
-                self.emit_voice(f"开始向{dst.name_zh}平稳倾倒。", "SKILL")
-
-        elif task.phase == "pour_tilt":
-            dst = self._get_tracked_obj(task.args["dst_obj_id"])
-            if dst is None:
-                task.failure_reason = "POUR_TARGET_UNKNOWN"
-                return "failed"
-            task.target_ee = [dst.pos[0] - 0.065, dst.pos[1], dst.pos[2] + dst.height + 0.11]
-            task.target_gripper = 0.0
-            task.target_tilt = 0.85
-            if task.phase_timer > 1.6:
-                task.phase = "pour_untilt"
-                task.phase_timer = 0.0
-
-        elif task.phase == "pour_untilt":
-            task.target_tilt = 0.0
-            if task.phase_timer > 0.6:
-                task.args["zone_id"] = "coaster_b"
-                task.phase = "transit"
-                task.name = "pick_and_place"
-                task.phase_timer = 0.0
-
-        return "running"
+    def _advance_skill_phase(self, task, obs, dt):
+        return self.skills.advance(self, task, obs, dt)
 
     def tick(self, obs: Dict[str, Any], dt: float) -> ActionCommand:
         """Compute next continuous DAL ActionCommand using Kalman Tracking + JEPA CEM MPC + CBF Guardrail."""
+        self.executing_task = None
         # P0: Always update 3D object Kalman tracks & velocity-extrapolated obstacle/Microduck map first!
         self._update_perception_tracks(obs, dt)
         f_obs = self._build_filtered_obs(obs, dt)
+        if obs["robot"].get("state_source") == "simulation":
+            f_obs["sim_objects"] = obs["objects"]
 
-        if self.env.estop_active:
+        if self.motion_blocked:
             return ActionCommand(source="estop")
 
         # Trigger slow-loop reflection ONLY on true instant JEPA spike (raw_spike) or physical slip!
@@ -2807,44 +2994,40 @@ class DualSpeedAgent:
 
         if self.active_task is not None:
             task = self.active_task
-            status = self._advance_skill_phase(task, f_obs, dt)
+            status = "failed" if task.failure_reason == "REGRASP_LIMIT" else self._advance_skill_phase(task, f_obs, dt)
 
             # If crowded-zone eviction preempted `task`, immediately start the eviction skill on the same tick!
             if status == "evicted_preempt" and self.active_task is not None:
                 task = self.active_task
                 status = self._advance_skill_phase(task, f_obs, dt)
 
+            self.executing_task = task
             if status == "done":
-                verified, detail = self._verify_postcondition(task, f_obs)
-                if not verified:
+                goal, sample, verdict, waiting = self.skills.assess(task, f_obs)
+                detail = verdict.detail
+                if waiting:
+                    self.verification_stats.update(last_status="VERIFY_WAIT", last_detail=detail)
+                    return self._apply_cbf_safety_filter(ActionCommand(source="verify_wait"), f_obs, dt)
+                self.verification_stats["last_detail"] = detail
+                if verdict.status == "UNKNOWN":
+                    self.verification_stats["unknown_checks"] += 1
+                    self.verification_stats["last_status"] = "UNKNOWN"
+                    self.on_verification(goal, sample, verdict, True)
+                    self.active_task = None
+                    self.task_queue.clear()
+                    self.memory.record_event("skill_unknown", detail, self.env.sim_time)
+                    self.emit_voice("证据不足，无法确认任务完成。后续动作已取消。", "UNKNOWN")
+                    return self._apply_cbf_safety_filter(ActionCommand(source="unverified"), f_obs, dt)
+                if verdict.status == "FAIL":
                     self.verification_stats["failed_checks"] += 1
-                    self.verification_stats["last_status"] = "VERIFY_FAIL_RECOVERING"
-                    self.verification_stats["last_detail"] = detail
-                    task.verify_attempts += 1
-                    if task.verify_attempts <= 3:
-                        self.verification_stats["recoveries"] += 1
-                        task.phase = "approach_above"
-                        task.phase_timer = 0.0
-                        task.gentle_mode = True
-                        task.speed_scale = min(task.speed_scale, 0.70)
-                        oid = task.args.get("obj_id") or task.args.get("_resolved_obj_id")
-                        if oid:
-                            self.memory.learn_lesson(
-                                scope=f"obj:{oid}",
-                                rule="verify_strict",
-                                reason=f"放置后置校验未通过 ({detail})，自动降速柔顺重放",
-                                sim_time=self.env.sim_time,
-                                speed_scale=0.70,
-                                force_limit=0.35,
-                            )
-                        self._log_slow("VERIFY-FAIL", f"后置条件校验未通过({detail})，触发自愈重放 #{task.verify_attempts}")
-                        self.memory.record_event("reflection", f"后置校验触发自愈：{detail}", self.env.sim_time)
-                        self.emit_voice("检测到放置未到位，正在自动重新纠偏。", "VERIFY-RECOVER")
+                    recovered = self._recover_verification(task, sample, detail)
+                    self.on_verification(goal, sample, verdict, not recovered)
+                    if recovered:
                         return self._apply_cbf_safety_filter(ActionCommand(source="idle"), f_obs, dt)
-                    else:
-                        status = "failed"
-                        task.failure_reason = f"POSTCONDITION_FAILED:{detail}"
+                    status = "failed"
+                    task.failure_reason = f"POSTCONDITION_FAILED:{detail}"
                 else:
+                    self.on_verification(goal, sample, verdict, True)
                     self.verification_stats["passed_checks"] += 1
                     self.verification_stats["last_status"] = "VERIFIED_OK"
                     self.verification_stats["last_detail"] = detail
@@ -2859,6 +3042,9 @@ class DualSpeedAgent:
                     return self._apply_cbf_safety_filter(ActionCommand(source="idle"), f_obs, dt)
 
             if status == "failed":
+                if not task.failure_reason.startswith("POSTCONDITION_FAILED:"):
+                    self.on_failure(goal_for(task), task.failure_reason)
+                self.task_queue.clear()
                 failed_task = task
                 self.active_task = None
                 self.verification_stats["honest_failures"] += 1
@@ -2872,6 +3058,15 @@ class DualSpeedAgent:
                 )
                 self.emit_voice(f"任务受阻无法安全完成（{failed_task.failure_reason}），已悬停等待清除障碍。", "FAIL")
                 return self._apply_cbf_safety_filter(ActionCommand(source="idle"), f_obs, dt)
+
+            command = self.skills.command(task, f_obs, dt)
+            if command is not None:
+                return self._apply_cbf_safety_filter(command, f_obs, dt)
+
+            if hasattr(self.env, "servo_command") and task.name in (
+                    "inspect_object", "pick_object", "place_held", "pick_and_place"):
+                cmd = self.env.servo_command(task, dt)
+                return self._apply_cbf_safety_filter(cmd, f_obs, dt)
 
             plan = self.jepa.plan_action(
                 f_obs,
@@ -2901,6 +3096,8 @@ class DualSpeedAgent:
             )
             if task.gentle_mode and in_sensitive_phase:
                 vel_scale = min(vel_scale, task.speed_scale)
+            elif task.name in ("execute_trajectory", "move_to_pose", "push_object"):
+                vel_scale = min(1.25, max(0.30, float(task.speed_scale)))
             if plan.collision_risk > 0.25:
                 vel_scale = min(vel_scale, 0.78)
 
@@ -2911,6 +3108,7 @@ class DualSpeedAgent:
                 gripper_cmd=plan.action[3],
                 tilt=task.target_tilt,
                 source="jepa_mpc_gentle" if vel_scale < 0.99 else "jepa_mpc",
+                push_contact=bool(task.args.get("_push_contact", False)),
             )
             return self._apply_cbf_safety_filter(cmd, f_obs, dt)
 
@@ -2933,6 +3131,8 @@ class DualSpeedAgent:
 
     def snapshot(self) -> Dict[str, Any]:
         return {
+            "intent_revision": self.intent_revision,
+            "motion_blocked": self.motion_blocked,
             "execution_mode": self.cfg.execution_mode,
             "reflection_enabled": self.cfg.reflection_enabled,
             "llm_status": self.llm.last_status,
@@ -2945,6 +3145,8 @@ class DualSpeedAgent:
             "verification": dict(self.verification_stats),
             "perception_tracker": dict(self._perception_stats),
             "last_grounding": dict(self.last_grounding),
+            "custom_skills": self.custom_skills.list_all(),
+            "has_last_program": bool(self.last_executed_program),
             "fast_traces": list(self.fast_traces)[-15:],
             "slow_traces": list(self.slow_traces)[-15:],
         }

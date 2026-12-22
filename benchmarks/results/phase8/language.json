@@ -1,0 +1,469 @@
+{
+  "seed": 876,
+  "objects": [
+    {
+      "xy": [
+        -0.18395,
+        0.118
+      ],
+      "rgb": [
+        71,
+        137,
+        239
+      ],
+      "height": 0.06986,
+      "width": 0.04165,
+      "bbox": [
+        93,
+        56,
+        15,
+        14
+      ],
+      "label": "blue square",
+      "score": 0.667
+    },
+    {
+      "xy": [
+        0.17117,
+        0.09432
+      ],
+      "rgb": [
+        53,
+        218,
+        164
+      ],
+      "height": 0.06382,
+      "width": 0.05589,
+      "bbox": [
+        191,
+        61,
+        19,
+        18
+      ],
+      "label": "blue square",
+      "score": 0.683,
+      "color_conflict": true
+    }
+  ],
+  "motion_authorized": false,
+  "selection": 0,
+  "calibrated": false,
+  "prompt": "blue square.",
+  "audit": {
+    "ticks": 201,
+    "results": [],
+    "metrics": {
+      "terminal": 0,
+      "claims": 0,
+      "audited_claims": 0,
+      "false_successes": 0,
+      "false_success_rate": null,
+      "unknown": 0,
+      "complete_windows": 0,
+      "stable": 0,
+      "sustained_success_rate": null
+    },
+    "visual": {
+      "verified": true,
+      "settled": true,
+      "frames": 6
+    }
+  },
+  "trial": {
+    "success": true,
+    "reason": "verified",
+    "steps": 201,
+    "views": [
+      {
+        "tick": 0,
+        "objects": [
+          {
+            "xy": [
+              -0.18395,
+              0.118
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06986,
+            "width": 0.04165,
+            "bbox": [
+              93,
+              56,
+              15,
+              14
+            ]
+          },
+          {
+            "xy": [
+              0.17117,
+              0.09432
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06382,
+            "width": 0.05589,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 3,
+        "objects": [
+          {
+            "xy": [
+              -0.18396,
+              0.11802
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06976,
+            "width": 0.04165,
+            "bbox": [
+              93,
+              56,
+              15,
+              14
+            ]
+          },
+          {
+            "xy": [
+              0.17119,
+              0.09433
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06372,
+            "width": 0.0559,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 7,
+        "objects": [
+          {
+            "xy": [
+              -0.18396,
+              0.11801
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06977,
+            "width": 0.04165,
+            "bbox": [
+              93,
+              56,
+              15,
+              14
+            ]
+          },
+          {
+            "xy": [
+              0.17118,
+              0.09433
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06372,
+            "width": 0.0559,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 195,
+        "objects": [
+          {
+            "xy": [
+              0.17118,
+              0.09433
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06372,
+            "width": 0.0559,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          },
+          {
+            "xy": [
+              0.32975,
+              -0.10413
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06977,
+            "width": 0.04305,
+            "bbox": [
+              235,
+              118,
+              21,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 198,
+        "objects": [
+          {
+            "xy": [
+              0.17118,
+              0.09433
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06372,
+            "width": 0.0559,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          },
+          {
+            "xy": [
+              0.32975,
+              -0.10413
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06977,
+            "width": 0.04305,
+            "bbox": [
+              235,
+              118,
+              21,
+              17
+            ]
+          }
+        ]
+      },
+      {
+        "tick": 201,
+        "objects": [
+          {
+            "xy": [
+              0.17118,
+              0.09433
+            ],
+            "rgb": [
+              53,
+              218,
+              164
+            ],
+            "height": 0.06372,
+            "width": 0.0559,
+            "bbox": [
+              191,
+              61,
+              19,
+              18
+            ]
+          },
+          {
+            "xy": [
+              0.32975,
+              -0.10413
+            ],
+            "rgb": [
+              71,
+              137,
+              239
+            ],
+            "height": 0.06977,
+            "width": 0.04305,
+            "bbox": [
+              235,
+              118,
+              21,
+              17
+            ]
+          }
+        ]
+      }
+    ],
+    "relocks": 0,
+    "stages": [
+      {
+        "stage": "confirm",
+        "tick": 0,
+        "goal": [
+          0.0,
+          -0.02,
+          0.3
+        ]
+      },
+      {
+        "stage": "approach",
+        "tick": 3,
+        "goal": [
+          -0.18396,
+          0.11802,
+          0.23
+        ]
+      },
+      {
+        "stage": "lower",
+        "tick": 23,
+        "goal": [
+          -0.18396,
+          0.11802,
+          0.049
+        ]
+      },
+      {
+        "stage": "close",
+        "tick": 39,
+        "goal": [
+          -0.18396,
+          0.11802,
+          0.049
+        ]
+      },
+      {
+        "stage": "lift",
+        "tick": 48,
+        "goal": [
+          -0.18396,
+          0.11802,
+          0.24
+        ]
+      },
+      {
+        "stage": "carry",
+        "tick": 66,
+        "goal": [
+          0.33,
+          -0.11,
+          0.24
+        ]
+      },
+      {
+        "stage": "place",
+        "tick": 122,
+        "goal": [
+          0.33,
+          -0.11,
+          0.061
+        ]
+      },
+      {
+        "stage": "release",
+        "tick": 141,
+        "goal": [
+          0.33,
+          -0.11,
+          0.061
+        ]
+      },
+      {
+        "stage": "retreat",
+        "tick": 151,
+        "goal": [
+          0.33,
+          -0.11,
+          0.23
+        ]
+      },
+      {
+        "stage": "clear_view",
+        "tick": 164,
+        "goal": [
+          0.0,
+          -0.02,
+          0.3
+        ]
+      },
+      {
+        "stage": "verify",
+        "tick": 192,
+        "goal": [
+          0.0,
+          -0.02,
+          0.3
+        ]
+      },
+      {
+        "stage": "verify",
+        "tick": 195,
+        "goal": [
+          0.0,
+          -0.02,
+          0.3
+        ]
+      },
+      {
+        "stage": "verify",
+        "tick": 198,
+        "goal": [
+          0.0,
+          -0.02,
+          0.3
+        ]
+      }
+    ],
+    "mode": "calibrated",
+    "selection": 0,
+    "compensated": 10,
+    "changed": 33,
+    "fallback": 0,
+    "motion_authorized": false,
+    "raw_mm": 3.9707,
+    "predicted_mm": 0.5875,
+    "seed": 876,
+    "fault": null,
+    "actual_mm": 3.95,
+    "settled": true
+  }
+}

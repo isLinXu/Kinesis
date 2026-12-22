@@ -1,0 +1,1802 @@
+[
+  {
+    "verified": true,
+    "frames": 54,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "red",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9504,
+            -0.048
+          ],
+          "bin_scores": [
+            -0.0959,
+            0.9024
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18521,
+            0.12944,
+            0.04879
+          ],
+          "rotation": [
+            [
+              0.43729553,
+              0.89931786,
+              -7.532e-05
+            ],
+            [
+              0.89931786,
+              -0.43729552,
+              0.00011147
+            ],
+            [
+              6.731e-05,
+              -0.00011649,
+              -0.99999999
+            ]
+          ],
+          "aperture": 0.0527,
+          "points": 405
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 196
+      }
+    ],
+    "seed": 161000,
+    "fault": null,
+    "prompt": "劳驾把红的那根搬到右手边",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 196,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 56,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "red",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9504,
+            -0.048
+          ],
+          "bin_scores": [
+            -0.0959,
+            0.9024
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18521,
+            0.12944,
+            0.04879
+          ],
+          "rotation": [
+            [
+              0.43729553,
+              0.89931786,
+              -7.532e-05
+            ],
+            [
+              0.89931786,
+              -0.43729552,
+              0.00011147
+            ],
+            [
+              6.731e-05,
+              -0.00011649,
+              -0.99999999
+            ]
+          ],
+          "aperture": 0.0527,
+          "points": 405
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            -0.25335,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.04911,
+          "points": 405
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 206
+      }
+    ],
+    "seed": 161000,
+    "fault": "shift",
+    "prompt": "劳驾把红的那根搬到右手边",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 206,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 63,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "red",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9504,
+            -0.048
+          ],
+          "bin_scores": [
+            -0.0959,
+            0.9024
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18521,
+            0.12944,
+            0.04879
+          ],
+          "rotation": [
+            [
+              0.43729553,
+              0.89931786,
+              -7.532e-05
+            ],
+            [
+              0.89931786,
+              -0.43729552,
+              0.00011147
+            ],
+            [
+              6.731e-05,
+              -0.00011649,
+              -0.99999999
+            ]
+          ],
+          "aperture": 0.0527,
+          "points": 405
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 66,
+        "center": [
+          -0.03346,
+          -0.04803,
+          0.128
+        ],
+        "clearance": 0.13759
+      },
+      {
+        "task": "verified",
+        "tick": 232
+      }
+    ],
+    "seed": 161000,
+    "fault": "obstacle",
+    "prompt": "劳驾把红的那根搬到右手边",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 232,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 0.1381
+  },
+  {
+    "verified": true,
+    "frames": 66,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "red",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9504,
+            -0.048
+          ],
+          "bin_scores": [
+            -0.0959,
+            0.9024
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18521,
+            0.12944,
+            0.04879
+          ],
+          "rotation": [
+            [
+              0.43729553,
+              0.89931786,
+              -7.532e-05
+            ],
+            [
+              0.89931786,
+              -0.43729552,
+              0.00011147
+            ],
+            [
+              6.731e-05,
+              -0.00011649,
+              -0.99999999
+            ]
+          ],
+          "aperture": 0.0527,
+          "points": 405
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            -0.25335,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              -0.0,
+              1.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.04911,
+          "points": 405
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 70,
+        "center": [
+          -0.04628,
+          -0.04972,
+          0.128
+        ],
+        "clearance": 0.12773
+      },
+      {
+        "task": "verified",
+        "tick": 241
+      }
+    ],
+    "seed": 161000,
+    "fault": "combined",
+    "prompt": "劳驾把红的那根搬到右手边",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 241,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 0.1337
+  },
+  {
+    "verified": false,
+    "frames": 3,
+    "failure": {
+      "phase": "approach",
+      "tick": 8,
+      "obstacle": null,
+      "target": [
+        -0.18521,
+        0.12944,
+        0.24
+      ]
+    },
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "red",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9504,
+            -0.048
+          ],
+          "bin_scores": [
+            -0.0959,
+            0.9024
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18521,
+            0.12944,
+            0.04879
+          ],
+          "rotation": [
+            [
+              0.43729553,
+              0.89931786,
+              -7.532e-05
+            ],
+            [
+              0.89931786,
+              -0.43729552,
+              0.00011147
+            ],
+            [
+              6.731e-05,
+              -0.00011649,
+              -0.99999999
+            ]
+          ],
+          "aperture": 0.0527,
+          "points": 405
+        }
+      }
+    ],
+    "seed": 161000,
+    "fault": "blind",
+    "prompt": "劳驾把红的那根搬到右手边",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 8,
+    "reason": "vision_lost",
+    "success": false,
+    "settled": false,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 55,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "green",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            -0.0694,
+            0.929
+          ],
+          "bin_scores": [
+            0.8596,
+            -0.1388
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.18533,
+            0.13483,
+            0.04815
+          ],
+          "rotation": [
+            [
+              -0.34203197,
+              0.93968794,
+              0.00084461
+            ],
+            [
+              0.93968831,
+              0.34203179,
+              0.00036153
+            ],
+            [
+              5.084e-05,
+              0.00091732,
+              -0.99999958
+            ]
+          ],
+          "aperture": 0.05156,
+          "points": 398
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 199
+      }
+    ],
+    "seed": 161001,
+    "fault": null,
+    "prompt": "Please transfer the green one to the left",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 199,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 56,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "green",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            -0.0694,
+            0.929
+          ],
+          "bin_scores": [
+            0.8596,
+            -0.1388
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.18533,
+            0.13483,
+            0.04815
+          ],
+          "rotation": [
+            [
+              -0.34203197,
+              0.93968794,
+              0.00084461
+            ],
+            [
+              0.93968831,
+              0.34203179,
+              0.00036153
+            ],
+            [
+              5.084e-05,
+              0.00091732,
+              -0.99999958
+            ]
+          ],
+          "aperture": 0.05156,
+          "points": 398
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            0.25335,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.04911,
+          "points": 405
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 206
+      }
+    ],
+    "seed": 161001,
+    "fault": "shift",
+    "prompt": "Please transfer the green one to the left",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 206,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 65,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "green",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            -0.0694,
+            0.929
+          ],
+          "bin_scores": [
+            0.8596,
+            -0.1388
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.18533,
+            0.13483,
+            0.04815
+          ],
+          "rotation": [
+            [
+              -0.34203197,
+              0.93968794,
+              0.00084461
+            ],
+            [
+              0.93968831,
+              0.34203179,
+              0.00036153
+            ],
+            [
+              5.084e-05,
+              0.00091732,
+              -0.99999958
+            ]
+          ],
+          "aperture": 0.05156,
+          "points": 398
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 67,
+        "center": [
+          -0.03685,
+          -0.0486,
+          0.128
+        ],
+        "clearance": 0.12313
+      },
+      {
+        "task": "verified",
+        "tick": 233
+      }
+    ],
+    "seed": 161001,
+    "fault": "obstacle",
+    "prompt": "Please transfer the green one to the left",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 233,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 0.1353
+  },
+  {
+    "verified": true,
+    "frames": 66,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "green",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            -0.0694,
+            0.929
+          ],
+          "bin_scores": [
+            0.8596,
+            -0.1388
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.18533,
+            0.13483,
+            0.04815
+          ],
+          "rotation": [
+            [
+              -0.34203197,
+              0.93968794,
+              0.00084461
+            ],
+            [
+              0.93968831,
+              0.34203179,
+              0.00036153
+            ],
+            [
+              5.084e-05,
+              0.00091732,
+              -0.99999958
+            ]
+          ],
+          "aperture": 0.05156,
+          "points": 398
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            0.25335,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              -0.0
+            ],
+            [
+              -0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.04911,
+          "points": 405
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 70,
+        "center": [
+          -0.04628,
+          -0.04972,
+          0.128
+        ],
+        "clearance": 0.11745
+      },
+      {
+        "task": "verified",
+        "tick": 241
+      }
+    ],
+    "seed": 161001,
+    "fault": "combined",
+    "prompt": "Please transfer the green one to the left",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 241,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 0.1166
+  },
+  {
+    "verified": false,
+    "frames": 3,
+    "failure": {
+      "phase": "approach",
+      "tick": 8,
+      "obstacle": null,
+      "target": [
+        0.18533,
+        0.13483,
+        0.24
+      ]
+    },
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "green",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            -0.0694,
+            0.929
+          ],
+          "bin_scores": [
+            0.8596,
+            -0.1388
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.18533,
+            0.13483,
+            0.04815
+          ],
+          "rotation": [
+            [
+              -0.34203197,
+              0.93968794,
+              0.00084461
+            ],
+            [
+              0.93968831,
+              0.34203179,
+              0.00036153
+            ],
+            [
+              5.084e-05,
+              0.00091732,
+              -0.99999958
+            ]
+          ],
+          "aperture": 0.05156,
+          "points": 398
+        }
+      }
+    ],
+    "seed": 161001,
+    "fault": "blind",
+    "prompt": "Please transfer the green one to the left",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 8,
+    "reason": "vision_lost",
+    "success": false,
+    "settled": false,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 54,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "green",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9558,
+            -0.0425
+          ],
+          "bin_scores": [
+            -0.0855,
+            0.9137
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18026,
+            0.10391,
+            0.04812
+          ],
+          "rotation": [
+            [
+              0.30333578,
+              0.95287669,
+              -0.0036633
+            ],
+            [
+              0.95288368,
+              -0.30333474,
+              0.00085035
+            ],
+            [
+              -0.00030092,
+              -0.00374864,
+              -0.99999293
+            ]
+          ],
+          "aperture": 0.0487,
+          "points": 373
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 194
+      }
+    ],
+    "seed": 161002,
+    "fault": null,
+    "prompt": "绿色这块，麻烦送去B区",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 194,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 56,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "green",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9558,
+            -0.0425
+          ],
+          "bin_scores": [
+            -0.0855,
+            0.9137
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18026,
+            0.10391,
+            0.04812
+          ],
+          "rotation": [
+            [
+              0.30333578,
+              0.95287669,
+              -0.0036633
+            ],
+            [
+              0.95288368,
+              -0.30333474,
+              0.00085035
+            ],
+            [
+              -0.00030092,
+              -0.00374864,
+              -0.99999293
+            ]
+          ],
+          "aperture": 0.0487,
+          "points": 373
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            -0.25511,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.0456,
+          "points": 378
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 206
+      }
+    ],
+    "seed": 161002,
+    "fault": "shift",
+    "prompt": "绿色这块，麻烦送去B区",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 206,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 64,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "green",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9558,
+            -0.0425
+          ],
+          "bin_scores": [
+            -0.0855,
+            0.9137
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18026,
+            0.10391,
+            0.04812
+          ],
+          "rotation": [
+            [
+              0.30333578,
+              0.95287669,
+              -0.0036633
+            ],
+            [
+              0.95288368,
+              -0.30333474,
+              0.00085035
+            ],
+            [
+              -0.00030092,
+              -0.00374864,
+              -0.99999293
+            ]
+          ],
+          "aperture": 0.0487,
+          "points": 373
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 65,
+        "center": [
+          -0.02997,
+          -0.04737,
+          0.128
+        ],
+        "clearance": 0.1308
+      },
+      {
+        "task": "verified",
+        "tick": 229
+      }
+    ],
+    "seed": 161002,
+    "fault": "obstacle",
+    "prompt": "绿色这块，麻烦送去B区",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 229,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 0.1205
+  },
+  {
+    "verified": true,
+    "frames": 66,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "green",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9558,
+            -0.0425
+          ],
+          "bin_scores": [
+            -0.0855,
+            0.9137
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18026,
+            0.10391,
+            0.04812
+          ],
+          "rotation": [
+            [
+              0.30333578,
+              0.95287669,
+              -0.0036633
+            ],
+            [
+              0.95288368,
+              -0.30333474,
+              0.00085035
+            ],
+            [
+              -0.00030092,
+              -0.00374864,
+              -0.99999293
+            ]
+          ],
+          "aperture": 0.0487,
+          "points": 373
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            -0.25511,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.0456,
+          "points": 378
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 70,
+        "center": [
+          -0.04628,
+          -0.04972,
+          0.128
+        ],
+        "clearance": 0.12745
+      },
+      {
+        "task": "verified",
+        "tick": 241
+      }
+    ],
+    "seed": 161002,
+    "fault": "combined",
+    "prompt": "绿色这块，麻烦送去B区",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 241,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 0.1332
+  },
+  {
+    "verified": false,
+    "frames": 3,
+    "failure": {
+      "phase": "approach",
+      "tick": 8,
+      "obstacle": null,
+      "target": [
+        -0.18026,
+        0.10391,
+        0.24
+      ]
+    },
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 0,
+          "color": "green",
+          "site": 1,
+          "dest": [
+            0.26,
+            -0.14
+          ],
+          "scores": [
+            0.9558,
+            -0.0425
+          ],
+          "bin_scores": [
+            -0.0855,
+            0.9137
+          ]
+        },
+        "pose": {
+          "tcp": [
+            -0.18026,
+            0.10391,
+            0.04812
+          ],
+          "rotation": [
+            [
+              0.30333578,
+              0.95287669,
+              -0.0036633
+            ],
+            [
+              0.95288368,
+              -0.30333474,
+              0.00085035
+            ],
+            [
+              -0.00030092,
+              -0.00374864,
+              -0.99999293
+            ]
+          ],
+          "aperture": 0.0487,
+          "points": 373
+        }
+      }
+    ],
+    "seed": 161002,
+    "fault": "blind",
+    "prompt": "绿色这块，麻烦送去B区",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 8,
+    "reason": "vision_lost",
+    "success": false,
+    "settled": false,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 54,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 195
+      }
+    ],
+    "seed": 161003,
+    "fault": null,
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 195,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 56,
+    "failure": null,
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            0.25511,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.0456,
+          "points": 378
+        }
+      },
+      {
+        "task": "verified",
+        "tick": 205
+      }
+    ],
+    "seed": 161003,
+    "fault": "shift",
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 205,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 1.0
+  },
+  {
+    "verified": true,
+    "frames": 64,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 66,
+        "center": [
+          -0.03346,
+          -0.04803,
+          0.128
+        ],
+        "clearance": 0.11957
+      },
+      {
+        "task": "verified",
+        "tick": 232
+      }
+    ],
+    "seed": 161003,
+    "fault": "obstacle",
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 232,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 0.136
+  },
+  {
+    "verified": true,
+    "frames": 66,
+    "failure": null,
+    "detour": true,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      },
+      {
+        "task": "retarget",
+        "tick": 8,
+        "pose": {
+          "tcp": [
+            0.25511,
+            0.10874,
+            0.0489
+          ],
+          "rotation": [
+            [
+              0.0,
+              1.0,
+              -0.0
+            ],
+            [
+              1.0,
+              -0.0,
+              0.0
+            ],
+            [
+              0.0,
+              -0.0,
+              -1.0
+            ]
+          ],
+          "aperture": 0.0456,
+          "points": 378
+        }
+      },
+      {
+        "task": "overpass",
+        "tick": 69,
+        "center": [
+          -0.04327,
+          -0.04944,
+          0.128
+        ],
+        "clearance": 0.11647
+      },
+      {
+        "task": "verified",
+        "tick": 240
+      }
+    ],
+    "seed": 161003,
+    "fault": "combined",
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 240,
+    "reason": "verified",
+    "success": true,
+    "settled": true,
+    "motion_authorized": false,
+    "relocks": 1,
+    "clearance": 0.119
+  },
+  {
+    "verified": false,
+    "frames": 3,
+    "failure": {
+      "phase": "approach",
+      "tick": 8,
+      "obstacle": null,
+      "target": [
+        0.19417,
+        0.10163,
+        0.24
+      ]
+    },
+    "detour": false,
+    "plan": [
+      {
+        "task": "pick",
+        "tick": 0,
+        "action": {
+          "index": 1,
+          "color": "red",
+          "site": 0,
+          "dest": [
+            -0.26,
+            -0.14
+          ],
+          "scores": [
+            0.0352,
+            1.0336
+          ],
+          "bin_scores": [
+            1.0692,
+            0.07
+          ]
+        },
+        "pose": {
+          "tcp": [
+            0.19417,
+            0.10163,
+            0.04819
+          ],
+          "rotation": [
+            [
+              -0.47780437,
+              0.87846566,
+              0.00103355
+            ],
+            [
+              0.87846625,
+              0.47780429,
+              0.00033528
+            ],
+            [
+              -0.00019931,
+              0.00106814,
+              -0.99999941
+            ]
+          ],
+          "aperture": 0.04881,
+          "points": 376
+        }
+      }
+    ],
+    "seed": 161003,
+    "fault": "blind",
+    "prompt": "Can you put the red block in bin A?",
+    "skill": {
+      "period": 4,
+      "overpass": 0.38
+    },
+    "steps": 8,
+    "reason": "vision_lost",
+    "success": false,
+    "settled": false,
+    "motion_authorized": false,
+    "relocks": 0,
+    "clearance": 1.0
+  }
+]
