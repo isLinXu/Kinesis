@@ -512,6 +512,49 @@ class UnitreeQuadrupedManager:
             self._wp_idx = 0
             self._waypoints = [(sp.quad_home_pos[0], sp.quad_home_pos[1])]
             self.last_status_note = "宇树 Go2 自主返回初始待命位"
+        elif action == "spin":
+            self.estop_active = False
+            self._posture_mode = "stand"
+            self.active_behavior = "velocity"
+            self._behavior_timer = max(3.0, duration)
+            self._waypoints = []
+            self.cmd_vel = [0.02, 0.0, min(1.35, self.safety.max_wz_rps)]
+            self.last_status_note = "宇树 Go2 原地旋转 360°"
+        elif action == "walk_to" and isinstance(cmd.get("target_pos"), list) and len(cmd["target_pos"]) >= 2:
+            self.estop_active = False
+            self._posture_mode = "stand"
+            gx = _clamp(float(cmd["target_pos"][0]), -1.9, 1.9)
+            gy = _clamp(float(cmd["target_pos"][1]), -1.4, 1.4)
+            self.active_behavior = "patrol"
+            self._behavior_timer = max(12.0, duration)
+            self._wp_idx = 0
+            self._waypoints = [(gx, gy)]
+            self.last_status_note = f"宇树 Go2 自主导航前往坐标 ({gx:.2f}, {gy:.2f})"
+        elif action in ("follow_waypoints", "circle", "square", "triangle", "figure8", "zigzag"):
+            from .motion_composer import generate_mobile_waypoints
+
+            self.estop_active = False
+            self._posture_mode = "stand"
+            raw_wps = cmd.get("waypoints")
+            if isinstance(raw_wps, list) and raw_wps:
+                wps = [
+                    (_clamp(float(p[0]), -1.9, 1.9), _clamp(float(p[1]), -1.4, 1.4))
+                    for p in raw_wps[:24]
+                    if isinstance(p, (list, tuple)) and len(p) >= 2
+                ]
+            else:
+                rad = float(cmd.get("radius", 0.65) or 0.65)
+                c = cmd.get("center")
+                cx = float(c[0]) if isinstance(c, list) and len(c) >= 2 else self.pos[0] * 0.4
+                cy = float(c[1]) if isinstance(c, list) and len(c) >= 2 else self.pos[1] * 0.4
+                gen = generate_mobile_waypoints(action, (cx, cy), rad, (-1.8, 1.8), (-1.2, 1.2))
+                wps = [(p[0], p[1]) for p in gen]
+            if wps:
+                self.active_behavior = "patrol"
+                self._behavior_timer = max(20.0, len(wps) * 4.0)
+                self._wp_idx = 0
+                self._waypoints = wps
+                self.last_status_note = f"宇树 Go2 启动自定义轨迹「{action}」（共 {len(wps)} 个地形航点）"
 
         return {"ok": True, "action": action, "note": self.last_status_note, "state": self.get_state()}
 

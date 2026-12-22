@@ -98,6 +98,66 @@ GESTURE_PRESETS: Dict[str, Dict[str, Any]] = {
         "targets": [0.96, 0.96, 0.96, 0.96, 0.88, 0.84],
         "force_limit": 0.65,
     },
+    "thumbs_up": {
+        "label_zh": "竖大拇指点赞",
+        "label_en": "Thumbs Up",
+        "targets": [0.94, 0.94, 0.94, 0.94, 0.04, 0.18],
+        "force_limit": 0.35,
+    },
+    "rock": {
+        "label_zh": "摇滚手势 🤘",
+        "label_en": "Rock On",
+        "targets": [0.06, 0.92, 0.92, 0.06, 0.72, 0.68],
+        "force_limit": 0.35,
+    },
+    "call_six": {
+        "label_zh": "比 6 手势 🤙",
+        "label_en": "Shaka / Six",
+        "targets": [0.06, 0.92, 0.92, 0.92, 0.06, 0.18],
+        "force_limit": 0.35,
+    },
+    "count_1": {
+        "label_zh": "比数字 1",
+        "label_en": "Count One",
+        "targets": [0.92, 0.92, 0.92, 0.05, 0.78, 0.72],
+        "force_limit": 0.30,
+    },
+    "count_2": {
+        "label_zh": "比数字 2",
+        "label_en": "Count Two",
+        "targets": [0.92, 0.92, 0.05, 0.05, 0.78, 0.72],
+        "force_limit": 0.30,
+    },
+    "count_3": {
+        "label_zh": "比数字 3",
+        "label_en": "Count Three",
+        "targets": [0.92, 0.06, 0.05, 0.05, 0.78, 0.72],
+        "force_limit": 0.30,
+    },
+    "count_4": {
+        "label_zh": "比数字 4",
+        "label_en": "Count Four",
+        "targets": [0.06, 0.06, 0.05, 0.05, 0.82, 0.78],
+        "force_limit": 0.30,
+    },
+    "count_5": {
+        "label_zh": "比数字 5",
+        "label_en": "Count Five",
+        "targets": [0.04, 0.04, 0.04, 0.04, 0.05, 0.22],
+        "force_limit": 0.30,
+    },
+    "heart_pinch": {
+        "label_zh": "手指比心 🫰",
+        "label_en": "Finger Heart",
+        "targets": [0.92, 0.92, 0.90, 0.62, 0.56, 0.88],
+        "force_limit": 0.30,
+    },
+    "piano_wave": {
+        "label_zh": "五指钢琴波浪",
+        "label_en": "Piano Finger Ripple",
+        "targets": [0.20, 0.35, 0.50, 0.35, 0.20, 0.40],
+        "force_limit": 0.30,
+    },
 }
 
 
@@ -536,6 +596,10 @@ class DexterousHandManager:
         self.finger_forces: List[float] = [0.0, 0.0, 0.0, 0.0, 0.0]  # pinky..thumb (N)
         self.force_limit: float = 0.50
         self.estop_active: bool = False
+        # Custom keyframe sequence support (arbitrary non-preset finger choreography!)
+        self._custom_sequence: List[Dict[str, Any]] = []
+        self._seq_idx: int = 0
+        self._seq_timer: float = 0.0
         self._wave_phase: float = 0.0
         self._manual_override_until: float = 0.0
 
@@ -632,18 +696,51 @@ class DexterousHandManager:
         if cmd.get("release_estop"):
             self.estop_active = False
 
+        if isinstance(cmd.get("sequence"), list) and cmd["sequence"]:
+            seq_clean: List[Dict[str, Any]] = []
+            for item in cmd["sequence"][:24]:
+                if isinstance(item, dict) and isinstance(item.get("targets"), list) and len(item["targets"]) >= 6:
+                    seq_clean.append({
+                        "targets": [_clamp01(float(v)) for v in item["targets"][:6]],
+                        "hold_s": max(0.15, min(3.0, float(item.get("hold_s", 0.55)))),
+                    })
+                elif isinstance(item, dict) and str(item.get("gesture", "")).lower() in GESTURE_PRESETS:
+                    g_key = str(item["gesture"]).lower()
+                    seq_clean.append({
+                        "targets": list(GESTURE_PRESETS[g_key]["targets"]),
+                        "hold_s": max(0.15, min(3.0, float(item.get("hold_s", 0.65)))),
+                    })
+            if seq_clean:
+                self.estop_active = False
+                self.mounted_on_arm = True
+                self.gesture = "custom_sequence"
+                self._custom_sequence = seq_clean
+                self._seq_idx = 0
+                self._seq_timer = 0.0
+                self.targets = list(seq_clean[0]["targets"])
+                total_dur = sum(float(x["hold_s"]) for x in seq_clean)
+                self._manual_override_until = time.time() + max(4.0, total_dur + 1.5)
+                return {
+                    "ok": True,
+                    "gesture": "custom_sequence",
+                    "label_zh": f"自定义五指序列 ({len(seq_clean)} 帧)",
+                    "note": f"灵巧手开始执行 {len(seq_clean)} 步自定义关节序列",
+                    "state": self.get_state(),
+                }
+
         gesture = str(cmd.get("gesture", "")).strip().lower()
         if gesture and gesture in GESTURE_PRESETS:
             preset = GESTURE_PRESETS[gesture]
             self.estop_active = False
             self.mounted_on_arm = True
             self.gesture = gesture
+            self._custom_sequence = []
             self.targets = list(preset["targets"])
             if "force_limit" in cmd:
                 self.force_limit = min(self.safety.max_force_norm, _clamp01(float(cmd["force_limit"])))
             else:
                 self.force_limit = min(self.safety.max_force_norm, float(preset["force_limit"]))
-            self._manual_override_until = time.time() + (5.0 if gesture == "wave" else 8.0)
+            self._manual_override_until = time.time() + (6.0 if gesture in ("wave", "piano_wave") else 8.0)
             return {
                 "ok": True,
                 "gesture": gesture,
@@ -655,9 +752,16 @@ class DexterousHandManager:
             self.estop_active = False
             self.mounted_on_arm = True
             self.gesture = "custom"
+            self._custom_sequence = []
             self.targets = [_clamp01(float(v)) for v in cmd["targets"][:6]]
             self._manual_override_until = time.time() + 8.0
-            return {"ok": True, "gesture": "custom", "state": self.get_state()}
+            return {
+                "ok": True,
+                "gesture": "custom",
+                "label_zh": "自定义 6-DOF 指节姿态",
+                "note": f"灵巧手执行自定义指节目标 {[round(v, 2) for v in self.targets]}",
+                "state": self.get_state(),
+            }
 
         return {"ok": True, "state": self.get_state()}
 
@@ -704,7 +808,20 @@ class DexterousHandManager:
                 self.gesture = "open"
                 self.targets = [round(_clamp01(0.04 + 0.15 * closure), 3) for _ in range(5)] + [0.28]
 
-        # Wave animation modulation
+        # Custom keyframe sequence advancement
+        if self._custom_sequence and not self.estop_active:
+            self._seq_timer += dt
+            cur_step = self._custom_sequence[self._seq_idx]
+            self.targets = list(cur_step["targets"])
+            if self._seq_timer >= float(cur_step.get("hold_s", 0.55)):
+                self._seq_timer = 0.0
+                self._seq_idx += 1
+                if self._seq_idx >= len(self._custom_sequence):
+                    self._custom_sequence = []
+                else:
+                    self.targets = list(self._custom_sequence[self._seq_idx]["targets"])
+
+        # Wave & piano-ripple animation modulation
         eff_targets = list(self.targets)
         if self.gesture == "wave" and not self.estop_active:
             self._wave_phase += dt * 7.5
@@ -712,6 +829,11 @@ class DexterousHandManager:
                 eff_targets[i] = _clamp01(0.22 + 0.20 * math.sin(self._wave_phase + i * 0.65))
             eff_targets[4] = 0.14
             eff_targets[5] = 0.35
+        elif self.gesture == "piano_wave" and not self.estop_active:
+            self._wave_phase += dt * 6.5
+            for i in range(5):
+                eff_targets[i] = _clamp01(0.45 + 0.42 * math.sin(self._wave_phase - i * 0.85))
+            eff_targets[5] = 0.42
 
         # Rate-limited joint interpolation
         if not self.estop_active:
