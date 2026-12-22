@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v4.1 · ReviewServo on 40 LIBERO tasks
+
+All three policies ran on the same six new layouts per task (streams 430–435). Sustained success requires the task to remain solved through five steps holding the gripper open and five steps retreating.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.9 Adaptive | 163/240 | 136/240 | 28/60 | 27/48 |
+| v4.0 ContactServo | 155/240 | 133/240 | 25/60 | 29/48 |
+| v4.1 ReviewServo | 165/240 | 138/240 | 28/60 | 28/48 |
+
+ReviewServo gained 13 sustained successes and lost eight against ContactServo. Against Adaptive it gained six and lost four. Neither overall difference in sustained success was statistically significant. On the lower-drawer task, ReviewServo matched Adaptive at 4/6, up from 0/6 for ContactServo.
+
+[Explore 1,240 episodes](https://islinxu.github.io/Kinesis/jepa-v41/index.html) · [Diagnostics](./benchmarks/JEPA_V41_REPORT.md) · [Paired CSV](./benchmarks/results/v41/paired_diagnostics.csv)
+
 ### JEPA v4.0 · ContactServo on 40 LIBERO tasks
 
 Both policies ran on six new layouts per task (streams 410–415). Sustained success requires the task to remain solved through five steps holding the gripper open and five steps retreating.
