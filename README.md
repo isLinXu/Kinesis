@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v4.5 · Precision placement on 40 LIBERO tasks
+
+The three policies shared eight new layouts per task (streams 510–517). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat. The report includes three additional controls and stress tests.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 ReviewServo | 214/320 | 175/320 | 34/80 | 36/64 |
+| v4.4 Lifecycle | 204/320 | 188/320 | 41/80 | 45/64 |
+| v4.5 Precision | 202/320 | 190/320 | 40/80 | 46/64 |
+
+Precision gained 12 sustained successes and lost 10 against Lifecycle. Neither improvement in sustained success over the two baselines was statistically significant in task-level tests. Under forced opening during transport, Precision sustained success on 10/80 starts, compared with 29/80 for Lifecycle and 28/80 for ReviewServo.
+
+[Explore 4,320 episodes](https://islinxu.github.io/Kinesis/jepa-v45/index.html) · [Diagnostics](./benchmarks/JEPA_V45_PAIRED.md) · [Paired CSV](./benchmarks/results/v45/paired_diagnostics.csv)
+
 ### JEPA v4.4 · Grasp lifecycle on 40 LIBERO tasks
 
 Each policy ran on the same eight new layouts per task (streams 490–497). First success was the primary outcome. Sustained success required five successful steps with the gripper open and five more during retreat. The full report also covers v4.2 and ablations.

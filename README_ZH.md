@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v4.5 · 40 项 LIBERO 任务上的精细放置评测
+
+三种策略共用每项任务的八个新布局（流 510–517）。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。完整报告另含三条对照和扰动测试。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v4.1 ReviewServo | 214/320 | 175/320 | 34/80 | 36/64 |
+| v4.4 Lifecycle | 204/320 | 188/320 | 41/80 | 45/64 |
+| v4.5 Precision | 202/320 | 190/320 | 40/80 | 46/64 |
+
+相对 Lifecycle，Precision 新增 12 次持续成功，丢失 10 次。按任务进行置换检验，相对两条基线的持续成功增益均未达到统计显著。搬运中强制开爪时，Precision 持续成功 10/80，Lifecycle 为 29/80，ReviewServo 为 28/80。
+
+[查看 4,320 个回合](https://islinxu.github.io/Kinesis/jepa-v45/index.html) · [配对诊断](./benchmarks/JEPA_V45_PAIRED.md) · [逐起点 CSV](./benchmarks/results/v45/paired_diagnostics.csv)
+
 ### JEPA v4.4 · 40 项 LIBERO 任务上的抓取生命周期评测
 
 每项任务使用八个新布局（流 490–497），各策略共用相同初态。首次达成是预先指定的主指标。达成后开爪保持五步、上撤五步，十步均达标才算持续成功。完整报告另含 v4.2 对照和消融实验。
