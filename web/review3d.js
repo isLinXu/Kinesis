@@ -72,6 +72,22 @@ export async function createReview(canvas) {
       const part=scene.boxes?.[id];
       mesh.visible=!!(part && (s.objects[id]||part.pos));
       if(!mesh.visible)continue;
+      const partsKey=JSON.stringify(part.pieces);
+      if(partsKey!==mesh.userData.partsKey){
+        for(const child of [...mesh.children]){mesh.remove(child);child.geometry.dispose();child.material.dispose();}
+        mesh.material.visible=!part.pieces;
+        if(part.pieces){
+          if(!Array.isArray(part.pieces)||part.pieces.length>48)throw Error('无效复合几何');
+          for(const block of part.pieces){
+            if(!Array.isArray(block)||![4,6].includes(block.length)||!block.every(Number.isFinite))throw Error('无效复合几何');
+            const [x,y,z,w,h,d]=block.length===6?block:[block[0],block[1],0,block[2],block[3],1];
+            const child=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:part.color}));
+            child.position.set(x,y,z);
+            mesh.add(child);
+          }
+        }
+        mesh.userData.partsKey=partsKey;
+      }
       const cylinder=part.shape==='cylinder';
       const outline=part.outline;
       const key=JSON.stringify(outline);

@@ -268,3 +268,37 @@ class MultiPanda(FoundationPanda):
                 if hasattr(o,"support"):
                     boxes["pad_"+k] = dict(**o.support,color="#575c66",size=[.094,.122,.03])
         return obs
+
+
+class CompoundPanda(VisualPanda):
+    """Each footprint is a union of non-overlapping boxes on one free body."""
+    PHYSICS_VERSION = physics_version = 14
+    PARTS = {
+        "tee":[(0,-12,40,72),(0,36,84,24)],
+        "spool":[(0,0,40,54),(0,38,76,22),(0,-38,76,22)],
+        "step":[(0,0,40,96),(-30,-34,20,28),(30,34,20,28)],
+        "fork":[(0,-16,46,64),(-20,24,22,48),(20,24,22,48)],
+    }
+
+    def populate(self):
+        rng = np.random.default_rng(self.seed)
+        self.objects = {}
+        for i,x in enumerate([-.195,.195,0.]):
+            k = f"body_{i}"
+            color = ("#e44555","#4789ef","#35daa4")[(self.seed+i)%3]
+            o = SceneObject(k,"","",[],"",color,"bar",[x+rng.uniform(-.012,.012),
+                rng.uniform(.1,.14) if i<2 else .18,.03],radius=.022,height=.06,mass=float(rng.uniform(.14,.23)))
+            o.yaw = float(rng.uniform(-.75,.75))
+            o.family = list(self.PARTS)[(self.seed+i)%4]
+            pieces = self.PARTS[o.family]
+            if 213000<=self.seed<214000 and i==0:
+                o.family = "offset_tee"
+                pieces = [(0,-12,42,72),(10,36,84,24)]
+            o.pieces = (np.array(pieces)*rng.uniform(.00096,.00104)).tolist()
+            self.objects[k] = o
+
+    def get_observation(self):
+        obs = super().get_observation()
+        for k,b in obs["robot"].get("boxes",{}).items():
+            b.update(pieces=self.objects[k].pieces,size=[1.,1.,.06])
+        return obs

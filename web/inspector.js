@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const text = (id, value) => { $(id).textContent = value; };
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const colors = {blue_cube:'#6aa5ff', red_mug:'#ff777b', green_bottle:'#49dca5', yellow_glass:'#ffd480', orange_apple:'#ffa35e'};
-const labels = {multitask_grasp:'多任务异形抓取',foundation_grasp:'多视角斜面抓取',vla_grasp:'VLA 旋转抓取',track:"接近中跟踪",body_0:'物块 1',body_1:'物块 2',body_2:'物块 3',body_3:'物块 4',body_4:'物块 5',body_5:'物块 6',stack_retrieval:'堆叠取件',hold_check:'夹持复核',handoff:'中转',settle:'观测',visual_pick:'视觉抓放',visual_result:'视觉复核',
+const labels = {compound_grasp:'连续非凸抓取',multitask_grasp:'多任务异形抓取',foundation_grasp:'多视角斜面抓取',vla_grasp:'VLA 旋转抓取',track:"接近中跟踪",body_0:'物块 1',body_1:'物块 2',body_2:'物块 3',body_3:'物块 4',body_4:'物块 5',body_5:'物块 6',stack_retrieval:'堆叠取件',hold_check:'夹持复核',handoff:'中转',settle:'观测',visual_pick:'视觉抓放',visual_result:'视觉复核',
   approach:'接近',lower:'下降',close:'夹持',lift:'起提',carry:'搬运',place:'放置',release:'释放',retreat:'撤离',
   reopen:'松开复查',withdraw:'退回观测位',reacquire:'重新观测',clear_view:'让出视野',confirm:'确认目标',blue_cube:'蓝块',red_mug:'红杯',green_bottle:'绿瓶',yellow_glass:'黄杯',orange_apple:'苹果',
   push_object:'推动',pick_and_place:'抓放',stack_object:'堆叠',pick_object:'抓取',place_held:'放置',
@@ -75,7 +75,7 @@ function load(d,name,keep=false) {
   $('spatial').disabled=!frames.every(hasScene);
   $('spatial').title=$('spatial').disabled?'记录缺少关节或场景数据':'拖动旋转，滚轮缩放';
   for(const id of ['branch','audit','loop']) $(id).disabled=!ok;
-  if([4,5,6,7,8,9,10,11,12,13].includes(d.physics_version)){$('branch').disabled=true;$('loop').disabled=true;}
+  if([4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].includes(d.physics_version)){$('branch').disabled=true;$('loop').disabled=true;}
   $('download').disabled=false;
   $('jump').disabled=!events.some(abnormal);
   $('time').max=steps.length-1;

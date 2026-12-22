@@ -15,7 +15,15 @@ from rua.ws_server import RUAWebServer
 from rua.transition_bank import TransitionBank
 
 
-async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=False,graph=False,spatial=False,semantic=False,vla=False,foundation=False,multitask=False):
+async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=False,graph=False,spatial=False,semantic=False,vla=False,foundation=False,multitask=False,sequence=False,direct=False,volume=False,unified=False,aligned=False,detail=False,shift=False,consensus=False):
+    shift = shift or consensus
+    detail = detail or shift
+    aligned = aligned or detail
+    unified = unified or aligned
+    volume = volume or unified
+    direct = direct or volume
+    sequence = sequence or direct
+    multitask = multitask or sequence
     foundation = multitask or foundation
     vla = vla or foundation
     semantic = semantic or vla
@@ -55,14 +63,14 @@ async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=Fals
             assert await page.is_disabled("#pickRun")
             await page.fill("#pickSeed",str(seed))
             if stack:
-                await page.select_option("#pickLayout","multitask" if multitask else "foundation" if foundation else "vla" if vla else "semantic" if semantic else "spatial" if spatial else "graph" if graph else "stack")
+                await page.select_option("#pickLayout","consensus" if consensus else "shift" if shift else "detail" if detail else "aligned" if aligned else "unified" if unified else "volume" if volume else "direct" if direct else "sequence" if sequence else "multitask" if multitask else "foundation" if foundation else "vla" if vla else "semantic" if semantic else "spatial" if spatial else "graph" if graph else "stack")
             elif clutter:
                 await page.select_option("#pickLayout","dense" if contact else "clutter")
             await page.click("#pickPreview")
             if semantic:
                 await page.wait_for_selector("#pickPreview:enabled")
                 assert "已识别" in await page.inner_text("#pickResult"),(await page.inner_text("#pickResult"),errors)
-                await page.select_option("#vlaFault" if vla else "#semanticFault","obstacle" if foundation else "combined" if vla else "twice")
+                await page.select_option("#sequenceFault" if sequence else "#vlaFault" if vla else "#semanticFault","combo" if detail else "miss" if sequence else "obstacle" if foundation else "combined" if vla else "twice")
             else:
                 await page.wait_for_selector("#pickInput button")
                 await page.locator("#pickInput button").first.click()
@@ -82,7 +90,7 @@ async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=Fals
             await page.wait_for_selector("#pickSave:visible")
             print(await page.inner_text("#pickResult"),flush=True)
             assert "成功" in await page.inner_text("#pickResult")
-            assert await page.inner_text("#pickRelock")==("0" if foundation else "2" if not vla and (semantic or graph and not spatial) else "1")
+            assert await page.inner_text("#pickRelock")==("1" if sequence else "0" if foundation else "2" if not vla and (semantic or graph and not spatial) else "1")
             assert rt.mission.status=="idle" and not rt.env.held_object_id
             await page.locator("#pickPanel").screenshot(path=output/"pick.png")
             async with page.expect_download() as dl:
@@ -90,7 +98,10 @@ async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=Fals
             episode=output/"visual.json"
             await (await dl.value).save_as(episode)
             data=json.loads(episode.read_text())
-            assert data["physics_version"]==(13 if multitask else 12 if foundation else 11 if vla else 10 if semantic else 9 if spatial else 8 if graph else 7 if stack else 6 if contact else 5 if clutter else 4)
+            assert data["physics_version"]==(21 if consensus else 20 if shift else 19 if detail else 18 if aligned else 17 if unified else 16 if volume else 15 if direct else 14 if sequence else 13 if multitask else 12 if foundation else 11 if vla else 10 if semantic else 9 if spatial else 8 if graph else 7 if stack else 6 if contact else 5 if clutter else 4)
+            if detail:
+                last = data["events"][-1]
+                assert last["resurveys"]==(2 if shift else 1) and last["checks"]>=6 and last["reoriented"]>=1
             if clutter:
                 assert len(data["events"][-1]["views"][0]["tracks"])==(6 if contact else 4)
                 assert len(data["events"][0]["world"]["prediction"]["path"])==5
@@ -102,7 +113,10 @@ async def main(output,clutter=False,risk=False,contact=False,seed=876,stack=Fals
             if contact:
                 assert "起提上限" in await page.inner_text("#pickResult")
                 assert any("interaction" in e.get("world",{}).get("prediction",{}) for e in data["events"])
-            if vla:
+            if sequence:
+                assert data["events"][-1]["completed"]==3
+                assert any(p["task"]=="rescan" for p in data["events"][-1]["plan"])
+            elif vla:
                 assert any(p["task"]=="overpass" for p in data["events"][-1]["plan"])
             elif semantic:
                 assert data["events"][-1]["plan"][0]["support"]["contacts"]==2
@@ -141,6 +155,14 @@ if __name__=="__main__":
     parser.add_argument("--risk",action="store_true")
     parser.add_argument("--contact",action="store_true")
     parser.add_argument("--seed",type=int,default=876)
+    parser.add_argument("--consensus",action="store_true")
+    parser.add_argument("--shift",action="store_true")
+    parser.add_argument("--detail",action="store_true")
+    parser.add_argument("--aligned",action="store_true")
+    parser.add_argument("--unified",action="store_true")
+    parser.add_argument("--volume",action="store_true")
+    parser.add_argument("--direct",action="store_true")
+    parser.add_argument("--sequence",action="store_true")
     parser.add_argument("--multitask",action="store_true")
     parser.add_argument("--foundation",action="store_true")
     parser.add_argument("--vla",action="store_true")
@@ -149,4 +171,4 @@ if __name__=="__main__":
     parser.add_argument("--graph",action="store_true")
     parser.add_argument("--stack",action="store_true")
     args=parser.parse_args()
-    asyncio.run(main(args.out,args.clutter,args.risk,args.contact,args.seed,args.stack,args.graph,args.spatial,args.semantic,args.vla,args.foundation,args.multitask))
+    asyncio.run(main(args.out,args.clutter,args.risk,args.contact,args.seed,args.stack,args.graph,args.spatial,args.semantic,args.vla,args.foundation,args.multitask,args.sequence,args.direct,args.volume,args.unified,args.aligned,args.detail,args.shift,args.consensus))

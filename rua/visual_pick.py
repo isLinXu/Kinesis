@@ -489,6 +489,48 @@ def experiment(payload, models, weights=None, world=None, contact=None, lift_hor
         raise ValueError("Invalid semantic flag")
     if type(payload.get("vla",False)) is not bool:
         raise ValueError("Invalid VLA flag")
+    if type(payload.get("consensus",False)) is not bool:
+        raise ValueError("invalid consensus flag")
+    if payload.get("consensus"):
+        from .consensus_task import experiment as consensus_trial
+        return consensus_trial(seed,payload)
+    if type(payload.get("shift",False)) is not bool:
+        raise ValueError("invalid shift flag")
+    if payload.get("shift"):
+        from .shift_task import experiment as shift_trial
+        return shift_trial(seed,payload)
+    if type(payload.get("detail",False)) is not bool:
+        raise ValueError("invalid detail flag")
+    if payload.get("detail"):
+        from .detail_task import experiment as detail_trial
+        return detail_trial(seed,payload)
+    if type(payload.get("aligned",False)) is not bool:
+        raise ValueError("invalid aligned flag")
+    if payload.get("aligned"):
+        from .aligned_task import experiment as aligned_trial
+        return aligned_trial(seed,payload)
+    if type(payload.get("unified",False)) is not bool:
+        raise ValueError("invalid unified flag")
+    if payload.get("unified"):
+        from .transfer_task import experiment as transfer_trial
+        return transfer_trial(seed,payload)
+    if type(payload.get("volume",False)) is not bool:
+        raise ValueError("invalid volume flag")
+    if payload.get("volume"):
+        from .volume_task import experiment as volume_trial
+        return volume_trial(seed,payload)
+    if type(payload.get("direct",False)) is not bool:
+        raise ValueError("invalid direct flag")
+    if payload.get("direct"):
+        from .goal_session import GoalSession
+        from .interaction import experiment as sequence_trial
+        from functools import partial
+        return sequence_trial(seed,payload,partial(GoalSession,masks=payload.get("masks")))
+    if type(payload.get("sequence",False)) is not bool:
+        raise ValueError("invalid sequence flag")
+    if payload.get("sequence"):
+        from .interaction import experiment as sequence_trial
+        return sequence_trial(seed,payload)
     if type(payload.get("multitask",False)) is not bool:
         raise ValueError("invalid multitask flag")
     if payload.get("multitask"):

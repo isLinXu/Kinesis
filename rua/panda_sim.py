@@ -76,6 +76,20 @@ def model(objects):
             kind,size = "box",[r,.065,obj.height/2]
         color = [v/255 for v in bytes.fromhex(obj.hex_color[1:])]
         spec = dict(type=kind, size=numbers(size))
+        if hasattr(obj,"volumes"):
+            volume = sum(w*h*d for x,y,z,w,h,d in obj.volumes)
+            for i,(x,y,z,w,h,d) in enumerate(obj.volumes):
+                ET.SubElement(body,"geom",name=oid if not i else f"{oid}_part{i}",type="box",
+                              size=numbers([w/2,h/2,d/2]),pos=numbers([x,y,z]),
+                              mass=str(obj.mass*w*h*d/volume),solref=".006 1",rgba=numbers([*color,1]))
+            continue
+        if hasattr(obj,"pieces"):
+            area = sum(w*h for x,y,w,h in obj.pieces)
+            for i,(x,y,w,h) in enumerate(obj.pieces):
+                ET.SubElement(body,"geom",name=oid if not i else f"{oid}_part{i}",type="box",
+                              size=numbers([w/2,h/2,obj.height/2]),pos=numbers([x,y,0]),
+                              mass=str(obj.mass*w*h/area),solref=".006 1",rgba=numbers([*color,1]))
+            continue
         if hasattr(obj,"outline"):
             # An inset flat base gives the mesh a distributed support contact.
             ET.SubElement(body,"geom",name=oid+"_foot",type="box",mass="0",
@@ -124,6 +138,8 @@ class PandaSim(SimTabletopAdapter):
         self.fingers = {self.model.geom(n+"_finger").id for n in ("left","right")}
         self.geom_ids = {self.model.geom(oid).id:oid for oid in self.objects}
         for oid,obj in self.objects.items():
+            for i in range(1,len(getattr(obj,"volumes",getattr(obj,"pieces",())))):
+                self.geom_ids[self.model.geom(f"{oid}_part{i}").id] = oid
             if hasattr(obj,"outline") or obj.shape not in ("cube","sphere","beam","bar"):
                 self.geom_ids[self.model.geom(oid+"_foot").id] = oid
         self.contact = {}
@@ -232,9 +248,12 @@ class PandaSim(SimTabletopAdapter):
             mj.mj_forward(self.model,self.data)
         return res
 
-    def rgbd(self, snapshot=None, *, offset=0.):
+    def rgbd(self, snapshot=None, *, offset=0., sparse=False):
         """Downward optical camera. Include arm occlusion. IDs used solely for shading."""
-        v,u = np.indices((192,304))
+        if sparse:
+            v,u = np.mgrid[0:192:3,0:304:4]
+        else:
+            v,u = np.indices((192,304))
         rays = np.stack([(u-152)/268,(96-v)/268,-np.ones_like(v)], -1).reshape(-1,3)
         norms = np.linalg.norm(rays,axis=1)
         ids = np.empty(u.size,np.int32)
@@ -243,4 +262,5 @@ class PandaSim(SimTabletopAdapter):
                        None,1,-1,ids,distance,u.size,2.)
         bgr = (self.model.geom_rgba[ids,2::-1]*255).astype(np.uint8)
         bgr[ids<0] = 0
-        return bgr.reshape(*v.shape,3), (distance/norms).reshape(v.shape), [[268,0,152],[0,268,96],[0,0,1]]
+        intrinsics = [[67,0,38],[0,268/3,32],[0,0,1]] if sparse else [[268,0,152],[0,268,96],[0,0,1]]
+        return bgr.reshape(*v.shape,3), (distance/norms).reshape(v.shape), intrinsics

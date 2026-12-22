@@ -91,7 +91,7 @@ def replay(data, *, perturbation=None):
     tick, oid = perturbation["tick"], perturbation["obj_id"]
     if type(tick) is not int or not 0 <= tick < result["ticks"]:
         raise ValueError("Disturbance tick outside episode")
-    if data.get("physics_version") in (4,5,6,7,8,9,10,11,12,13):
+    if data.get("physics_version") in (4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21):
         raise ValueError("Use a visual trial fault for a seeded experiment")
     if oid not in SimTabletopAdapter().objects:
         raise ValueError("Unknown tabletop object")
@@ -111,6 +111,30 @@ def _simulate(data, perturbation=None):
     if len(events) != data["count"]:
         raise ValueError("Incomplete episode")
     version = data.get("physics_version", 1)
+    if version==21:
+        from .consensus_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==20:
+        from .shift_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==19:
+        from .detail_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==18:
+        from .aligned_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==17:
+        from .transfer_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==16:
+        from .volume_task import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==15:
+        from .goal_session import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
+    if version==14:
+        from .interaction import audit
+        return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))
     if version==13:
         from .multitask_task import audit
         return dict(ticks=data["ticks"],results=[],metrics=metrics([]),visual=audit(data))

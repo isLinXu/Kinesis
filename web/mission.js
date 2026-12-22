@@ -332,10 +332,10 @@ function choosePick(i){
   text('pickResult','已选中'+('第 '+(i+1)+' 个')+'物块 · 仅驱动独立仿真');
 }
 async function pickRequest(preview,prompt=''){
-  const multitask=$('pickLayout').value==='multitask',foundation=$('pickLayout').value==='foundation',vla=multitask||foundation||$('pickLayout').value==='vla',semantic=$('pickLayout').value==='semantic',spatial=$('pickLayout').value==='spatial',graph=$('pickLayout').value==='graph',stack=vla||semantic||spatial||graph||$('pickLayout').value==='stack';
+  const consensus=$('pickLayout').value==='consensus',shift=consensus||$('pickLayout').value==='shift',detail=shift||$('pickLayout').value==='detail',aligned=detail||$('pickLayout').value==='aligned',unified=aligned||$('pickLayout').value==='unified',volume=unified||$('pickLayout').value==='volume',direct=volume||$('pickLayout').value==='direct',sequence=direct||$('pickLayout').value==='sequence',multitask=$('pickLayout').value==='multitask',foundation=$('pickLayout').value==='foundation',vla=sequence||multitask||foundation||$('pickLayout').value==='vla',semantic=$('pickLayout').value==='semantic',spatial=$('pickLayout').value==='spatial',graph=$('pickLayout').value==='graph',stack=vla||semantic||spatial||graph||$('pickLayout').value==='stack';
   const seed=$('pickSeed').valueAsNumber,dense=$('pickLayout').value==='dense',clutter=dense||$('pickLayout').value==='clutter';
   if(!Number.isInteger(seed)||seed<0||seed>999999){text('pickResult','请输入有效场景编号');return;}
-  if(vla)prompt=$('vlaGoal').value.trim();
+  if(vla)prompt=$(sequence?'sequenceGoal':'vlaGoal').value.trim();
   if(semantic)prompt=$('semanticGoal').value.trim();
   if(!preview&&(pickSeed!==seed||pickIndex===null))return;
   if(preview)invalidatePick();else clearPickResult();
@@ -343,8 +343,8 @@ async function pickRequest(preview,prompt=''){
   controls.forEach(c=>c.disabled=true);
   text('pickResult',preview?'正在读取相机图像…':'正在独立仿真中抓放并复核落点…');
   try{
-    const data=await api('vision/pick',preview?{action:'preview',seed,prompt,clutter,dense,graph,spatial,semantic,vla,foundation,multitask,stack:stack&&!vla&&!graph&&!spatial&&!semantic}:
-      {action:'run',seed,prompt,clutter,dense,graph,spatial,semantic,vla,foundation,multitask,stack:stack&&!vla&&!graph&&!spatial&&!semantic,selection:pickIndex,mode:$('pickPolicy').value,fault:$(vla?'vlaFault':semantic?'semanticFault':spatial?'spatialFault':stack?'stackFault':'pickFault').value||null});
+    const data=await api('vision/pick',preview?{action:'preview',seed,prompt,clutter,dense,graph,spatial,semantic,vla,foundation,multitask,sequence,direct,volume,unified,aligned,detail,shift,consensus,stack:stack&&!vla&&!graph&&!spatial&&!semantic}:
+      {action:'run',seed,prompt,clutter,dense,graph,spatial,semantic,vla,foundation,multitask,sequence,direct,volume,unified,aligned,detail,shift,consensus,stack:stack&&!vla&&!graph&&!spatial&&!semantic,selection:pickIndex,mode:$('pickPolicy').value,fault:$(sequence?'sequenceFault':vla?'vlaFault':semantic?'semanticFault':spatial?'spatialFault':stack?'stackFault':'pickFault').value||null});
     if(preview){
       pickSeed=seed;
       $('earlyOpen').disabled=!dense;
@@ -357,11 +357,15 @@ async function pickRequest(preview,prompt=''){
       $('pickFrames').hidden=false;
       $('pickBefore').src=data.image;
       $('pickInput').querySelectorAll('button').forEach(b=>b.remove());
-      if(!multitask&&data.objects.length!==(dense?6:clutter?4:2)){text('pickResult','未完整检测所有物块，请更换场景');return;}
+      if(!sequence&&!multitask&&data.objects.length!==(dense?6:clutter?4:2)){text('pickResult','未完整检测所有物块，请更换场景');return;}
       if(vla){
         pickIndex=data.spec.index;
         const obj=data.objects[pickIndex];
         const label={red:'红',blue:'蓝',green:'绿',yellow:'黄'}[obj.color];
+        if(sequence){
+          text('pickResult','已识别 '+data.spec.count+' 项任务 · 首件'+label+'色 · 开口 '+(1000*obj.pose.aperture).toFixed(1)+' mm');
+          return;
+        }
         if(multitask){
           const task={left:'左区',right:'右区',near_left:'左近区',near_right:'右近区',inspect:'提起检查并归位'}[data.spec.task];
           text('pickResult','已识别'+label+'色物体 → '+task+' · '+data.objects.length+' 个候选 · 开口 '+(1000*obj.pose.aperture).toFixed(1)+' mm');
@@ -396,6 +400,10 @@ async function pickRequest(preview,prompt=''){
       }
       text('pickSteps',data.steps);text('pickError',data.predicted_mm.toFixed(2)+' mm');text('pickRelock',data.relocks);
       if(vla){
+        if(sequence){
+          text('pickResult',(data.success?'连续操作成功':'已停止 · '+data.reason)+' · 已完成 '+data.completed+' 项 · 重试 '+data.relocks+' 次'+(detail?' · 点云复核 '+data.checks+' 次 · 补扫 '+data.resurveys+' 次':''));
+          return;
+        }
         const detour=data.plan.some(e=>e.task==='overpass');
         text('pickResult',data.success?'抓放成功 · '+data.views.length+' 帧视觉反馈'+(detour?' · 已绕行移动障碍物':''):
           '已停止 · '+({vision_lost:'视觉中断',route_blocked:'路径被阻挡',stale_target:'目标观测过期'}[data.reason]||data.reason));
@@ -439,20 +447,27 @@ async function pickRequest(preview,prompt=''){
 }
 $('pickLayout').onchange=()=>{
   invalidatePick();
-  const multitask=$('pickLayout').value==='multitask',foundation=$('pickLayout').value==='foundation',vla=multitask||foundation||$('pickLayout').value==='vla',semantic=$('pickLayout').value==='semantic',spatial=$('pickLayout').value==='spatial',graph=$('pickLayout').value==='graph',stack=vla||semantic||spatial||graph||$('pickLayout').value==='stack';
+  const consensus=$('pickLayout').value==='consensus',shift=consensus||$('pickLayout').value==='shift',detail=shift||$('pickLayout').value==='detail',aligned=detail||$('pickLayout').value==='aligned',unified=aligned||$('pickLayout').value==='unified',volume=unified||$('pickLayout').value==='volume',direct=volume||$('pickLayout').value==='direct',sequence=direct||$('pickLayout').value==='sequence',multitask=$('pickLayout').value==='multitask',foundation=$('pickLayout').value==='foundation',vla=sequence||multitask||foundation||$('pickLayout').value==='vla',semantic=$('pickLayout').value==='semantic',spatial=$('pickLayout').value==='spatial',graph=$('pickLayout').value==='graph',stack=vla||semantic||spatial||graph||$('pickLayout').value==='stack';
   for(const id of ['pickPrompt','pickFind','pickPolicy','pickFault'])$(id).hidden=stack;
-  $('pickInput').querySelector('figcaption').textContent=semantic||vla?'初始场景':'点选物块';
+  $('pickAfter').parentElement.querySelector('figcaption').textContent=volume?'放置后 · 多视角融合':'放置后';
+  $('pickInput').querySelector('figcaption').textContent=volume?'正面相机':semantic||vla?'初始场景':'点选物块';
   for(const option of $('vlaFault').options)option.disabled=(multitask||foundation)&&['shift','combined'].includes(option.value);
   if($('vlaFault').selectedOptions[0]?.disabled)$('vlaFault').value='';
-  $('vlaGoal').hidden=$('vlaFault').hidden=!vla;
+  $('vlaGoal').hidden=$('vlaFault').hidden=!vla||sequence;
+  $('sequenceGoal').hidden=$('sequenceFault').hidden=!sequence;
   $('semanticGoal').hidden=$('semanticFault').hidden=!semantic;
   $('spatialFault').hidden=!spatial;
   $('stackFault').hidden=!stack||spatial||semantic||vla;
   $('doubleDrop').hidden=!graph;
   if(!graph&&$('stackFault').value==='double_drop')$('stackFault').value='';
   text('pickRun',semantic||vla?'执行指令':spatial?'执行四物重排':stack?'移障并取底层':'抓放到 B 区');
-  text('pickResult',multitask?'输入颜色与落区，例如“把红色放到左近区”或“检查蓝色物体”':vla?'输入物体颜色与目标落区，读取场景后确认':semantic?'输入指令并读取场景，确认识别结果后执行':spatial?'点选需要排在左侧的一组物块':stack?'五步接触预测 · 读取场景并点选一组堆叠':'读取场景后，点选目标或输入描述');
+  $('alignedTurn').hidden=!aligned;
+  $('detailDrop').hidden=$('detailCombo').hidden=!detail;
+  if(!detail&&['combo','reacquire'].includes($('sequenceFault').value))$('sequenceFault').value='';
+  if(!aligned&&$('sequenceFault').value==='turn')$('sequenceFault').value='';
+  text('pickResult',consensus?'接近时核对连续深度帧，读数不稳时暂停重测':shift?'位置随机排列，连续两轮视野丢失后暂停并重新定位':detail?'多视角点云核对夹爪方向和表面法线，视野中断时暂停重扫':aligned?'接近时复查目标姿态，转动后重建并纠偏':unified?'融合多视角深度与共享动作预测，在倾斜支座上抓取':volume?'遮挡下切换视角，支持三维组合物体与多目标任务':direct?'分号分组，组内用 + 自动排序，最多十二项':sequence?'用分号分隔一至六项动作，支持红、蓝、绿三色':multitask?'输入颜色与落区，例如“把红色放到左近区”或“检查蓝色物体”':vla?'输入物体颜色与目标落区，读取场景后确认':semantic?'输入指令并读取场景，确认识别结果后执行':spatial?'点选需要排在左侧的一组物块':stack?'五步接触预测 · 读取场景并点选一组堆叠':'读取场景后，点选目标或输入描述');
 };
+$('sequenceGoal').oninput=invalidatePick;
 $('vlaGoal').oninput=invalidatePick;
 $('semanticGoal').oninput=invalidatePick;
 $('pickSeed').oninput=invalidatePick;
