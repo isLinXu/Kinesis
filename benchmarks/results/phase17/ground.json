@@ -1,0 +1,62 @@
+[
+  {
+    "seed": 170000,
+    "prompt": "请把红色那块放到右边",
+    "colors": [
+      "red",
+      "blue"
+    ],
+    "scores": [
+      0.021679,
+      0.960129,
+      0.001678,
+      0.009227,
+      0.007288
+    ]
+  },
+  {
+    "seed": 170001,
+    "prompt": "Please take the green block to the left bin",
+    "colors": [
+      "blue",
+      "green"
+    ],
+    "scores": [
+      0.004213,
+      0.002932,
+      0.856406,
+      0.117947,
+      0.018502
+    ]
+  },
+  {
+    "seed": 170002,
+    "prompt": "帮我把绿色那根送去右手边",
+    "colors": [
+      "green",
+      "yellow"
+    ],
+    "scores": [
+      0.035596,
+      0.672365,
+      0.013272,
+      0.276753,
+      0.002014
+    ]
+  },
+  {
+    "seed": 170003,
+    "prompt": "Send the red piece to bin A",
+    "colors": [
+      "yellow",
+      "red"
+    ],
+    "scores": [
+      0.002538,
+      0.002434,
+      0.768349,
+      0.071252,
+      0.155427
+    ]
+  }
+]
