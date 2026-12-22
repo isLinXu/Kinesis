@@ -802,3 +802,46 @@ done
 .venv-bench/bin/python -B benchmarks/diagnose_v43.py
 .venv-bench/bin/python -B benchmarks/report_v43.py
 ```
+
+## JEPA v4.4 grasp lifecycle
+
+The lifecycle observer accumulates a grasp reference during lift and
+transport. Empty lift retries follow v4.1. Sustained aperture or
+tracking drift can slow transport before confirmation. Once loss is
+confirmed the recovery selector uses the first actionable alarm, local
+advantage and uncertainty. The training runner compares continuing
+and restarting at matching simulation states and verifies pre-action
+features, finger readings and disturbance onset. Extra disturbances
+reuse training layouts only. Low coverage defaults to allowing recovery
+after confirmation and the budget check. Release selection conditions
+the v4.3 skill on the instruction, destination type and learned score.
+Microwave control uses estimated cavity margins and predicted local
+contact load. The v4.2 physical prerequisite check remains active.
+
+The runner records an independent attempt-level contact audit in
+history44. It discards the reference outside lift and transport or on
+a commanded opening, retaining externally forced openings. states44 and
+events44 contain observer transitions and benefit decisions. See
+[the experiment report](benchmarks/JEPA_V44_REPORT.md).
+
+Use clean v4.4 caches and the frozen parent artifacts for reproduction.
+Streams 480–484 train the selector, 485 validates it, 486 supports
+development and 490–497 are reserved for reproducing the blind test.
+Only resume against the same seal. Use disjoint suite writers.
+
+```sh
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MUJOCO_GL=glfw
+for shard in 0 1 2 3
+do
+    .venv-bench/bin/python -B benchmarks/data_v44.py "$shard"
+    .venv-bench/bin/python -B benchmarks/mine_v44.py "$shard"
+    .venv-bench/bin/python -B benchmarks/mine_v44.py "$shard" --extra
+done
+.venv-bench/bin/python -Bm jepa_lab.train_v44
+.venv-bench/bin/python -B benchmarks/run_v44.py dev --suites libero_goal libero_10 libero_object
+.venv-bench/bin/python -B benchmarks/run_v44.py seal
+.venv-bench/bin/python -B benchmarks/run_v44.py blind
+.venv-bench/bin/python -B benchmarks/summarize_v44.py
+.venv-bench/bin/python -B benchmarks/diagnose_v44.py
+.venv-bench/bin/python -B benchmarks/report_v44.py
+```
