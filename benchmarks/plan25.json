@@ -1,0 +1,11 @@
+{
+  "target": "utokyo_xarm_pick_and_place",
+  "shots": [0,1,5,10,20],
+  "seeds": [2501,2502,2503],
+  "donor_frames": 3072,
+  "rgbd_train": "desk",
+  "rgbd_test": "plant",
+  "scenes": [251000,251256],
+  "operations": [252000,252064],
+  "faults": ["turn","combo","reacquire","miss","slip","blind","jam","opaque"]
+}

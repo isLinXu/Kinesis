@@ -1,0 +1,13 @@
+{
+  "seeds": [2401, 2402, 2403],
+  "arms": ["target", "donor", "permuted", "coarse"],
+  "pretrain": 80,
+  "adapt": 120,
+  "batch": 192,
+  "support_frames": 4096,
+  "selection": "validation motion plus native command, target or donor only",
+  "geometry": [241000,241256],
+  "operations": [242000,242064],
+  "faults": ["turn","reacquire","combo","slip","miss","blind","jam","opaque"],
+  "families": ["step","spine","feet","taper"]
+}
