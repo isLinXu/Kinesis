@@ -54,6 +54,20 @@ Kinesis 默认在本地运行，体验仿真无需连接实体机器人或配置
 
 [中文字幕](./docs/assets/kinesis_demo.zh.srt) · [录制脚本](./tools/code2video/record_workbench.py) · [画面变化检测](./tools/code2video/check_motion.py)
 
+### JEPA v4.2 · PhysicalServo 在 40 项 LIBERO 任务上的表现
+
+每项任务使用八个新布局（流 450–457），各策略共用相同初态。首次达成后开爪保持五步、上撤五步，十步都达标才算持续成功。完整报告另含 v4.0 对照和消融实验。
+
+| 策略 | 首次达成 | 持续成功 | 长程持续成功 | 留出指令持续成功 |
+| --- | ---: | ---: | ---: | ---: |
+| v3.9 Adaptive | 221/320 | 182/320 | 34/80 | 36/64 |
+| v4.1 ReviewServo | 228/320 | 183/320 | 35/80 | 36/64 |
+| v4.2 PhysicalServo | 212/320 | 169/320 | 34/80 | 33/64 |
+
+PhysicalServo 持续成功比 ReviewServo 少 14 次，比 Adaptive 少 13 次。其中 11 次净损失集中在炉面黑碗摆盘和奶油奶酪入碗两项任务。按任务进行配对置换检验，两组整体持续成功率差异均未达到统计显著。
+
+[查看 2,560 个回合](https://islinxu.github.io/Kinesis/jepa-v42/index.html) · [配对诊断](./benchmarks/JEPA_V42_REPORT.md) · [逐起点 CSV](./benchmarks/results/v42/paired_diagnostics.csv)
+
 ### JEPA v4.1 · ReviewServo 在 40 项 LIBERO 任务上的表现
 
 三种策略在每项任务的六个新布局上配对评测（流 430–435）。首次达成后开爪保持五步、上撤五步，十步均满足条件才算持续成功。

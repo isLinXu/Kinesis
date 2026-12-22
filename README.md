@@ -54,6 +54,20 @@ Kinesis runs locally. Try the simulator without robot hardware or a cloud API ke
 
 [Chinese subtitles](./docs/assets/kinesis_demo.zh.srt) · [Recorder](./tools/code2video/record_workbench.py) · [Motion check](./tools/code2video/check_motion.py)
 
+### JEPA v4.2 · PhysicalServo on 40 LIBERO tasks
+
+Each policy ran on the same eight new layouts per task (streams 450–457). Sustained success requires ten successful checks after opening the gripper, five while stationary and five during retreat. The full report also includes v4.0 and ablations.
+
+| Policy | First success | Sustained | LIBERO-10 sustained | Held-out instructions sustained |
+| --- | ---: | ---: | ---: | ---: |
+| v3.9 Adaptive | 221/320 | 182/320 | 34/80 | 36/64 |
+| v4.1 ReviewServo | 228/320 | 183/320 | 35/80 | 36/64 |
+| v4.2 PhysicalServo | 212/320 | 169/320 | 34/80 | 33/64 |
+
+PhysicalServo recorded 14 fewer sustained successes than ReviewServo and 13 fewer than Adaptive. Two tasks accounted for 11 of those losses against each baseline, moving a bowl from the stove to a plate and placing cream cheese in a bowl. Neither overall difference was statistically significant in the task-level permutation test.
+
+[Explore 2,560 episodes](https://islinxu.github.io/Kinesis/jepa-v42/index.html) · [Diagnostics](./benchmarks/JEPA_V42_REPORT.md) · [Paired CSV](./benchmarks/results/v42/paired_diagnostics.csv)
+
 ### JEPA v4.1 · ReviewServo on 40 LIBERO tasks
 
 All three policies ran on the same six new layouts per task (streams 430–435). Sustained success requires the task to remain solved through five steps holding the gripper open and five steps retreating.
