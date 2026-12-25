@@ -295,6 +295,8 @@ class DesktopRobotManager:
 
     HOME_POS = [-0.36, 0.14, 0.0]
     HOME_YAW = -0.35
+    JOINT_NAMES = LEG_JOINT_NAMES + HEAD_JOINT_NAMES + ["beak", "antenna_left", "antenna_right"]
+    JOINT_LIMITS = [(-1.4, 1.4)] * 14 + [(0.0, 1.0), (-0.8, 0.9), (-0.8, 0.9)]
 
     def __init__(self) -> None:
         self.active_mode: str = "microduck_sim"
@@ -335,6 +337,13 @@ class DesktopRobotManager:
         self.look_at_pos: Optional[List[float]] = None
         self._nav_goal: Optional[List[float]] = None
         self._nav_waypoints: List[List[float]] = []
+
+        # Optional model-driven low-level control.  These vectors are used by
+        # the simulation only and are exposed through the unified embodied API.
+        self._joint_control_mode: str = "behavior"
+        self._joint_target: List[float] = [0.0] * len(self.JOINT_NAMES)
+        self._joint_velocity: List[float] = [0.0] * len(self.JOINT_NAMES)
+        self._joint_torque: List[float] = [0.0] * len(self.JOINT_NAMES)
 
         # Onboard sensors (BNO055 IMU, foot switches, 8x8 ToF LiDAR, NP-F550 battery)
         self.imu: Dict[str, float] = {"roll_deg": 0.0, "pitch_deg": 0.0, "yaw_deg": round(math.degrees(self.yaw), 1), "gyro_z": 0.0}
@@ -387,6 +396,11 @@ class DesktopRobotManager:
         self.look_at_target = None
         self.look_at_pos = None
         self._nav_goal = None
+        self._nav_waypoints = []
+        self._joint_control_mode = "behavior"
+        self._joint_target = [0.0] * len(self.JOINT_NAMES)
+        self._joint_velocity = [0.0] * len(self.JOINT_NAMES)
+        self._joint_torque = [0.0] * len(self.JOINT_NAMES)
         self.estop_active = False
         self.last_status_note = "Microduck 小黄鸭已复位至桌面左侧待命位"
 
@@ -468,6 +482,29 @@ class DesktopRobotManager:
         if self.driver is not None and self.driver.connected:
             self.driver.send_estop()
 
+    def _get_joint_vector(self) -> List[float]:
+        return list(self.leg_joints) + list(self.head_joints) + [self.beak] + list(self.antennas)
+
+    def _set_joint_vector(self, values: List[float]) -> None:
+        self.leg_joints = list(values[:10])
+        self.head_joints = list(values[10:14])
+        self.beak = _clamp(values[14], 0.0, 1.0)
+        self.antennas = [_clamp(values[15], -0.8, 0.9), _clamp(values[16], -0.8, 0.9)]
+
+    def _step_raw_joint_control(self, dt: float) -> None:
+        q = self._get_joint_vector()
+        if self._joint_control_mode == "joint_position":
+            q = [cur + _clamp(target - cur, -2.5 * dt, 2.5 * dt)
+                 for cur, target in zip(q, self._joint_target)]
+        elif self._joint_control_mode == "joint_velocity":
+            q = [cur + _clamp(v * dt, -2.5 * dt, 2.5 * dt)
+                 for cur, v in zip(q, self._joint_velocity)]
+        elif self._joint_control_mode == "torque":
+            q = [cur + _clamp(t * dt * dt, -1.5 * dt, 1.5 * dt)
+                 for cur, t in zip(q, self._joint_torque)]
+        q = [_clamp(v, lo, hi) for v, (lo, hi) in zip(q, self.JOINT_LIMITS)]
+        self._set_joint_vector(q)
+
     def apply_command(
         self,
         cmd: Dict[str, Any],
@@ -484,6 +521,26 @@ class DesktopRobotManager:
         self.estop_active = False
         duration = float(cmd.get("duration", 2.0))
         action = str(cmd.get("action", "")).strip().lower()
+
+        if action in ("joint_position", "joint_velocity", "torque"):
+            if self.driver is not None:
+                return {"ok": False, "error": "raw_joint_control_requires_simulation_driver", "state": self.get_state()}
+            key = {"joint_position": "q_target", "joint_velocity": "qdot", "torque": "torque"}[action]
+            raw = cmd.get(key, cmd.get("values"))
+            if not isinstance(raw, list) or len(raw) != len(self.JOINT_NAMES):
+                return {"ok": False, "error": "invalid_joint_vector", "expected": len(self.JOINT_NAMES), "state": self.get_state()}
+            clipped = [_clamp(float(v), lo, hi) for v, (lo, hi) in zip(raw, self.JOINT_LIMITS)]
+            self._joint_control_mode = action
+            if action == "joint_position":
+                self._joint_target = clipped
+            elif action == "joint_velocity":
+                self._joint_velocity = [_clamp(v, -3.0, 3.0) for v in clipped]
+            else:
+                self._joint_torque = [_clamp(v, -2.0, 2.0) for v in clipped]
+            self.active_behavior = "joint_control"
+            self._behavior_timer = max(0.0, duration)
+            self.last_status_note = f"simulation low-level control: {action}"
+            return {"ok": True, "action": action, "joint_names": list(self.JOINT_NAMES), "state": self.get_state()}
 
         if "emotion" in cmd and str(cmd["emotion"]).lower() in EMOTION_COLORS:
             self.emotion = str(cmd["emotion"]).lower()
@@ -750,6 +807,9 @@ class DesktopRobotManager:
         if self.estop_active:
             return self.get_state()
 
+        if self.active_behavior == "joint_control":
+            self._step_raw_joint_control(dt)
+
         self._behavior_phase += dt
         if self._behavior_timer > 0.0:
             self._behavior_timer = max(0.0, self._behavior_timer - dt)
@@ -815,7 +875,13 @@ class DesktopRobotManager:
         target_ant = [0.22, 0.22]
         target_beak = 0.0
 
-        if speed_lin > 0.015 or speed_ang > 0.08:
+        if self.active_behavior == "joint_control":
+            self.gait_state = "joint_control"
+            self.foot_contacts = {"left": True, "right": True}
+            base_h = max(0.06, self.body_height)
+            roll_t = self.body_roll
+            pitch_t = self.body_pitch
+        elif speed_lin > 0.015 or speed_ang > 0.08:
             self.gait_state = "walking" if speed_lin > 0.015 else "turning"
             freq = 3.2 + 4.0 * speed_lin + 0.6 * speed_ang
             self.gait_phase = (self.gait_phase + dt * freq * 2.0 * math.pi) % (2.0 * math.pi)
@@ -979,6 +1045,9 @@ class DesktopRobotManager:
             "head_joints": [round(v, 3) for v in self.head_joints],
             "antennas": [round(v, 3) for v in self.antennas],
             "beak": round(self.beak, 3),
+            "joint_names": list(self.JOINT_NAMES),
+            "joint_state": [round(v, 4) for v in self._get_joint_vector()],
+            "joint_control_mode": self._joint_control_mode,
             "colorway": self.colorway,
             "emotion": self.emotion,
             "emotion_color": EMOTION_COLORS.get(self.emotion, "#38bdf8"),

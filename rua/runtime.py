@@ -30,6 +30,8 @@ from .real_models import RealModelHub
 from .real_robots import FrankaUDPBridgeAdapter, HardwareRobotManager
 from .vision_sync import VisionSync
 from .terrains import TerrainEnvironmentManager
+from .unified_control import UnifiedControlManager
+from .embodied_agent_loop import EmbodiedToolRegistry
 
 
 Frame = Dict[str, Any]
@@ -109,6 +111,11 @@ class RUARuntime:
         self.desktop_robot = DesktopRobotManager()
         self.desktop_robot.on_environment_changed(self.terrain)
         self.quadruped = UnitreeQuadrupedManager(self.terrain)
+        # One continuous action/observation contract for every embodiment.
+        # The default backend is a safe kinematic simulation. Optional MuJoCo
+        # models can be loaded through /v1/embodied/dynamics.
+        self.unified_control = UnifiedControlManager(self)
+        self.embodied_tools = EmbodiedToolRegistry(self)
         self.agent.bind_embodiments(
             dexhand=self.dexhand,
             desktop_robot=self.desktop_robot,
