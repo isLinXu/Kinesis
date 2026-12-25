@@ -1091,6 +1091,53 @@ class RUAWebServer:
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
             return
 
+        # Unified continuous-control and model-driven verification API. These
+        # endpoints are simulation-safe by default and never bypass the
+        # executor's joint limits or emergency-stop state.
+        if path == "/v1/embodied/spaces" and method == "GET":
+            out = {
+                "spaces": self.runtime.unified_control.spaces(),
+                "executors": self.runtime.unified_control.executor_status(),
+            }
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/embodied/observation" and method == "GET":
+            out = self.runtime.unified_control.observe()
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/embodied/step" and method == "POST":
+            out = self.runtime.unified_control.step(
+                str(payload.get("embodiment", "microduck")),
+                payload.get("action", payload),
+            )
+            await self._send_http(writer, 200 if out.get("ok") else 400,
+                                  "OK" if out.get("ok") else "Bad Request",
+                                  json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/embodied/dynamics" and method == "POST":
+            out = self.runtime.unified_control.load_mujoco(
+                str(payload.get("embodiment", "")), str(payload.get("model_path", ""))
+            )
+            await self._send_http(writer, 200 if out.get("ok") else 400,
+                                  "OK" if out.get("ok") else "Bad Request",
+                                  json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/embodied/tools" and method == "GET":
+            out = {"tools": self.runtime.embodied_tools.schemas()}
+            await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
+        if path == "/v1/embodied/tools/call" and method == "POST":
+            out = self.runtime.embodied_tools.call(str(payload.get("name", "")), payload.get("args", {}))
+            await self._send_http(writer, 200 if out.get("ok") else 400,
+                                  "OK" if out.get("ok") else "Bad Request",
+                                  json.dumps(out, ensure_ascii=False).encode("utf-8"))
+            return
+
         if path == "/v1/memory" and method == "GET":
             out = self.runtime.memory.snapshot()
             await self._send_http(writer, 200, "OK", json.dumps(out, ensure_ascii=False).encode("utf-8"))

@@ -1,0 +1,2 @@
+# Optional physics backend. The base Kinesis runtime does not require it.
+mujoco>=3.2.0
