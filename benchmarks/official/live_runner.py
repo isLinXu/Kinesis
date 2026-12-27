@@ -624,6 +624,7 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
 
     ep_ok = False
     recorded = []
+    policy_ms = []
     prev_phase = ""
 
     for step in range(max_steps):
@@ -631,7 +632,9 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
         grip_q = float(obs["robot0_gripper_qpos"][0]) if "robot0_gripper_qpos" in obs else 0.04
         joints = [round(float(x), 3) for x in obs.get("robot0_joint_pos", [])[:7]]
 
+        start = time.perf_counter()
         action, info_step = ctrl.step(obs)
+        policy_ms.append((time.perf_counter() - start) * 1000.0)
         obs, rew, done, _ = env.step(action)
         if env.check_success():
             ep_ok = True
@@ -664,9 +667,9 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
             "dist_mm": dist_mm,
             "ee_target_mm": ee_tgt_mm,
             "reward": round(float(rew), 3),
-            "jepa_plan_ms": round(jepa.last_plan_ms, 2),
+            "jepa_plan_ms": round(policy_ms[-1], 2),
             "jepa_surprise": round(float(info_step["surprise"]), 4),
-            "jepa_pred": jepa.last_predicted_ee_path,
+            "jepa_pred": [],  # The visual policy predicts actions, not an end-effector path.
             "success": ep_ok,
             "exo_jpeg": exo_b64,
             "wrist_jpeg": wrist_b64,
@@ -686,7 +689,7 @@ def run_live_libero(task_spec: str, episode: int, size: int, frame_stride: int, 
         "success": ep_ok,
         "total_steps": len(recorded),
         "wall_s": wall_s,
-        "mean_jepa_ms": round(jepa.telemetry.mean_plan_ms, 2),
+        "mean_jepa_ms": round(float(np.mean(policy_ms)), 2) if policy_ms else 0.0,
         "final_dist_mm": recorded[-1]["dist_mm"] if recorded else 0.0,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
