@@ -529,13 +529,13 @@ class DesktopRobotManager:
             raw = cmd.get(key, cmd.get("values"))
             if not isinstance(raw, list) or len(raw) != len(self.JOINT_NAMES):
                 return {"ok": False, "error": "invalid_joint_vector", "expected": len(self.JOINT_NAMES), "state": self.get_state()}
-            clipped = [_clamp(float(v), lo, hi) for v, (lo, hi) in zip(raw, self.JOINT_LIMITS)]
             self._joint_control_mode = action
             if action == "joint_position":
-                self._joint_target = clipped
+                self._joint_target = [_clamp(float(v), lo, hi) for v, (lo, hi) in zip(raw, self.JOINT_LIMITS)]
             elif action == "joint_velocity":
-                self._joint_velocity = [_clamp(v, -3.0, 3.0) for v in clipped]
+                self._joint_velocity = [_clamp(float(v), -3.0, 3.0) for v in raw]
             else:
+                clipped = [_clamp(float(v), lo, hi) for v, (lo, hi) in zip(raw, self.JOINT_LIMITS)]
                 self._joint_torque = [_clamp(v, -2.0, 2.0) for v in clipped]
             self.active_behavior = "joint_control"
             self._behavior_timer = max(0.0, duration)

@@ -13,9 +13,11 @@ class JointSafety:
     max_velocity: float = 2.5
     max_acceleration: float = 8.0
 
-    def project(self, values: Sequence[float]) -> List[float]:
+    def project(self, values: Sequence[float], mode: str = "joint_position") -> List[float]:
         if len(values) != len(self.lower):
             raise ValueError(f"joint vector length {len(values)} != {len(self.lower)}")
+        if mode == "joint_velocity":
+            return [max(-self.max_velocity, min(self.max_velocity, float(v))) for v in values]
         return [max(lo, min(hi, float(v))) for v, lo, hi in zip(values, self.lower, self.upper)]
 
 
@@ -37,7 +39,7 @@ class ContinuousExecutor:
         if not isinstance(raw, list) or len(raw) != self.joint_count:
             self.rejected_actions += 1
             raise ValueError(f"{self.name} expects {self.joint_count} values for {mode}")
-        projected = self.safety.project(raw)
+        projected = self.safety.project(raw, mode)
         out = dict(action)
         out["control_mode"] = mode
         out[key] = projected
