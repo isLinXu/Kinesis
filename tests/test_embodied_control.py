@@ -1,7 +1,10 @@
 import unittest
+from types import SimpleNamespace
 
+from rua.desktop_robots import DesktopRobotManager
 from rua.embodied_agent_loop import EmbodiedToolRegistry
 from rua.system012 import ContinuousExecutor, JointSafety
+from rua.unified_control import UnifiedControlManager
 
 
 class _Desktop:
@@ -48,6 +51,25 @@ class EmbodiedControlTests(unittest.TestCase):
         )
         self.assertEqual(result["q_target"], [1.0, -1.0])
         self.assertTrue(result["safety_projected"])
+
+    def test_microduck_velocity_projection_uses_velocity_limit(self):
+        desktop = DesktopRobotManager()
+        runtime = SimpleNamespace(
+            desktop_robot=desktop,
+            env=SimpleNamespace(objects={}, ee_pos=[0.0, 0.0, 0.0]),
+        )
+        control = UnifiedControlManager(runtime)
+        qdot = [0.0] * len(desktop.JOINT_NAMES)
+        qdot[0] = -2.0
+        qdot[1] = 4.0
+        qdot[14] = -2.0
+
+        result = control.step("microduck", {"action": "joint_velocity", "qdot": qdot})
+
+        self.assertTrue(result["ok"])
+        self.assertEqual(desktop._joint_velocity[0], -2.0)
+        self.assertEqual(desktop._joint_velocity[1], 2.5)
+        self.assertEqual(desktop._joint_velocity[14], -2.0)
 
     def test_adaptive_execution_extends_until_predicate(self):
         runtime = _Runtime()
