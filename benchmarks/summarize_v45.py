@@ -7,15 +7,14 @@ import numpy as np
 from scipy.stats import binomtest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from benchmarks.run_v45 import manifest,horizon,path_for
 from jepa_lab.protocol_v45 import OUT,BLIND,ARMS,SUITES,HOLDOUT,DATA,CORE,arms,WEIGHTS
 from jepa_lab.lifecycle_v44 import approve
 from jepa_lab.v45 import authorize
-from benchmarks.summarize_v38 import metrics
 from jepa_lab.protocol_v33 import digest
 
 
 def validate(suite,rows):
+    from benchmarks.run_v45 import horizon,path_for
     index = {(r["task"],r["init"],r["arm"]):r for r in rows}
     expected = {(f"{suite}:{i}",start,arm) for i in range(10) for start in BLIND
                 for arm in arms(start)}
@@ -138,14 +137,19 @@ def paired(pairs,key):
     up,down = changes.count(1),changes.count(-1)
     if not changes:
         return dict(n=0)
-    means = [np.mean(v) for v in clusters.values()]
-    draws = np.random.default_rng(450).choice(means,(20000,len(means))).mean(1)
+    # Matching can retain one start for a task and two for another. Each draw
+    # must estimate the same per-start difference as delta, not a mean of means.
+    totals = np.array([sum(v) for v in clusters.values()])
+    sizes = np.array([len(v) for v in clusters.values()])
+    sample = np.random.default_rng(450).choice(len(clusters),(20000,len(clusters)))
+    draws = totals[sample].sum(1)/sizes[sample].sum(1)
     return dict(n=len(changes),gained=up,lost=down,delta=float(np.mean(changes)),
                 ci95=np.quantile(draws,[.025,.975]).tolist(),
                 p=binomtest(up,up+down).pvalue if up+down else 1.)
 
 
 def contrast(index,keys,left,right):
+    from benchmarks.summarize_v38 import metrics
     pairs = [(index[t,b,left],index[t,b,right]) for t,b in keys]
     return dict(left=left,right=right,**{a:metrics([index[t,b,a] for t,b in keys]) for a in (left,right)},
                 differences={k:paired(pairs,k) for k in ("success","stable")})
@@ -163,6 +167,7 @@ def force_errors(rows):
 
 
 def main():
+    from benchmarks.run_v45 import manifest
     lock = OUT/"manifest.json"
     if json.loads(lock.read_text())!=manifest():
         raise ValueError("Seal mismatch")

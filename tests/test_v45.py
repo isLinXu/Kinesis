@@ -7,6 +7,18 @@ from jepa_lab.evidence_v45 import assess
 
 
 class Tests(unittest.TestCase):
+    def test_matched_interval_keeps_each_retained_start(self):
+        from benchmarks.summarize_v45 import paired
+
+        # One task wins twice; three others each have only one matched start, a loss.
+        def row(t,i,y):
+            return dict(task=t,init=i,stable=y)
+        pairs = [(row(t,i,t==0),row(t,i,t!=0)) for t in range(4) for i in range(2 if t==0 else 1)]
+        d = paired(pairs,"stable")
+        self.assertEqual((d["n"],d["gained"],d["lost"],d["delta"]),(5,2,3,-.2))
+        # The upper percentile draws the winning task three times: six wins and one loss.
+        self.assertEqual(d["ci95"],[-1.,5/7])
+
     def test_split(self):
         self.assertFalse(set(BLIND)&set((*MINE,DEV)))
         self.assertEqual(sum(len(arms(i)) for i in BLIND)*40,4320)
